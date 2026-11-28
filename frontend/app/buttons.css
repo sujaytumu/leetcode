@@ -181,3 +181,10 @@ button.backbtn { padding:0 14px; }
 
 /* ---- stats page ---- */
 .statcard, .stats .card { border-radius:16px; }
+
+/* ---- stats and notes: friendlier cards ---- */
+.cards .card { border-radius:16px; transition:transform .15s, box-shadow .2s, border-color .15s; }
+.cards > .card:not(.wide):hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow:0 12px 26px -18px rgba(0,0,0,.7); }
+.cards > .card > b { font-weight:800; letter-spacing:-.4px; }
+section.card { border-radius:16px; }
+@media (prefers-reduced-motion:reduce) { .cards .card { transition:none; } .cards > .card:not(.wide):hover { transform:none; } }
