@@ -173,3 +173,11 @@ button.backbtn { padding:0 14px; }
   .msheet-grid a { border-radius:14px; transition:background .15s, transform .12s; }
   .msheet-grid a.on { color:var(--accent); background:color-mix(in srgb, var(--accent) 13%, var(--cell)); }
 }
+
+/* ---- problem page top bar: prev/next + icon buttons ---- */
+.lctop .navbtn, .lctop button { transition:background .15s, color .15s; }
+.lctop .navbtn:hover:not(.off), .lctop button:hover:not(:disabled) { color:var(--accent); }
+.lctop .navbtn.off { pointer-events:none; }
+
+/* ---- stats page ---- */
+.statcard, .stats .card { border-radius:16px; }
