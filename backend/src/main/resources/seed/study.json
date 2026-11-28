@@ -3708,5 +3708,255 @@
     "approach": "Add 0 and n to the sorted cuts. cost[i][j] = (cuts[j] - cuts[i]) + min over k between them of cost[i][k] + cost[k][j], filled by increasing interval length.",
     "time": "O(m^3)",
     "space": "O(m^2)"
+  },
+  "triangle": {
+    "hints": [
+      "Work from the bottom row upward.",
+      "The best sum from a cell is its value plus the smaller best sum of the two cells below it.",
+      "One array of the current row is enough."
+    ],
+    "approach": "Bottom-up DP: start with the last row as the best sums, then for each higher row set dp[j] = value + min(dp[j], dp[j+1]). The answer is dp[0].",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "cherry-pickup-ii": {
+    "hints": [
+      "Both robots move down together, so one row is processed at a time.",
+      "The state is the pair of columns (a, b) on the current row.",
+      "Add the second robot's cherries only when a != b; try all 9 column moves."
+    ],
+    "approach": "DP over rows from the bottom: next[a][b] holds the best total from that row down. For each cell try the 3x3 column moves of the two robots, add the cherries of both cells (once if they share a cell) and keep the maximum. The answer is the state (0, C-1) on the first row.",
+    "time": "O(R * C^2 * 9)",
+    "space": "O(C^2)"
+  },
+  "minimum-subset-sum-difference": {
+    "hints": [
+      "If one group sums to s the other sums to total - s.",
+      "So you want a reachable subset sum s as close to total/2 as possible.",
+      "Subset-sum reachability is a classic 0/1 DP."
+    ],
+    "approach": "Mark every reachable subset sum with a 0/1 knapsack boolean table, then pick the reachable s that minimises |total - 2s|.",
+    "time": "O(n * total)",
+    "space": "O(total)"
+  },
+  "count-partitions-with-given-difference": {
+    "hints": [
+      "sum(S1) - sum(S2) = d and sum(S1) + sum(S2) = total.",
+      "So sum(S1) = (total + d) / 2, which must be a whole number.",
+      "Now count subsets with that sum."
+    ],
+    "approach": "Reduce the problem to counting subsets with sum (total + d) / 2 using a 1-D knapsack counting DP. Zeros naturally double the count because they can go to either group.",
+    "time": "O(n * target)",
+    "space": "O(target)"
+  },
+  "shortest-common-supersequence": {
+    "hints": [
+      "Letters that both strings share can be written once.",
+      "The most you can share is the longest common subsequence.",
+      "Length = n + m - LCS."
+    ],
+    "approach": "Compute the LCS table. The shortest common supersequence length is n + m - LCS(s1, s2).",
+    "time": "O(n * m)",
+    "space": "O(n * m)"
+  },
+  "minimum-number-of-deletions-and-insertions": {
+    "hints": [
+      "Keep the longest part both strings share, in order.",
+      "Everything else in s must be deleted, everything else in t inserted.",
+      "The kept part is the LCS."
+    ],
+    "approach": "Find the LCS length L. The answer is (n - L) deletions plus (m - L) insertions.",
+    "time": "O(n * m)",
+    "space": "O(n * m)"
+  },
+  "longest-string-chain": {
+    "hints": [
+      "Process the words from shortest to longest.",
+      "A word's possible predecessors are itself with one letter removed.",
+      "Store the best chain length for every word in a hash map."
+    ],
+    "approach": "Sort by length. For each word try deleting each letter; if the result is a known word, the chain length is that word's length plus one. Keep the best.",
+    "time": "O(n * L^2)",
+    "space": "O(n * L)"
+  },
+  "largest-divisible-subset": {
+    "hints": [
+      "After sorting, divisibility only has to be checked against the previous chosen number.",
+      "If a divides b and b divides c, then a divides c.",
+      "This is a longest increasing subsequence where 'increasing' means 'divisible'."
+    ],
+    "approach": "Sort the numbers and run an LIS-style DP: dp[i] is the longest chain ending at nums[i], extending dp[j] whenever nums[i] % nums[j] == 0.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "partition-array-for-maximum-sum": {
+    "hints": [
+      "Let dp[i] be the best answer for the first i elements.",
+      "The last part has length 1..k and is raised to its own maximum.",
+      "Track the running maximum while growing the part backwards."
+    ],
+    "approach": "dp[i] = max over len in 1..k of dp[i - len] + len * max(arr[i-len .. i-1]), keeping the running maximum as len grows.",
+    "time": "O(n * k)",
+    "space": "O(n)"
+  },
+  "count-square-submatrices-with-all-ones": {
+    "hints": [
+      "Let dp[i][j] be the side of the largest all-ones square whose bottom-right corner is (i, j).",
+      "It is 1 + the minimum of the cell above, to the left and diagonal.",
+      "A side of s means s squares end at that cell."
+    ],
+    "approach": "DP on the side of the biggest square ending at each cell: dp = 1 + min(up, left, diagonal) for a 1. Summing dp over all cells counts every square.",
+    "time": "O(R * C)",
+    "space": "O(R * C)"
+  },
+  "boolean-parenthesization": {
+    "hints": [
+      "Count how many ways each substring gives true and how many give false.",
+      "Choose the operator that is evaluated last and combine the left and right counts.",
+      "Total ways are (lt + lf) * (rt + rf); derive the true count per operator."
+    ],
+    "approach": "Interval DP over the operands. For each split operator: & is true when both sides are true, | when it is not false-false, ^ when the sides differ. Keep T[i][j] and F[i][j] modulo 1e9+7.",
+    "time": "O(n^3)",
+    "space": "O(n^2)"
+  },
+  "word-break-ii": {
+    "hints": [
+      "Try every prefix of the remaining string that is in the dictionary.",
+      "Many suffixes repeat, so memoise the sentences of each start index.",
+      "Join the prefix with each sentence of the rest."
+    ],
+    "approach": "Memoised recursion on the start index: for each dictionary word that matches at i, prepend it to every sentence built from the rest of the string.",
+    "time": "Exponential in the worst case (output size)",
+    "space": "O(n * output)"
+  },
+  "most-stones-removed-with-same-row-or-column": {
+    "hints": [
+      "Stones that share a row or column form one connected group.",
+      "In every group all stones but one can be removed.",
+      "Union-find over rows and columns as nodes."
+    ],
+    "approach": "Treat every row and column as a node and each stone as an edge joining its row and column. The answer is the number of stones minus the number of connected groups.",
+    "time": "O(n * alpha(n))",
+    "space": "O(n)"
+  },
+  "making-a-large-island": {
+    "hints": [
+      "Label every existing island and remember its size.",
+      "For each 0 cell, the new island is 1 plus the sizes of the different islands around it.",
+      "Use a set so one island is not counted twice."
+    ],
+    "approach": "Label islands with BFS and record sizes. For every water cell add up the sizes of its distinct neighbouring islands plus one, and also consider the largest existing island.",
+    "time": "O(R * C)",
+    "space": "O(R * C)"
+  },
+  "flood-fill": {
+    "hints": [
+      "Remember the original colour of the start pixel.",
+      "If the new colour equals the old one nothing changes.",
+      "Spread with BFS or DFS to same-coloured neighbours."
+    ],
+    "approach": "BFS from (sr, sc), recolouring each pixel with the original colour as it is queued; return immediately when the colours already match.",
+    "time": "O(R * C)",
+    "space": "O(R * C)"
+  },
+  "number-of-distinct-islands": {
+    "hints": [
+      "Two islands match when their cells line up after a slide.",
+      "Record each cell relative to the island's first cell.",
+      "Store the shapes in a set."
+    ],
+    "approach": "DFS every island and save its cells relative to the first cell found (row-major scan). The number of different shapes in a set is the answer.",
+    "time": "O(R * C)",
+    "space": "O(R * C)"
+  },
+  "number-of-ways-to-arrive-at-destination": {
+    "hints": [
+      "Run Dijkstra to get shortest distances.",
+      "Keep a second array: the number of shortest ways to reach each node.",
+      "When a path ties the current distance, add the ways; when it is shorter, replace them."
+    ],
+    "approach": "Dijkstra with a ways[] array. If d + w improves dist[v], copy ways[u]; if it ties, add ways[u] modulo 1e9+7.",
+    "time": "O((n + m) log n)",
+    "space": "O(n + m)"
+  },
+  "minimum-multiplications-to-reach-end": {
+    "hints": [
+      "Every number is a state in 0..99999.",
+      "One step moves to (state * x) mod 100000 for each x in arr.",
+      "The first time BFS reaches the end is the minimum."
+    ],
+    "approach": "BFS over the at most 100000 remainders, expanding each state with every multiplier, and return the distance to end or -1.",
+    "time": "O(100000 * k)",
+    "space": "O(100000)"
+  },
+  "snakes-and-ladders": {
+    "hints": [
+      "Convert the zig-zag numbering into a flat array of squares first.",
+      "From square u you can reach u+1..u+6, then follow any snake or ladder.",
+      "BFS gives the fewest turns."
+    ],
+    "approach": "Map each square 1..n^2 to its board cell in boustrophedon order, then BFS from square 1, applying the jump when a landing square holds one.",
+    "time": "O(n^2)",
+    "space": "O(n^2)"
+  },
+  "binary-subarrays-with-sum": {
+    "hints": [
+      "Use prefix sums: a subarray sum is a difference of two prefix sums.",
+      "For each prefix p count earlier prefixes equal to p - goal.",
+      "The prefix sums of a 0/1 array never exceed n, so an array can be the counter."
+    ],
+    "approach": "Running prefix sum with a frequency array of earlier prefix sums; add the frequency of (prefix - goal) at every step.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "rank-transform-of-an-array": {
+    "hints": [
+      "Equal values share one rank and ranks have no gaps.",
+      "Sort the distinct values.",
+      "The rank of x is its position among them plus one."
+    ],
+    "approach": "Copy, sort and de-duplicate the values, then binary-search each original value to get its 1-based rank.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "single-number-iii": {
+    "hints": [
+      "XOR of everything equals a ^ b, the two singles.",
+      "Pick any set bit of that XOR: a and b differ there.",
+      "Split the numbers by that bit and XOR each group."
+    ],
+    "approach": "XOR all numbers to get a^b, isolate its lowest set bit, then XOR the numbers with and without that bit separately to recover a and b.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "valid-parenthesis-string": {
+    "hints": [
+      "Track the range of possible numbers of open brackets.",
+      "A star can lower the minimum, raise the maximum, or do nothing.",
+      "Fail if the maximum goes negative; the minimum never drops below 0."
+    ],
+    "approach": "Greedy range: lo and hi are the fewest and most open brackets possible. '(' raises both, ')' lowers both, '*' lowers lo and raises hi. Return false if hi < 0, clamp lo at 0, and accept when lo == 0 at the end.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "shortest-palindrome": {
+    "hints": [
+      "Find the longest prefix of s that is already a palindrome.",
+      "Whatever follows that prefix must be mirrored onto the front.",
+      "KMP on s + '#' + reverse(s) finds that prefix in linear time."
+    ],
+    "approach": "Build t = s + '#' + reverse(s) and compute its KMP prefix function. The last value is the length of the longest palindromic prefix; prepend the reverse of the rest.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "maximum-xor-with-an-element-from-array": {
+    "hints": [
+      "Answer the queries offline in order of their limit m.",
+      "Insert only the numbers that are at most m into a binary trie.",
+      "For x, greedily walk the trie choosing the opposite bit."
+    ],
+    "approach": "Sort the numbers and the queries by limit. As the limit grows insert qualifying numbers into a bitwise trie, then for each query walk the trie preferring the bit opposite to x's to maximise the XOR; -1 if nothing is inserted yet.",
+    "time": "O((n + q) * 31 + q log q)",
+    "space": "O(n * 31)"
   }
 }

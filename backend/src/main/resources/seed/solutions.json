@@ -3544,5 +3544,155 @@
   "solutions": {
    "cpp": "// Optimised: O(m^3) time, O(m^2) space\n\nclass Solution {\npublic:\n    int minCost(int n, vector<int>& cuts) {\n        cuts.push_back(0);\n        cuts.push_back(n);\n        sort(cuts.begin(), cuts.end());\n        int m = cuts.size();\n        vector<vector<int>> cost(m, vector<int>(m, 0));           // cost[i][j] = cheapest way to cut the piece between marks i and j\n        for (int len = 2; len < m; len++) {\n            for (int i = 0; i + len < m; i++) {\n                int j = i + len;\n                cost[i][j] = INT_MAX;\n                for (int k = i + 1; k < j; k++)\n                    cost[i][j] = min(cost[i][j], cost[i][k] + cost[k][j] + cuts[j] - cuts[i]);\n            }\n        }\n        return cost[0][m - 1];\n    }\n};\n"
   }
+ },
+ "triangle": {
+  "editorial": "## Approach\n\nBottom-up DP: start with the last row as the best sums, then for each higher row set dp[j] = value + min(dp[j], dp[j+1]). The answer is dp[0].\n\n**Complexity:** O(n^2) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(n) space\nclass Solution {\npublic:\n    int minimumTotal(vector<vector<int>>& triangle) {\n        int n = triangle.size();\n        vector<int> dp = triangle[n - 1];                      // best sums from the bottom row\n        for (int i = n - 2; i >= 0; i--)\n            for (int j = 0; j <= i; j++) dp[j] = triangle[i][j] + min(dp[j], dp[j + 1]);\n        return dp[0];\n    }\n};\n"
+  }
+ },
+ "cherry-pickup-ii": {
+  "editorial": "## Approach\n\nDP over rows from the bottom: next[a][b] holds the best total from that row down. For each cell try the 3x3 column moves of the two robots, add the cherries of both cells (once if they share a cell) and keep the maximum. The answer is the state (0, C-1) on the first row.\n\n**Complexity:** O(R * C^2 * 9) time, O(C^2) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(R * C^2 * 9) time, O(C^2) space\nclass Solution {\npublic:\n    int cherryPickup(vector<vector<int>>& grid) {\n        int R = grid.size(), C = grid[0].size();\n        const int NEG = -1000000000;\n        vector<vector<int>> next(C, vector<int>(C, NEG)), cur(C, vector<int>(C, NEG));\n        for (int a = 0; a < C; a++)\n            for (int b = 0; b < C; b++) next[a][b] = grid[R - 1][a] + (a != b ? grid[R - 1][b] : 0);\n        for (int r = R - 2; r >= 0; r--) {                     // state: columns of both robots on row r\n            for (int a = 0; a < C; a++) {\n                for (int b = 0; b < C; b++) {\n                    int best = NEG;\n                    for (int da = -1; da <= 1; da++)\n                        for (int db = -1; db <= 1; db++) {\n                            int na = a + da, nb = b + db;\n                            if (na >= 0 && na < C && nb >= 0 && nb < C) best = max(best, next[na][nb]);\n                        }\n                    cur[a][b] = grid[r][a] + (a != b ? grid[r][b] : 0) + best;\n                }\n            }\n            swap(cur, next);\n        }\n        return next[0][C - 1];\n    }\n};\n"
+  }
+ },
+ "minimum-subset-sum-difference": {
+  "editorial": "## Approach\n\nMark every reachable subset sum with a 0/1 knapsack boolean table, then pick the reachable s that minimises |total - 2s|.\n\n**Complexity:** O(n * total) time, O(total) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * total) time, O(total) space\nclass Solution {\npublic:\n    int minSubsetSumDifference(vector<int>& nums) {\n        int total = accumulate(nums.begin(), nums.end(), 0);\n        vector<bool> can(total + 1, false);                    // can[s]: some subset sums to s\n        can[0] = true;\n        for (int x : nums)\n            for (int s = total; s >= x; s--) if (can[s - x]) can[s] = true;\n        int best = total;\n        for (int s = 0; s <= total; s++) if (can[s]) best = min(best, abs(total - 2 * s));\n        return best;\n    }\n};\n"
+  }
+ },
+ "count-partitions-with-given-difference": {
+  "editorial": "## Approach\n\nReduce the problem to counting subsets with sum (total + d) / 2 using a 1-D knapsack counting DP. Zeros naturally double the count because they can go to either group.\n\n**Complexity:** O(n * target) time, O(target) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * target) time, O(target) space\nclass Solution {\npublic:\n    int countPartitions(vector<int>& nums, int d) {\n        int total = accumulate(nums.begin(), nums.end(), 0);\n        if (d > total || (total + d) % 2) return 0;            // sum(S1) = (total + d) / 2\n        int target = (total + d) / 2;\n        vector<long long> dp(target + 1, 0);\n        dp[0] = 1;\n        for (int x : nums)                                      // zeros double the count, as they can join either group\n            for (int s = target; s >= x; s--) dp[s] += dp[s - x];\n        return (int)dp[target];\n    }\n};\n"
+  }
+ },
+ "shortest-common-supersequence": {
+  "editorial": "## Approach\n\nCompute the LCS table. The shortest common supersequence length is n + m - LCS(s1, s2).\n\n**Complexity:** O(n * m) time, O(n * m) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * m) time, O(n * m) space\nclass Solution {\npublic:\n    int shortestCommonSupersequenceLength(string s1, string s2) {\n        int n = s1.size(), m = s2.size();\n        vector<vector<int>> lcs(n + 1, vector<int>(m + 1, 0));\n        for (int i = 1; i <= n; i++)\n            for (int j = 1; j <= m; j++)\n                lcs[i][j] = s1[i - 1] == s2[j - 1] ? lcs[i - 1][j - 1] + 1 : max(lcs[i - 1][j], lcs[i][j - 1]);\n        return n + m - lcs[n][m];                              // shared letters are written only once\n    }\n};\n"
+  }
+ },
+ "minimum-number-of-deletions-and-insertions": {
+  "editorial": "## Approach\n\nFind the LCS length L. The answer is (n - L) deletions plus (m - L) insertions.\n\n**Complexity:** O(n * m) time, O(n * m) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * m) time, O(n * m) space\nclass Solution {\npublic:\n    int minOperations(string s, string t) {\n        int n = s.size(), m = t.size();\n        vector<vector<int>> lcs(n + 1, vector<int>(m + 1, 0));\n        for (int i = 1; i <= n; i++)\n            for (int j = 1; j <= m; j++)\n                lcs[i][j] = s[i - 1] == t[j - 1] ? lcs[i - 1][j - 1] + 1 : max(lcs[i - 1][j], lcs[i][j - 1]);\n        return (n - lcs[n][m]) + (m - lcs[n][m]);              // delete what is not shared, insert what is missing\n    }\n};\n"
+  }
+ },
+ "longest-string-chain": {
+  "editorial": "## Approach\n\nSort by length. For each word try deleting each letter; if the result is a known word, the chain length is that word's length plus one. Keep the best.\n\n**Complexity:** O(n * L^2) time, O(n * L) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * L^2) time, O(n * L) space\nclass Solution {\npublic:\n    int longestStrChain(vector<string>& words) {\n        sort(words.begin(), words.end(), [](const string &a, const string &b) { return a.size() < b.size(); });\n        unordered_map<string, int> chain;                      // longest chain ending at this word\n        int best = 1;\n        for (const string &w : words) {\n            int cur = 1;\n            for (int i = 0; i < (int)w.size(); i++) {\n                auto it = chain.find(w.substr(0, i) + w.substr(i + 1));   // try deleting each letter\n                if (it != chain.end()) cur = max(cur, it->second + 1);\n            }\n            chain[w] = cur;\n            best = max(best, cur);\n        }\n        return best;\n    }\n};\n"
+  }
+ },
+ "largest-divisible-subset": {
+  "editorial": "## Approach\n\nSort the numbers and run an LIS-style DP: dp[i] is the longest chain ending at nums[i], extending dp[j] whenever nums[i] % nums[j] == 0.\n\n**Complexity:** O(n^2) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(n) space\nclass Solution {\npublic:\n    int largestDivisibleSubsetSize(vector<int>& nums) {\n        sort(nums.begin(), nums.end());\n        int n = nums.size(), best = 1;\n        vector<int> dp(n, 1);                                  // dp[i]: longest chain ending at nums[i]\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < i; j++) if (nums[i] % nums[j] == 0) dp[i] = max(dp[i], dp[j] + 1);\n            best = max(best, dp[i]);\n        }\n        return best;\n    }\n};\n"
+  }
+ },
+ "partition-array-for-maximum-sum": {
+  "editorial": "## Approach\n\ndp[i] = max over len in 1..k of dp[i - len] + len * max(arr[i-len .. i-1]), keeping the running maximum as len grows.\n\n**Complexity:** O(n * k) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * k) time, O(n) space\nclass Solution {\npublic:\n    int maxSumAfterPartitioning(vector<int>& arr, int k) {\n        int n = arr.size();\n        vector<int> dp(n + 1, 0);                              // dp[i]: best sum for the first i elements\n        for (int i = 1; i <= n; i++) {\n            int mx = 0;\n            for (int len = 1; len <= k && len <= i; len++) {\n                mx = max(mx, arr[i - len]);\n                dp[i] = max(dp[i], dp[i - len] + mx * len);\n            }\n        }\n        return dp[n];\n    }\n};\n"
+  }
+ },
+ "count-square-submatrices-with-all-ones": {
+  "editorial": "## Approach\n\nDP on the side of the biggest square ending at each cell: dp = 1 + min(up, left, diagonal) for a 1. Summing dp over all cells counts every square.\n\n**Complexity:** O(R * C) time, O(R * C) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(R * C) time, O(R * C) space\nclass Solution {\npublic:\n    int countSquares(vector<vector<int>>& matrix) {\n        int R = matrix.size(), C = matrix[0].size(), total = 0;\n        vector<vector<int>> dp(R, vector<int>(C, 0));          // dp: side of the biggest square ending at the cell\n        for (int i = 0; i < R; i++)\n            for (int j = 0; j < C; j++) {\n                if (matrix[i][j] == 0) continue;\n                dp[i][j] = (i && j) ? 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]}) : 1;\n                total += dp[i][j];                             // a side of s gives s squares ending here\n            }\n        return total;\n    }\n};\n"
+  }
+ },
+ "boolean-parenthesization": {
+  "editorial": "## Approach\n\nInterval DP over the operands. For each split operator: & is true when both sides are true, | when it is not false-false, ^ when the sides differ. Keep T[i][j] and F[i][j] modulo 1e9+7.\n\n**Complexity:** O(n^3) time, O(n^2) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^3) time, O(n^2) space\nclass Solution {\npublic:\n    int countWays(string expr) {\n        const long long MOD = 1000000007;\n        int n = (expr.size() + 1) / 2;\n        vector<char> val, op;\n        for (int i = 0; i < (int)expr.size(); i++) (i % 2 == 0 ? val : op).push_back(expr[i]);\n        vector<vector<long long>> T(n, vector<long long>(n, 0)), F(n, vector<long long>(n, 0));\n        for (int i = 0; i < n; i++) { T[i][i] = val[i] == 'T'; F[i][i] = val[i] == 'F'; }\n        for (int len = 2; len <= n; len++) {\n            for (int i = 0; i + len - 1 < n; i++) {\n                int j = i + len - 1;\n                for (int k = i; k < j; k++) {                  // the last operator evaluated is op[k]\n                    long long lt = T[i][k], lf = F[i][k], rt = T[k + 1][j], rf = F[k + 1][j];\n                    long long all = (lt + lf) % MOD * ((rt + rf) % MOD) % MOD, tr;\n                    if (op[k] == '&') tr = lt * rt % MOD;\n                    else if (op[k] == '|') tr = (all - lf * rf % MOD + MOD) % MOD;\n                    else tr = (lt * rf + lf * rt) % MOD;\n                    T[i][j] = (T[i][j] + tr) % MOD;\n                    F[i][j] = (F[i][j] + all - tr + MOD) % MOD;\n                }\n            }\n        }\n        return (int)T[0][n - 1];\n    }\n};\n"
+  }
+ },
+ "word-break-ii": {
+  "editorial": "## Approach\n\nMemoised recursion on the start index: for each dictionary word that matches at i, prepend it to every sentence built from the rest of the string.\n\n**Complexity:** Exponential in the worst case (output size) time, O(n * output) space.",
+  "solutions": {
+   "cpp": "// Optimised: Exponential in the worst case (output size) time, O(n * output) space\nclass Solution {\npublic:\n    vector<string> wordBreak(string s, vector<string>& wordDict) {\n        unordered_set<string> dict(wordDict.begin(), wordDict.end());\n        int n = s.size();\n        vector<vector<string>> memo(n + 1);\n        vector<bool> done(n + 1, false);\n        function<vector<string>(int)> go = [&](int i) -> vector<string> {   // all sentences for s[i..]\n            if (i == n) return {\"\"};\n            if (done[i]) return memo[i];\n            done[i] = true;\n            for (int j = i + 1; j <= n; j++) {\n                string w = s.substr(i, j - i);\n                if (!dict.count(w)) continue;\n                for (const string &rest : go(j)) memo[i].push_back(rest.empty() ? w : w + \" \" + rest);\n            }\n            return memo[i];\n        };\n        return go(0);\n    }\n};\n"
+  }
+ },
+ "most-stones-removed-with-same-row-or-column": {
+  "editorial": "## Approach\n\nTreat every row and column as a node and each stone as an edge joining its row and column. The answer is the number of stones minus the number of connected groups.\n\n**Complexity:** O(n * alpha(n)) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * alpha(n)) time, O(n) space\nclass Solution {\npublic:\n    int removeStones(vector<vector<int>>& stones) {\n        unordered_map<int, int> parent;\n        function<int(int)> find = [&](int x) {\n            if (!parent.count(x)) parent[x] = x;\n            while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }\n            return x;\n        };\n        for (auto &st : stones) {                              // a stone joins its row and its column\n            int a = find(st[0]), b = find(st[1] + 100000);\n            if (a != b) parent[a] = b;\n        }\n        unordered_set<int> roots;\n        for (auto &st : stones) roots.insert(find(st[0]));\n        return (int)stones.size() - (int)roots.size();         // every group keeps exactly one stone\n    }\n};\n"
+  }
+ },
+ "making-a-large-island": {
+  "editorial": "## Approach\n\nLabel islands with BFS and record sizes. For every water cell add up the sizes of its distinct neighbouring islands plus one, and also consider the largest existing island.\n\n**Complexity:** O(R * C) time, O(R * C) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(R * C) time, O(R * C) space\nclass Solution {\npublic:\n    int largestIsland(vector<vector<int>>& grid) {\n        int R = grid.size(), C = grid[0].size();\n        vector<vector<int>> label(R, vector<int>(C, 0));\n        vector<int> size(1, 0);\n        int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1}, best = 0;\n        for (int r = 0; r < R; r++)\n            for (int c = 0; c < C; c++) {\n                if (grid[r][c] != 1 || label[r][c]) continue;\n                int id = size.size(), count = 0;\n                queue<pair<int, int>> q;\n                q.push({r, c});\n                label[r][c] = id;\n                while (!q.empty()) {\n                    auto [x, y] = q.front(); q.pop();\n                    count++;\n                    for (int d = 0; d < 4; d++) {\n                        int nx = x + dr[d], ny = y + dc[d];\n                        if (nx >= 0 && nx < R && ny >= 0 && ny < C && grid[nx][ny] == 1 && !label[nx][ny]) { label[nx][ny] = id; q.push({nx, ny}); }\n                    }\n                }\n                size.push_back(count);\n                best = max(best, count);\n            }\n        for (int r = 0; r < R; r++)\n            for (int c = 0; c < C; c++) {\n                if (grid[r][c] != 0) continue;\n                set<int> seen;\n                int total = 1;                                 // flipping this cell adds the neighbouring islands\n                for (int d = 0; d < 4; d++) {\n                    int nx = r + dr[d], ny = c + dc[d];\n                    if (nx >= 0 && nx < R && ny >= 0 && ny < C && label[nx][ny] && seen.insert(label[nx][ny]).second) total += size[label[nx][ny]];\n                }\n                best = max(best, total);\n            }\n        return best;\n    }\n};\n"
+  }
+ },
+ "flood-fill": {
+  "editorial": "## Approach\n\nBFS from (sr, sc), recolouring each pixel with the original colour as it is queued; return immediately when the colours already match.\n\n**Complexity:** O(R * C) time, O(R * C) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(R * C) time, O(R * C) space\nclass Solution {\npublic:\n    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {\n        int old = image[sr][sc];\n        if (old == color) return image;\n        int R = image.size(), C = image[0].size();\n        int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};\n        queue<pair<int, int>> q;\n        image[sr][sc] = color;\n        q.push({sr, sc});\n        while (!q.empty()) {\n            auto [x, y] = q.front(); q.pop();\n            for (int d = 0; d < 4; d++) {\n                int nx = x + dr[d], ny = y + dc[d];\n                if (nx >= 0 && nx < R && ny >= 0 && ny < C && image[nx][ny] == old) { image[nx][ny] = color; q.push({nx, ny}); }\n            }\n        }\n        return image;\n    }\n};\n"
+  }
+ },
+ "number-of-distinct-islands": {
+  "editorial": "## Approach\n\nDFS every island and save its cells relative to the first cell found (row-major scan). The number of different shapes in a set is the answer.\n\n**Complexity:** O(R * C) time, O(R * C) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(R * C) time, O(R * C) space\nclass Solution {\npublic:\n    int countDistinctIslands(vector<vector<int>>& grid) {\n        int R = grid.size(), C = grid[0].size();\n        vector<vector<bool>> seen(R, vector<bool>(C, false));\n        set<vector<pair<int, int>>> shapes;\n        int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};\n        for (int r = 0; r < R; r++)\n            for (int c = 0; c < C; c++) {\n                if (grid[r][c] != 1 || seen[r][c]) continue;\n                vector<pair<int, int>> shape;                  // cells relative to the island's first cell\n                function<void(int, int)> dfs = [&](int x, int y) {\n                    seen[x][y] = true;\n                    shape.push_back({x - r, y - c});\n                    for (int d = 0; d < 4; d++) {\n                        int nx = x + dr[d], ny = y + dc[d];\n                        if (nx >= 0 && nx < R && ny >= 0 && ny < C && grid[nx][ny] == 1 && !seen[nx][ny]) dfs(nx, ny);\n                    }\n                };\n                dfs(r, c);\n                shapes.insert(shape);\n            }\n        return (int)shapes.size();\n    }\n};\n"
+  }
+ },
+ "number-of-ways-to-arrive-at-destination": {
+  "editorial": "## Approach\n\nDijkstra with a ways[] array. If d + w improves dist[v], copy ways[u]; if it ties, add ways[u] modulo 1e9+7.\n\n**Complexity:** O((n + m) log n) time, O(n + m) space.",
+  "solutions": {
+   "cpp": "// Optimised: O((n + m) log n) time, O(n + m) space\nclass Solution {\npublic:\n    int countPaths(int n, vector<vector<int>>& roads) {\n        const long long MOD = 1000000007;\n        vector<vector<pair<int, int>>> adj(n);\n        for (auto &r : roads) { adj[r[0]].push_back({r[1], r[2]}); adj[r[1]].push_back({r[0], r[2]}); }\n        vector<long long> dist(n, LLONG_MAX), ways(n, 0);\n        priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> heap;\n        dist[0] = 0;\n        ways[0] = 1;\n        heap.push({0, 0});\n        while (!heap.empty()) {                                // Dijkstra that also counts how many ways reach each node\n            auto [d, u] = heap.top(); heap.pop();\n            if (d > dist[u]) continue;\n            for (auto [v, w] : adj[u]) {\n                if (d + w < dist[v]) { dist[v] = d + w; ways[v] = ways[u]; heap.push({dist[v], v}); }\n                else if (d + w == dist[v]) ways[v] = (ways[v] + ways[u]) % MOD;\n            }\n        }\n        return (int)(ways[n - 1] % MOD);\n    }\n};\n"
+  }
+ },
+ "minimum-multiplications-to-reach-end": {
+  "editorial": "## Approach\n\nBFS over the at most 100000 remainders, expanding each state with every multiplier, and return the distance to end or -1.\n\n**Complexity:** O(100000 * k) time, O(100000) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(100000 * k) time, O(100000) space\nclass Solution {\npublic:\n    int minimumMultiplications(vector<int>& arr, int start, int end) {\n        const int MOD = 100000;\n        start %= MOD; end %= MOD;\n        vector<int> dist(MOD, -1);\n        queue<int> q;\n        dist[start] = 0;\n        q.push(start);\n        while (!q.empty()) {                                   // BFS over the 100000 possible remainders\n            int u = q.front(); q.pop();\n            if (u == end) return dist[u];\n            for (int x : arr) {\n                int v = (int)((long long)u * x % MOD);\n                if (dist[v] < 0) { dist[v] = dist[u] + 1; q.push(v); }\n            }\n        }\n        return -1;\n    }\n};\n"
+  }
+ },
+ "snakes-and-ladders": {
+  "editorial": "## Approach\n\nMap each square 1..n^2 to its board cell in boustrophedon order, then BFS from square 1, applying the jump when a landing square holds one.\n\n**Complexity:** O(n^2) time, O(n^2) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(n^2) space\nclass Solution {\npublic:\n    int snakesAndLadders(vector<vector<int>>& board) {\n        int n = board.size(), goal = n * n;\n        vector<int> cell(goal + 1);\n        int num = 1;\n        for (int r = n - 1; r >= 0; r--) {                     // number the squares in zig-zag order from the bottom-left\n            bool leftToRight = (n - 1 - r) % 2 == 0;\n            for (int k = 0; k < n; k++) cell[num++] = board[r][leftToRight ? k : n - 1 - k];\n        }\n        vector<int> dist(goal + 1, -1);\n        queue<int> q;\n        dist[1] = 0;\n        q.push(1);\n        while (!q.empty()) {\n            int u = q.front(); q.pop();\n            for (int step = 1; step <= 6 && u + step <= goal; step++) {\n                int v = u + step;\n                if (cell[v] != -1) v = cell[v];                // follow the snake or ladder\n                if (dist[v] < 0) { dist[v] = dist[u] + 1; q.push(v); }\n            }\n        }\n        return dist[goal];\n    }\n};\n"
+  }
+ },
+ "binary-subarrays-with-sum": {
+  "editorial": "## Approach\n\nRunning prefix sum with a frequency array of earlier prefix sums; add the frequency of (prefix - goal) at every step.\n\n**Complexity:** O(n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(n) space\nclass Solution {\npublic:\n    int numSubarraysWithSum(vector<int>& nums, int goal) {\n        int n = nums.size(), prefix = 0, count = 0;\n        vector<int> seen(n + 2, 0);                            // seen[p]: earlier prefixes with sum p\n        seen[0] = 1;\n        for (int x : nums) {\n            prefix += x;\n            if (prefix >= goal) count += seen[prefix - goal];\n            seen[prefix]++;\n        }\n        return count;\n    }\n};\n"
+  }
+ },
+ "rank-transform-of-an-array": {
+  "editorial": "## Approach\n\nCopy, sort and de-duplicate the values, then binary-search each original value to get its 1-based rank.\n\n**Complexity:** O(n log n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n log n) time, O(n) space\nclass Solution {\npublic:\n    vector<int> arrayRankTransform(vector<int>& arr) {\n        vector<int> sorted = arr;\n        sort(sorted.begin(), sorted.end());\n        sorted.erase(unique(sorted.begin(), sorted.end()), sorted.end());\n        vector<int> out;\n        for (int x : arr) out.push_back(lower_bound(sorted.begin(), sorted.end(), x) - sorted.begin() + 1);\n        return out;\n    }\n};\n"
+  }
+ },
+ "single-number-iii": {
+  "editorial": "## Approach\n\nXOR all numbers to get a^b, isolate its lowest set bit, then XOR the numbers with and without that bit separately to recover a and b.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\nclass Solution {\npublic:\n    vector<int> singleNumber(vector<int>& nums) {\n        int x = 0;\n        for (int v : nums) x ^= v;                             // x = a ^ b for the two singles\n        int bit = x & -x;                                      // a bit where a and b differ\n        int a = 0, b = 0;\n        for (int v : nums) (v & bit ? a : b) ^= v;\n        return {min(a, b), max(a, b)};\n    }\n};\n"
+  }
+ },
+ "valid-parenthesis-string": {
+  "editorial": "## Approach\n\nGreedy range: lo and hi are the fewest and most open brackets possible. '(' raises both, ')' lowers both, '*' lowers lo and raises hi. Return false if hi < 0, clamp lo at 0, and accept when lo == 0 at the end.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\nclass Solution {\npublic:\n    bool checkValidString(string s) {\n        int lo = 0, hi = 0;                                    // the range of possible open-bracket counts\n        for (char c : s) {\n            if (c == '(') { lo++; hi++; }\n            else if (c == ')') { lo--; hi--; }\n            else { lo--; hi++; }\n            if (hi < 0) return false;                          // too many closing brackets even in the best case\n            lo = max(lo, 0);\n        }\n        return lo == 0;\n    }\n};\n"
+  }
+ },
+ "shortest-palindrome": {
+  "editorial": "## Approach\n\nBuild t = s + '#' + reverse(s) and compute its KMP prefix function. The last value is the length of the longest palindromic prefix; prepend the reverse of the rest.\n\n**Complexity:** O(n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(n) space\nclass Solution {\npublic:\n    string shortestPalindrome(string s) {\n        string rev(s.rbegin(), s.rend());\n        string t = s + \"#\" + rev;\n        vector<int> pi(t.size(), 0);                           // KMP prefix function\n        for (int i = 1; i < (int)t.size(); i++) {\n            int k = pi[i - 1];\n            while (k > 0 && t[i] != t[k]) k = pi[k - 1];\n            if (t[i] == t[k]) k++;\n            pi[i] = k;\n        }\n        int keep = pi.back();                                  // longest palindromic prefix of s\n        return rev.substr(0, s.size() - keep) + s;\n    }\n};\n"
+  }
+ },
+ "maximum-xor-with-an-element-from-array": {
+  "editorial": "## Approach\n\nSort the numbers and the queries by limit. As the limit grows insert qualifying numbers into a bitwise trie, then for each query walk the trie preferring the bit opposite to x's to maximise the XOR; -1 if nothing is inserted yet.\n\n**Complexity:** O((n + q) * 31 + q log q) time, O(n * 31) space.",
+  "solutions": {
+   "cpp": "// Optimised: O((n + q) * 31 + q log q) time, O(n * 31) space\nclass Solution {\npublic:\n    vector<int> maximizeXor(vector<int>& nums, vector<vector<int>>& queries) {\n        sort(nums.begin(), nums.end());\n        int q = queries.size();\n        vector<int> order(q), out(q, -1);\n        iota(order.begin(), order.end(), 0);\n        sort(order.begin(), order.end(), [&](int a, int b) { return queries[a][1] < queries[b][1]; });\n        vector<array<int, 2>> trie(1, {-1, -1});\n        auto insert = [&](int v) {\n            int node = 0;\n            for (int b = 30; b >= 0; b--) {\n                int bit = v >> b & 1;\n                if (trie[node][bit] < 0) { trie[node][bit] = trie.size(); trie.push_back({-1, -1}); }\n                node = trie[node][bit];\n            }\n        };\n        size_t added = 0;\n        for (int idx : order) {                                // answer queries by increasing limit, adding elements as they qualify\n            while (added < nums.size() && nums[added] <= queries[idx][1]) insert(nums[added++]);\n            if (added == 0) continue;\n            int x = queries[idx][0], node = 0, best = 0;\n            for (int b = 30; b >= 0; b--) {\n                int want = (x >> b & 1) ^ 1;\n                if (trie[node][want] >= 0) { best |= 1 << b; node = trie[node][want]; }\n                else node = trie[node][want ^ 1];\n            }\n            out[idx] = best;\n        }\n        return out;\n    }\n};\n"
+  }
  }
 }

@@ -1546,6 +1546,73 @@
     "order": 18
   },
   {
+    "slug": "rank-transform-of-an-array",
+    "title": "Rank Transform of an Array",
+    "difficulty": "EASY",
+    "tags": [
+      "array",
+      "sorting",
+      "hash-table",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Replace every element by its rank: the smallest value gets rank `1`, equal values share a rank, and each rank is as small as possible (no gaps).\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nThe ranks, space separated.\n\n### Constraints\n- `1 <= n <= 120`\n- `-30 <= arr[i] <= 30`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n40 10 20 30\n\nOutput:\n4 1 2 3\n```\n\n**Example 2**\n```text\nInput:\n3\n100 100 100\n\nOutput:\n1 1 1\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[] solve(int[] arr) {\n        // Write your solution here\n        return new int[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int arrLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] arr = new int[arrLen];\n        if (arrLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < arrLen; i++) arr[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int[] result = solve(arr);\n        System.out.println(Arrays.stream(result).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(arr):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    arr_len = int(lines[pos]); pos += 1\n    arr = list(map(int, lines[pos].split())) if arr_len > 0 else []; pos += 1\n    result = solve(arr)\n    print(\" \".join(map(str, result)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(arr) {\n  // Write your solution here\n}\n\nconst arrLen = parseInt(lines[pos++], 10);\nconst arr = arrLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(arr);\nconsole.log(result.join(\" \"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> solve(vector<int> arr) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int arrLen = stoi(lines[pos++]);\n    vector<int> arr(arrLen);\n    if (arrLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : arr) iss >> v;\n    }\n    pos++;\n    vector<int> result = solve(arr);\n    for (size_t i = 0; i < result.size(); i++) {\n        if (i) cout << \" \";\n        cout << result[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\n40 10 20 30\n",
+        "expectedOutput": "4 1 2 3\n",
+        "sample": true
+      },
+      {
+        "input": "3\n100 100 100\n",
+        "expectedOutput": "1 1 1\n",
+        "sample": true
+      },
+      {
+        "input": "9\n37 12 28 9 100 56 80 5 12\n",
+        "expectedOutput": "5 3 4 2 8 6 7 1 3\n",
+        "sample": false
+      },
+      {
+        "input": "1\n7\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n-20 -30 1 -20 -6\n",
+        "expectedOutput": "2 1 4 2 3\n",
+        "sample": false
+      },
+      {
+        "input": "10\n3 -29 -28 -4 1 0 -17 -14 3 -25\n",
+        "expectedOutput": "9 1 2 6 8 7 4 5 9 3\n",
+        "sample": false
+      },
+      {
+        "input": "25\n0 21 -30 -2 1 -12 -12 1 20 -25 9 -10 -1 24 15 0 -4 -11 2 23 1 -2 -14 9 30\n",
+        "expectedOutput": "10 16 1 8 11 4 4 11 15 2 13 6 9 18 14 10 7 5 12 17 11 8 3 13 19\n",
+        "sample": false
+      },
+      {
+        "input": "60\n-28 -20 -11 7 29 7 26 -4 17 13 12 8 -3 14 13 4 21 -9 26 27 -6 5 30 16 12 -16 11 -6 6 -21 -9 -11 -23 -29 -15 -11 10 18 -8 1 17 14 -15 14 21 30 -26 -27 -17 -4 12 -30 -9 -30 -23 28 -19 18 -10 -17\n",
+        "expectedOutput": "3 8 13 24 38 24 35 18 32 29 28 25 19 30 29 21 34 15 35 36 17 22 39 31 28 11 27 17 23 7 15 13 6 2 12 13 26 33 16 20 32 30 12 30 34 39 5 4 10 18 28 1 15 1 6 37 9 33 14 10\n",
+        "sample": false
+      },
+      {
+        "input": "120\n5 -27 11 -18 29 16 30 -5 -5 6 24 21 16 -10 15 15 21 -30 5 -9 -10 -10 22 -12 -9 9 24 -14 13 11 -10 -3 19 19 -11 23 3 -10 6 -6 -20 4 -23 -28 -19 22 -29 12 -22 -30 -8 12 -12 29 9 3 -30 21 20 21 4 -18 10 18 -1 -7 24 -20 -29 25 1 -24 -10 17 -8 -7 -7 12 -6 -26 -17 16 -13 18 16 -17 -12 1 -16 12 -12 -7 29 20 16 17 29 -26 -13 8 0 -8 7 5 -26 -27 -20 18 4 20 14 3 -12 -29 11 7 -27 7 4 -4\n",
+        "expectedOutput": "31 4 37 11 52 42 53 23 23 32 50 47 42 18 41 41 47 1 31 19 18 18 48 16 19 35 50 14 39 37 18 25 45 45 17 49 29 18 32 22 9 30 7 3 10 48 2 38 8 1 20 38 16 52 35 29 1 47 46 47 30 11 36 44 26 21 50 9 2 51 28 6 18 43 20 21 21 38 22 5 12 42 15 44 42 12 16 28 13 38 16 21 52 46 42 43 52 5 15 34 27 20 33 31 5 4 9 44 30 46 40 29 16 2 37 33 4 33 30 24\n",
+        "sample": false
+      }
+    ],
+    "order": 19
+  },
+  {
     "slug": "product-of-array-except-self",
     "title": "Product of Array Except Self",
     "difficulty": "MEDIUM",
@@ -1638,7 +1705,7 @@
         "sample": false
       }
     ],
-    "order": 19
+    "order": 20
   },
   {
     "slug": "merge-intervals",
@@ -1735,7 +1802,7 @@
         "sample": false
       }
     ],
-    "order": 20
+    "order": 21
   },
   {
     "slug": "subarray-sum-equals-k",
@@ -1827,7 +1894,7 @@
         "sample": false
       }
     ],
-    "order": 21
+    "order": 22
   },
   {
     "slug": "h-index",
@@ -1922,7 +1989,7 @@
         "sample": false
       }
     ],
-    "order": 22
+    "order": 23
   },
   {
     "slug": "contiguous-array",
@@ -2021,7 +2088,7 @@
         "sample": false
       }
     ],
-    "order": 23
+    "order": 24
   },
   {
     "slug": "leaders-in-an-array",
@@ -2080,7 +2147,7 @@
         "sample": false
       }
     ],
-    "order": 24
+    "order": 25
   },
   {
     "slug": "longest-subarray-with-sum-k",
@@ -2146,7 +2213,7 @@
         "sample": false
       }
     ],
-    "order": 25
+    "order": 26
   },
   {
     "slug": "count-inversions",
@@ -2208,7 +2275,7 @@
         "sample": false
       }
     ],
-    "order": 26
+    "order": 27
   },
   {
     "slug": "majority-element-ii",
@@ -2275,7 +2342,7 @@
         "sample": false
       }
     ],
-    "order": 27
+    "order": 28
   },
   {
     "slug": "largest-subarray-with-0-sum",
@@ -2337,7 +2404,7 @@
         "sample": false
       }
     ],
-    "order": 28
+    "order": 29
   },
   {
     "slug": "sort-an-array",
@@ -2403,7 +2470,7 @@
         "sample": false
       }
     ],
-    "order": 29
+    "order": 30
   },
   {
     "slug": "count-and-say",
@@ -2478,7 +2545,7 @@
         "sample": false
       }
     ],
-    "order": 30
+    "order": 31
   },
   {
     "slug": "sum-of-beauty-of-all-substrings",
@@ -2538,7 +2605,7 @@
         "sample": false
       }
     ],
-    "order": 31
+    "order": 32
   },
   {
     "slug": "kmp-pattern-search",
@@ -2613,7 +2680,7 @@
         "sample": false
       }
     ],
-    "order": 32
+    "order": 33
   },
   {
     "slug": "z-function",
@@ -2692,7 +2759,7 @@
         "sample": false
       }
     ],
-    "order": 33
+    "order": 34
   },
   {
     "slug": "implement-trie-prefix-count",
@@ -2758,7 +2825,7 @@
         "sample": false
       }
     ],
-    "order": 34
+    "order": 35
   },
   {
     "slug": "longest-word-with-all-prefixes",
@@ -2839,7 +2906,7 @@
         "sample": false
       }
     ],
-    "order": 35
+    "order": 36
   },
   {
     "slug": "count-distinct-substrings",
@@ -2930,7 +2997,7 @@
         "sample": false
       }
     ],
-    "order": 36
+    "order": 37
   },
   {
     "slug": "first-missing-positive",
@@ -3024,7 +3091,7 @@
         "sample": false
       }
     ],
-    "order": 37
+    "order": 38
   },
   {
     "slug": "reverse-pairs",
@@ -3086,7 +3153,7 @@
         "sample": false
       }
     ],
-    "order": 38
+    "order": 39
   },
   {
     "slug": "minimum-characters-to-make-palindrome",
@@ -3171,7 +3238,118 @@
         "sample": false
       }
     ],
-    "order": 39
+    "order": 40
+  },
+  {
+    "slug": "shortest-palindrome",
+    "title": "Shortest Palindrome",
+    "difficulty": "HARD",
+    "tags": [
+      "string",
+      "kmp",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "You may add characters only at the **front** of `s`. Return the shortest palindrome you can make this way.\n\n### Input\nA single line: the string `s`.\n\n### Output\nThe shortest palindrome.\n\n### Constraints\n- `1 <= length <= 40`\n- Lowercase letters\n\n### Examples\n**Example 1**\n```text\nInput:\naacecaaa\n\nOutput:\naaacecaaa\n```\n\n**Example 2**\n```text\nInput:\nabcd\n\nOutput:\ndcbabcd\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static String solve(String s) {\n        // Write your solution here\n        return \"\";\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s = lines.get(pos++);\n        String result = solve(s);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(s):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s = lines[pos]; pos += 1\n    result = solve(s)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s) {\n  // Write your solution here\n}\n\nconst s = lines[pos++];\nconst result = solve(s);\nconsole.log(result);\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring solve(string s) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s = lines[pos++];\n    string result = solve(s);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "aacecaaa\n",
+        "expectedOutput": "aaacecaaa\n",
+        "sample": true
+      },
+      {
+        "input": "abcd\n",
+        "expectedOutput": "dcbabcd\n",
+        "sample": true
+      },
+      {
+        "input": "a\n",
+        "expectedOutput": "a\n",
+        "sample": false
+      },
+      {
+        "input": "aba\n",
+        "expectedOutput": "aba\n",
+        "sample": false
+      },
+      {
+        "input": "ab\n",
+        "expectedOutput": "bab\n",
+        "sample": false
+      },
+      {
+        "input": "cac\n",
+        "expectedOutput": "cac\n",
+        "sample": false
+      },
+      {
+        "input": "bba\n",
+        "expectedOutput": "abba\n",
+        "sample": false
+      },
+      {
+        "input": "ccc\n",
+        "expectedOutput": "ccc\n",
+        "sample": false
+      },
+      {
+        "input": "abaab\n",
+        "expectedOutput": "baabaab\n",
+        "sample": false
+      },
+      {
+        "input": "babaab\n",
+        "expectedOutput": "baababaab\n",
+        "sample": false
+      },
+      {
+        "input": "abbbaabb\n",
+        "expectedOutput": "bbaabbbaabb\n",
+        "sample": false
+      },
+      {
+        "input": "aacbccbbcaa\n",
+        "expectedOutput": "aacbbccbcaacbccbbcaa\n",
+        "sample": false
+      },
+      {
+        "input": "bbaaaaabbaba\n",
+        "expectedOutput": "ababbaaaaabbaba\n",
+        "sample": false
+      },
+      {
+        "input": "acbaabaccbbaabca\n",
+        "expectedOutput": "acbaabbccabaabcacbaabaccbbaabca\n",
+        "sample": false
+      },
+      {
+        "input": "abbabababbbaaaabaaab\n",
+        "expectedOutput": "baaabaaaabbbabababbabababbbaaaabaaab\n",
+        "sample": false
+      },
+      {
+        "input": "accabacccbabbcccabacca\n",
+        "expectedOutput": "accabacccbbabcccabaccabacccbabbcccabacca\n",
+        "sample": false
+      },
+      {
+        "input": "abbaaaabbabbbaabbaaaabbbbaaabbaaabbbbaba\n",
+        "expectedOutput": "ababbbbaaabbaaabbbbaaaabbaabbbabbaaaabbabbbaabbaaaabbbbaaabbaaabbbbaba\n",
+        "sample": false
+      },
+      {
+        "input": "bbaaabaabccbbbcccbabababcccbbbccbaabaaabb\n",
+        "expectedOutput": "bbaaabaabccbbbcccbabababcccbbbccbaabaaabb\n",
+        "sample": false
+      }
+    ],
+    "order": 41
   },
   {
     "slug": "valid-palindrome",
@@ -3276,7 +3454,7 @@
         "sample": false
       }
     ],
-    "order": 40
+    "order": 42
   },
   {
     "slug": "remove-duplicates-from-sorted-array",
@@ -3367,7 +3545,7 @@
         "sample": false
       }
     ],
-    "order": 41
+    "order": 43
   },
   {
     "slug": "move-zeroes",
@@ -3457,7 +3635,7 @@
         "sample": false
       }
     ],
-    "order": 42
+    "order": 44
   },
   {
     "slug": "squares-of-a-sorted-array",
@@ -3557,7 +3735,7 @@
         "sample": false
       }
     ],
-    "order": 43
+    "order": 45
   },
   {
     "slug": "valid-palindrome-ii",
@@ -3686,7 +3864,7 @@
         "sample": false
       }
     ],
-    "order": 44
+    "order": 46
   },
   {
     "slug": "merge-sorted-array",
@@ -3773,7 +3951,7 @@
         "sample": false
       }
     ],
-    "order": 45
+    "order": 47
   },
   {
     "slug": "union-of-two-sorted-arrays",
@@ -3833,7 +4011,7 @@
         "sample": false
       }
     ],
-    "order": 46
+    "order": 48
   },
   {
     "slug": "find-the-index-of-the-first-occurrence-in-a-string",
@@ -3898,7 +4076,7 @@
         "sample": false
       }
     ],
-    "order": 47
+    "order": 49
   },
   {
     "slug": "3sum-count",
@@ -3959,7 +4137,7 @@
         "sample": false
       }
     ],
-    "order": 48
+    "order": 50
   },
   {
     "slug": "rotate-array",
@@ -4065,7 +4243,7 @@
         "sample": false
       }
     ],
-    "order": 49
+    "order": 51
   },
   {
     "slug": "sort-colors",
@@ -4167,7 +4345,7 @@
         "sample": false
       }
     ],
-    "order": 50
+    "order": 52
   },
   {
     "slug": "next-permutation",
@@ -4283,7 +4461,7 @@
         "sample": false
       }
     ],
-    "order": 51
+    "order": 53
   },
   {
     "slug": "3sum-closest",
@@ -4383,7 +4561,7 @@
         "sample": false
       }
     ],
-    "order": 52
+    "order": 54
   },
   {
     "slug": "4sum-count",
@@ -4449,7 +4627,7 @@
         "sample": false
       }
     ],
-    "order": 53
+    "order": 55
   },
   {
     "slug": "rearrange-array-elements-by-sign",
@@ -4504,7 +4682,7 @@
         "sample": false
       }
     ],
-    "order": 54
+    "order": 56
   },
   {
     "slug": "reverse-words-in-a-string",
@@ -4570,7 +4748,7 @@
         "sample": false
       }
     ],
-    "order": 55
+    "order": 57
   },
   {
     "slug": "compare-version-numbers",
@@ -4660,7 +4838,7 @@
         "sample": false
       }
     ],
-    "order": 56
+    "order": 58
   },
   {
     "slug": "three-sum",
@@ -4762,7 +4940,7 @@
         "sample": false
       }
     ],
-    "order": 57
+    "order": 59
   },
   {
     "slug": "four-sum",
@@ -4844,7 +5022,7 @@
         "sample": false
       }
     ],
-    "order": 58
+    "order": 60
   },
   {
     "slug": "3sum",
@@ -4932,7 +5110,7 @@
         "sample": false
       }
     ],
-    "order": 59
+    "order": 61
   },
   {
     "slug": "4sum",
@@ -5009,7 +5187,7 @@
         "sample": false
       }
     ],
-    "order": 60
+    "order": 62
   },
   {
     "slug": "longest-substring-without-repeating-characters",
@@ -5117,7 +5295,7 @@
         "sample": false
       }
     ],
-    "order": 61
+    "order": 63
   },
   {
     "slug": "minimum-size-subarray-sum",
@@ -5212,7 +5390,7 @@
         "sample": false
       }
     ],
-    "order": 62
+    "order": 64
   },
   {
     "slug": "longest-repeating-character-replacement",
@@ -5308,7 +5486,7 @@
         "sample": false
       }
     ],
-    "order": 63
+    "order": 65
   },
   {
     "slug": "permutation-in-string",
@@ -5398,7 +5576,7 @@
         "sample": false
       }
     ],
-    "order": 64
+    "order": 66
   },
   {
     "slug": "longest-substring-with-at-most-k-distinct-characters",
@@ -5499,7 +5677,7 @@
         "sample": false
       }
     ],
-    "order": 65
+    "order": 67
   },
   {
     "slug": "count-number-of-nice-subarrays",
@@ -5576,7 +5754,7 @@
         "sample": false
       }
     ],
-    "order": 66
+    "order": 68
   },
   {
     "slug": "fruit-into-baskets",
@@ -5663,7 +5841,7 @@
         "sample": false
       }
     ],
-    "order": 67
+    "order": 69
   },
   {
     "slug": "max-consecutive-ones-iii",
@@ -5739,7 +5917,7 @@
         "sample": false
       }
     ],
-    "order": 68
+    "order": 70
   },
   {
     "slug": "maximum-points-you-can-obtain-from-cards",
@@ -5816,7 +5994,7 @@
         "sample": false
       }
     ],
-    "order": 69
+    "order": 71
   },
   {
     "slug": "number-of-substrings-containing-all-three-characters",
@@ -5897,7 +6075,74 @@
         "sample": false
       }
     ],
-    "order": 70
+    "order": 72
+  },
+  {
+    "slug": "binary-subarrays-with-sum",
+    "title": "Binary Subarrays With Sum",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "array",
+      "sliding-window",
+      "hash-table",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Given a binary array and an integer `goal`, return the number of non-empty subarrays whose sum equals `goal`.\n\n### Input\nLine 1: `n`.\nLine 2: `n` values (`0` or `1`).\nLine 3: `goal`.\n\n### Output\nThe number of subarrays.\n\n### Constraints\n- `1 <= n <= 80`\n- `0 <= goal <= n`\n\n### Examples\n**Example 1**\n```text\nInput:\n5\n1 0 1 0 1\n2\n\nOutput:\n4\n```\n\n**Example 2**\n```text\nInput:\n5\n0 0 0 0 0\n0\n\nOutput:\n15\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] nums, int goal) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int goal = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(nums, goal);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums, goal):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    goal = int(lines[pos]); pos += 1\n    result = solve(nums, goal)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums, goal) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst goal = parseInt(lines[pos++], 10);\nconst result = solve(nums, goal);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> nums, int goal) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int goal = stoi(lines[pos++]);\n    int result = solve(nums, goal);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "5\n1 0 1 0 1\n2\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "5\n0 0 0 0 0\n0\n",
+        "expectedOutput": "15\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "4\n1 0 1 0\n1\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "7\n1 1 0 0 1 1 0\n0\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "12\n1 0 0 0 1 1 1 0 0 0 1 0\n0\n",
+        "expectedOutput": "13\n",
+        "sample": false
+      },
+      {
+        "input": "20\n1 1 0 0 0 0 1 0 1 0 0 1 1 1 1 0 1 1 1 1\n6\n",
+        "expectedOutput": "19\n",
+        "sample": false
+      },
+      {
+        "input": "40\n1 1 1 1 0 1 1 1 1 1 0 1 1 0 0 0 1 1 1 0 0 1 0 0 0 0 1 1 0 1 0 1 1 1 0 1 0 1 1 0\n10\n",
+        "expectedOutput": "43\n",
+        "sample": false
+      },
+      {
+        "input": "80\n1 0 1 0 0 1 1 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 0 1 1 1 1 0 1 0 1 0 1 1 0 1 1 1 1 0 0 1 0 0 1 1 1 0 0 0 0 0 1 1 0 1 1 0 1 0 1 0 1 0 0 0 1 0 0 0 0 0 1 1 1 1 0 1 0 0\n20\n",
+        "expectedOutput": "74\n",
+        "sample": false
+      }
+    ],
+    "order": 73
   },
   {
     "slug": "minimum-window-substring-length",
@@ -5954,7 +6199,7 @@
         "sample": false
       }
     ],
-    "order": 71
+    "order": 74
   },
   {
     "slug": "subarrays-with-k-different-integers",
@@ -6031,7 +6276,7 @@
         "sample": false
       }
     ],
-    "order": 72
+    "order": 75
   },
   {
     "slug": "valid-parentheses",
@@ -6133,7 +6378,7 @@
         "sample": false
       }
     ],
-    "order": 73
+    "order": 76
   },
   {
     "slug": "remove-outermost-parentheses",
@@ -6193,7 +6438,7 @@
         "sample": false
       }
     ],
-    "order": 74
+    "order": 77
   },
   {
     "slug": "maximum-nesting-depth-of-the-parentheses",
@@ -6253,7 +6498,7 @@
         "sample": false
       }
     ],
-    "order": 75
+    "order": 78
   },
   {
     "slug": "implement-queue-using-stacks",
@@ -6324,7 +6569,7 @@
         "sample": false
       }
     ],
-    "order": 76
+    "order": 79
   },
   {
     "slug": "implement-stack-using-queues",
@@ -6395,7 +6640,7 @@
         "sample": false
       }
     ],
-    "order": 77
+    "order": 80
   },
   {
     "slug": "daily-temperatures",
@@ -6487,7 +6732,7 @@
         "sample": false
       }
     ],
-    "order": 78
+    "order": 81
   },
   {
     "slug": "evaluate-reverse-polish-notation",
@@ -6602,7 +6847,7 @@
         "sample": false
       }
     ],
-    "order": 79
+    "order": 82
   },
   {
     "slug": "next-greater-element-ii",
@@ -6694,7 +6939,7 @@
         "sample": false
       }
     ],
-    "order": 80
+    "order": 83
   },
   {
     "slug": "car-fleet",
@@ -6784,7 +7029,7 @@
         "sample": false
       }
     ],
-    "order": 81
+    "order": 84
   },
   {
     "slug": "sum-of-subarray-minimums",
@@ -6890,7 +7135,7 @@
         "sample": false
       }
     ],
-    "order": 82
+    "order": 85
   },
   {
     "slug": "minimum-add-to-make-parentheses-valid",
@@ -6990,7 +7235,7 @@
         "sample": false
       }
     ],
-    "order": 83
+    "order": 86
   },
   {
     "slug": "next-smaller-element",
@@ -7067,7 +7312,7 @@
         "sample": false
       }
     ],
-    "order": 84
+    "order": 87
   },
   {
     "slug": "stock-span-problem",
@@ -7139,7 +7384,7 @@
         "sample": false
       }
     ],
-    "order": 85
+    "order": 88
   },
   {
     "slug": "celebrity-problem",
@@ -7196,7 +7441,7 @@
         "sample": false
       }
     ],
-    "order": 86
+    "order": 89
   },
   {
     "slug": "next-greater-element",
@@ -7268,7 +7513,7 @@
         "sample": false
       }
     ],
-    "order": 87
+    "order": 90
   },
   {
     "slug": "sort-a-stack",
@@ -7335,7 +7580,7 @@
         "sample": false
       }
     ],
-    "order": 88
+    "order": 91
   },
   {
     "slug": "lru-cache",
@@ -7408,7 +7653,7 @@
         "sample": false
       }
     ],
-    "order": 89
+    "order": 92
   },
   {
     "slug": "min-stack",
@@ -7474,7 +7719,7 @@
         "sample": false
       }
     ],
-    "order": 90
+    "order": 93
   },
   {
     "slug": "remove-k-digits",
@@ -7572,7 +7817,7 @@
         "sample": false
       }
     ],
-    "order": 91
+    "order": 94
   },
   {
     "slug": "asteroid-collision",
@@ -7658,7 +7903,7 @@
         "sample": false
       }
     ],
-    "order": 92
+    "order": 95
   },
   {
     "slug": "sum-of-subarray-ranges",
@@ -7735,7 +7980,7 @@
         "sample": false
       }
     ],
-    "order": 93
+    "order": 96
   },
   {
     "slug": "infix-to-postfix",
@@ -7841,7 +8086,7 @@
         "sample": false
       }
     ],
-    "order": 94
+    "order": 97
   },
   {
     "slug": "postfix-to-infix",
@@ -7937,7 +8182,7 @@
         "sample": false
       }
     ],
-    "order": 95
+    "order": 98
   },
   {
     "slug": "prefix-to-postfix",
@@ -8033,7 +8278,7 @@
         "sample": false
       }
     ],
-    "order": 96
+    "order": 99
   },
   {
     "slug": "postfix-to-prefix",
@@ -8129,7 +8374,7 @@
         "sample": false
       }
     ],
-    "order": 97
+    "order": 100
   },
   {
     "slug": "trapping-rain-water",
@@ -8227,7 +8472,7 @@
         "sample": false
       }
     ],
-    "order": 98
+    "order": 101
   },
   {
     "slug": "largest-rectangle-in-histogram",
@@ -8325,7 +8570,7 @@
         "sample": false
       }
     ],
-    "order": 99
+    "order": 102
   },
   {
     "slug": "maximum-of-minimums-for-every-window-size",
@@ -8397,7 +8642,7 @@
         "sample": false
       }
     ],
-    "order": 100
+    "order": 103
   },
   {
     "slug": "lfu-cache",
@@ -8469,7 +8714,7 @@
         "sample": false
       }
     ],
-    "order": 101
+    "order": 104
   },
   {
     "slug": "binary-search",
@@ -8564,7 +8809,7 @@
         "sample": false
       }
     ],
-    "order": 102
+    "order": 105
   },
   {
     "slug": "search-insert-position",
@@ -8654,7 +8899,7 @@
         "sample": false
       }
     ],
-    "order": 103
+    "order": 106
   },
   {
     "slug": "sqrt-x",
@@ -8764,7 +9009,7 @@
         "sample": false
       }
     ],
-    "order": 104
+    "order": 107
   },
   {
     "slug": "lower-bound",
@@ -8839,7 +9084,7 @@
         "sample": false
       }
     ],
-    "order": 105
+    "order": 108
   },
   {
     "slug": "upper-bound",
@@ -8914,7 +9159,7 @@
         "sample": false
       }
     ],
-    "order": 106
+    "order": 109
   },
   {
     "slug": "floor-and-ceil-in-sorted-array",
@@ -8989,7 +9234,7 @@
         "sample": false
       }
     ],
-    "order": 107
+    "order": 110
   },
   {
     "slug": "count-occurrences-in-sorted-array",
@@ -9064,7 +9309,7 @@
         "sample": false
       }
     ],
-    "order": 108
+    "order": 111
   },
   {
     "slug": "row-with-maximum-ones",
@@ -9124,7 +9369,7 @@
         "sample": false
       }
     ],
-    "order": 109
+    "order": 112
   },
   {
     "slug": "kth-missing-positive-number",
@@ -9184,7 +9429,7 @@
         "sample": false
       }
     ],
-    "order": 110
+    "order": 113
   },
   {
     "slug": "find-minimum-in-rotated-sorted-array",
@@ -9269,7 +9514,7 @@
         "sample": false
       }
     ],
-    "order": 111
+    "order": 114
   },
   {
     "slug": "search-in-rotated-sorted-array",
@@ -9376,7 +9621,7 @@
         "sample": false
       }
     ],
-    "order": 112
+    "order": 115
   },
   {
     "slug": "two-sum-ii-input-array-is-sorted",
@@ -9471,7 +9716,7 @@
         "sample": false
       }
     ],
-    "order": 113
+    "order": 116
   },
   {
     "slug": "koko-eating-bananas",
@@ -9557,7 +9802,7 @@
         "sample": false
       }
     ],
-    "order": 114
+    "order": 117
   },
   {
     "slug": "capacity-to-ship-packages",
@@ -9642,7 +9887,7 @@
         "sample": false
       }
     ],
-    "order": 115
+    "order": 118
   },
   {
     "slug": "find-the-duplicate-number",
@@ -9754,7 +9999,7 @@
         "sample": false
       }
     ],
-    "order": 116
+    "order": 119
   },
   {
     "slug": "find-first-and-last-position-of-element-in-sorted-array",
@@ -9884,7 +10129,7 @@
         "sample": false
       }
     ],
-    "order": 117
+    "order": 120
   },
   {
     "slug": "search-a-2d-matrix",
@@ -10005,7 +10250,7 @@
         "sample": false
       }
     ],
-    "order": 118
+    "order": 121
   },
   {
     "slug": "search-in-rotated-sorted-array-ii",
@@ -10070,7 +10315,7 @@
         "sample": false
       }
     ],
-    "order": 119
+    "order": 122
   },
   {
     "slug": "rotation-count-in-rotated-sorted-array",
@@ -10135,7 +10380,7 @@
         "sample": false
       }
     ],
-    "order": 120
+    "order": 123
   },
   {
     "slug": "single-element-in-a-sorted-array",
@@ -10201,7 +10446,7 @@
         "sample": false
       }
     ],
-    "order": 121
+    "order": 124
   },
   {
     "slug": "find-peak-element",
@@ -10256,7 +10501,7 @@
         "sample": false
       }
     ],
-    "order": 122
+    "order": 125
   },
   {
     "slug": "nth-root-of-an-integer",
@@ -10347,7 +10592,7 @@
         "sample": false
       }
     ],
-    "order": 123
+    "order": 126
   },
   {
     "slug": "minimum-days-to-make-m-bouquets",
@@ -10417,7 +10662,7 @@
         "sample": false
       }
     ],
-    "order": 124
+    "order": 127
   },
   {
     "slug": "smallest-divisor-given-a-threshold",
@@ -10482,7 +10727,7 @@
         "sample": false
       }
     ],
-    "order": 125
+    "order": 128
   },
   {
     "slug": "search-a-2d-matrix-ii",
@@ -10533,7 +10778,7 @@
         "sample": false
       }
     ],
-    "order": 126
+    "order": 129
   },
   {
     "slug": "pow-x-n",
@@ -10694,7 +10939,7 @@
         "sample": false
       }
     ],
-    "order": 127
+    "order": 130
   },
   {
     "slug": "find-minimum-in-rotated-sorted-array-ii",
@@ -10759,7 +11004,7 @@
         "sample": false
       }
     ],
-    "order": 128
+    "order": 131
   },
   {
     "slug": "aggressive-cows",
@@ -10826,7 +11071,7 @@
         "sample": false
       }
     ],
-    "order": 129
+    "order": 132
   },
   {
     "slug": "kth-element-of-two-sorted-arrays",
@@ -10887,7 +11132,7 @@
         "sample": false
       }
     ],
-    "order": 130
+    "order": 133
   },
   {
     "slug": "median-in-a-row-wise-sorted-matrix",
@@ -10943,7 +11188,7 @@
         "sample": false
       }
     ],
-    "order": 131
+    "order": 134
   },
   {
     "slug": "median-of-two-sorted-arrays",
@@ -11021,7 +11266,7 @@
         "sample": false
       }
     ],
-    "order": 132
+    "order": 135
   },
   {
     "slug": "allocate-books",
@@ -11102,7 +11347,7 @@
         "sample": false
       }
     ],
-    "order": 133
+    "order": 136
   },
   {
     "slug": "reverse-linked-list",
@@ -11203,7 +11448,7 @@
         "sample": false
       }
     ],
-    "order": 134
+    "order": 137
   },
   {
     "slug": "merge-two-sorted-lists",
@@ -11300,7 +11545,7 @@
         "sample": false
       }
     ],
-    "order": 135
+    "order": 138
   },
   {
     "slug": "middle-of-the-linked-list",
@@ -11396,7 +11641,7 @@
         "sample": false
       }
     ],
-    "order": 136
+    "order": 139
   },
   {
     "slug": "palindrome-linked-list",
@@ -11503,7 +11748,7 @@
         "sample": false
       }
     ],
-    "order": 137
+    "order": 140
   },
   {
     "slug": "remove-duplicates-from-sorted-list",
@@ -11587,7 +11832,7 @@
         "sample": false
       }
     ],
-    "order": 138
+    "order": 141
   },
   {
     "slug": "remove-linked-list-elements",
@@ -11670,7 +11915,7 @@
         "sample": false
       }
     ],
-    "order": 139
+    "order": 142
   },
   {
     "slug": "linked-list-cycle",
@@ -11767,7 +12012,7 @@
         "sample": false
       }
     ],
-    "order": 140
+    "order": 143
   },
   {
     "slug": "intersection-of-two-linked-lists",
@@ -11878,7 +12123,7 @@
         "sample": false
       }
     ],
-    "order": 141
+    "order": 144
   },
   {
     "slug": "remove-nth-node-from-end-of-list",
@@ -11970,7 +12215,7 @@
         "sample": false
       }
     ],
-    "order": 142
+    "order": 145
   },
   {
     "slug": "add-two-numbers",
@@ -12062,7 +12307,7 @@
         "sample": false
       }
     ],
-    "order": 143
+    "order": 146
   },
   {
     "slug": "swap-nodes-in-pairs",
@@ -12155,7 +12400,7 @@
         "sample": false
       }
     ],
-    "order": 144
+    "order": 147
   },
   {
     "slug": "odd-even-linked-list",
@@ -12244,7 +12489,7 @@
         "sample": false
       }
     ],
-    "order": 145
+    "order": 148
   },
   {
     "slug": "sort-list",
@@ -12335,7 +12580,7 @@
         "sample": false
       }
     ],
-    "order": 146
+    "order": 149
   },
   {
     "slug": "reorder-list",
@@ -12429,7 +12674,7 @@
         "sample": false
       }
     ],
-    "order": 147
+    "order": 150
   },
   {
     "slug": "rotate-list",
@@ -12525,7 +12770,7 @@
         "sample": false
       }
     ],
-    "order": 148
+    "order": 151
   },
   {
     "slug": "partition-list",
@@ -12619,7 +12864,7 @@
         "sample": false
       }
     ],
-    "order": 149
+    "order": 152
   },
   {
     "slug": "remove-duplicates-from-sorted-list-ii",
@@ -12708,7 +12953,7 @@
         "sample": false
       }
     ],
-    "order": 150
+    "order": 153
   },
   {
     "slug": "reverse-linked-list-ii",
@@ -12801,7 +13046,7 @@
         "sample": false
       }
     ],
-    "order": 151
+    "order": 154
   },
   {
     "slug": "maximum-twin-sum-of-a-linked-list",
@@ -12890,7 +13135,7 @@
         "sample": false
       }
     ],
-    "order": 152
+    "order": 155
   },
   {
     "slug": "flatten-binary-tree-to-linked-list",
@@ -12962,7 +13207,7 @@
         "sample": false
       }
     ],
-    "order": 153
+    "order": 156
   },
   {
     "slug": "starting-point-of-loop-in-a-linked-list",
@@ -13063,7 +13308,7 @@
         "sample": false
       }
     ],
-    "order": 154
+    "order": 157
   },
   {
     "slug": "length-of-loop-in-a-linked-list",
@@ -13164,7 +13409,7 @@
         "sample": false
       }
     ],
-    "order": 155
+    "order": 158
   },
   {
     "slug": "plus-one-linked-list",
@@ -13235,7 +13480,7 @@
         "sample": false
       }
     ],
-    "order": 156
+    "order": 159
   },
   {
     "slug": "delete-the-middle-node-of-a-linked-list",
@@ -13301,7 +13546,7 @@
         "sample": false
       }
     ],
-    "order": 157
+    "order": 160
   },
   {
     "slug": "sort-linked-list-of-0s-1s-and-2s",
@@ -13367,7 +13612,7 @@
         "sample": false
       }
     ],
-    "order": 158
+    "order": 161
   },
   {
     "slug": "reverse-nodes-in-k-group",
@@ -13468,7 +13713,7 @@
         "sample": false
       }
     ],
-    "order": 159
+    "order": 162
   },
   {
     "slug": "maximum-depth-of-binary-tree",
@@ -13566,7 +13811,7 @@
         "sample": false
       }
     ],
-    "order": 160
+    "order": 163
   },
   {
     "slug": "invert-binary-tree",
@@ -13653,7 +13898,7 @@
         "sample": false
       }
     ],
-    "order": 161
+    "order": 164
   },
   {
     "slug": "symmetric-tree",
@@ -13750,7 +13995,7 @@
         "sample": false
       }
     ],
-    "order": 162
+    "order": 165
   },
   {
     "slug": "same-tree",
@@ -13856,7 +14101,7 @@
         "sample": false
       }
     ],
-    "order": 163
+    "order": 166
   },
   {
     "slug": "diameter-of-binary-tree",
@@ -13947,7 +14192,7 @@
         "sample": false
       }
     ],
-    "order": 164
+    "order": 167
   },
   {
     "slug": "binary-tree-inorder-traversal",
@@ -14039,7 +14284,7 @@
         "sample": false
       }
     ],
-    "order": 165
+    "order": 168
   },
   {
     "slug": "path-sum",
@@ -14158,7 +14403,7 @@
         "sample": false
       }
     ],
-    "order": 166
+    "order": 169
   },
   {
     "slug": "balanced-binary-tree",
@@ -14249,7 +14494,7 @@
         "sample": false
       }
     ],
-    "order": 167
+    "order": 170
   },
   {
     "slug": "subtree-of-another-tree",
@@ -14363,7 +14608,7 @@
         "sample": false
       }
     ],
-    "order": 168
+    "order": 171
   },
   {
     "slug": "minimum-depth-of-binary-tree",
@@ -14463,7 +14708,7 @@
         "sample": false
       }
     ],
-    "order": 169
+    "order": 172
   },
   {
     "slug": "count-complete-tree-nodes",
@@ -14560,7 +14805,7 @@
         "sample": false
       }
     ],
-    "order": 170
+    "order": 173
   },
   {
     "slug": "binary-tree-preorder-traversal",
@@ -14632,7 +14877,7 @@
         "sample": false
       }
     ],
-    "order": 171
+    "order": 174
   },
   {
     "slug": "binary-tree-postorder-traversal",
@@ -14704,7 +14949,7 @@
         "sample": false
       }
     ],
-    "order": 172
+    "order": 175
   },
   {
     "slug": "two-sum-iv-input-is-a-bst",
@@ -14831,7 +15076,7 @@
         "sample": false
       }
     ],
-    "order": 173
+    "order": 176
   },
   {
     "slug": "search-in-a-binary-search-tree",
@@ -14902,7 +15147,7 @@
         "sample": false
       }
     ],
-    "order": 174
+    "order": 177
   },
   {
     "slug": "convert-sorted-array-to-binary-search-tree",
@@ -14969,7 +15214,7 @@
         "sample": false
       }
     ],
-    "order": 175
+    "order": 178
   },
   {
     "slug": "range-sum-of-bst",
@@ -15031,7 +15276,7 @@
         "sample": false
       }
     ],
-    "order": 176
+    "order": 179
   },
   {
     "slug": "minimum-absolute-difference-in-bst",
@@ -15093,7 +15338,7 @@
         "sample": false
       }
     ],
-    "order": 177
+    "order": 180
   },
   {
     "slug": "binary-tree-right-side-view",
@@ -15190,7 +15435,7 @@
         "sample": false
       }
     ],
-    "order": 178
+    "order": 181
   },
   {
     "slug": "validate-binary-search-tree",
@@ -15308,7 +15553,7 @@
         "sample": false
       }
     ],
-    "order": 179
+    "order": 182
   },
   {
     "slug": "kth-smallest-element-in-a-bst",
@@ -15400,7 +15645,7 @@
         "sample": false
       }
     ],
-    "order": 180
+    "order": 183
   },
   {
     "slug": "count-good-nodes-in-binary-tree",
@@ -15489,7 +15734,7 @@
         "sample": false
       }
     ],
-    "order": 181
+    "order": 184
   },
   {
     "slug": "lowest-common-ancestor-of-a-binary-search-tree",
@@ -15580,7 +15825,7 @@
         "sample": false
       }
     ],
-    "order": 182
+    "order": 185
   },
   {
     "slug": "lowest-common-ancestor-of-a-binary-tree",
@@ -15667,7 +15912,7 @@
         "sample": false
       }
     ],
-    "order": 183
+    "order": 186
   },
   {
     "slug": "binary-tree-level-order-traversal",
@@ -15769,7 +16014,7 @@
         "sample": false
       }
     ],
-    "order": 184
+    "order": 187
   },
   {
     "slug": "sum-root-to-leaf-numbers",
@@ -15868,7 +16113,7 @@
         "sample": false
       }
     ],
-    "order": 185
+    "order": 188
   },
   {
     "slug": "house-robber-iii",
@@ -15958,7 +16203,7 @@
         "sample": false
       }
     ],
-    "order": 186
+    "order": 189
   },
   {
     "slug": "path-sum-iii",
@@ -16062,7 +16307,7 @@
         "sample": false
       }
     ],
-    "order": 187
+    "order": 190
   },
   {
     "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
@@ -16158,7 +16403,7 @@
         "sample": false
       }
     ],
-    "order": 188
+    "order": 191
   },
   {
     "slug": "binary-tree-zigzag-level-order-traversal",
@@ -16254,7 +16499,7 @@
         "sample": false
       }
     ],
-    "order": 189
+    "order": 192
   },
   {
     "slug": "left-view-of-binary-tree",
@@ -16326,7 +16571,7 @@
         "sample": false
       }
     ],
-    "order": 190
+    "order": 193
   },
   {
     "slug": "top-view-of-binary-tree",
@@ -16398,7 +16643,7 @@
         "sample": false
       }
     ],
-    "order": 191
+    "order": 194
   },
   {
     "slug": "bottom-view-of-binary-tree",
@@ -16470,7 +16715,7 @@
         "sample": false
       }
     ],
-    "order": 192
+    "order": 195
   },
   {
     "slug": "root-to-node-path-in-a-binary-tree",
@@ -16537,7 +16782,7 @@
         "sample": false
       }
     ],
-    "order": 193
+    "order": 196
   },
   {
     "slug": "maximum-width-of-binary-tree",
@@ -16618,7 +16863,7 @@
         "sample": false
       }
     ],
-    "order": 194
+    "order": 197
   },
   {
     "slug": "boundary-traversal-of-binary-tree",
@@ -16704,7 +16949,7 @@
         "sample": false
       }
     ],
-    "order": 195
+    "order": 198
   },
   {
     "slug": "construct-binary-tree-from-inorder-and-postorder-traversal",
@@ -16766,7 +17011,7 @@
         "sample": false
       }
     ],
-    "order": 196
+    "order": 199
   },
   {
     "slug": "children-sum-property",
@@ -16877,7 +17122,7 @@
         "sample": false
       }
     ],
-    "order": 197
+    "order": 200
   },
   {
     "slug": "ceil-in-a-bst",
@@ -17003,7 +17248,7 @@
         "sample": false
       }
     ],
-    "order": 198
+    "order": 201
   },
   {
     "slug": "floor-in-a-bst",
@@ -17129,7 +17374,7 @@
         "sample": false
       }
     ],
-    "order": 199
+    "order": 202
   },
   {
     "slug": "inorder-successor-in-bst",
@@ -17210,7 +17455,7 @@
         "sample": false
       }
     ],
-    "order": 200
+    "order": 203
   },
   {
     "slug": "construct-binary-search-tree-from-preorder-traversal",
@@ -17292,7 +17537,7 @@
         "sample": false
       }
     ],
-    "order": 201
+    "order": 204
   },
   {
     "slug": "recover-binary-search-tree",
@@ -17364,7 +17609,7 @@
         "sample": false
       }
     ],
-    "order": 202
+    "order": 205
   },
   {
     "slug": "amount-of-time-for-binary-tree-to-be-infected",
@@ -17436,7 +17681,7 @@
         "sample": false
       }
     ],
-    "order": 203
+    "order": 206
   },
   {
     "slug": "all-nodes-distance-k-in-binary-tree",
@@ -17508,7 +17753,7 @@
         "sample": false
       }
     ],
-    "order": 204
+    "order": 207
   },
   {
     "slug": "insert-into-a-binary-search-tree",
@@ -17574,7 +17819,7 @@
         "sample": false
       }
     ],
-    "order": 205
+    "order": 208
   },
   {
     "slug": "delete-node-in-a-bst",
@@ -17655,7 +17900,7 @@
         "sample": false
       }
     ],
-    "order": 206
+    "order": 209
   },
   {
     "slug": "binary-tree-maximum-path-sum",
@@ -17753,7 +17998,7 @@
         "sample": false
       }
     ],
-    "order": 207
+    "order": 210
   },
   {
     "slug": "vertical-order-traversal-of-a-binary-tree",
@@ -17831,7 +18076,7 @@
         "sample": false
       }
     ],
-    "order": 208
+    "order": 211
   },
   {
     "slug": "largest-bst-subtree",
@@ -17953,7 +18198,7 @@
         "sample": false
       }
     ],
-    "order": 209
+    "order": 212
   },
   {
     "slug": "last-stone-weight",
@@ -18047,7 +18292,7 @@
         "sample": false
       }
     ],
-    "order": 210
+    "order": 213
   },
   {
     "slug": "kth-largest-element-in-an-array",
@@ -18131,7 +18376,7 @@
         "sample": false
       }
     ],
-    "order": 211
+    "order": 214
   },
   {
     "slug": "top-k-frequent-elements",
@@ -18229,7 +18474,7 @@
         "sample": false
       }
     ],
-    "order": 212
+    "order": 215
   },
   {
     "slug": "meeting-rooms-ii",
@@ -18325,7 +18570,7 @@
         "sample": false
       }
     ],
-    "order": 213
+    "order": 216
   },
   {
     "slug": "task-scheduler",
@@ -18426,7 +18671,7 @@
         "sample": false
       }
     ],
-    "order": 214
+    "order": 217
   },
   {
     "slug": "ugly-number-ii",
@@ -18536,7 +18781,7 @@
         "sample": false
       }
     ],
-    "order": 215
+    "order": 218
   },
   {
     "slug": "kth-smallest-element-in-a-sorted-matrix",
@@ -18626,7 +18871,7 @@
         "sample": false
       }
     ],
-    "order": 216
+    "order": 219
   },
   {
     "slug": "merge-k-sorted-arrays",
@@ -18682,7 +18927,7 @@
         "sample": false
       }
     ],
-    "order": 217
+    "order": 220
   },
   {
     "slug": "implement-min-heap",
@@ -18753,7 +18998,7 @@
         "sample": false
       }
     ],
-    "order": 218
+    "order": 221
   },
   {
     "slug": "minimum-cost-of-ropes",
@@ -18819,7 +19064,7 @@
         "sample": false
       }
     ],
-    "order": 219
+    "order": 222
   },
   {
     "slug": "hand-of-straights",
@@ -18921,7 +19166,7 @@
         "sample": false
       }
     ],
-    "order": 220
+    "order": 223
   },
   {
     "slug": "sliding-window-maximum",
@@ -19020,7 +19265,7 @@
         "sample": false
       }
     ],
-    "order": 221
+    "order": 224
   },
   {
     "slug": "k-maximum-sum-combinations",
@@ -19082,7 +19327,7 @@
         "sample": false
       }
     ],
-    "order": 222
+    "order": 225
   },
   {
     "slug": "find-median-from-data-stream",
@@ -19174,7 +19419,7 @@
         "sample": false
       }
     ],
-    "order": 223
+    "order": 226
   },
   {
     "slug": "binary-strings-without-adjacent-ones",
@@ -19234,7 +19479,7 @@
         "sample": false
       }
     ],
-    "order": 224
+    "order": 227
   },
   {
     "slug": "word-search",
@@ -19325,7 +19570,7 @@
         "sample": false
       }
     ],
-    "order": 225
+    "order": 228
   },
   {
     "slug": "count-subsets-with-sum",
@@ -19419,7 +19664,7 @@
         "sample": false
       }
     ],
-    "order": 226
+    "order": 229
   },
   {
     "slug": "distinct-permutations-count",
@@ -19484,7 +19729,7 @@
         "sample": false
       }
     ],
-    "order": 227
+    "order": 230
   },
   {
     "slug": "generate-parentheses-count",
@@ -19535,7 +19780,7 @@
         "sample": false
       }
     ],
-    "order": 228
+    "order": 231
   },
   {
     "slug": "palindrome-partitioning-count",
@@ -19632,7 +19877,7 @@
         "sample": false
       }
     ],
-    "order": 229
+    "order": 232
   },
   {
     "slug": "combination-sum-count",
@@ -19699,7 +19944,7 @@
         "sample": false
       }
     ],
-    "order": 230
+    "order": 233
   },
   {
     "slug": "subsets",
@@ -19755,7 +20000,7 @@
         "sample": false
       }
     ],
-    "order": 231
+    "order": 234
   },
   {
     "slug": "subsets-ii",
@@ -19806,7 +20051,7 @@
         "sample": false
       }
     ],
-    "order": 232
+    "order": 235
   },
   {
     "slug": "combination-sum-ii",
@@ -19862,7 +20107,7 @@
         "sample": false
       }
     ],
-    "order": 233
+    "order": 236
   },
   {
     "slug": "combination-sum-iii",
@@ -19926,7 +20171,7 @@
         "sample": false
       }
     ],
-    "order": 234
+    "order": 237
   },
   {
     "slug": "permutations",
@@ -19978,7 +20223,7 @@
         "sample": false
       }
     ],
-    "order": 235
+    "order": 238
   },
   {
     "slug": "letter-combinations-of-a-phone-number",
@@ -20038,7 +20283,7 @@
         "sample": false
       }
     ],
-    "order": 236
+    "order": 239
   },
   {
     "slug": "subset-sums",
@@ -20089,7 +20334,7 @@
         "sample": false
       }
     ],
-    "order": 237
+    "order": 240
   },
   {
     "slug": "rat-in-a-maze",
@@ -20144,7 +20389,7 @@
         "sample": false
       }
     ],
-    "order": 238
+    "order": 241
   },
   {
     "slug": "count-subsequences-with-sum-k",
@@ -20205,7 +20450,7 @@
         "sample": false
       }
     ],
-    "order": 239
+    "order": 242
   },
   {
     "slug": "subsequences-with-sum-k",
@@ -20260,7 +20505,7 @@
         "sample": false
       }
     ],
-    "order": 240
+    "order": 243
   },
   {
     "slug": "rat-in-a-maze-count",
@@ -20341,7 +20586,7 @@
         "sample": false
       }
     ],
-    "order": 241
+    "order": 244
   },
   {
     "slug": "combination-sum",
@@ -20428,7 +20673,7 @@
         "sample": false
       }
     ],
-    "order": 242
+    "order": 245
   },
   {
     "slug": "n-queens-count",
@@ -20493,7 +20738,7 @@
         "sample": false
       }
     ],
-    "order": 243
+    "order": 246
   },
   {
     "slug": "sudoku-solver",
@@ -20564,7 +20809,79 @@
         "sample": false
       }
     ],
-    "order": 244
+    "order": 247
+  },
+  {
+    "slug": "word-break-ii",
+    "title": "Word Break II",
+    "difficulty": "HARD",
+    "tags": [
+      "dynamic-programming",
+      "backtracking",
+      "string",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Insert spaces into `s` to build sentences in which every word is in `wordDict` (words may be reused). Return all such sentences. If there are none, return nothing.\n\n### Input\nLine 1: `s`.\nLine 2: `k`, the number of dictionary words.\nNext `k` lines: one word each.\n\n### Output\nOne sentence per line, in any order (a judge sorts them).\n\n### Constraints\n- `1 <= length(s) <= 20`\n- At most 150 sentences\n\n### Examples\n**Example 1**\n```text\nInput:\ncatsanddog\n5\ncat\ncats\nand\nsand\ndog\n\nOutput:\ncat sand dog\ncats and dog\n```\n\n**Example 2**\n```text\nInput:\npineapplepenapple\n5\napple\npen\napplepen\npine\npineapple\n\nOutput:\npine apple pen apple\npine applepen apple\npineapple pen apple\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static String[] solve(String s, String[] wordDict) {\n        // Write your solution here\n        return new String[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s = lines.get(pos++);\n        int wordDictRows = Integer.parseInt(new StringTokenizer(lines.get(pos++)).nextToken());\n        String[] wordDict = new String[wordDictRows];\n        for (int i = 0; i < wordDictRows; i++) wordDict[i] = lines.get(pos++);\n        String[] result = solve(s, wordDict);\n        String[] sorted = result.clone();\n        Arrays.sort(sorted);\n        for (String s : sorted) System.out.println(s);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(s, wordDict):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s = lines[pos]; pos += 1\n    wordDict_rows = int(lines[pos].split()[0]); pos += 1\n    wordDict = lines[pos:pos + wordDict_rows]; pos += wordDict_rows\n    result = solve(s, wordDict)\n    for s in sorted(result):\n        print(s)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s, wordDict) {\n  // Write your solution here\n}\n\nconst s = lines[pos++];\nconst wordDictRows = parseInt(lines[pos++].trim().split(/\\s+/)[0], 10);\nconst wordDict = lines.slice(pos, pos + wordDictRows);\npos += wordDictRows;\nconst result = solve(s, wordDict);\nconsole.log([...result].sort().join(\"\\n\"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<string> solve(string s, vector<string> wordDict) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s = lines[pos++];\n    int wordDictRows = stoi(lines[pos++]);\n    vector<string> wordDict(lines.begin() + pos, lines.begin() + pos + wordDictRows);\n    pos += wordDictRows;\n    vector<string> result = solve(s, wordDict);\n    sort(result.begin(), result.end());\n    for (auto &s : result) cout << s << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "catsanddog\n5\ncat\ncats\nand\nsand\ndog\n",
+        "expectedOutput": "cat sand dog\ncats and dog\n",
+        "sample": true
+      },
+      {
+        "input": "pineapplepenapple\n5\napple\npen\napplepen\npine\npineapple\n",
+        "expectedOutput": "pine apple pen apple\npine applepen apple\npineapple pen apple\n",
+        "sample": true
+      },
+      {
+        "input": "catsandog\n5\ncats\ndog\nsand\nand\ncat\n",
+        "expectedOutput": "\n",
+        "sample": false
+      },
+      {
+        "input": "bab\n5\na\nab\nabb\nba\nbbba\n",
+        "expectedOutput": "\n",
+        "sample": false
+      },
+      {
+        "input": "bbabb\n5\na\nabbb\nb\nbb\nbba\n",
+        "expectedOutput": "b b a b b\nb b a bb\nbb a b b\nbb a bb\nbba b b\nbba bb\n",
+        "sample": false
+      },
+      {
+        "input": "ababbba\n4\na\nb\nba\nbbbb\n",
+        "expectedOutput": "a b a b b b a\na b a b b ba\na ba b b b a\na ba b b ba\n",
+        "sample": false
+      },
+      {
+        "input": "abbbaaaba\n5\na\naa\nb\nbba\nbbbb\n",
+        "expectedOutput": "a b b b a a a b a\na b b b a aa b a\na b b b aa a b a\na b bba a a b a\na b bba aa b a\n",
+        "sample": false
+      },
+      {
+        "input": "babababbaaa\n2\na\nb\n",
+        "expectedOutput": "b a b a b a b b a a a\n",
+        "sample": false
+      },
+      {
+        "input": "abbaabaabbbb\n5\na\naaaa\nb\nbab\nbbab\n",
+        "expectedOutput": "a b b a a b a a b b b b\n",
+        "sample": false
+      },
+      {
+        "input": "baaaabbbaabaa\n3\na\nbb\nbbab\n",
+        "expectedOutput": "\n",
+        "sample": false
+      }
+    ],
+    "order": 248
   },
   {
     "slug": "find-if-path-exists-in-graph",
@@ -20654,7 +20971,7 @@
         "sample": false
       }
     ],
-    "order": 245
+    "order": 249
   },
   {
     "slug": "find-the-town-judge",
@@ -20734,7 +21051,7 @@
         "sample": false
       }
     ],
-    "order": 246
+    "order": 250
   },
   {
     "slug": "bfs-of-graph",
@@ -20840,7 +21157,7 @@
         "sample": false
       }
     ],
-    "order": 247
+    "order": 251
   },
   {
     "slug": "dfs-of-graph",
@@ -20946,7 +21263,69 @@
         "sample": false
       }
     ],
-    "order": 248
+    "order": 252
+  },
+  {
+    "slug": "flood-fill",
+    "title": "Flood Fill",
+    "difficulty": "EASY",
+    "tags": [
+      "graph",
+      "matrix",
+      "dfs",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Starting at pixel `(sr, sc)`, recolour it and every pixel joined to it up, down, left or right that has the same original colour, using `color`. Return the changed image.\n\n### Input\nLine 1: `rows`.\nNext `rows` lines: the pixels of each row.\nThen three lines: `sr`, `sc` and `color`.\n\n### Output\nThe image, one row per line.\n\n### Constraints\n- `1 <= rows, cols <= 10`\n- `0 <= pixel, color <= 3`\n\n### Examples\n**Example 1**\n```text\nInput:\n3\n1 1 1\n1 1 0\n1 0 1\n1\n1\n2\n\nOutput:\n2 2 2\n2 2 0\n2 0 1\n```\n\n**Example 2**\n```text\nInput:\n2\n0 0 0\n0 0 0\n0\n0\n0\n\nOutput:\n0 0 0\n0 0 0\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[][] solve(int[][] image, int sr, int sc, int color) {\n        // Write your solution here\n        return new int[0][];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int imageLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] image = new int[imageLen][];\n        for (int i = 0; i < imageLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            image[i] = new int[st.countTokens()];\n            for (int j = 0; j < image[i].length; j++) image[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int sr = Integer.parseInt(lines.get(pos++).trim());\n        int sc = Integer.parseInt(lines.get(pos++).trim());\n        int color = Integer.parseInt(lines.get(pos++).trim());\n        int[][] result = solve(image, sr, sc, color);\n        for (int[] row : result) {\n            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n        }\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(image, sr, sc, color):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    image_len = int(lines[pos]); pos += 1\n    image = [list(map(int, lines[pos + i].split())) for i in range(image_len)]; pos += image_len\n    sr = int(lines[pos]); pos += 1\n    sc = int(lines[pos]); pos += 1\n    color = int(lines[pos]); pos += 1\n    result = solve(image, sr, sc, color)\n    for row in result:\n        print(\" \".join(map(str, row)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(image, sr, sc, color) {\n  // Write your solution here\n}\n\nconst imageLen = parseInt(lines[pos++], 10);\nconst image = [];\nfor (let i = 0; i < imageLen; i++) image.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst sr = parseInt(lines[pos++], 10);\nconst sc = parseInt(lines[pos++], 10);\nconst color = parseInt(lines[pos++], 10);\nconst result = solve(image, sr, sc, color);\nconsole.log(result.map((r) => r.join(\" \")).join(\"\\n\"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solve(vector<vector<int>> image, int sr, int sc, int color) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int imageLen = stoi(lines[pos++]);\n    vector<vector<int>> image(imageLen);\n    for (int i = 0; i < imageLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) image[i].push_back(v);\n    }\n    int sr = stoi(lines[pos++]);\n    int sc = stoi(lines[pos++]);\n    int color = stoi(lines[pos++]);\n    vector<vector<int>> result = solve(image, sr, sc, color);\n    for (auto &row : result) {\n        for (size_t j = 0; j < row.size(); j++) {\n            if (j) cout << \" \";\n            cout << row[j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "3\n1 1 1\n1 1 0\n1 0 1\n1\n1\n2\n",
+        "expectedOutput": "2 2 2\n2 2 0\n2 0 1\n",
+        "sample": true
+      },
+      {
+        "input": "2\n0 0 0\n0 0 0\n0\n0\n0\n",
+        "expectedOutput": "0 0 0\n0 0 0\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n0\n0\n0\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "2\n0 0 1\n2 0 0\n1\n2\n2\n",
+        "expectedOutput": "2 2 1\n2 2 2\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1 2 0\n0 0 0\n1 1 2\n1\n2\n1\n",
+        "expectedOutput": "1 2 1\n1 1 1\n1 1 2\n",
+        "sample": false
+      },
+      {
+        "input": "5\n2 0 1 2 2\n2 1 0 1 2\n0 0 2 2 2\n0 1 2 2 2\n2 1 0 2 2\n1\n1\n0\n",
+        "expectedOutput": "2 0 1 2 2\n2 0 0 1 2\n0 0 2 2 2\n0 1 2 2 2\n2 1 0 2 2\n",
+        "sample": false
+      },
+      {
+        "input": "7\n0 0 2 1 0 1\n1 0 2 1 0 0\n1 1 2 1 0 2\n2 2 1 2 2 1\n0 2 1 1 2 0\n2 1 2 2 2 0\n2 2 1 1 0 2\n3\n4\n0\n",
+        "expectedOutput": "0 0 2 1 0 1\n1 0 2 1 0 0\n1 1 2 1 0 2\n2 2 1 0 0 1\n0 2 1 1 0 0\n2 1 0 0 0 0\n2 2 1 1 0 2\n",
+        "sample": false
+      },
+      {
+        "input": "9\n0 0 0 1 1 2 1 1 1\n0 2 2 1 1 1 1 1 0\n2 2 1 1 1 0 0 1 0\n1 2 0 0 1 1 2 2 0\n1 0 1 1 2 0 2 2 2\n1 2 0 2 2 0 2 0 0\n0 0 0 2 1 1 0 0 0\n0 1 0 1 2 2 2 0 0\n1 1 2 2 0 0 1 1 2\n2\n3\n2\n",
+        "expectedOutput": "0 0 0 2 2 2 2 2 2\n0 2 2 2 2 2 2 2 0\n2 2 2 2 2 0 0 2 0\n1 2 0 0 2 2 2 2 0\n1 0 1 1 2 0 2 2 2\n1 2 0 2 2 0 2 0 0\n0 0 0 2 1 1 0 0 0\n0 1 0 1 2 2 2 0 0\n1 1 2 2 0 0 1 1 2\n",
+        "sample": false
+      }
+    ],
+    "order": 253
   },
   {
     "slug": "number-of-islands",
@@ -21043,7 +21422,7 @@
         "sample": false
       }
     ],
-    "order": 249
+    "order": 254
   },
   {
     "slug": "course-schedule",
@@ -21136,7 +21515,7 @@
         "sample": false
       }
     ],
-    "order": 250
+    "order": 255
   },
   {
     "slug": "number-of-connected-components",
@@ -21232,7 +21611,7 @@
         "sample": false
       }
     ],
-    "order": 251
+    "order": 256
   },
   {
     "slug": "rotting-oranges",
@@ -21330,7 +21709,7 @@
         "sample": false
       }
     ],
-    "order": 252
+    "order": 257
   },
   {
     "slug": "shortest-path-in-binary-matrix",
@@ -21426,7 +21805,7 @@
         "sample": false
       }
     ],
-    "order": 253
+    "order": 258
   },
   {
     "slug": "perfect-squares",
@@ -21501,7 +21880,7 @@
         "sample": false
       }
     ],
-    "order": 254
+    "order": 259
   },
   {
     "slug": "longest-consecutive-sequence",
@@ -21594,7 +21973,7 @@
         "sample": false
       }
     ],
-    "order": 255
+    "order": 260
   },
   {
     "slug": "network-delay-time",
@@ -21691,7 +22070,7 @@
         "sample": false
       }
     ],
-    "order": 256
+    "order": 261
   },
   {
     "slug": "number-of-provinces",
@@ -21777,7 +22156,7 @@
         "sample": false
       }
     ],
-    "order": 257
+    "order": 262
   },
   {
     "slug": "redundant-connection",
@@ -21868,7 +22247,7 @@
         "sample": false
       }
     ],
-    "order": 258
+    "order": 263
   },
   {
     "slug": "min-cost-to-connect-all-points",
@@ -21965,7 +22344,7 @@
         "sample": false
       }
     ],
-    "order": 259
+    "order": 264
   },
   {
     "slug": "surrounded-regions",
@@ -22047,7 +22426,7 @@
         "sample": false
       }
     ],
-    "order": 260
+    "order": 265
   },
   {
     "slug": "01-matrix",
@@ -22143,7 +22522,7 @@
         "sample": false
       }
     ],
-    "order": 261
+    "order": 266
   },
   {
     "slug": "is-graph-bipartite",
@@ -22240,7 +22619,7 @@
         "sample": false
       }
     ],
-    "order": 262
+    "order": 267
   },
   {
     "slug": "cheapest-flights-within-k-stops",
@@ -22326,7 +22705,7 @@
         "sample": false
       }
     ],
-    "order": 263
+    "order": 268
   },
   {
     "slug": "path-with-minimum-effort",
@@ -22423,7 +22802,7 @@
         "sample": false
       }
     ],
-    "order": 264
+    "order": 269
   },
   {
     "slug": "detect-cycle-in-an-undirected-graph",
@@ -22605,7 +22984,7 @@
         "sample": false
       }
     ],
-    "order": 265
+    "order": 270
   },
   {
     "slug": "detect-cycle-in-a-directed-graph",
@@ -22752,7 +23131,7 @@
         "sample": false
       }
     ],
-    "order": 266
+    "order": 271
   },
   {
     "slug": "topological-sort",
@@ -22865,7 +23244,7 @@
         "sample": false
       }
     ],
-    "order": 267
+    "order": 272
   },
   {
     "slug": "shortest-path-in-undirected-graph",
@@ -22931,7 +23310,7 @@
         "sample": false
       }
     ],
-    "order": 268
+    "order": 273
   },
   {
     "slug": "dijkstra-algorithm",
@@ -22998,7 +23377,7 @@
         "sample": false
       }
     ],
-    "order": 269
+    "order": 274
   },
   {
     "slug": "bellman-ford-algorithm",
@@ -23105,7 +23484,7 @@
         "sample": false
       }
     ],
-    "order": 270
+    "order": 275
   },
   {
     "slug": "floyd-warshall",
@@ -23177,7 +23556,7 @@
         "sample": false
       }
     ],
-    "order": 271
+    "order": 276
   },
   {
     "slug": "minimum-spanning-tree",
@@ -23245,7 +23624,7 @@
         "sample": false
       }
     ],
-    "order": 272
+    "order": 277
   },
   {
     "slug": "eventual-safe-states",
@@ -23352,7 +23731,7 @@
         "sample": false
       }
     ],
-    "order": 273
+    "order": 278
   },
   {
     "slug": "number-of-operations-to-make-network-connected",
@@ -23464,7 +23843,7 @@
         "sample": false
       }
     ],
-    "order": 274
+    "order": 279
   },
   {
     "slug": "course-schedule-ii",
@@ -23555,7 +23934,7 @@
         "sample": false
       }
     ],
-    "order": 275
+    "order": 280
   },
   {
     "slug": "number-of-enclaves",
@@ -23628,7 +24007,7 @@
         "sample": false
       }
     ],
-    "order": 276
+    "order": 281
   },
   {
     "slug": "find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance",
@@ -23689,7 +24068,386 @@
         "sample": false
       }
     ],
-    "order": 277
+    "order": 282
+  },
+  {
+    "slug": "most-stones-removed-with-same-row-or-column",
+    "title": "Most Stones Removed with Same Row or Column",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "union-find",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Stones sit at distinct grid points. A stone can be removed if another stone is still in its row or in its column. Return the largest number of stones that can be removed.\n\n### Input\nLine 1: `n`.\nNext `n` lines: `row col`.\n\n### Output\nThe maximum number of stones removed.\n\n### Constraints\n- `1 <= n <= 30`\n- All points are different\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n0 0\n0 1\n1 0\n1 2\n2 1\n2 2\n\nOutput:\n5\n```\n\n**Example 2**\n```text\nInput:\n5\n0 0\n0 2\n1 1\n2 0\n2 2\n\nOutput:\n3\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] stones) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int stonesLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] stones = new int[stonesLen][];\n        for (int i = 0; i < stonesLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            stones[i] = new int[st.countTokens()];\n            for (int j = 0; j < stones[i].length; j++) stones[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(stones);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(stones):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    stones_len = int(lines[pos]); pos += 1\n    stones = [list(map(int, lines[pos + i].split())) for i in range(stones_len)]; pos += stones_len\n    result = solve(stones)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(stones) {\n  // Write your solution here\n}\n\nconst stonesLen = parseInt(lines[pos++], 10);\nconst stones = [];\nfor (let i = 0; i < stonesLen; i++) stones.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(stones);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> stones) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int stonesLen = stoi(lines[pos++]);\n    vector<vector<int>> stones(stonesLen);\n    for (int i = 0; i < stonesLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) stones[i].push_back(v);\n    }\n    int result = solve(stones);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "6\n0 0\n0 1\n1 0\n1 2\n2 1\n2 2\n",
+        "expectedOutput": "5\n",
+        "sample": true
+      },
+      {
+        "input": "5\n0 0\n0 2\n1 1\n2 0\n2 2\n",
+        "expectedOutput": "3\n",
+        "sample": true
+      },
+      {
+        "input": "1\n0 0\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 0\n1 2\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 1\n2 3\n1 0\n1 3\n3 3\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "8\n4 3\n1 0\n2 2\n2 4\n3 2\n2 3\n2 0\n1 3\n",
+        "expectedOutput": "7\n",
+        "sample": false
+      },
+      {
+        "input": "12\n3 5\n1 6\n4 1\n6 6\n6 2\n0 3\n4 3\n2 0\n2 4\n0 5\n6 4\n5 0\n",
+        "expectedOutput": "10\n",
+        "sample": false
+      },
+      {
+        "input": "20\n6 1\n7 0\n6 0\n2 7\n6 5\n3 3\n2 1\n0 0\n6 4\n4 1\n3 4\n5 2\n7 2\n3 7\n4 2\n6 7\n3 2\n2 4\n1 0\n0 5\n",
+        "expectedOutput": "19\n",
+        "sample": false
+      },
+      {
+        "input": "30\n3 2\n11 8\n8 11\n0 9\n7 4\n11 9\n4 9\n4 1\n7 8\n1 7\n10 5\n10 10\n3 5\n0 7\n5 10\n9 4\n0 6\n3 4\n11 1\n3 7\n9 3\n3 11\n10 1\n2 4\n3 8\n2 5\n2 3\n8 3\n3 1\n8 1\n",
+        "expectedOutput": "29\n",
+        "sample": false
+      }
+    ],
+    "order": 283
+  },
+  {
+    "slug": "number-of-distinct-islands",
+    "title": "Number of Distinct Islands",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "matrix",
+      "dfs",
+      "hash-table",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Count the islands of `1`s (joined up, down, left or right) that have different shapes. Two islands have the same shape if one can be moved onto the other by sliding it (no rotating or flipping).\n\n### Input\nLine 1: `rows`.\nNext `rows` lines: the cells of that row separated by spaces.\n\n### Output\nThe number of distinct island shapes.\n\n### Constraints\n- `1 <= rows, cols <= 10`\n- Cells are `0` or `1`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n1 1 0 1 1\n1 0 0 0 0\n0 0 0 0 1\n1 1 0 1 1\n\nOutput:\n3\n```\n\n**Example 2**\n```text\nInput:\n1\n1\n\nOutput:\n1\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] grid) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int gridLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] grid = new int[gridLen][];\n        for (int i = 0; i < gridLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            grid[i] = new int[st.countTokens()];\n            for (int j = 0; j < grid[i].length; j++) grid[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(grid);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(grid):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    grid_len = int(lines[pos]); pos += 1\n    grid = [list(map(int, lines[pos + i].split())) for i in range(grid_len)]; pos += grid_len\n    result = solve(grid)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(grid) {\n  // Write your solution here\n}\n\nconst gridLen = parseInt(lines[pos++], 10);\nconst grid = [];\nfor (let i = 0; i < gridLen; i++) grid.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(grid);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> grid) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int gridLen = stoi(lines[pos++]);\n    vector<vector<int>> grid(gridLen);\n    for (int i = 0; i < gridLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) grid[i].push_back(v);\n    }\n    int result = solve(grid);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\n1 1 0 1 1\n1 0 0 0 0\n0 0 0 0 1\n1 1 0 1 1\n",
+        "expectedOutput": "3\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n0 0 1\n1 1 0\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "3\n0 0 1\n1 1 1\n0 1 0\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "4\n0 1 0 1 0\n0 1 0 1 0\n1 0 0 0 0\n0 1 0 1 1\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 1 1 1 1\n1 1 1 1 1\n0 0 0 1 1\n1 0 1 0 1\n1 1 1 1 0\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "6\n1 0 1 1 1 1 0\n0 0 1 1 0 1 1\n0 0 0 1 1 1 0\n1 0 1 0 0 1 0\n0 1 1 0 0 1 1\n1 0 1 1 0 1 0\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "7\n0 1 1 1 1 1 0\n0 0 1 0 0 0 0\n0 0 0 1 1 0 0\n0 1 0 1 0 0 0\n0 0 0 1 0 1 0\n0 1 0 1 1 0 0\n0 0 1 1 0 1 0\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "8\n1 1 0 1 1 1 1 1\n1 0 1 1 1 1 1 0\n0 0 0 0 1 1 0 1\n1 1 1 1 1 0 1 0\n1 0 0 0 1 1 0 1\n0 1 0 1 1 1 1 1\n0 0 0 1 1 0 1 1\n1 1 0 1 1 0 1 0\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "10\n1 0 1 0 0 0 0 1 1\n0 1 1 1 0 0 0 0 0\n1 0 0 0 1 1 1 1 0\n0 1 0 0 0 1 0 0 0\n1 1 1 0 0 0 1 1 0\n1 1 0 0 0 0 0 1 0\n1 1 1 0 0 0 0 0 1\n0 0 1 0 1 0 0 0 0\n1 1 0 0 1 1 0 1 1\n1 0 1 1 0 0 1 1 1\n",
+        "expectedOutput": "9\n",
+        "sample": false
+      }
+    ],
+    "order": 284
+  },
+  {
+    "slug": "number-of-ways-to-arrive-at-destination",
+    "title": "Number of Ways to Arrive at Destination",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "shortest-path",
+      "dynamic-programming",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "A city has `n` intersections (`0` to `n - 1`) and two-way roads `u v time`. Return how many different paths take the minimum possible time from intersection `0` to intersection `n - 1`, modulo `1000000007`.\n\n### Input\nLine 1: `n`.\nLine 2: `m`.\nNext `m` lines: `u v time`.\n\n### Output\nThe number of shortest paths modulo `1000000007`.\n\n### Constraints\n- `2 <= n <= 30`\n- `1 <= time <= 2`\n- The graph is connected, with no repeated roads\n\n### Examples\n**Example 1**\n```text\nInput:\n7\n10\n0 6 7\n0 1 2\n1 2 3\n1 3 3\n6 3 3\n3 5 1\n6 5 1\n2 5 1\n0 4 5\n4 6 2\n\nOutput:\n4\n```\n\n**Example 2**\n```text\nInput:\n2\n1\n1 0 10\n\nOutput:\n1\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int n, int[][] roads) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int n = Integer.parseInt(lines.get(pos++).trim());\n        int roadsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] roads = new int[roadsLen][];\n        for (int i = 0; i < roadsLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            roads[i] = new int[st.countTokens()];\n            for (int j = 0; j < roads[i].length; j++) roads[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(n, roads);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(n, roads):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    n = int(lines[pos]); pos += 1\n    roads_len = int(lines[pos]); pos += 1\n    roads = [list(map(int, lines[pos + i].split())) for i in range(roads_len)]; pos += roads_len\n    result = solve(n, roads)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(n, roads) {\n  // Write your solution here\n}\n\nconst n = parseInt(lines[pos++], 10);\nconst roadsLen = parseInt(lines[pos++], 10);\nconst roads = [];\nfor (let i = 0; i < roadsLen; i++) roads.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(n, roads);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(int n, vector<vector<int>> roads) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int n = stoi(lines[pos++]);\n    int roadsLen = stoi(lines[pos++]);\n    vector<vector<int>> roads(roadsLen);\n    for (int i = 0; i < roadsLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) roads[i].push_back(v);\n    }\n    int result = solve(n, roads);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "7\n10\n0 6 7\n0 1 2\n1 2 3\n1 3 3\n6 3 3\n3 5 1\n6 5 1\n2 5 1\n0 4 5\n4 6 2\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1\n1 0 10\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "3\n3\n1 0 2\n2 0 1\n1 2 2\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "4\n6\n1 0 1\n2 1 1\n3 0 2\n0 2 2\n3 2 2\n3 1 1\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "6\n9\n1 3 2\n0 1 2\n5 0 1\n2 0 1\n4 2 1\n2 3 2\n0 4 1\n4 3 2\n2 1 2\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "9\n15\n4 1 1\n7 1 2\n6 7 2\n3 4 2\n5 3 2\n0 4 1\n2 4 1\n8 0 1\n2 8 1\n1 3 2\n3 2 1\n0 6 1\n6 5 2\n5 4 1\n0 2 2\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "14\n31\n7 8 1\n10 8 2\n2 10 1\n12 2 2\n11 12 1\n1 8 2\n9 1 1\n6 10 1\n0 2 2\n13 0 1\n5 12 1\n3 8 2\n4 6 1\n1 5 2\n7 12 2\n10 1 2\n0 6 1\n2 6 1\n13 12 1\n12 6 2\n2 8 1\n13 7 1\n8 6 2\n4 9 1\n4 7 1\n6 9 2\n11 0 1\n5 4 2\n12 9 1\n0 7 1\n11 6 1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "20\n61\n5 19 1\n4 5 1\n17 19 1\n13 19 1\n3 19 2\n8 3 2\n0 8 1\n18 0 2\n9 8 2\n1 9 1\n14 17 1\n12 0 2\n16 12 1\n15 0 1\n6 13 2\n10 8 2\n7 10 1\n2 19 1\n11 2 1\n13 0 1\n0 7 1\n12 4 2\n6 11 2\n13 12 1\n19 16 1\n9 18 1\n7 16 2\n10 5 1\n18 11 1\n3 2 1\n4 8 2\n14 3 2\n14 0 2\n14 16 1\n19 0 1\n14 12 2\n5 7 1\n19 1 1\n19 12 1\n5 15 1\n13 5 1\n7 14 1\n8 12 1\n10 18 1\n18 19 1\n0 17 2\n11 13 1\n5 18 1\n18 3 1\n14 13 2\n14 18 2\n2 13 2\n17 4 1\n14 4 2\n7 9 1\n7 13 2\n12 1 1\n17 3 2\n17 10 1\n1 15 2\n2 1 2\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "30\n91\n14 1 2\n7 14 1\n19 1 2\n18 19 2\n24 19 1\n23 1 2\n16 24 2\n4 24 1\n15 19 2\n28 24 2\n6 14 1\n20 28 1\n5 20 1\n25 16 1\n9 15 2\n17 1 2\n26 20 2\n13 19 1\n22 14 2\n12 6 1\n21 28 1\n2 18 2\n27 6 1\n10 12 1\n11 26 1\n0 27 2\n3 21 2\n29 6 1\n8 6 2\n24 15 2\n21 25 1\n27 5 2\n5 12 2\n27 4 1\n18 27 1\n21 0 2\n23 26 2\n13 16 1\n10 7 2\n7 11 2\n19 21 1\n26 3 1\n19 22 1\n17 21 1\n26 2 1\n14 0 2\n27 23 2\n10 25 1\n28 6 2\n17 2 2\n29 10 2\n6 16 1\n12 2 2\n2 7 2\n11 13 2\n4 7 1\n8 14 2\n10 18 2\n18 12 1\n3 0 2\n17 6 1\n3 12 1\n11 14 2\n2 5 1\n24 9 1\n3 28 2\n5 15 1\n17 12 1\n0 2 1\n25 12 2\n26 28 1\n14 15 2\n12 7 2\n26 12 2\n15 29 1\n4 3 2\n14 12 2\n9 0 1\n4 20 1\n4 26 2\n8 11 1\n22 0 2\n16 2 1\n3 15 1\n27 1 1\n20 13 2\n11 16 2\n27 28 1\n4 0 2\n13 28 2\n3 22 2\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "9\n12\n6 7 1\n2 5 1\n1 4 1\n5 8 1\n7 8 1\n1 2 1\n0 3 1\n0 1 1\n4 7 1\n3 4 1\n3 6 1\n4 5 1\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "20\n31\n17 18 1\n2 7 1\n4 9 1\n3 4 1\n10 15 1\n13 14 1\n13 18 1\n0 5 1\n10 11 1\n15 16 1\n2 3 1\n7 12 1\n1 6 1\n1 2 1\n18 19 1\n6 7 1\n16 17 1\n8 13 1\n0 1 1\n12 13 1\n12 17 1\n8 9 1\n5 10 1\n7 8 1\n3 8 1\n6 11 1\n11 12 1\n9 14 1\n14 19 1\n11 16 1\n5 6 1\n",
+        "expectedOutput": "35\n",
+        "sample": false
+      },
+      {
+        "input": "25\n40\n8 9 1\n17 18 1\n14 19 1\n7 8 1\n7 12 1\n16 21 1\n3 4 1\n17 22 1\n3 8 1\n0 1 1\n5 6 1\n10 15 1\n13 18 1\n4 9 1\n1 2 1\n10 11 1\n18 23 1\n12 17 1\n11 16 1\n12 13 1\n11 12 1\n1 6 1\n5 10 1\n15 20 1\n18 19 1\n0 5 1\n6 7 1\n20 21 1\n16 17 1\n15 16 1\n19 24 1\n9 14 1\n6 11 1\n13 14 1\n23 24 1\n2 7 1\n22 23 1\n21 22 1\n8 13 1\n2 3 1\n",
+        "expectedOutput": "70\n",
+        "sample": false
+      }
+    ],
+    "order": 285
+  },
+  {
+    "slug": "minimum-multiplications-to-reach-end",
+    "title": "Minimum Multiplications to Reach End",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "bfs",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Start with the number `start`. In one step multiply the current number by any element of `arr` and keep only the remainder modulo `100000`. Return the minimum number of steps needed to reach `end`, or `-1` if it cannot be reached.\n\n### Input\nLine 1: `k`.\nLine 2: `k` integers.\nLine 3: `start`.\nLine 4: `end`.\n\n### Output\nThe minimum number of steps, or `-1`.\n\n### Constraints\n- `1 <= k <= 6`\n- `2 <= arr[i] <= 50`\n- `1 <= start, end < 100000`\n\n### Examples\n**Example 1**\n```text\nInput:\n3\n2 5 7\n3\n30\n\nOutput:\n2\n```\n\n**Example 2**\n```text\nInput:\n3\n3 4 65\n7\n66175\n\nOutput:\n4\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] arr, int start, int end) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int arrLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] arr = new int[arrLen];\n        if (arrLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < arrLen; i++) arr[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int start = Integer.parseInt(lines.get(pos++).trim());\n        int end = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(arr, start, end);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(arr, start, end):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    arr_len = int(lines[pos]); pos += 1\n    arr = list(map(int, lines[pos].split())) if arr_len > 0 else []; pos += 1\n    start = int(lines[pos]); pos += 1\n    end = int(lines[pos]); pos += 1\n    result = solve(arr, start, end)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(arr, start, end) {\n  // Write your solution here\n}\n\nconst arrLen = parseInt(lines[pos++], 10);\nconst arr = arrLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst start = parseInt(lines[pos++], 10);\nconst end = parseInt(lines[pos++], 10);\nconst result = solve(arr, start, end);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> arr, int start, int end) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int arrLen = stoi(lines[pos++]);\n    vector<int> arr(arrLen);\n    if (arrLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : arr) iss >> v;\n    }\n    pos++;\n    int start = stoi(lines[pos++]);\n    int end = stoi(lines[pos++]);\n    int result = solve(arr, start, end);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "3\n2 5 7\n3\n30\n",
+        "expectedOutput": "2\n",
+        "sample": true
+      },
+      {
+        "input": "3\n3 4 65\n7\n66175\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "1\n2\n5\n5\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "2\n2 4\n1\n3\n",
+        "expectedOutput": "-1\n",
+        "sample": false
+      },
+      {
+        "input": "1\n2\n11039\n53248\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "2\n38 11\n91783\n18234\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "3\n3 9 2\n53153\n21572\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "4\n11 37 39 8\n48369\n69249\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "5\n48 7 35 17 33\n52196\n96896\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "6\n34 13 9 22 9 5\n59570\n74410\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "3\n7 19 39\n83403\n43079\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "4\n31 23 44 8\n78446\n63296\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "3\n2 4 8\n3\n5\n",
+        "expectedOutput": "-1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n10 20\n7\n99999\n",
+        "expectedOutput": "-1\n",
+        "sample": false
+      }
+    ],
+    "order": 286
+  },
+  {
+    "slug": "snakes-and-ladders",
+    "title": "Snakes and Ladders",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "bfs",
+      "matrix",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "An `n x n` board is numbered `1` to `n * n` in a zig-zag, starting at the bottom-left and going right, then left on the next row up, and so on. A cell holding `-1` is plain; otherwise it holds the square you jump to. You start on square `1`; each turn you roll a die and move `1` to `6` squares forward (never past the last square), then follow a snake or ladder if you land on one (only one jump per turn). Return the minimum number of turns to reach square `n * n`, or `-1`.\n\n### Input\nLine 1: `rows`.\nNext `rows` lines: the cells of that row separated by spaces.\n\n### Output\nThe minimum number of turns, or `-1`.\n\n### Constraints\n- `2 <= n <= 7`\n- `2 <= jump <= n * n`\n- The first square has no snake or ladder\n\n### Examples\n**Example 1**\n```text\nInput:\n2\n-1 -1\n-1 3\n\nOutput:\n1\n```\n\n**Example 2**\n```text\nInput:\n4\n-1 1 2 -1\n2 13 15 -1\n-1 10 -1 -1\n-1 6 2 8\n\nOutput:\n2\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] board) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int boardLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] board = new int[boardLen][];\n        for (int i = 0; i < boardLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            board[i] = new int[st.countTokens()];\n            for (int j = 0; j < board[i].length; j++) board[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(board);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(board):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    board_len = int(lines[pos]); pos += 1\n    board = [list(map(int, lines[pos + i].split())) for i in range(board_len)]; pos += board_len\n    result = solve(board)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(board) {\n  // Write your solution here\n}\n\nconst boardLen = parseInt(lines[pos++], 10);\nconst board = [];\nfor (let i = 0; i < boardLen; i++) board.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(board);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> board) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int boardLen = stoi(lines[pos++]);\n    vector<vector<int>> board(boardLen);\n    for (int i = 0; i < boardLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) board[i].push_back(v);\n    }\n    int result = solve(board);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "2\n-1 -1\n-1 3\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "4\n-1 1 2 -1\n2 13 15 -1\n-1 10 -1 -1\n-1 6 2 8\n",
+        "expectedOutput": "2\n",
+        "sample": true
+      },
+      {
+        "input": "2\n-1 -1\n-1 3\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "3\n-1 -1 -1\n-1 -1 -1\n-1 -1 -1\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "4\n-1 -1 -1 -1\n-1 -1 -1 -1\n-1 -1 15 -1\n-1 -1 -1 -1\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "5\n-1 -1 -1 -1 -1\n-1 -1 2 -1 -1\n-1 22 -1 -1 -1\n-1 -1 11 9 -1\n-1 4 6 -1 -1\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "6\n-1 -1 -1 -1 32 -1\n29 -1 7 -1 -1 -1\n-1 -1 3 -1 -1 26\n-1 21 -1 -1 -1 -1\n-1 -1 -1 -1 13 -1\n-1 -1 -1 -1 -1 -1\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "7\n-1 -1 -1 -1 -1 -1 -1\n-1 -1 -1 -1 -1 -1 -1\n-1 -1 25 -1 -1 -1 -1\n-1 -1 -1 -1 20 -1 -1\n-1 -1 -1 -1 -1 -1 28\n-1 -1 -1 -1 -1 -1 -1\n-1 -1 -1 -1 -1 -1 -1\n",
+        "expectedOutput": "8\n",
+        "sample": false
+      }
+    ],
+    "order": 287
   },
   {
     "slug": "swim-in-rising-water",
@@ -23786,7 +24544,7 @@
         "sample": false
       }
     ],
-    "order": 278
+    "order": 288
   },
   {
     "slug": "m-coloring-problem",
@@ -23842,7 +24600,7 @@
         "sample": false
       }
     ],
-    "order": 279
+    "order": 289
   },
   {
     "slug": "strongly-connected-components-kosaraju",
@@ -23948,7 +24706,7 @@
         "sample": false
       }
     ],
-    "order": 280
+    "order": 290
   },
   {
     "slug": "critical-connections-in-a-network",
@@ -24059,7 +24817,7 @@
         "sample": false
       }
     ],
-    "order": 281
+    "order": 291
   },
   {
     "slug": "articulation-point-in-graph",
@@ -24170,7 +24928,7 @@
         "sample": false
       }
     ],
-    "order": 282
+    "order": 292
   },
   {
     "slug": "word-ladder",
@@ -24242,7 +25000,89 @@
         "sample": false
       }
     ],
-    "order": 283
+    "order": 293
+  },
+  {
+    "slug": "making-a-large-island",
+    "title": "Making A Large Island",
+    "difficulty": "HARD",
+    "tags": [
+      "graph",
+      "matrix",
+      "union-find",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "In a binary grid you may change at most one `0` into `1`. An island is a group of `1`s joined up, down, left or right. Return the size of the largest island you can make.\n\n### Input\nLine 1: `rows`.\nNext `rows` lines: the cells of that row separated by spaces.\n\n### Output\nThe largest island size.\n\n### Constraints\n- `1 <= rows, cols <= 10`\n- Cells are `0` or `1`\n\n### Examples\n**Example 1**\n```text\nInput:\n2\n1 0\n0 1\n\nOutput:\n3\n```\n\n**Example 2**\n```text\nInput:\n2\n1 1\n1 1\n\nOutput:\n4\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] grid) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int gridLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] grid = new int[gridLen][];\n        for (int i = 0; i < gridLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            grid[i] = new int[st.countTokens()];\n            for (int j = 0; j < grid[i].length; j++) grid[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(grid);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(grid):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    grid_len = int(lines[pos]); pos += 1\n    grid = [list(map(int, lines[pos + i].split())) for i in range(grid_len)]; pos += grid_len\n    result = solve(grid)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(grid) {\n  // Write your solution here\n}\n\nconst gridLen = parseInt(lines[pos++], 10);\nconst grid = [];\nfor (let i = 0; i < gridLen; i++) grid.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(grid);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> grid) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int gridLen = stoi(lines[pos++]);\n    vector<vector<int>> grid(gridLen);\n    for (int i = 0; i < gridLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) grid[i].push_back(v);\n    }\n    int result = solve(grid);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "2\n1 0\n0 1\n",
+        "expectedOutput": "3\n",
+        "sample": true
+      },
+      {
+        "input": "2\n1 1\n1 1\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "2\n0 0\n0 0\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "1\n0\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 0 1\n0 0 1\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "3\n0 1 1\n0 0 0\n1 0 1\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "4\n1 0 0 1 0\n1 1 1 1 1\n0 1 1 1 1\n0 1 1 1 0\n",
+        "expectedOutput": "15\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 1 1 1 1\n1 1 1 0 1\n1 1 0 1 0\n1 0 1 1 0\n0 1 0 1 1\n",
+        "expectedOutput": "19\n",
+        "sample": false
+      },
+      {
+        "input": "6\n0 1 0 1 0 0 1\n1 0 0 1 1 1 0\n0 0 0 1 1 0 0\n0 0 1 0 0 0 1\n1 0 0 0 1 0 0\n0 1 0 0 1 1 0\n",
+        "expectedOutput": "10\n",
+        "sample": false
+      },
+      {
+        "input": "7\n1 1 1 0 0 1 0\n1 0 1 1 0 1 1\n0 1 1 0 0 0 0\n0 0 1 1 1 0 0\n1 1 1 0 0 0 0\n0 0 1 0 0 1 0\n1 1 1 1 0 0 1\n",
+        "expectedOutput": "23\n",
+        "sample": false
+      },
+      {
+        "input": "8\n0 1 0 0 1 1 1 0\n0 0 1 0 0 0 1 1\n1 0 1 0 1 1 1 1\n1 1 0 0 0 0 0 1\n0 1 1 0 1 0 0 0\n0 1 1 1 1 1 0 0\n1 1 1 1 0 1 1 0\n1 1 1 1 1 1 0 0\n",
+        "expectedOutput": "34\n",
+        "sample": false
+      },
+      {
+        "input": "10\n0 1 1 1 1 1 1 1 1\n0 1 0 0 0 0 1 1 0\n1 1 1 1 0 0 0 1 1\n1 1 0 1 1 0 0 0 0\n1 0 1 1 0 0 0 1 1\n1 1 0 0 0 0 0 0 0\n1 0 1 0 0 0 1 1 0\n1 0 0 1 0 0 0 1 0\n0 1 1 1 0 1 0 1 0\n0 0 1 1 1 1 0 0 0\n",
+        "expectedOutput": "38\n",
+        "sample": false
+      }
+    ],
+    "order": 294
   },
   {
     "slug": "best-time-to-buy-and-sell-stock",
@@ -24339,7 +25179,7 @@
         "sample": false
       }
     ],
-    "order": 284
+    "order": 295
   },
   {
     "slug": "climbing-stairs",
@@ -24440,7 +25280,7 @@
         "sample": false
       }
     ],
-    "order": 285
+    "order": 296
   },
   {
     "slug": "min-cost-climbing-stairs",
@@ -24529,7 +25369,7 @@
         "sample": false
       }
     ],
-    "order": 286
+    "order": 297
   },
   {
     "slug": "counting-bits",
@@ -24608,7 +25448,7 @@
         "sample": false
       }
     ],
-    "order": 287
+    "order": 298
   },
   {
     "slug": "is-subsequence",
@@ -24703,7 +25543,7 @@
         "sample": false
       }
     ],
-    "order": 288
+    "order": 299
   },
   {
     "slug": "pascals-triangle",
@@ -24799,7 +25639,7 @@
         "sample": false
       }
     ],
-    "order": 289
+    "order": 300
   },
   {
     "slug": "frog-jump",
@@ -24864,7 +25704,7 @@
         "sample": false
       }
     ],
-    "order": 290
+    "order": 301
   },
   {
     "slug": "maximum-subarray",
@@ -24961,7 +25801,7 @@
         "sample": false
       }
     ],
-    "order": 291
+    "order": 302
   },
   {
     "slug": "coin-change",
@@ -25057,7 +25897,7 @@
         "sample": false
       }
     ],
-    "order": 292
+    "order": 303
   },
   {
     "slug": "house-robber",
@@ -25148,7 +25988,7 @@
         "sample": false
       }
     ],
-    "order": 293
+    "order": 304
   },
   {
     "slug": "longest-increasing-subsequence",
@@ -25236,7 +26076,7 @@
         "sample": false
       }
     ],
-    "order": 294
+    "order": 305
   },
   {
     "slug": "jump-game",
@@ -25333,7 +26173,7 @@
         "sample": false
       }
     ],
-    "order": 295
+    "order": 306
   },
   {
     "slug": "unique-paths",
@@ -25434,7 +26274,7 @@
         "sample": false
       }
     ],
-    "order": 296
+    "order": 307
   },
   {
     "slug": "maximum-product-subarray",
@@ -25525,7 +26365,7 @@
         "sample": false
       }
     ],
-    "order": 297
+    "order": 308
   },
   {
     "slug": "longest-palindromic-substring-length",
@@ -25621,7 +26461,7 @@
         "sample": false
       }
     ],
-    "order": 298
+    "order": 309
   },
   {
     "slug": "longest-common-subsequence",
@@ -25713,7 +26553,7 @@
         "sample": false
       }
     ],
-    "order": 299
+    "order": 310
   },
   {
     "slug": "partition-equal-subset-sum",
@@ -25804,7 +26644,7 @@
         "sample": false
       }
     ],
-    "order": 300
+    "order": 311
   },
   {
     "slug": "maximal-square",
@@ -25898,7 +26738,7 @@
         "sample": false
       }
     ],
-    "order": 301
+    "order": 312
   },
   {
     "slug": "decode-ways",
@@ -25997,7 +26837,7 @@
         "sample": false
       }
     ],
-    "order": 302
+    "order": 313
   },
   {
     "slug": "unique-paths-ii",
@@ -26087,7 +26927,7 @@
         "sample": false
       }
     ],
-    "order": 303
+    "order": 314
   },
   {
     "slug": "house-robber-ii",
@@ -26182,7 +27022,7 @@
         "sample": false
       }
     ],
-    "order": 304
+    "order": 315
   },
   {
     "slug": "jump-game-ii",
@@ -26273,7 +27113,7 @@
         "sample": false
       }
     ],
-    "order": 305
+    "order": 316
   },
   {
     "slug": "minimum-path-sum",
@@ -26368,7 +27208,7 @@
         "sample": false
       }
     ],
-    "order": 306
+    "order": 317
   },
   {
     "slug": "word-break",
@@ -26490,7 +27330,7 @@
         "sample": false
       }
     ],
-    "order": 307
+    "order": 318
   },
   {
     "slug": "palindromic-substrings",
@@ -26605,7 +27445,7 @@
         "sample": false
       }
     ],
-    "order": 308
+    "order": 319
   },
   {
     "slug": "target-sum",
@@ -26700,7 +27540,7 @@
         "sample": false
       }
     ],
-    "order": 309
+    "order": 320
   },
   {
     "slug": "delete-and-earn",
@@ -26804,7 +27644,7 @@
         "sample": false
       }
     ],
-    "order": 310
+    "order": 321
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
@@ -26909,7 +27749,7 @@
         "sample": false
       }
     ],
-    "order": 311
+    "order": 322
   },
   {
     "slug": "minimum-falling-path-sum",
@@ -26999,7 +27839,7 @@
         "sample": false
       }
     ],
-    "order": 312
+    "order": 323
   },
   {
     "slug": "integer-break",
@@ -27108,7 +27948,7 @@
         "sample": false
       }
     ],
-    "order": 313
+    "order": 324
   },
   {
     "slug": "coin-change-ii",
@@ -27208,7 +28048,7 @@
         "sample": false
       }
     ],
-    "order": 314
+    "order": 325
   },
   {
     "slug": "maximum-sum-circular-subarray",
@@ -27307,7 +28147,7 @@
         "sample": false
       }
     ],
-    "order": 315
+    "order": 326
   },
   {
     "slug": "zero-one-knapsack",
@@ -27398,7 +28238,7 @@
         "sample": false
       }
     ],
-    "order": 316
+    "order": 327
   },
   {
     "slug": "rod-cutting",
@@ -27479,7 +28319,7 @@
         "sample": false
       }
     ],
-    "order": 317
+    "order": 328
   },
   {
     "slug": "longest-palindromic-subsequence",
@@ -27580,7 +28420,7 @@
         "sample": false
       }
     ],
-    "order": 318
+    "order": 329
   },
   {
     "slug": "subset-sum-equal-to-target",
@@ -27671,7 +28511,7 @@
         "sample": false
       }
     ],
-    "order": 319
+    "order": 330
   },
   {
     "slug": "longest-common-substring",
@@ -27752,7 +28592,7 @@
         "sample": false
       }
     ],
-    "order": 320
+    "order": 331
   },
   {
     "slug": "maximum-sum-increasing-subsequence",
@@ -27843,7 +28683,7 @@
         "sample": false
       }
     ],
-    "order": 321
+    "order": 332
   },
   {
     "slug": "longest-bitonic-subsequence",
@@ -27934,7 +28774,7 @@
         "sample": false
       }
     ],
-    "order": 322
+    "order": 333
   },
   {
     "slug": "number-of-longest-increasing-subsequences",
@@ -28020,7 +28860,7 @@
         "sample": false
       }
     ],
-    "order": 323
+    "order": 334
   },
   {
     "slug": "0-1-knapsack",
@@ -28090,7 +28930,7 @@
         "sample": false
       }
     ],
-    "order": 324
+    "order": 335
   },
   {
     "slug": "unbounded-knapsack",
@@ -28170,7 +29010,7 @@
         "sample": false
       }
     ],
-    "order": 325
+    "order": 336
   },
   {
     "slug": "ninja-training",
@@ -28230,7 +29070,7 @@
         "sample": false
       }
     ],
-    "order": 326
+    "order": 337
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
@@ -28291,7 +29131,685 @@
         "sample": false
       }
     ],
-    "order": 327
+    "order": 338
+  },
+  {
+    "slug": "triangle",
+    "title": "Triangle",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "A triangle of numbers has `i + 1` numbers in row `i`. Start at the top and move down; from position `j` in a row you may step to position `j` or `j + 1` in the next row. Return the smallest possible sum of the numbers on the way to the bottom.\n\n### Input\nLine 1: `n`, the number of rows.\nNext `n` lines: row `i` has `i + 1` integers.\n\n### Output\nThe minimum path sum.\n\n### Constraints\n- `1 <= n <= 30`\n- `-20 <= value <= 50`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n2\n3 4\n6 5 7\n4 1 8 3\n\nOutput:\n11\n```\n\n**Example 2**\n```text\nInput:\n1\n-10\n\nOutput:\n-10\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] triangle) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int triangleLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] triangle = new int[triangleLen][];\n        for (int i = 0; i < triangleLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            triangle[i] = new int[st.countTokens()];\n            for (int j = 0; j < triangle[i].length; j++) triangle[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(triangle);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(triangle):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    triangle_len = int(lines[pos]); pos += 1\n    triangle = [list(map(int, lines[pos + i].split())) for i in range(triangle_len)]; pos += triangle_len\n    result = solve(triangle)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(triangle) {\n  // Write your solution here\n}\n\nconst triangleLen = parseInt(lines[pos++], 10);\nconst triangle = [];\nfor (let i = 0; i < triangleLen; i++) triangle.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(triangle);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> triangle) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int triangleLen = stoi(lines[pos++]);\n    vector<vector<int>> triangle(triangleLen);\n    for (int i = 0; i < triangleLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) triangle[i].push_back(v);\n    }\n    int result = solve(triangle);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\n2\n3 4\n6 5 7\n4 1 8 3\n",
+        "expectedOutput": "11\n",
+        "sample": true
+      },
+      {
+        "input": "1\n-10\n",
+        "expectedOutput": "-10\n",
+        "sample": true
+      },
+      {
+        "input": "2\n-19\n40 45\n",
+        "expectedOutput": "21\n",
+        "sample": false
+      },
+      {
+        "input": "3\n20\n-15 -12\n35 -5 1\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "5\n4\n-17 0\n18 -6 46\n30 -1 -4 29\n13 21 2 -5 40\n",
+        "expectedOutput": "-28\n",
+        "sample": false
+      },
+      {
+        "input": "8\n36\n44 42\n-10 49 11\n35 47 34 -1\n-6 -20 24 13 38\n-10 -2 48 25 -2 41\n48 -9 8 8 2 6 45\n10 -15 -11 29 25 -8 23 43\n",
+        "expectedOutput": "59\n",
+        "sample": false
+      },
+      {
+        "input": "12\n-14\n0 -19\n4 6 47\n27 11 -1 14\n44 12 18 48 50\n24 29 9 -7 1 -9\n-11 32 23 15 27 -10 22\n24 21 46 22 8 26 29 31\n5 36 31 21 9 0 49 8 3\n9 13 8 -4 -16 3 0 47 2 -11\n41 26 -19 -4 41 26 -12 15 -3 2 -7\n16 24 -2 -3 47 37 6 24 49 42 9 20\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "20\n47\n-15 33\n7 -10 22\n17 29 8 34\n1 29 37 -15 -4\n46 39 32 -1 -19 23\n14 14 -12 6 -11 -13 -11\n39 42 1 10 7 -16 39 6\n23 13 12 26 -2 -12 -1 6 12\n20 15 27 -16 42 -17 38 44 34 28\n4 8 50 -20 3 29 5 6 36 -15 17\n45 -9 34 4 41 15 40 16 30 -7 4 10\n-6 36 35 -3 -8 36 30 0 -9 26 13 16 -12\n28 23 48 -10 14 30 8 -19 -1 -6 13 -3 10 46\n-18 -10 -4 35 38 34 28 39 42 44 25 21 -1 -19 26\n20 35 2 -20 39 35 15 21 4 -4 -15 -1 -1 3 15 16\n-18 35 10 37 28 36 -16 -20 2 16 26 21 -5 21 34 47 47\n18 4 2 3 17 19 19 13 17 10 48 -13 26 1 -5 -20 20 -17\n-16 -12 50 16 15 47 20 26 48 -8 13 39 6 12 47 0 3 -6 -20\n40 28 20 50 37 1 42 -20 35 22 50 -9 -19 2 31 -15 30 48 -17 44\n",
+        "expectedOutput": "-51\n",
+        "sample": false
+      },
+      {
+        "input": "30\n32\n20 37\n9 25 42\n37 42 25 -12\n3 10 24 1 34\n13 -9 18 34 -17 -17\n42 6 -5 13 20 36 45\n-8 39 40 -7 13 -12 16 2\n16 6 19 39 14 4 -16 -18 17\n-6 1 -5 -10 35 15 -6 1 -11 1\n19 -12 13 -18 8 16 -7 4 -2 23 32\n42 23 21 -16 27 34 -5 9 -16 45 23 34\n-13 44 4 20 -4 -16 11 41 -6 11 36 45 -8\n21 -20 -7 17 35 14 -9 46 -1 8 32 12 26 -12\n-8 5 -15 28 21 -16 10 -9 0 1 -9 43 46 35 -20\n-8 9 34 -9 10 11 -15 12 17 -20 4 37 -10 6 49 18\n43 11 18 36 39 -6 8 34 17 2 1 -11 30 -6 44 7 41\n26 49 33 10 45 27 21 48 -13 42 9 -10 -3 46 -17 -17 10 8\n36 1 18 25 34 50 2 14 -13 20 6 -4 19 6 40 9 30 17 45\n-15 0 30 4 -11 -3 20 -2 34 -18 42 -10 45 46 37 -6 5 10 22 10\n-12 45 43 1 16 19 22 9 13 29 -18 1 47 23 26 50 14 -17 -1 49 34\n32 34 30 0 -17 20 35 -13 30 38 -18 3 20 8 3 40 29 -17 3 -6 14 -12\n20 -10 41 22 23 32 21 41 -6 -1 -5 -14 30 14 -12 -7 -13 43 48 31 48 -8 32\n0 -12 -3 -11 14 -13 33 23 -2 -20 10 32 22 1 38 14 11 -18 46 41 34 0 44 33\n21 8 -6 29 3 -20 -8 -11 10 2 32 3 45 26 5 50 46 3 0 -2 31 18 -3 17 -14\n36 -3 1 2 -16 38 1 1 12 -20 1 19 20 -20 -18 41 -18 -5 23 30 20 13 33 -16 -8 -9\n15 24 10 -4 12 -17 39 0 31 35 8 -1 32 5 23 -19 1 3 15 16 33 20 -15 -19 -9 18 31\n21 6 21 42 21 8 -14 25 -4 -12 28 35 6 48 32 32 48 50 45 24 -13 24 14 38 2 36 12 49\n14 33 16 6 18 8 33 48 37 0 4 34 15 -9 16 37 3 -12 50 -8 35 36 7 -10 -19 -3 -3 29 18\n13 19 -9 25 14 28 7 0 49 38 7 32 -3 43 5 -5 16 -2 12 2 38 -20 41 -12 39 45 22 -3 14 19\n",
+        "expectedOutput": "27\n",
+        "sample": false
+      }
+    ],
+    "order": 339
+  },
+  {
+    "slug": "minimum-subset-sum-difference",
+    "title": "Minimum Subset Sum Difference",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Split the numbers into two groups (every number goes to exactly one group) so that the absolute difference between the two group sums is as small as possible. Return that difference.\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nThe minimum absolute difference.\n\n### Constraints\n- `1 <= n <= 20`\n- `1 <= nums[i] <= 30`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n1 6 11 5\n\nOutput:\n1\n```\n\n**Example 2**\n```text\nInput:\n4\n3 9 7 3\n\nOutput:\n2\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] nums) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int result = solve(nums);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(nums);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> nums) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int result = solve(nums);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\n1 6 11 5\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "4\n3 9 7 3\n",
+        "expectedOutput": "2\n",
+        "sample": true
+      },
+      {
+        "input": "1\n4\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "2\n6 27\n",
+        "expectedOutput": "21\n",
+        "sample": false
+      },
+      {
+        "input": "3\n7 28 2\n",
+        "expectedOutput": "19\n",
+        "sample": false
+      },
+      {
+        "input": "5\n13 22 30 28 5\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "8\n19 1 21 13 5 17 21 1\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "12\n18 19 3 19 27 29 27 13 20 13 12 19\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "16\n9 21 23 27 24 27 4 28 4 30 19 11 16 25 17 21\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "20\n27 12 7 1 14 4 17 3 25 29 29 11 15 23 2 10 24 2 10 15\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      }
+    ],
+    "order": 340
+  },
+  {
+    "slug": "count-partitions-with-given-difference",
+    "title": "Count Partitions With Given Difference",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Count the ways to split the numbers into two groups `S1` and `S2` (by position, so equal values at different positions count separately) with `sum(S1) - sum(S2) = d`. Zeros may go to either group.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\nLine 3: `d`.\n\n### Output\nThe number of ways.\n\n### Constraints\n- `1 <= n <= 15`\n- `0 <= nums[i] <= 9`\n- `0 <= d <= 135`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n5 2 6 4\n3\n\nOutput:\n1\n```\n\n**Example 2**\n```text\nInput:\n4\n1 1 1 1\n0\n\nOutput:\n6\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] nums, int d) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int d = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(nums, d);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums, d):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    d = int(lines[pos]); pos += 1\n    result = solve(nums, d)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums, d) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst d = parseInt(lines[pos++], 10);\nconst result = solve(nums, d);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> nums, int d) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int d = stoi(lines[pos++]);\n    int result = solve(nums, d);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\n5 2 6 4\n3\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 1 1 1\n0\n",
+        "expectedOutput": "6\n",
+        "sample": true
+      },
+      {
+        "input": "3\n0 0 1\n1\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1 6 7\n2\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n5 9 6 6 9\n2\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "7\n2 2 2 2 5 9 7\n1\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "9\n2 3 9 5 6 9 0 0 2\n2\n",
+        "expectedOutput": "24\n",
+        "sample": false
+      },
+      {
+        "input": "12\n5 1 0 1 7 2 1 3 7 7 6 1\n2\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "15\n6 3 4 2 7 1 7 9 4 7 5 5 1 7 5\n1\n",
+        "expectedOutput": "1215\n",
+        "sample": false
+      }
+    ],
+    "order": 341
+  },
+  {
+    "slug": "minimum-number-of-deletions-and-insertions",
+    "title": "Minimum Insertions and Deletions to Convert String",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "string",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Return the minimum number of single-character insertions and deletions needed to turn string `s` into string `t`.\n\n### Input\nLine 1: `s`.\nLine 2: `t`.\n\n### Output\nThe minimum number of operations.\n\n### Constraints\n- `1 <= length <= 40`\n- Lowercase letters `a`-`c`\n\n### Examples\n**Example 1**\n```text\nInput:\nabac\ncab\n\nOutput:\n3\n```\n\n**Example 2**\n```text\nInput:\na\na\n\nOutput:\n0\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(String s, String t) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s = lines.get(pos++);\n        String t = lines.get(pos++);\n        int result = solve(s, t);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(s, t):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s = lines[pos]; pos += 1\n    t = lines[pos]; pos += 1\n    result = solve(s, t)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s, t) {\n  // Write your solution here\n}\n\nconst s = lines[pos++];\nconst t = lines[pos++];\nconst result = solve(s, t);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(string s, string t) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s = lines[pos++];\n    string t = lines[pos++];\n    int result = solve(s, t);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "abac\ncab\n",
+        "expectedOutput": "3\n",
+        "sample": true
+      },
+      {
+        "input": "a\na\n",
+        "expectedOutput": "0\n",
+        "sample": true
+      },
+      {
+        "input": "abc\ndef\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "ca\naac\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "babc\ncaab\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "cabbaa\nccaaa\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "caaababc\ncbbabbabab\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "acaaabbbbbab\nbaaacbcbc\n",
+        "expectedOutput": "11\n",
+        "sample": false
+      },
+      {
+        "input": "caccaccabbbbcaa\ncbacccaaabcaaca\n",
+        "expectedOutput": "10\n",
+        "sample": false
+      },
+      {
+        "input": "cccaacacbcccacacacccbcbaa\ncbacababcacbccccbbcc\n",
+        "expectedOutput": "17\n",
+        "sample": false
+      },
+      {
+        "input": "cbbbbccbaababbacaabcabaaacbababbbcacaacb\nbabbbbbbcacabbcaccbaaabbaaaacabcccc\n",
+        "expectedOutput": "25\n",
+        "sample": false
+      }
+    ],
+    "order": 342
+  },
+  {
+    "slug": "longest-string-chain",
+    "title": "Longest String Chain",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "string",
+      "sorting",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Word `a` is a predecessor of word `b` when inserting exactly one letter anywhere into `a` gives `b`. A chain is a sequence of words where each word is a predecessor of the next. Return the length of the longest chain you can build from the given words.\n\n### Input\nLine 1: `k`, the number of words.\nNext `k` lines: one word each.\n\n### Output\nThe length of the longest chain.\n\n### Constraints\n- `1 <= k <= 40`\n- `1 <= length <= 16`\n- Lowercase letters\n\n### Examples\n**Example 1**\n```text\nInput:\n6\na\nb\nba\nbca\nbda\nbdca\n\nOutput:\n4\n```\n\n**Example 2**\n```text\nInput:\n2\nabcd\ndbqca\n\nOutput:\n1\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(String[] words) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int wordsRows = Integer.parseInt(new StringTokenizer(lines.get(pos++)).nextToken());\n        String[] words = new String[wordsRows];\n        for (int i = 0; i < wordsRows; i++) words[i] = lines.get(pos++);\n        int result = solve(words);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(words):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    words_rows = int(lines[pos].split()[0]); pos += 1\n    words = lines[pos:pos + words_rows]; pos += words_rows\n    result = solve(words)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(words) {\n  // Write your solution here\n}\n\nconst wordsRows = parseInt(lines[pos++].trim().split(/\\s+/)[0], 10);\nconst words = lines.slice(pos, pos + wordsRows);\npos += wordsRows;\nconst result = solve(words);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<string> words) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int wordsRows = stoi(lines[pos++]);\n    vector<string> words(lines.begin() + pos, lines.begin() + pos + wordsRows);\n    pos += wordsRows;\n    int result = solve(words);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "6\na\nb\nba\nbca\nbda\nbdca\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "2\nabcd\ndbqca\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "1\na\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "6\nbb\nbba\nab\nb\nbbbb\nbabba\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "8\na\nc\naaabb\ncccc\naabb\naab\nca\naa\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "13\nc\nb\ncab\nbca\nbbc\nabaab\nab\nbb\naaba\ncbb\ncbac\nbccabc\nccc\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "11\nbaa\nba\na\nbbbaa\nbaba\naabbb\nbabab\naab\nabb\naaabb\nb\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "23\nab\ndccdc\nbabc\ndd\nddccc\nabad\naaa\nd\ncdbaa\nddbbbb\nbc\ncdb\naddc\nda\ndcb\ndc\ndbda\nabcb\nca\nacb\ncad\ncb\nac\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "29\naab\nccbaa\ncbb\nacbabb\nccbcc\nccbab\nbcb\ncc\nbcab\nccb\nabbacc\nacba\nbcbca\naaaca\nb\nbaabbc\nac\ncbbc\ncacbab\nacbb\naba\nbbcab\ncb\nab\nabab\ncac\na\nc\nbb\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      }
+    ],
+    "order": 343
+  },
+  {
+    "slug": "largest-divisible-subset",
+    "title": "Largest Divisible Subset (Size)",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "sorting",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "A subset is *divisible* when for every two of its numbers one divides the other. Return the size of the largest divisible subset of the distinct positive integers.\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nThe size of the largest divisible subset.\n\n### Constraints\n- `1 <= n <= 16`\n- `1 <= nums[i] <= 60`, all different\n\n### Examples\n**Example 1**\n```text\nInput:\n3\n1 2 3\n\nOutput:\n2\n```\n\n**Example 2**\n```text\nInput:\n4\n1 2 4 8\n\nOutput:\n4\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] nums) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int result = solve(nums);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(nums);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> nums) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int result = solve(nums);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "3\n1 2 3\n",
+        "expectedOutput": "2\n",
+        "sample": true
+      },
+      {
+        "input": "4\n1 2 4 8\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "4\n23 12 2 55\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "6\n58 47 43 14 26 3\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "8\n30 27 7 51 10 3 60 34\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "10\n31 42 17 32 10 12 34 58 49 30\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "12\n31 15 43 10 34 27 12 18 38 21 33 41\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "14\n55 36 57 7 10 25 41 14 5 32 49 8 51 43\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "16\n53 30 12 27 24 11 29 47 32 1 42 55 40 34 60 33\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      }
+    ],
+    "order": 344
+  },
+  {
+    "slug": "partition-array-for-maximum-sum",
+    "title": "Partition Array for Maximum Sum",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "array",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Split the array into contiguous parts, each at most `k` long. Every element of a part is then replaced by the maximum of that part. Return the largest possible sum of the array afterwards.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\nLine 3: `k`.\n\n### Output\nThe maximum sum.\n\n### Constraints\n- `1 <= n <= 80`\n- `0 <= arr[i] <= 50`\n- `1 <= k <= n`\n\n### Examples\n**Example 1**\n```text\nInput:\n7\n1 15 7 9 2 5 10\n3\n\nOutput:\n84\n```\n\n**Example 2**\n```text\nInput:\n11\n1 4 1 5 7 3 6 1 9 9 3\n4\n\nOutput:\n83\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] arr, int k) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int arrLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] arr = new int[arrLen];\n        if (arrLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < arrLen; i++) arr[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int k = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(arr, k);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(arr, k):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    arr_len = int(lines[pos]); pos += 1\n    arr = list(map(int, lines[pos].split())) if arr_len > 0 else []; pos += 1\n    k = int(lines[pos]); pos += 1\n    result = solve(arr, k)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(arr, k) {\n  // Write your solution here\n}\n\nconst arrLen = parseInt(lines[pos++], 10);\nconst arr = arrLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst k = parseInt(lines[pos++], 10);\nconst result = solve(arr, k);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> arr, int k) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int arrLen = stoi(lines[pos++]);\n    vector<int> arr(arrLen);\n    if (arrLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : arr) iss >> v;\n    }\n    pos++;\n    int k = stoi(lines[pos++]);\n    int result = solve(arr, k);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "7\n1 15 7 9 2 5 10\n3\n",
+        "expectedOutput": "84\n",
+        "sample": true
+      },
+      {
+        "input": "11\n1 4 1 5 7 3 6 1 9 9 3\n4\n",
+        "expectedOutput": "83\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n41 12\n1\n",
+        "expectedOutput": "53\n",
+        "sample": false
+      },
+      {
+        "input": "4\n45 11 0 27\n4\n",
+        "expectedOutput": "180\n",
+        "sample": false
+      },
+      {
+        "input": "7\n15 42 8 42 31 12 24\n2\n",
+        "expectedOutput": "254\n",
+        "sample": false
+      },
+      {
+        "input": "12\n42 15 3 22 45 14 13 13 48 15 18 32\n6\n",
+        "expectedOutput": "558\n",
+        "sample": false
+      },
+      {
+        "input": "20\n28 42 44 13 14 19 33 28 1 32 26 27 41 50 33 20 45 20 33 48\n8\n",
+        "expectedOutput": "952\n",
+        "sample": false
+      },
+      {
+        "input": "40\n26 48 49 34 27 30 47 28 24 12 36 13 22 15 1 4 2 26 7 38 14 31 8 35 30 28 38 41 21 43 10 49 48 11 0 39 49 6 37 33\n5\n",
+        "expectedOutput": "1739\n",
+        "sample": false
+      },
+      {
+        "input": "80\n48 12 18 35 44 38 12 24 38 20 14 10 9 37 24 45 7 34 30 19 6 13 25 46 28 40 50 16 14 0 46 18 24 42 5 21 6 6 26 1 21 25 5 33 33 38 10 23 38 5 2 39 31 28 14 37 50 6 49 25 16 3 0 29 45 5 29 47 15 41 27 6 37 31 31 35 6 17 40 20\n5\n",
+        "expectedOutput": "3462\n",
+        "sample": false
+      }
+    ],
+    "order": 345
+  },
+  {
+    "slug": "count-square-submatrices-with-all-ones",
+    "title": "Count Square Submatrices with All Ones",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "dynamic-programming",
+      "matrix",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Return how many square submatrices of the binary matrix contain only `1`s (squares of every size, at every position).\n\n### Input\nLine 1: `rows`.\nNext `rows` lines: the cells of that row separated by spaces.\n\n### Output\nThe number of all-ones squares.\n\n### Constraints\n- `1 <= rows, cols <= 15`\n- Cells are `0` or `1`\n\n### Examples\n**Example 1**\n```text\nInput:\n3\n0 1 1 1\n1 1 1 1\n0 1 1 1\n\nOutput:\n15\n```\n\n**Example 2**\n```text\nInput:\n3\n1 0 1\n1 1 0\n1 1 0\n\nOutput:\n7\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] matrix) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int matrixLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] matrix = new int[matrixLen][];\n        for (int i = 0; i < matrixLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            matrix[i] = new int[st.countTokens()];\n            for (int j = 0; j < matrix[i].length; j++) matrix[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(matrix);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(matrix):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    matrix_len = int(lines[pos]); pos += 1\n    matrix = [list(map(int, lines[pos + i].split())) for i in range(matrix_len)]; pos += matrix_len\n    result = solve(matrix)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(matrix) {\n  // Write your solution here\n}\n\nconst matrixLen = parseInt(lines[pos++], 10);\nconst matrix = [];\nfor (let i = 0; i < matrixLen; i++) matrix.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(matrix);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> matrix) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int matrixLen = stoi(lines[pos++]);\n    vector<vector<int>> matrix(matrixLen);\n    for (int i = 0; i < matrixLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) matrix[i].push_back(v);\n    }\n    int result = solve(matrix);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "3\n0 1 1 1\n1 1 1 1\n0 1 1 1\n",
+        "expectedOutput": "15\n",
+        "sample": true
+      },
+      {
+        "input": "3\n1 0 1\n1 1 0\n1 1 0\n",
+        "expectedOutput": "7\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1 0 1\n1 1 1\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "4\n0 1 1 1\n0 0 0 1\n0 1 1 0\n0 1 1 1\n",
+        "expectedOutput": "10\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 1 1 1 0 1 1\n1 1 1 0 1 1 0\n1 1 1 1 1 1 1\n1 1 0 1 0 1 1\n1 0 1 1 1 1 1\n",
+        "expectedOutput": "38\n",
+        "sample": false
+      },
+      {
+        "input": "7\n0 0 1 0 1\n0 0 0 1 1\n0 0 0 0 0\n0 0 1 0 0\n0 1 0 0 0\n0 0 0 0 0\n0 0 1 1 1\n",
+        "expectedOutput": "9\n",
+        "sample": false
+      },
+      {
+        "input": "9\n0 1 1 1 1 1 1 1 1\n1 0 1 1 1 1 1 1 1\n1 1 0 0 1 1 1 1 1\n1 1 1 1 1 0 1 1 1\n1 1 1 1 1 1 1 1 0\n1 1 1 1 1 1 1 0 1\n1 1 0 1 1 1 1 1 1\n1 1 1 1 0 1 1 0 1\n1 1 1 1 1 0 1 1 1\n",
+        "expectedOutput": "112\n",
+        "sample": false
+      },
+      {
+        "input": "12\n1 1 1 1 1 1 1 1 1 1\n1 1 0 1 1 1 1 0 1 1\n0 1 0 1 1 1 0 1 1 1\n1 1 1 0 1 1 0 1 0 1\n0 1 1 1 1 1 1 0 0 0\n1 1 1 1 0 1 0 1 0 0\n1 1 0 1 0 1 1 1 0 1\n1 0 0 1 1 0 1 1 1 1\n1 1 1 1 1 1 1 0 1 1\n1 0 0 1 1 0 1 0 1 1\n1 0 1 1 1 0 1 1 1 0\n1 0 1 0 1 0 0 0 1 1\n",
+        "expectedOutput": "106\n",
+        "sample": false
+      },
+      {
+        "input": "15\n0 0 1 1 1 1 1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 0 1 1 1 1 1 1 0\n1 1 1 1 0 1 1 1 1 1 1 1 1 1 1\n1 1 1 1 0 0 1 0 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1 1 1 1 1 0 1\n0 1 1 1 1 1 1 1 1 1 1 0 1 1 1\n1 1 1 0 1 0 1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 0 1 1 1 1 1 1\n1 1 1 0 1 1 1 1 1 1 1 0 1 1 1\n1 1 1 1 1 1 0 1 1 1 1 1 1 1 1\n1 1 1 1 1 0 1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n1 1 1 0 1 1 1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n1 0 1 1 1 1 1 1 1 1 1 1 0 1 0\n",
+        "expectedOutput": "425\n",
+        "sample": false
+      }
+    ],
+    "order": 346
+  },
+  {
+    "slug": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "string",
+      "greedy",
+      "dynamic-programming",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "A string holds `(`, `)` and `*`, where `*` can stand for `(`, `)` or nothing. Return `true` if the string can be made a valid parentheses sequence.\n\n### Input\nA single line: the string.\n\n### Output\n`true` or `false`.\n\n### Constraints\n- `1 <= length <= 30`\n\n### Examples\n**Example 1**\n```text\nInput:\n()\n\nOutput:\ntrue\n```\n\n**Example 2**\n```text\nInput:\n(*)\n\nOutput:\ntrue\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static boolean solve(String s) {\n        // Write your solution here\n        return false;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s = lines.get(pos++);\n        boolean result = solve(s);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(s):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s = lines[pos]; pos += 1\n    result = solve(s)\n    print(\"true\" if result else \"false\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s) {\n  // Write your solution here\n}\n\nconst s = lines[pos++];\nconst result = solve(s);\nconsole.log(result ? \"true\" : \"false\");\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool solve(string s) {\n    // Write your solution here\n    return false;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s = lines[pos++];\n    bool result = solve(s);\n    cout << (result ? \"true\" : \"false\") << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "()\n",
+        "expectedOutput": "true\n",
+        "sample": true
+      },
+      {
+        "input": "(*)\n",
+        "expectedOutput": "true\n",
+        "sample": true
+      },
+      {
+        "input": "(*))\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": ")(\n",
+        "expectedOutput": "false\n",
+        "sample": false
+      },
+      {
+        "input": "*\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "(((*)\n",
+        "expectedOutput": "false\n",
+        "sample": false
+      },
+      {
+        "input": "())(\n",
+        "expectedOutput": "false\n",
+        "sample": false
+      },
+      {
+        "input": "((**\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "(()()*\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "******\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "*()**)()*\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "***()***)\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": ")(*(***(*(*(\n",
+        "expectedOutput": "false\n",
+        "sample": false
+      },
+      {
+        "input": "((***(****)*\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "((*)*)***())*())\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "(**(*(*()))**)**\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": "****(()()*(*)(*()(*((*\n",
+        "expectedOutput": "false\n",
+        "sample": false
+      },
+      {
+        "input": "(**(****(((*)))*)****)\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      },
+      {
+        "input": ")))*)()*())(**)())(()**)*)((**\n",
+        "expectedOutput": "false\n",
+        "sample": false
+      },
+      {
+        "input": "*(****((*(***(*****)))**)*))))\n",
+        "expectedOutput": "true\n",
+        "sample": false
+      }
+    ],
+    "order": 347
   },
   {
     "slug": "edit-distance",
@@ -28388,7 +29906,7 @@
         "sample": false
       }
     ],
-    "order": 328
+    "order": 348
   },
   {
     "slug": "longest-valid-parentheses",
@@ -28493,7 +30011,7 @@
         "sample": false
       }
     ],
-    "order": 329
+    "order": 349
   },
   {
     "slug": "split-array-largest-sum",
@@ -28580,7 +30098,7 @@
         "sample": false
       }
     ],
-    "order": 330
+    "order": 350
   },
   {
     "slug": "distinct-subsequences",
@@ -28690,7 +30208,7 @@
         "sample": false
       }
     ],
-    "order": 331
+    "order": 351
   },
   {
     "slug": "regular-expression-matching",
@@ -28829,7 +30347,7 @@
         "sample": false
       }
     ],
-    "order": 332
+    "order": 352
   },
   {
     "slug": "burst-balloons",
@@ -28929,7 +30447,7 @@
         "sample": false
       }
     ],
-    "order": 333
+    "order": 353
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iii",
@@ -29029,7 +30547,7 @@
         "sample": false
       }
     ],
-    "order": 334
+    "order": 354
   },
   {
     "slug": "interleaving-string",
@@ -29148,7 +30666,7 @@
         "sample": false
       }
     ],
-    "order": 335
+    "order": 355
   },
   {
     "slug": "wildcard-matching",
@@ -29308,7 +30826,7 @@
         "sample": false
       }
     ],
-    "order": 336
+    "order": 356
   },
   {
     "slug": "maximal-rectangle",
@@ -29406,7 +30924,7 @@
         "sample": false
       }
     ],
-    "order": 337
+    "order": 357
   },
   {
     "slug": "matrix-chain-multiplication",
@@ -29492,7 +31010,7 @@
         "sample": false
       }
     ],
-    "order": 338
+    "order": 358
   },
   {
     "slug": "palindrome-partitioning-ii",
@@ -29603,7 +31121,7 @@
         "sample": false
       }
     ],
-    "order": 339
+    "order": 359
   },
   {
     "slug": "egg-dropping-puzzle",
@@ -29725,7 +31243,7 @@
         "sample": false
       }
     ],
-    "order": 340
+    "order": 360
   },
   {
     "slug": "maximum-profit-in-job-scheduling",
@@ -29807,7 +31325,7 @@
         "sample": false
       }
     ],
-    "order": 341
+    "order": 361
   },
   {
     "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
@@ -29898,7 +31416,7 @@
         "sample": false
       }
     ],
-    "order": 342
+    "order": 362
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iv",
@@ -29963,7 +31481,7 @@
         "sample": false
       }
     ],
-    "order": 343
+    "order": 363
   },
   {
     "slug": "minimum-cost-to-cut-a-stick",
@@ -30023,7 +31541,245 @@
         "sample": false
       }
     ],
-    "order": 344
+    "order": 364
+  },
+  {
+    "slug": "cherry-pickup-ii",
+    "title": "Cherry Pickup II",
+    "difficulty": "HARD",
+    "tags": [
+      "dynamic-programming",
+      "matrix",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Two robots collect cherries from a grid. Robot 1 starts at the top-left cell and robot 2 at the top-right cell. Each step both robots move down one row and may also shift one column left, stay or shift one column right (they must stay inside the grid). They pick up the cherries of every cell they stand on, and a cell shared by both robots is counted once. Return the maximum number of cherries they can collect by the time they reach the last row.\n\n### Input\nLine 1: `rows`.\nNext `rows` lines: the cells of that row separated by spaces.\n\n### Output\nThe maximum number of cherries.\n\n### Constraints\n- `1 <= rows <= 14`\n- `2 <= cols <= 9`\n- `0 <= cell <= 9`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n3 1 1\n2 5 1\n1 5 5\n2 1 1\n\nOutput:\n24\n```\n\n**Example 2**\n```text\nInput:\n5\n1 0 0 0 0 0 1\n2 0 0 0 0 3 0\n2 0 9 0 0 0 0\n0 3 0 5 4 0 0\n1 0 2 3 0 0 6\n\nOutput:\n28\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[][] grid) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int gridLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] grid = new int[gridLen][];\n        for (int i = 0; i < gridLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            grid[i] = new int[st.countTokens()];\n            for (int j = 0; j < grid[i].length; j++) grid[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int result = solve(grid);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(grid):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    grid_len = int(lines[pos]); pos += 1\n    grid = [list(map(int, lines[pos + i].split())) for i in range(grid_len)]; pos += grid_len\n    result = solve(grid)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(grid) {\n  // Write your solution here\n}\n\nconst gridLen = parseInt(lines[pos++], 10);\nconst grid = [];\nfor (let i = 0; i < gridLen; i++) grid.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(grid);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<vector<int>> grid) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int gridLen = stoi(lines[pos++]);\n    vector<vector<int>> grid(gridLen);\n    for (int i = 0; i < gridLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) grid[i].push_back(v);\n    }\n    int result = solve(grid);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\n3 1 1\n2 5 1\n1 5 5\n2 1 1\n",
+        "expectedOutput": "24\n",
+        "sample": true
+      },
+      {
+        "input": "5\n1 0 0 0 0 0 1\n2 0 0 0 0 3 0\n2 0 9 0 0 0 0\n0 3 0 5 4 0 0\n1 0 2 3 0 0 6\n",
+        "expectedOutput": "28\n",
+        "sample": true
+      },
+      {
+        "input": "1\n3 1\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "2\n6 0\n3 2\n",
+        "expectedOutput": "11\n",
+        "sample": false
+      },
+      {
+        "input": "3\n7 0 6\n5 9 9\n2 2 6\n",
+        "expectedOutput": "39\n",
+        "sample": false
+      },
+      {
+        "input": "4\n8 3 9 3 1\n8 8 8 9 2\n0 7 1 0 9\n5 3 1 5 8\n",
+        "expectedOutput": "55\n",
+        "sample": false
+      },
+      {
+        "input": "6\n1 4 6 5\n0 3 5 3\n3 6 4 2\n9 2 6 9\n9 4 0 4\n8 4 4 8\n",
+        "expectedOutput": "71\n",
+        "sample": false
+      },
+      {
+        "input": "8\n4 8 6 3 1 7 8 4\n1 9 4 7 8 5 2 5\n5 6 4 3 9 0 4 3\n1 2 8 4 5 0 4 4\n5 7 8 9 4 5 0 9\n1 1 5 0 7 7 2 6\n5 2 6 5 1 5 2 8\n9 7 3 2 5 1 4 5\n",
+        "expectedOutput": "99\n",
+        "sample": false
+      },
+      {
+        "input": "10\n1 1 1 1 2 9\n7 6 0 8 7 0\n5 8 0 7 3 4\n1 4 8 0 4 4\n4 8 3 4 6 1\n9 0 1 9 9 6\n8 5 1 4 4 6\n2 9 9 8 9 8\n2 5 2 2 1 6\n3 3 2 1 7 8\n",
+        "expectedOutput": "137\n",
+        "sample": false
+      },
+      {
+        "input": "14\n1 9 9 3 0 7 0 3 2\n4 6 5 9 5 7 4 4 7\n3 9 0 9 4 3 3 4 7\n7 2 9 0 8 4 5 8 0\n4 8 9 4 9 2 4 5 2\n3 7 6 1 0 0 7 0 0\n8 3 3 9 1 6 2 0 7\n6 2 0 4 2 1 5 9 8\n7 3 6 3 7 0 4 0 4\n2 9 5 8 1 8 6 7 8\n5 2 8 3 3 2 0 0 1\n7 7 4 4 2 1 4 8 4\n5 0 3 0 1 6 5 6 0\n4 8 4 1 1 7 4 8 8\n",
+        "expectedOutput": "181\n",
+        "sample": false
+      }
+    ],
+    "order": 365
+  },
+  {
+    "slug": "shortest-common-supersequence",
+    "title": "Shortest Common Supersequence (Length)",
+    "difficulty": "HARD",
+    "tags": [
+      "dynamic-programming",
+      "string",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "A common supersequence of two strings contains both of them as subsequences. Return the length of the shortest one.\n\n### Input\nLine 1: `s1`.\nLine 2: `s2`.\n\n### Output\nThe length of the shortest common supersequence.\n\n### Constraints\n- `1 <= length <= 40`\n- Lowercase letters `a`-`c`\n\n### Examples\n**Example 1**\n```text\nInput:\nabac\ncab\n\nOutput:\n5\n```\n\n**Example 2**\n```text\nInput:\na\na\n\nOutput:\n1\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(String s1, String s2) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s1 = lines.get(pos++);\n        String s2 = lines.get(pos++);\n        int result = solve(s1, s2);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(s1, s2):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s1 = lines[pos]; pos += 1\n    s2 = lines[pos]; pos += 1\n    result = solve(s1, s2)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s1, s2) {\n  // Write your solution here\n}\n\nconst s1 = lines[pos++];\nconst s2 = lines[pos++];\nconst result = solve(s1, s2);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(string s1, string s2) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s1 = lines[pos++];\n    string s2 = lines[pos++];\n    int result = solve(s1, s2);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "abac\ncab\n",
+        "expectedOutput": "5\n",
+        "sample": true
+      },
+      {
+        "input": "a\na\n",
+        "expectedOutput": "1\n",
+        "sample": true
+      },
+      {
+        "input": "abc\ndef\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "cc\ncba\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "baca\naaaa\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "cccbcb\nababa\n",
+        "expectedOutput": "9\n",
+        "sample": false
+      },
+      {
+        "input": "baacbbac\nacbbcbccaa\n",
+        "expectedOutput": "13\n",
+        "sample": false
+      },
+      {
+        "input": "aacbcbacabcc\naaccbaaac\n",
+        "expectedOutput": "13\n",
+        "sample": false
+      },
+      {
+        "input": "baacccaccbaccac\nbbaacaaaaaaacba\n",
+        "expectedOutput": "22\n",
+        "sample": false
+      },
+      {
+        "input": "abacbbccbcbbacccacabcbaca\nccccaaabbcacbbbaaabb\n",
+        "expectedOutput": "31\n",
+        "sample": false
+      },
+      {
+        "input": "accaacbbbccaaacbbbcaaabbaabccbcccbbbcabc\nbcbbabcbbcabccbaacacacbbbcbacccaacb\n",
+        "expectedOutput": "52\n",
+        "sample": false
+      }
+    ],
+    "order": 366
+  },
+  {
+    "slug": "boolean-parenthesization",
+    "title": "Boolean Parenthesization",
+    "difficulty": "HARD",
+    "tags": [
+      "dynamic-programming",
+      "string",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "An expression alternates the operands `T` (true) and `F` (false) with the operators `&`, `|` and `^` (and, or, xor). Count the ways to fully parenthesise it so that it evaluates to `T`. Return the count modulo `1000000007`.\n\n### Input\nA single line: the expression, for example `T|T&F^T`.\n\n### Output\nThe number of ways modulo `1000000007`.\n\n### Constraints\n- `1 <= operands <= 11`\n\n### Examples\n**Example 1**\n```text\nInput:\nT|T&F^T\n\nOutput:\n4\n```\n\n**Example 2**\n```text\nInput:\nT^F|F\n\nOutput:\n2\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(String expr) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String expr = lines.get(pos++);\n        int result = solve(expr);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(expr):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    expr = lines[pos]; pos += 1\n    result = solve(expr)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(expr) {\n  // Write your solution here\n}\n\nconst expr = lines[pos++];\nconst result = solve(expr);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(string expr) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string expr = lines[pos++];\n    int result = solve(expr);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "T|T&F^T\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "T^F|F\n",
+        "expectedOutput": "2\n",
+        "sample": true
+      },
+      {
+        "input": "T\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "F\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "F^F\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "F&F^F\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "T^F|T&T\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "T|T&T&F|T\n",
+        "expectedOutput": "14\n",
+        "sample": false
+      },
+      {
+        "input": "F|T^T|T&T&F\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "F&T^F|T|F^F|F\n",
+        "expectedOutput": "56\n",
+        "sample": false
+      },
+      {
+        "input": "F&T|T^F^F&T&F^F\n",
+        "expectedOutput": "66\n",
+        "sample": false
+      },
+      {
+        "input": "T&F|F^F^T|F&F^F&T\n",
+        "expectedOutput": "645\n",
+        "sample": false
+      },
+      {
+        "input": "F&F|T&T^T&F^F^T&T|T\n",
+        "expectedOutput": "2478\n",
+        "sample": false
+      },
+      {
+        "input": "T|T&T|F&F&T|T|T^F&T^T\n",
+        "expectedOutput": "8703\n",
+        "sample": false
+      }
+    ],
+    "order": 367
   },
   {
     "slug": "assign-cookies",
@@ -30119,7 +31875,7 @@
         "sample": false
       }
     ],
-    "order": 345
+    "order": 368
   },
   {
     "slug": "can-place-flowers",
@@ -30218,7 +31974,7 @@
         "sample": false
       }
     ],
-    "order": 346
+    "order": 369
   },
   {
     "slug": "lemonade-change",
@@ -30343,7 +32099,7 @@
         "sample": false
       }
     ],
-    "order": 347
+    "order": 370
   },
   {
     "slug": "minimum-number-of-coins",
@@ -30444,7 +32200,7 @@
         "sample": false
       }
     ],
-    "order": 348
+    "order": 371
   },
   {
     "slug": "container-with-most-water",
@@ -30535,7 +32291,7 @@
         "sample": false
       }
     ],
-    "order": 349
+    "order": 372
   },
   {
     "slug": "gas-station",
@@ -30619,7 +32375,7 @@
         "sample": false
       }
     ],
-    "order": 350
+    "order": 373
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-ii",
@@ -30709,7 +32465,7 @@
         "sample": false
       }
     ],
-    "order": 351
+    "order": 374
   },
   {
     "slug": "partition-labels",
@@ -30804,7 +32560,7 @@
         "sample": false
       }
     ],
-    "order": 352
+    "order": 375
   },
   {
     "slug": "n-meetings-in-one-room",
@@ -30876,7 +32632,7 @@
         "sample": false
       }
     ],
-    "order": 353
+    "order": 376
   },
   {
     "slug": "minimum-platforms",
@@ -30948,7 +32704,7 @@
         "sample": false
       }
     ],
-    "order": 354
+    "order": 377
   },
   {
     "slug": "job-sequencing-problem",
@@ -31020,7 +32776,7 @@
         "sample": false
       }
     ],
-    "order": 355
+    "order": 378
   },
   {
     "slug": "fractional-knapsack",
@@ -31081,7 +32837,7 @@
         "sample": false
       }
     ],
-    "order": 356
+    "order": 379
   },
   {
     "slug": "candy",
@@ -31181,7 +32937,7 @@
         "sample": false
       }
     ],
-    "order": 357
+    "order": 380
   },
   {
     "slug": "non-overlapping-intervals",
@@ -31277,7 +33033,7 @@
         "sample": false
       }
     ],
-    "order": 358
+    "order": 381
   },
   {
     "slug": "insert-interval",
@@ -31372,7 +33128,7 @@
         "sample": false
       }
     ],
-    "order": 359
+    "order": 382
   },
   {
     "slug": "minimum-number-of-arrows-to-burst-balloons",
@@ -31467,7 +33223,7 @@
         "sample": false
       }
     ],
-    "order": 360
+    "order": 383
   },
   {
     "slug": "palindrome-number",
@@ -31575,7 +33331,7 @@
         "sample": false
       }
     ],
-    "order": 361
+    "order": 384
   },
   {
     "slug": "single-number",
@@ -31670,7 +33426,7 @@
         "sample": false
       }
     ],
-    "order": 362
+    "order": 385
   },
   {
     "slug": "missing-number",
@@ -31756,7 +33512,7 @@
         "sample": false
       }
     ],
-    "order": 363
+    "order": 386
   },
   {
     "slug": "number-of-1-bits",
@@ -31850,7 +33606,7 @@
         "sample": false
       }
     ],
-    "order": 364
+    "order": 387
   },
   {
     "slug": "power-of-two",
@@ -31955,7 +33711,7 @@
         "sample": false
       }
     ],
-    "order": 365
+    "order": 388
   },
   {
     "slug": "happy-number",
@@ -32029,7 +33785,7 @@
         "sample": false
       }
     ],
-    "order": 366
+    "order": 389
   },
   {
     "slug": "roman-to-integer",
@@ -32135,7 +33891,7 @@
         "sample": false
       }
     ],
-    "order": 367
+    "order": 390
   },
   {
     "slug": "excel-sheet-column-number",
@@ -32229,7 +33985,7 @@
         "sample": false
       }
     ],
-    "order": 368
+    "order": 391
   },
   {
     "slug": "plus-one",
@@ -32323,7 +34079,7 @@
         "sample": false
       }
     ],
-    "order": 369
+    "order": 392
   },
   {
     "slug": "hamming-distance",
@@ -32426,7 +34182,7 @@
         "sample": false
       }
     ],
-    "order": 370
+    "order": 393
   },
   {
     "slug": "sum-of-two-integers",
@@ -32530,7 +34286,7 @@
         "sample": false
       }
     ],
-    "order": 371
+    "order": 394
   },
   {
     "slug": "count-digits",
@@ -32599,7 +34355,7 @@
         "sample": false
       }
     ],
-    "order": 372
+    "order": 395
   },
   {
     "slug": "gcd-of-two-numbers",
@@ -32668,7 +34424,7 @@
         "sample": false
       }
     ],
-    "order": 373
+    "order": 396
   },
   {
     "slug": "armstrong-number",
@@ -32747,7 +34503,7 @@
         "sample": false
       }
     ],
-    "order": 374
+    "order": 397
   },
   {
     "slug": "divisors-of-a-number",
@@ -32821,7 +34577,7 @@
         "sample": false
       }
     ],
-    "order": 375
+    "order": 398
   },
   {
     "slug": "check-prime-number",
@@ -32900,7 +34656,7 @@
         "sample": false
       }
     ],
-    "order": 376
+    "order": 399
   },
   {
     "slug": "largest-odd-number-in-a-string",
@@ -32970,7 +34726,7 @@
         "sample": false
       }
     ],
-    "order": 377
+    "order": 400
   },
   {
     "slug": "minimum-bit-flips-to-convert-number",
@@ -33060,7 +34816,7 @@
         "sample": false
       }
     ],
-    "order": 378
+    "order": 401
   },
   {
     "slug": "count-primes",
@@ -33145,7 +34901,7 @@
         "sample": false
       }
     ],
-    "order": 379
+    "order": 402
   },
   {
     "slug": "fast-power-mod",
@@ -33239,7 +34995,7 @@
         "sample": false
       }
     ],
-    "order": 380
+    "order": 403
   },
   {
     "slug": "reverse-integer",
@@ -33347,7 +35103,7 @@
         "sample": false
       }
     ],
-    "order": 381
+    "order": 404
   },
   {
     "slug": "rotate-image",
@@ -33434,7 +35190,7 @@
         "sample": false
       }
     ],
-    "order": 382
+    "order": 405
   },
   {
     "slug": "bitwise-and-of-numbers-range",
@@ -33538,7 +35294,7 @@
         "sample": false
       }
     ],
-    "order": 383
+    "order": 406
   },
   {
     "slug": "single-number-ii",
@@ -33638,7 +35394,7 @@
         "sample": false
       }
     ],
-    "order": 384
+    "order": 407
   },
   {
     "slug": "find-the-repeating-and-missing-number",
@@ -33695,7 +35451,7 @@
         "sample": false
       }
     ],
-    "order": 385
+    "order": 408
   },
   {
     "slug": "count-subarrays-with-given-xor",
@@ -33757,7 +35513,7 @@
         "sample": false
       }
     ],
-    "order": 386
+    "order": 409
   },
   {
     "slug": "string-to-integer-atoi",
@@ -33848,7 +35604,7 @@
         "sample": false
       }
     ],
-    "order": 387
+    "order": 410
   },
   {
     "slug": "integer-to-roman",
@@ -33944,7 +35700,7 @@
         "sample": false
       }
     ],
-    "order": 388
+    "order": 411
   },
   {
     "slug": "maximum-xor-of-two-numbers-in-an-array",
@@ -34031,7 +35787,7 @@
         "sample": false
       }
     ],
-    "order": 389
+    "order": 412
   },
   {
     "slug": "divide-two-integers",
@@ -34207,7 +35963,73 @@
         "sample": false
       }
     ],
-    "order": 390
+    "order": 413
+  },
+  {
+    "slug": "single-number-iii",
+    "title": "Single Number III",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "bit-manipulation",
+      "array",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "In an array exactly two values appear once and every other value appears exactly twice. Return the two single values in ascending order. Aim for linear time and constant extra space.\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nThe two values, ascending, separated by a space.\n\n### Constraints\n- `2 <= n <= 62`\n- `-100 <= nums[i] <= 100`\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n1 2 1 3 2 5\n\nOutput:\n3 5\n```\n\n**Example 2**\n```text\nInput:\n2\n-1 0\n\nOutput:\n-1 0\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[] solve(int[] nums) {\n        // Write your solution here\n        return new int[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int[] result = solve(nums);\n        System.out.println(Arrays.stream(result).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    print(\" \".join(map(str, result)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(nums);\nconsole.log(result.join(\" \"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> solve(vector<int> nums) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    vector<int> result = solve(nums);\n    for (size_t i = 0; i < result.size(); i++) {\n        if (i) cout << \" \";\n        cout << result[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "6\n1 2 1 3 2 5\n",
+        "expectedOutput": "3 5\n",
+        "sample": true
+      },
+      {
+        "input": "2\n-1 0\n",
+        "expectedOutput": "-1 0\n",
+        "sample": true
+      },
+      {
+        "input": "4\n7 7 8 9\n",
+        "expectedOutput": "8 9\n",
+        "sample": false
+      },
+      {
+        "input": "4\n82 70 -19 82\n",
+        "expectedOutput": "-19 70\n",
+        "sample": false
+      },
+      {
+        "input": "6\n-94 -39 -98 -39 -92 -94\n",
+        "expectedOutput": "-98 -92\n",
+        "sample": false
+      },
+      {
+        "input": "10\n-46 -81 3 -88 -91 3 -46 -31 -31 -91\n",
+        "expectedOutput": "-88 -81\n",
+        "sample": false
+      },
+      {
+        "input": "16\n47 -76 -35 -20 10 -62 -35 -76 63 -10 -10 -62 10 63 47 51\n",
+        "expectedOutput": "-20 51\n",
+        "sample": false
+      },
+      {
+        "input": "30\n100 -94 49 -32 -31 -96 83 93 82 -13 -40 49 -96 -18 -13 31 -34 -31 -34 93 91 -32 -40 31 -56 83 -56 -18 100 82\n",
+        "expectedOutput": "-94 91\n",
+        "sample": false
+      },
+      {
+        "input": "60\n-92 -86 -86 61 90 57 -59 38 -68 -18 61 22 -30 -28 -18 31 -38 44 -59 -39 73 88 -90 88 57 70 90 -39 -30 -41 -61 93 -68 -72 -32 70 -61 -90 22 25 78 -41 -32 -47 73 93 -28 -2 -47 31 -91 69 25 38 -91 -72 44 69 78 -38\n",
+        "expectedOutput": "-92 -2\n",
+        "sample": false
+      }
+    ],
+    "order": 414
   },
   {
     "slug": "permutation-sequence",
@@ -34273,7 +36095,69 @@
         "sample": false
       }
     ],
-    "order": 391
+    "order": 415
+  },
+  {
+    "slug": "maximum-xor-with-an-element-from-array",
+    "title": "Maximum XOR With an Element From Array",
+    "difficulty": "HARD",
+    "tags": [
+      "bit-manipulation",
+      "trie",
+      "array",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "For each query `[x, m]` find the largest value of `x XOR y` over all `y` in `nums` with `y <= m`, or `-1` when no element is at most `m`.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\nLine 3: `q`.\nNext `q` lines: `x m`.\n\n### Output\n`q` integers, one answer per query, space separated.\n\n### Constraints\n- `1 <= n <= 60`\n- `1 <= q <= 25`\n- `0 <= nums[i], x, m <= 255`\n\n### Examples\n**Example 1**\n```text\nInput:\n5\n0 1 2 3 4\n3\n3 1\n1 3\n5 6\n\nOutput:\n3 3 7\n```\n\n**Example 2**\n```text\nInput:\n6\n5 2 4 6 6 3\n3\n12 4\n8 1\n6 3\n\nOutput:\n15 -1 5\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[] solve(int[] nums, int[][] queries) {\n        // Write your solution here\n        return new int[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int queriesLen = Integer.parseInt(lines.get(pos++).trim());\n        int[][] queries = new int[queriesLen][];\n        for (int i = 0; i < queriesLen; i++) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos++));\n            queries[i] = new int[st.countTokens()];\n            for (int j = 0; j < queries[i].length; j++) queries[i][j] = Integer.parseInt(st.nextToken());\n        }\n        int[] result = solve(nums, queries);\n        System.out.println(Arrays.stream(result).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums, queries):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    queries_len = int(lines[pos]); pos += 1\n    queries = [list(map(int, lines[pos + i].split())) for i in range(queries_len)]; pos += queries_len\n    result = solve(nums, queries)\n    print(\" \".join(map(str, result)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums, queries) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst queriesLen = parseInt(lines[pos++], 10);\nconst queries = [];\nfor (let i = 0; i < queriesLen; i++) queries.push(lines[pos++].trim().split(/\\s+/).map(Number));\nconst result = solve(nums, queries);\nconsole.log(result.join(\" \"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> solve(vector<int> nums, vector<vector<int>> queries) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int queriesLen = stoi(lines[pos++]);\n    vector<vector<int>> queries(queriesLen);\n    for (int i = 0; i < queriesLen; i++) {\n        istringstream iss(lines[pos++]);\n        int v;\n        while (iss >> v) queries[i].push_back(v);\n    }\n    vector<int> result = solve(nums, queries);\n    for (size_t i = 0; i < result.size(); i++) {\n        if (i) cout << \" \";\n        cout << result[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "5\n0 1 2 3 4\n3\n3 1\n1 3\n5 6\n",
+        "expectedOutput": "3 3 7\n",
+        "sample": true
+      },
+      {
+        "input": "6\n5 2 4 6 6 3\n3\n12 4\n8 1\n6 3\n",
+        "expectedOutput": "15 -1 5\n",
+        "sample": true
+      },
+      {
+        "input": "1\n7\n2\n203 115\n53 178\n",
+        "expectedOutput": "204 50\n",
+        "sample": false
+      },
+      {
+        "input": "3\n159 93 4\n4\n126 2\n163 149\n188 57\n109 62\n",
+        "expectedOutput": "-1 254 184 105\n",
+        "sample": false
+      },
+      {
+        "input": "6\n182 23 16 118 152 51\n6\n182 155\n123 14\n5 82\n243 4\n131 199\n117 116\n",
+        "expectedOutput": "192 -1 54 -1 245 101\n",
+        "sample": false
+      },
+      {
+        "input": "12\n145 118 29 165 83 157 58 107 44 68 119 169\n10\n69 67\n248 202\n77 99\n218 12\n166 48\n30 82\n109 86\n50 107\n95 185\n174 87\n",
+        "expectedOutput": "127 229 119 -1 187 90 112 118 250 253\n",
+        "sample": false
+      },
+      {
+        "input": "25\n139 22 69 54 31 111 5 23 83 194 183 85 157 43 36 40 167 190 85 5 143 7 124 157 165\n15\n66 35\n177 109\n246 71\n29 1\n140 164\n132 0\n183 7\n91 100\n203 172\n112 142\n171 189\n46 10\n57 4\n40 135\n187 157\n",
+        "expectedOutput": "93 244 243 -1 240 -1 178 127 253 251 254 43 -1 125 254\n",
+        "sample": false
+      },
+      {
+        "input": "60\n55 121 46 25 51 136 53 198 82 71 87 167 183 72 172 75 121 183 163 59 167 77 150 64 48 180 153 70 115 144 185 82 148 8 84 85 53 112 131 53 143 25 1 111 101 26 193 122 2 3 120 136 95 112 124 17 43 124 120 2\n25\n234 58\n126 150\n159 172\n70 126\n4 92\n215 159\n148 116\n152 172\n229 206\n130 90\n233 162\n149 200\n29 76\n134 114\n53 59\n115 169\n85 93\n112 182\n192 22\n19 24\n168 29\n52 59\n55 6\n46 57\n29 30\n",
+        "expectedOutput": "251 253 250 125 86 252 251 253 255 215 248 250 93 246 61 252 126 255 209 27 185 60 54 63 31\n",
+        "sample": false
+      }
+    ],
+    "order": 416
   },
   {
     "slug": "island-perimeter",
@@ -34362,7 +36246,7 @@
         "sample": false
       }
     ],
-    "order": 392
+    "order": 417
   },
   {
     "slug": "max-area-of-island",
@@ -34451,7 +36335,7 @@
         "sample": false
       }
     ],
-    "order": 393
+    "order": 418
   },
   {
     "slug": "spiral-matrix",
@@ -34561,7 +36445,7 @@
         "sample": false
       }
     ],
-    "order": 394
+    "order": 419
   },
   {
     "slug": "set-matrix-zeroes",
@@ -34648,7 +36532,7 @@
         "sample": false
       }
     ],
-    "order": 395
+    "order": 420
   },
   {
     "slug": "valid-sudoku",
@@ -34752,7 +36636,7 @@
         "sample": false
       }
     ],
-    "order": 396
+    "order": 421
   },
   {
     "slug": "game-of-life",
@@ -34846,6 +36730,6 @@
         "sample": false
       }
     ],
-    "order": 397
+    "order": 422
   }
 ]
