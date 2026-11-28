@@ -373,6 +373,21 @@ export const LC_METHODS: Record<string, string> = {
   "starting-point-of-loop-in-a-linked-list": "detectCycle",
   "length-of-loop-in-a-linked-list": "lengthOfLoop",
   "intersection-of-two-linked-lists": "getIntersectionNode",
+  "valid-parenthesis-string": "checkValidString",
+  "flood-fill": "floodFill",
+  "number-of-enclaves": "numEnclaves",
+  "most-stones-removed-with-same-row-or-column": "removeStones",
+  "frog-jump": "frogJump",
+  "ninjas-training": "ninjaTraining",
+  "count-square-submatrices-with-all-ones": "countSquares",
+  "best-time-to-buy-and-sell-stock-iv": "maxProfit",
+  "best-time-to-buy-and-sell-stock-with-transaction-fee": "maxProfit",
+  "delete-operation-for-two-strings": "minDistance",
+  "longest-string-chain": "longestStrChain",
+  "minimum-cost-to-cut-a-stick": "minCost",
+  "partition-array-for-maximum-sum": "maxSumAfterPartitioning",
+  "single-number-iii": "singleNumber",
+  "xor-of-numbers-in-a-range": "findRangeXOR",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

@@ -3502,5 +3502,155 @@
     "approach": "Two pointers: when one reaches the end it jumps to the other list's head. After at most n + m steps they point at the same node (the intersection) or both at null.",
     "time": "O(n + m)",
     "space": "O(1)"
+  },
+  "valid-parenthesis-string": {
+    "hints": [
+      "A '*' means the open count is a range, not one number.",
+      "Keep the lowest and highest possible count.",
+      "Fail if the highest drops below 0; succeed if the lowest ends at 0."
+    ],
+    "approach": "Track the smallest and largest number of open brackets possible after each character.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "flood-fill": {
+    "hints": [
+      "Remember the original colour first.",
+      "Use DFS or BFS over the four neighbours.",
+      "If the new colour equals the old one, return at once."
+    ],
+    "approach": "Search outward from the start pixel, recolouring neighbours that have the original colour.",
+    "time": "O(m*n)",
+    "space": "O(m*n)"
+  },
+  "number-of-enclaves": {
+    "hints": [
+      "Which land can reach the edge?",
+      "Start the search from border land instead.",
+      "Count the land that survives."
+    ],
+    "approach": "Erase all land reachable from the border, then count what is left.",
+    "time": "O(m*n)",
+    "space": "O(m*n)"
+  },
+  "most-stones-removed-with-same-row-or-column": {
+    "hints": [
+      "Stones sharing a row or column form a group.",
+      "A group of size s allows s - 1 removals.",
+      "The answer is stones minus groups."
+    ],
+    "approach": "Join each stone's row and column with union-find; every connected group keeps exactly one stone.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "frog-jump": {
+    "hints": [
+      "Greedy choice of the cheaper next jump fails.",
+      "cost[i] depends on cost[i-1] and cost[i-2].",
+      "Two variables are enough."
+    ],
+    "approach": "The cheapest way to a stair comes from one of the two stairs before it, so keep only those two costs.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "ninjas-training": {
+    "hints": [
+      "The choice today depends only on yesterday's activity.",
+      "Keep three running totals.",
+      "Each new total uses the better of the other two."
+    ],
+    "approach": "For each activity keep the best total ending in it; extend it from the other two activities.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "count-square-submatrices-with-all-ones": {
+    "hints": [
+      "Think about the square whose bottom-right corner is this cell.",
+      "It is limited by the cells above, left and diagonal.",
+      "Add up all those sides."
+    ],
+    "approach": "Each cell stores the side of the largest all-ones square ending there; that is also how many squares end there.",
+    "time": "O(m*n)",
+    "space": "O(1)"
+  },
+  "best-time-to-buy-and-sell-stock-iv": {
+    "hints": [
+      "The state is (day, transactions used, holding or not).",
+      "Only the previous day is needed.",
+      "Count a transaction when you buy."
+    ],
+    "approach": "For every transaction count keep the best balance while holding a share and while not holding one.",
+    "time": "O(n*k)",
+    "space": "O(k)"
+  },
+  "best-time-to-buy-and-sell-stock-with-transaction-fee": {
+    "hints": [
+      "There are only two states per day.",
+      "Selling moves from holding to not holding.",
+      "Subtract the fee when selling."
+    ],
+    "approach": "Keep two balances, holding and not holding, and charge the fee on each sale.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "delete-operation-for-two-strings": {
+    "hints": [
+      "What can stay in both strings?",
+      "That is their longest common subsequence.",
+      "Answer: m + n - 2 * LCS."
+    ],
+    "approach": "Keep the longest common subsequence and delete everything else.",
+    "time": "O(m*n)",
+    "space": "O(n)"
+  },
+  "longest-string-chain": {
+    "hints": [
+      "Sort by length.",
+      "Go backwards: delete one letter and look the result up.",
+      "Store the chain length per word."
+    ],
+    "approach": "Process words by length; each word extends the best chain among the words made by removing one letter.",
+    "time": "O(n * L^2)",
+    "space": "O(n * L)"
+  },
+  "minimum-cost-to-cut-a-stick": {
+    "hints": [
+      "Sort the cuts and add both ends.",
+      "Choose which cut happens first in a piece.",
+      "dp[i][j] = length + best dp[i][k] + dp[k][j]."
+    ],
+    "approach": "Interval DP over the sorted cut positions: try every first cut inside each piece.",
+    "time": "O(c^3)",
+    "space": "O(c^2)"
+  },
+  "partition-array-for-maximum-sum": {
+    "hints": [
+      "Think about the last part only.",
+      "Its length is at most k.",
+      "Track its maximum while extending it backwards."
+    ],
+    "approach": "For each prefix, try every length of the last part and use that part's maximum.",
+    "time": "O(n*k)",
+    "space": "O(n)"
+  },
+  "single-number-iii": {
+    "hints": [
+      "XOR cancels pairs, leaving a ^ b.",
+      "Any set bit of a ^ b separates a from b.",
+      "XOR only the numbers that have that bit."
+    ],
+    "approach": "XOR everything, then split the numbers by one bit where the two answers differ and XOR one side.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "xor-of-numbers-in-a-range": {
+    "hints": [
+      "Write down XOR of 0..n for small n.",
+      "The pattern repeats every 4.",
+      "Use prefix XOR to cut out the range."
+    ],
+    "approach": "XOR of 0..n follows a pattern of period four; the range is upTo(r) XOR upTo(l-1).",
+    "time": "O(1)",
+    "space": "O(1)"
   }
 }

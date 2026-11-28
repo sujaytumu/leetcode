@@ -1,0 +1,202 @@
+=== valid-parenthesis-string
+--- cpp
+bool solve(string s) {
+    int lo = 0, hi = 0;                            // fewest and most "(" that can still be open
+    for (char c : s) {
+        lo += c == '(' ? 1 : -1;
+        hi += c == ')' ? -1 : 1;
+        if (hi < 0) return false;
+        lo = max(lo, 0);
+    }
+    return lo == 0;
+}
+=== flood-fill
+--- cpp
+vector<vector<int>> solve(vector<vector<int>> image, int sr, int sc, int color) {
+    int old = image[sr][sc];
+    if (old == color) return image;
+    vector<pair<int, int>> todo{{sr, sc}};
+    image[sr][sc] = color;
+    while (!todo.empty()) {
+        auto [r, c] = todo.back(); todo.pop_back();
+        int next[4][2] = {{r + 1, c}, {r - 1, c}, {r, c + 1}, {r, c - 1}};
+        for (auto &p : next) {
+            int x = p[0], y = p[1];
+            if (x >= 0 && y >= 0 && x < (int) image.size() && y < (int) image[0].size() && image[x][y] == old) {
+                image[x][y] = color;
+                todo.push_back({x, y});
+            }
+        }
+    }
+    return image;
+}
+=== number-of-enclaves
+--- cpp
+int solve(vector<vector<int>> grid) {
+    int m = grid.size(), n = grid[0].size(), left = 0;
+    vector<pair<int, int>> todo;
+    auto sink = [&](int r, int c) {
+        if (r >= 0 && c >= 0 && r < m && c < n && grid[r][c] == 1) { grid[r][c] = 0; todo.push_back({r, c}); }
+    };
+    for (int r = 0; r < m; r++) { sink(r, 0); sink(r, n - 1); }
+    for (int c = 0; c < n; c++) { sink(0, c); sink(m - 1, c); }
+    while (!todo.empty()) {
+        auto [r, c] = todo.back(); todo.pop_back();
+        sink(r + 1, c); sink(r - 1, c); sink(r, c + 1); sink(r, c - 1);
+    }
+    for (auto &row : grid) for (int v : row) left += v;
+    return left;
+}
+=== most-stones-removed-with-same-row-or-column
+--- cpp
+int findRoot(vector<int> &up, int x) {
+    while (up[x] != x) { up[x] = up[up[x]]; x = up[x]; }
+    return x;
+}
+int solve(vector<vector<int>> stones) {
+    vector<int> up(20002);                         // rows are 0..10000, columns are shifted by 10001
+    iota(up.begin(), up.end(), 0);
+    for (auto &s : stones) up[findRoot(up, s[0])] = findRoot(up, s[1] + 10001);
+    unordered_set<int> groups;
+    for (auto &s : stones) groups.insert(findRoot(up, s[0]));
+    return stones.size() - groups.size();
+}
+=== frog-jump
+--- cpp
+int solve(vector<int> heights) {
+    int two = 0, one = 0;                          // cheapest cost to reach the stair two back and one back
+    for (int i = 1; i < (int) heights.size(); i++) {
+        int best = one + abs(heights[i] - heights[i - 1]);
+        if (i > 1) best = min(best, two + abs(heights[i] - heights[i - 2]));
+        two = one;
+        one = best;
+    }
+    return one;
+}
+=== ninjas-training
+--- cpp
+int solve(vector<vector<int>> points) {
+    int a = 0, b = 0, c = 0;                       // best total ending with activity 0, 1, 2
+    for (auto &d : points) {
+        int na = d[0] + max(b, c), nb = d[1] + max(a, c), nc = d[2] + max(a, b);
+        a = na; b = nb; c = nc;
+    }
+    return max({a, b, c});
+}
+=== count-square-submatrices-with-all-ones
+--- cpp
+int solve(vector<vector<int>> matrix) {
+    int total = 0;
+    for (int r = 0; r < (int) matrix.size(); r++)
+        for (int c = 0; c < (int) matrix[0].size(); c++) {
+            if (matrix[r][c] && r && c)            // side of the largest square ending here
+                matrix[r][c] = 1 + min({matrix[r - 1][c], matrix[r][c - 1], matrix[r - 1][c - 1]});
+            total += matrix[r][c];
+        }
+    return total;
+}
+=== best-time-to-buy-and-sell-stock-iv
+--- cpp
+int solve(int k, vector<int> prices) {
+    vector<int> hold(k + 1, INT_MIN / 2), cash(k + 1, 0);
+    for (int p : prices)
+        for (int t = 1; t <= k; t++) {
+            hold[t] = max(hold[t], cash[t - 1] - p);
+            cash[t] = max(cash[t], hold[t] + p);
+        }
+    return cash[k];
+}
+=== best-time-to-buy-and-sell-stock-with-transaction-fee
+--- cpp
+int solve(vector<int> prices, int fee) {
+    long long hold = LLONG_MIN / 2, cash = 0;
+    for (int p : prices) {
+        hold = max(hold, cash - p);
+        cash = max(cash, hold + p - fee);
+    }
+    return cash;
+}
+=== delete-operation-for-two-strings
+--- cpp
+int solve(string word1, string word2) {
+    vector<int> row(word2.size() + 1, 0);          // longest common subsequence, one row at a time
+    for (char a : word1) {
+        int diag = 0;
+        for (int j = 1; j <= (int) word2.size(); j++) {
+            int above = row[j];
+            row[j] = a == word2[j - 1] ? diag + 1 : max(row[j], row[j - 1]);
+            diag = above;
+        }
+    }
+    return word1.size() + word2.size() - 2 * row.back();
+}
+=== longest-string-chain
+--- cpp
+int solve(vector<string> words) {
+    sort(words.begin(), words.end(), [](const string &a, const string &b) { return a.size() < b.size(); });
+    unordered_map<string, int> best;
+    int longest = 0;
+    for (auto &w : words) {
+        int len = 1;
+        for (int i = 0; i < (int) w.size(); i++) {
+            auto it = best.find(w.substr(0, i) + w.substr(i + 1));
+            if (it != best.end()) len = max(len, it->second + 1);
+        }
+        best[w] = len;
+        longest = max(longest, len);
+    }
+    return longest;
+}
+=== minimum-cost-to-cut-a-stick
+--- cpp
+int solve(int n, vector<int> cuts) {
+    cuts.push_back(0);
+    cuts.push_back(n);
+    sort(cuts.begin(), cuts.end());
+    int m = cuts.size();
+    vector<vector<int>> dp(m, vector<int>(m, 0));
+    for (int gap = 2; gap < m; gap++)
+        for (int i = 0, j = gap; j < m; i++, j++) {
+            int best = INT_MAX;
+            for (int k = i + 1; k < j; k++) best = min(best, dp[i][k] + dp[k][j]);
+            dp[i][j] = best + cuts[j] - cuts[i];
+        }
+    return dp[0][m - 1];
+}
+=== partition-array-for-maximum-sum
+--- cpp
+int solve(vector<int> arr, int k) {
+    int n = arr.size();
+    vector<int> dp(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        int top = 0;
+        for (int len = 1; len <= min(k, i); len++) {
+            top = max(top, arr[i - len]);
+            dp[i] = max(dp[i], dp[i - len] + top * len);
+        }
+    }
+    return dp[n];
+}
+=== single-number-iii
+--- cpp
+vector<int> solve(vector<int> nums) {
+    unsigned all = 0;
+    for (int v : nums) all ^= v;
+    unsigned bit = all & (~all + 1);               // a bit where the two single values differ
+    int a = 0, b = 0;
+    for (int v : nums) {
+        if (v & bit) a ^= v;
+        else b ^= v;
+    }
+    return {min(a, b), max(a, b)};
+}
+=== xor-of-numbers-in-a-range
+--- cpp
+int upTo(int n) {                                  // 0 ^ 1 ^ ... ^ n repeats every four numbers
+    if (n < 0) return 0;
+    int r = n % 4;
+    return r == 0 ? n : r == 1 ? 1 : r == 2 ? n + 1 : 0;
+}
+int solve(int l, int r) {
+    return upTo(r) ^ upTo(l - 1);
+}
