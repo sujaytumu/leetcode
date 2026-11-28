@@ -1,0 +1,41 @@
+/* Easier-to-read problems: bigger and bolder titles, clearer difficulty colours. Loaded last on purpose. */
+
+/* Problem list */
+html body .home-solo table td { font-size:15.5px; }
+html body .home-solo table td:nth-child(2) > a { font-weight:600; }
+html body .home-solo table th, html body .home-solo table th .sorth { font-size:13.5px; font-weight:700; }
+html body .home-solo table td:first-child { font-size:18px; font-weight:800; }
+html body .home-solo table tbody td:last-child:is(.EASY, .MEDIUM, .HARD) { font-weight:700; }
+html body .home-solo table tbody td:last-child:is(.EASY, .MEDIUM, .HARD)::first-line { letter-spacing:.01em; }
+html body .home-solo table .col-acc { font-variant-numeric:tabular-nums; font-weight:500; }
+
+/* Problem statement */
+html body .workspace .ptitle, html body .titlerow .ptitle { font-size:23px; font-weight:700; line-height:1.35; letter-spacing:-.01em; }
+html body .workspace .pmeta .pill.chipdiff { font-size:13.5px; font-weight:700; }
+html body .workspace .pmeta .pill.chipdiff.EASY { background:color-mix(in srgb, var(--easy) 22%, transparent); }
+html body .workspace .pmeta .pill.chipdiff.MEDIUM { background:color-mix(in srgb, var(--med) 22%, transparent); }
+html body .workspace .pmeta .pill.chipdiff.HARD { background:color-mix(in srgb, var(--hard) 22%, transparent); }
+html body .workspace .left .md, html body .workspace .left .md p, html body .workspace .left .md li, html body .lcdesc { font-size:15.5px; line-height:1.65; }
+html body .workspace .left .md h3, html body .workspace .left .md h4, html body .workspace .left .md strong.eg, html body .lcdesc .lchead { font-size:15.5px; font-weight:700; }
+html body .workspace .left .md code, html body .lcdesc .exline code { font-size:13.5px; }
+html body .workspace .left .md p > code, html body .workspace .left .md li > code { color:var(--accent); font-weight:600; }
+html[data-theme="light"] body .workspace .left .md p > code, html[data-theme="light"] body .workspace .left .md li > code { color:color-mix(in srgb, var(--accent) 62%, var(--text)); }
+html body .workspace .left .md pre, html body .lcdesc pre.lcbox { font-size:14px; }
+
+/* Striver sheets */
+html body .sh-row .sh-title { font-size:15.5px; font-weight:600; }
+html body .sh-row .sh-diff { font-size:13.5px; font-weight:700; }
+
+@media (max-width:700px) {
+  html body .home-solo table td { font-size:16px; }
+  html body .home-solo table td:nth-child(2) .show-sm { font-size:12.5px; }
+  html body .home-solo table tbody td:last-child:is(.EASY, .MEDIUM, .HARD) { font-size:13.5px; }
+  html body .workspace .ptitle, html body .titlerow .ptitle { font-size:22px; }
+  /* search, filter and shuffle on one row */
+  html body .home-solo .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  html body .home-solo .filters > input.grow { flex:1 1 160px; max-width:none; min-width:0; }
+  html body .home-solo .filters > .shufflebtn { width:42px; height:42px; flex:none; display:grid; place-items:center; margin:0 0 0 auto; }
+  /* full sheet names instead of "A2Z S..." */
+  html body .sh-tabs button b { white-space:normal; overflow:visible; line-height:1.2; }
+  html body .sh-tabs button::before { display:none; }
+}
