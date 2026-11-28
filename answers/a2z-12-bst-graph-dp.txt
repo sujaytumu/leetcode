@@ -1,0 +1,393 @@
+=== search-in-a-binary-search-tree
+--- cpp
+TreeNode * solve(TreeNode * root, int val) {
+    while (root && root->val != val) root = val < root->val ? root->left : root->right;
+    return root;
+}
+=== insert-into-a-binary-search-tree
+--- cpp
+TreeNode * solve(TreeNode * root, int val) {
+    if (!root) return new TreeNode(val);
+    TreeNode *cur = root;
+    while (true) {
+        TreeNode *&next = val < cur->val ? cur->left : cur->right;
+        if (!next) {
+            next = new TreeNode(val);                         // attach as a new leaf
+            break;
+        }
+        cur = next;
+    }
+    return root;
+}
+=== delete-node-in-a-bst
+--- cpp
+TreeNode * solve(TreeNode * root, int key) {
+    if (!root) return nullptr;
+    if (key < root->val) root->left = solve(root->left, key);
+    else if (key > root->val) root->right = solve(root->right, key);
+    else {
+        if (!root->left) return root->right;
+        if (!root->right) return root->left;
+        TreeNode *successor = root->right;                    // smallest value of the right subtree
+        while (successor->left) successor = successor->left;
+        root->val = successor->val;
+        root->right = solve(root->right, successor->val);
+    }
+    return root;
+}
+=== convert-sorted-array-to-binary-search-tree
+--- cpp
+TreeNode * solve(vector<int> nums) {
+    function<TreeNode *(int, int)> build = [&](int lo, int hi) -> TreeNode * {
+        if (lo > hi) return nullptr;
+        int mid = (lo + hi) / 2;                              // left middle
+        TreeNode *node = new TreeNode(nums[mid]);
+        node->left = build(lo, mid - 1);
+        node->right = build(mid + 1, hi);
+        return node;
+    };
+    return build(0, (int)nums.size() - 1);
+}
+=== range-sum-of-bst
+--- cpp
+int solve(TreeNode * root, int low, int high) {
+    function<int(TreeNode *)> go = [&](TreeNode *node) -> int {
+        if (!node) return 0;
+        if (node->val < low) return go(node->right);          // everything on the left is too small
+        if (node->val > high) return go(node->left);          // everything on the right is too big
+        return node->val + go(node->left) + go(node->right);
+    };
+    return go(root);
+}
+=== minimum-absolute-difference-in-bst
+--- cpp
+int solve(TreeNode * root) {
+    int best = INT_MAX;
+    TreeNode *prev = nullptr;
+    function<void(TreeNode *)> inorder = [&](TreeNode *node) {
+        if (!node) return;
+        inorder(node->left);
+        if (prev) best = min(best, node->val - prev->val);    // inorder neighbours are the closest pairs
+        prev = node;
+        inorder(node->right);
+    };
+    inorder(root);
+    return best;
+}
+=== plus-one-linked-list
+--- cpp
+ListNode * solve(ListNode * head) {
+    ListNode dummy(0);
+    dummy.next = head;
+    ListNode *lastNotNine = &dummy;
+    for (ListNode *n = head; n; n = n->next)
+        if (n->val != 9) lastNotNine = n;
+    lastNotNine->val++;                                       // digits after it were all 9: they roll over to 0
+    for (ListNode *n = lastNotNine->next; n; n = n->next) n->val = 0;
+    if (dummy.val == 1) {
+        ListNode *top = new ListNode(1);
+        top->next = dummy.next;
+        return top;
+    }
+    return dummy.next;
+}
+=== delete-the-middle-node-of-a-linked-list
+--- cpp
+ListNode * solve(ListNode * head) {
+    if (!head->next) return nullptr;
+    ListNode *slow = head, *fast = head->next->next;          // slow stops just before the middle
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    slow->next = slow->next->next;
+    return head;
+}
+=== sort-linked-list-of-0s-1s-and-2s
+--- cpp
+ListNode * solve(ListNode * head) {
+    ListNode zero(0), one(0), two(0);
+    ListNode *z = &zero, *o = &one, *t = &two;
+    for (ListNode *n = head; n; n = n->next) {
+        if (n->val == 0) { z->next = n; z = n; }
+        else if (n->val == 1) { o->next = n; o = n; }
+        else { t->next = n; t = n; }
+    }
+    t->next = nullptr;
+    o->next = two.next;
+    z->next = one.next ? one.next : two.next;
+    return zero.next;
+}
+=== infix-to-postfix
+--- cpp
+string solve(string s) {
+    auto prec = [](char c) { return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : (c == '+' || c == '-') ? 1 : 0; };
+    string out;
+    vector<char> ops;
+    for (char c : s) {
+        if (isalpha(c)) {
+            out += c;
+        } else if (c == '(') {
+            ops.push_back(c);
+        } else if (c == ')') {
+            while (!ops.empty() && ops.back() != '(') { out += ops.back(); ops.pop_back(); }
+            ops.pop_back();
+        } else {
+            // '^' is right-associative, so it only pops strictly tighter operators
+            while (!ops.empty() && ops.back() != '(' && (prec(ops.back()) > prec(c) || (prec(ops.back()) == prec(c) && c != '^'))) {
+                out += ops.back();
+                ops.pop_back();
+            }
+            ops.push_back(c);
+        }
+    }
+    while (!ops.empty()) { out += ops.back(); ops.pop_back(); }
+    return out;
+}
+=== postfix-to-infix
+--- cpp
+string solve(string s) {
+    vector<string> st;
+    for (char c : s) {
+        if (isalpha(c)) {
+            st.push_back(string(1, c));
+        } else {
+            string right = st.back(); st.pop_back();
+            string left = st.back(); st.pop_back();
+            st.push_back("(" + left + c + right + ")");
+        }
+    }
+    return st.back();
+}
+=== prefix-to-postfix
+--- cpp
+string solve(string s) {
+    vector<string> st;
+    for (int i = (int)s.size() - 1; i >= 0; i--) {            // scan from the right
+        char c = s[i];
+        if (isalpha(c)) {
+            st.push_back(string(1, c));
+        } else {
+            string left = st.back(); st.pop_back();
+            string right = st.back(); st.pop_back();
+            st.push_back(left + right + c);
+        }
+    }
+    return st.back();
+}
+=== postfix-to-prefix
+--- cpp
+string solve(string s) {
+    vector<string> st;
+    for (char c : s) {
+        if (isalpha(c)) {
+            st.push_back(string(1, c));
+        } else {
+            string right = st.back(); st.pop_back();
+            string left = st.back(); st.pop_back();
+            st.push_back(string(1, c) + left + right);
+        }
+    }
+    return st.back();
+}
+=== minimum-cost-of-ropes
+--- cpp
+int solve(vector<int> ropes) {
+    priority_queue<long long, vector<long long>, greater<long long>> heap(ropes.begin(), ropes.end());
+    long long total = 0;
+    while (heap.size() > 1) {                                 // always join the two shortest
+        long long a = heap.top(); heap.pop();
+        long long b = heap.top(); heap.pop();
+        total += a + b;
+        heap.push(a + b);
+    }
+    return (int)total;
+}
+=== hand-of-straights
+--- cpp
+bool solve(vector<int> hand, int groupSize) {
+    if (hand.size() % groupSize) return false;
+    map<int, int> count;
+    for (int x : hand) count[x]++;
+    for (auto &entry : count) {                               // smallest card first: it must start a group
+        int start = entry.second;
+        if (start == 0) continue;
+        for (int i = 0; i < groupSize; i++) {
+            auto it = count.find(entry.first + i);
+            if (it == count.end() || it->second < start) return false;
+            it->second -= start;
+        }
+    }
+    return true;
+}
+=== course-schedule-ii
+--- cpp
+vector<int> solve(int numCourses, vector<vector<int>> prerequisites) {
+    vector<vector<int>> next(numCourses);
+    vector<int> indegree(numCourses, 0);
+    for (auto &p : prerequisites) {
+        next[p[1]].push_back(p[0]);
+        indegree[p[0]]++;
+    }
+    priority_queue<int, vector<int>, greater<int>> ready;     // smallest available course first
+    for (int i = 0; i < numCourses; i++)
+        if (indegree[i] == 0) ready.push(i);
+    vector<int> order;
+    while (!ready.empty()) {
+        int u = ready.top(); ready.pop();
+        order.push_back(u);
+        for (int v : next[u])
+            if (--indegree[v] == 0) ready.push(v);
+    }
+    if ((int)order.size() < numCourses) return {-1};
+    return order;
+}
+=== number-of-enclaves
+--- cpp
+int solve(vector<vector<int>> grid) {
+    int rows = grid.size(), cols = grid[0].size();
+    vector<pair<int, int>> stack;
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++)
+            if ((r == 0 || c == 0 || r == rows - 1 || c == cols - 1) && grid[r][c] == 1) {
+                grid[r][c] = 0;
+                stack.push_back({r, c});
+            }
+    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};
+    while (!stack.empty()) {                                  // erase every land cell connected to the border
+        auto [r, c] = stack.back();
+        stack.pop_back();
+        for (int d = 0; d < 4; d++) {
+            int nr = r + dr[d], nc = c + dc[d];
+            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == 1) {
+                grid[nr][nc] = 0;
+                stack.push_back({nr, nc});
+            }
+        }
+    }
+    int left = 0;
+    for (auto &row : grid)
+        for (int cell : row) left += cell;
+    return left;
+}
+=== find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance
+--- cpp
+int solve(int n, vector<vector<int>> edges, int distanceThreshold) {
+    const long long INF = 1e12;
+    vector<vector<long long>> d(n, vector<long long>(n, INF));
+    for (int i = 0; i < n; i++) d[i][i] = 0;
+    for (auto &e : edges) {
+        d[e[0]][e[1]] = min<long long>(d[e[0]][e[1]], e[2]);
+        d[e[1]][e[0]] = min<long long>(d[e[1]][e[0]], e[2]);
+    }
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                d[i][j] = min(d[i][j], d[i][k] + d[k][j]);
+    int best = INT_MAX, city = -1;
+    for (int i = 0; i < n; i++) {
+        int reach = 0;
+        for (int j = 0; j < n; j++)
+            if (i != j && d[i][j] <= distanceThreshold) reach++;
+        if (reach <= best) {                                  // "<=" keeps the greatest-numbered city on ties
+            best = reach;
+            city = i;
+        }
+    }
+    return city;
+}
+=== word-ladder
+--- cpp
+int solve(string beginWord, string endWord, vector<string> wordList) {
+    unordered_set<string> unseen(wordList.begin(), wordList.end());
+    if (!unseen.count(endWord)) return 0;
+    unseen.erase(beginWord);
+    queue<pair<string, int>> q;
+    q.push({beginWord, 1});
+    while (!q.empty()) {
+        auto [word, steps] = q.front();
+        q.pop();
+        if (word == endWord) return steps;
+        for (size_t i = 0; i < word.size(); i++) {
+            char original = word[i];
+            for (char c = 'a'; c <= 'z'; c++) {
+                word[i] = c;
+                if (unseen.count(word)) {
+                    unseen.erase(word);
+                    q.push({word, steps + 1});
+                }
+            }
+            word[i] = original;
+        }
+    }
+    return 0;
+}
+=== ninja-training
+--- cpp
+int solve(vector<vector<int>> points) {
+    vector<int> best(3, 0);                                   // best[a] = best total if today's activity is a
+    for (auto &day : points) {
+        vector<int> next(3);
+        for (int a = 0; a < 3; a++) {
+            int prior = 0;
+            for (int b = 0; b < 3; b++)
+                if (b != a) prior = max(prior, best[b]);
+            next[a] = prior + day[a];
+        }
+        best = next;
+    }
+    return *max_element(best.begin(), best.end());
+}
+=== frog-jump
+--- cpp
+int solve(vector<int> heights) {
+    int n = heights.size();
+    int twoBack = 0, oneBack = 0;                             // energy to reach stone i-2 and i-1
+    for (int i = 1; i < n; i++) {
+        int cost = oneBack + abs(heights[i] - heights[i - 1]);
+        if (i > 1) cost = min(cost, twoBack + abs(heights[i] - heights[i - 2]));
+        twoBack = oneBack;
+        oneBack = cost;
+    }
+    return oneBack;
+}
+=== best-time-to-buy-and-sell-stock-iv
+--- cpp
+int solve(int k, vector<int> prices) {
+    vector<int> holding(k + 1, INT_MIN / 2), sold(k + 1, 0);  // after the t-th buy / sell
+    for (int p : prices) {
+        for (int t = 1; t <= k; t++) {
+            holding[t] = max(holding[t], sold[t - 1] - p);
+            sold[t] = max(sold[t], holding[t] + p);
+        }
+    }
+    return sold[k];
+}
+=== best-time-to-buy-and-sell-stock-with-transaction-fee
+--- cpp
+int solve(vector<int> prices, int fee) {
+    int cash = 0, hold = -prices[0];
+    for (size_t i = 1; i < prices.size(); i++) {
+        cash = max(cash, hold + prices[i] - fee);
+        hold = max(hold, cash - prices[i]);
+    }
+    return cash;
+}
+=== minimum-cost-to-cut-a-stick
+--- cpp
+int solve(int n, vector<int> cuts) {
+    cuts.push_back(0);
+    cuts.push_back(n);
+    sort(cuts.begin(), cuts.end());
+    int m = cuts.size();
+    vector<vector<int>> cost(m, vector<int>(m, 0));           // cost[i][j] = cheapest way to cut the piece between marks i and j
+    for (int len = 2; len < m; len++) {
+        for (int i = 0; i + len < m; i++) {
+            int j = i + len;
+            cost[i][j] = INT_MAX;
+            for (int k = i + 1; k < j; k++)
+                cost[i][j] = min(cost[i][j], cost[i][k] + cost[k][j] + cuts[j] - cuts[i]);
+        }
+    }
+    return cost[0][m - 1];
+}

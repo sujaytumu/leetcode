@@ -3502,5 +3502,211 @@
     "approach": "Two pointers: when one reaches the end it jumps to the other list's head. After at most n + m steps they point at the same node (the intersection) or both at null.",
     "time": "O(n + m)",
     "space": "O(1)"
+  },
+  "search-in-a-binary-search-tree": {
+    "hints": [
+      "Compare with the node and go left or right, never both."
+    ],
+    "approach": "Walk down from the root: go left if val is smaller, right if bigger, stop when equal or null. Return that node (its subtree).",
+    "time": "O(h)",
+    "space": "O(1)"
+  },
+  "insert-into-a-binary-search-tree": {
+    "hints": [
+      "The new value always ends up as a leaf.",
+      "Follow the same left/right rule as a search."
+    ],
+    "approach": "Walk down until the next child slot is empty and hang the new node there.",
+    "time": "O(h)",
+    "space": "O(1)"
+  },
+  "delete-node-in-a-bst": {
+    "hints": [
+      "Three cases: no child, one child, two children.",
+      "With two children, borrow the smallest value of the right subtree."
+    ],
+    "approach": "Find the node. With at most one child, return the other child. With two, copy the inorder successor's value into it and delete the successor from the right subtree.",
+    "time": "O(h)",
+    "space": "O(h)"
+  },
+  "convert-sorted-array-to-binary-search-tree": {
+    "hints": [
+      "The middle element should be the root.",
+      "Do the same for each half."
+    ],
+    "approach": "Recursively take the left middle of the range as the root, build the left part from the left half and the right part from the right half.",
+    "time": "O(n)",
+    "space": "O(log n)"
+  },
+  "range-sum-of-bst": {
+    "hints": [
+      "Use the BST order to skip whole subtrees."
+    ],
+    "approach": "If a node is below low, only its right side can count; if above high, only its left. Otherwise add it and visit both sides.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  "minimum-absolute-difference-in-bst": {
+    "hints": [
+      "Inorder visits values in increasing order.",
+      "The closest pair is always neighbours in that order."
+    ],
+    "approach": "Do an inorder traversal and keep the previous value; the answer is the smallest gap between consecutive values.",
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  "plus-one-linked-list": {
+    "hints": [
+      "Only trailing 9s change a lot.",
+      "Find the last digit that is not 9."
+    ],
+    "approach": "Add a dummy head, find the last non-9 node, add one to it and set every node after it to 0. If the dummy became 1, it is the new leading digit.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "delete-the-middle-node-of-a-linked-list": {
+    "hints": [
+      "Fast and slow pointers find the middle.",
+      "Stop one node early so you can unlink it."
+    ],
+    "approach": "Start fast two steps ahead of slow so slow stops right before the middle, then skip the middle node.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "sort-linked-list-of-0s-1s-and-2s": {
+    "hints": [
+      "Three separate chains, then join them."
+    ],
+    "approach": "Append each node to a 0, 1 or 2 chain, then connect the chains in order and end the last one with null.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "infix-to-postfix": {
+    "hints": [
+      "Operands go straight to the output.",
+      "Operators wait on a stack by precedence."
+    ],
+    "approach": "Scan once: write letters, push opening brackets, on a closing bracket pop to the opening one. For an operator pop stronger (or equal and left-associative) operators first; ^ is right-associative.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "postfix-to-infix": {
+    "hints": [
+      "A stack of sub-expressions works."
+    ],
+    "approach": "For each operator pop the right and left expressions, join them as (left op right) and push the result back.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "prefix-to-postfix": {
+    "hints": [
+      "Read from the right so operands come first."
+    ],
+    "approach": "Scan from the end. For an operator pop two expressions (first the left, then the right) and push left + right + operator.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "postfix-to-prefix": {
+    "hints": [
+      "Same stack idea as postfix to infix."
+    ],
+    "approach": "For each operator pop right then left and push operator + left + right.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "minimum-cost-of-ropes": {
+    "hints": [
+      "Joining the shortest ropes first keeps repeated costs small.",
+      "A min-heap gives the two shortest each time."
+    ],
+    "approach": "Push all lengths into a min-heap. Repeatedly pop two, add their sum to the cost and push the sum back.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "hand-of-straights": {
+    "hints": [
+      "The smallest remaining card must start a group.",
+      "Count each value."
+    ],
+    "approach": "Count the cards. Go through values in order; for a value with count c, every value up to groupSize-1 above it needs at least c cards, and you remove c from each.",
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "course-schedule-ii": {
+    "hints": [
+      "It is a topological sort.",
+      "A min-heap of ready courses gives the smallest order."
+    ],
+    "approach": "Build the graph b to a, count in-degrees and repeatedly take the smallest course with in-degree 0. If not all courses are taken there is a cycle: print -1.",
+    "time": "O((V + E) log V)",
+    "space": "O(V + E)"
+  },
+  "number-of-enclaves": {
+    "hints": [
+      "Land touching the border is never enclosed.",
+      "Erase it with a search from the border."
+    ],
+    "approach": "Flood fill from every border land cell, turning it to sea, then count the land cells that remain.",
+    "time": "O(R x C)",
+    "space": "O(R x C)"
+  },
+  "find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance": {
+    "hints": [
+      "All-pairs shortest paths with few cities: Floyd-Warshall."
+    ],
+    "approach": "Run Floyd-Warshall, count the cities within the threshold for each city and keep the one with the smallest count (the greatest label on ties).",
+    "time": "O(n^3)",
+    "space": "O(n^2)"
+  },
+  "word-ladder": {
+    "hints": [
+      "Each word is a node; one-letter changes are edges.",
+      "Shortest path: BFS."
+    ],
+    "approach": "BFS from beginWord. For each word try every letter in every position; if the new word is still unseen in the list, remove it and enqueue it with one more step.",
+    "time": "O(N x L x 26)",
+    "space": "O(N x L)"
+  },
+  "ninja-training": {
+    "hints": [
+      "Remember which activity you did yesterday."
+    ],
+    "approach": "best[a] = points of today's activity a plus the best of yesterday's other activities. Roll this over the days.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "frog-jump": {
+    "hints": [
+      "To reach stone i you came from i-1 or i-2."
+    ],
+    "approach": "cost(i) = min(cost(i-1) + |h[i]-h[i-1]|, cost(i-2) + |h[i]-h[i-2]|). Keep the last two values.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "best-time-to-buy-and-sell-stock-iv": {
+    "hints": [
+      "Track the profit after each buy and each sell.",
+      "At most k transactions means k pairs."
+    ],
+    "approach": "For every price and every t from 1 to k: holding[t] = max(holding[t], sold[t-1] - price) and sold[t] = max(sold[t], holding[t] + price).",
+    "time": "O(n x k)",
+    "space": "O(k)"
+  },
+  "best-time-to-buy-and-sell-stock-with-transaction-fee": {
+    "hints": [
+      "Two states: holding a share or not."
+    ],
+    "approach": "cash = max(cash, hold + price - fee) and hold = max(hold, cash - price), updated day by day.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "minimum-cost-to-cut-a-stick": {
+    "hints": [
+      "Think about which cut happens first inside a piece.",
+      "Sort the cuts and add both ends."
+    ],
+    "approach": "Add 0 and n to the sorted cuts. cost[i][j] = (cuts[j] - cuts[i]) + min over k between them of cost[i][k] + cost[k][j], filled by increasing interval length.",
+    "time": "O(m^3)",
+    "space": "O(m^2)"
   }
 }
