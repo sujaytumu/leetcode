@@ -32,6 +32,11 @@ text = re.sub(r'(param\("sort", "number"\)\.param\("dir", "desc"\)\.param\("size
 text = re.sub(r'(param\("sort", "acceptance"\)\.param\("size", "100"\)\)\s*\n\s*\.andExpect\(status\(\)\.isOk\(\)\)\s*\n\s*\.andExpect\(jsonPath\("\$\.totalElements"\)\.value\()\d+', rf'\g<1>{total}', text)
 (tests / "ProblemApiTest.java").write_text(text, encoding="utf-8")
 edit(tests / "SubmissionApiTest.java", [(r'(jsonPath\("\$\.total"\)\.value\()\d{3}', rf'\g<1>{total}'), (r'(EASY\.total"\)\.value\()\d+', rf'\g<1>{easy}')])
+sde = sum("striver-sde" in p["tags"] for p in data)
+edit(tests / "SubmissionApiTest.java", [(r'(param\("status", "todo"\).*\n\s*\.andExpect\(jsonPath\("\$\.totalElements"\)\.value\()\d+', rf'\g<1>{total - 1}')])
+edit(tests / "study/StudyApiTest.java", [(r'(\$\[0\]\.total"\)\.value\()\d+', rf'\g<1>{sde}'),
+                                        (r"(id=='warmup'\)\]\.total\"\)\.value\(hasItem\()\d+", rf'\g<1>{easy}'),
+                                        (r"(id=='hard'\)\]\.total\"\)\.value\(hasItem\()\d+", rf'\g<1>{hard}')])
 edit(tests / "ProfileApiTest.java", [(r'(progress\.total"\)\.value\()\d+', rf'\g<1>{total}')])
 edit(tests / "study/StudyApiTest.java", [(r'dailyIndex\(\d+, day\)', f'dailyIndex({total}, day)'), (r'first < \d+', f'first < {total}')])
 print(f"synced: {total} problems, {hard} hard, {easy} easy, {dp} DP, {summ} match 'sum'")
