@@ -485,7 +485,7 @@ def starter_java(params, ret):
                  "        for (int[] row : sorted) {",
                  '            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(" ")));', "        }"],
         "strs": ["        String[] sorted = result.clone();", "        Arrays.sort(sorted);",
-                 "        for (String s : sorted) System.out.println(s);"],
+                 "        for (String row : sorted) System.out.println(row);"],
         "str": ["        System.out.println(result);"],
         "node": ["        System.out.println(nodeIndex(result));"],
         "double": ['        System.out.println(String.format(Locale.ROOT, "%.5f", result));'],

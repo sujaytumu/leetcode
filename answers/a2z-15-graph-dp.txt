@@ -1,0 +1,979 @@
+=== course-schedule-ii
+--- py
+import heapq
+
+
+def solve(numCourses, prerequisites):
+    after = [[] for _ in range(numCourses)]
+    indegree = [0] * numCourses
+    for a, b in prerequisites:
+        after[b].append(a)
+        indegree[a] += 1
+    ready = [i for i in range(numCourses) if indegree[i] == 0]
+    heapq.heapify(ready)
+    order = []
+    while ready:
+        u = heapq.heappop(ready)
+        order.append(u)
+        for v in after[u]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                heapq.heappush(ready, v)
+    return order if len(order) == numCourses else [-1]
+--- js
+function solve(numCourses, prerequisites) {
+  const after = Array.from({ length: numCourses }, () => []);
+  const indegree = new Array(numCourses).fill(0);
+  for (const [a, b] of prerequisites) {
+    after[b].push(a);
+    indegree[a]++;
+  }
+  const ready = [];
+  for (let i = 0; i < numCourses; i++) if (indegree[i] === 0) ready.push(i);
+  const order = [];
+  while (ready.length) {
+    ready.sort((x, y) => y - x); // smallest course at the end
+    const u = ready.pop();
+    order.push(u);
+    for (const v of after[u]) if (--indegree[v] === 0) ready.push(v);
+  }
+  return order.length === numCourses ? order : [-1];
+}
+--- java
+static int[] solve(int numCourses, int[][] prerequisites) {
+    List<List<Integer>> after = new ArrayList<>();
+    for (int i = 0; i < numCourses; i++) after.add(new ArrayList<>());
+    int[] indegree = new int[numCourses];
+    for (int[] p : prerequisites) {
+        after.get(p[1]).add(p[0]);
+        indegree[p[0]]++;
+    }
+    PriorityQueue<Integer> ready = new PriorityQueue<>();
+    for (int i = 0; i < numCourses; i++) if (indegree[i] == 0) ready.add(i);
+    int[] order = new int[numCourses];
+    int size = 0;
+    while (!ready.isEmpty()) {
+        int u = ready.poll();
+        order[size++] = u;
+        for (int v : after.get(u)) if (--indegree[v] == 0) ready.add(v);
+    }
+    return size == numCourses ? order : new int[] {-1};
+}
+=== find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance
+--- py
+def solve(n, edges, distanceThreshold):
+    inf = float("inf")
+    d = [[inf] * n for _ in range(n)]
+    for i in range(n):
+        d[i][i] = 0
+    for u, v, w in edges:
+        d[u][v] = d[v][u] = min(d[u][v], w)
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                if d[i][k] + d[k][j] < d[i][j]:
+                    d[i][j] = d[i][k] + d[k][j]
+    best, city = inf, -1
+    for i in range(n):
+        reach = sum(1 for j in range(n) if j != i and d[i][j] <= distanceThreshold)
+        if reach <= best:
+            best, city = reach, i
+    return city
+--- js
+function solve(n, edges, distanceThreshold) {
+  const d = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : Infinity)));
+  for (const [u, v, w] of edges) d[u][v] = d[v][u] = Math.min(d[u][v], w);
+  for (let k = 0; k < n; k++)
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+  let best = Infinity, city = -1;
+  for (let i = 0; i < n; i++) {
+    const reach = d[i].filter((x, j) => j !== i && x <= distanceThreshold).length;
+    if (reach <= best) {
+      best = reach;
+      city = i;
+    }
+  }
+  return city;
+}
+--- java
+static int solve(int n, int[][] edges, int distanceThreshold) {
+    long[][] d = new long[n][n];
+    for (int i = 0; i < n; i++) {
+        Arrays.fill(d[i], 1_000_000_000_000L);
+        d[i][i] = 0;
+    }
+    for (int[] e : edges) d[e[0]][e[1]] = d[e[1]][e[0]] = Math.min(d[e[0]][e[1]], e[2]);
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+    int best = Integer.MAX_VALUE, city = -1;
+    for (int i = 0; i < n; i++) {
+        int reach = 0;
+        for (int j = 0; j < n; j++) if (i != j && d[i][j] <= distanceThreshold) reach++;
+        if (reach <= best) {
+            best = reach;
+            city = i;
+        }
+    }
+    return city;
+}
+=== word-ladder
+--- py
+from collections import deque
+
+
+def solve(beginWord, endWord, wordList):
+    unseen = set(wordList)
+    if endWord not in unseen:
+        return 0
+    unseen.discard(beginWord)
+    queue = deque([(beginWord, 1)])
+    while queue:
+        word, steps = queue.popleft()
+        if word == endWord:
+            return steps
+        for i in range(len(word)):
+            for c in "abcdefghijklmnopqrstuvwxyz":
+                nxt = word[:i] + c + word[i + 1:]
+                if nxt in unseen:
+                    unseen.remove(nxt)
+                    queue.append((nxt, steps + 1))
+    return 0
+--- js
+function solve(beginWord, endWord, wordList) {
+  const unseen = new Set(wordList);
+  if (!unseen.has(endWord)) return 0;
+  unseen.delete(beginWord);
+  const queue = [[beginWord, 1]];
+  for (let head = 0; head < queue.length; head++) {
+    const [word, steps] = queue[head];
+    if (word === endWord) return steps;
+    for (let i = 0; i < word.length; i++) {
+      for (let c = 97; c < 123; c++) {
+        const next = word.slice(0, i) + String.fromCharCode(c) + word.slice(i + 1);
+        if (unseen.has(next)) {
+          unseen.delete(next);
+          queue.push([next, steps + 1]);
+        }
+      }
+    }
+  }
+  return 0;
+}
+--- java
+static int solve(String beginWord, String endWord, String[] wordList) {
+    Set<String> unseen = new HashSet<>(Arrays.asList(wordList));
+    if (!unseen.contains(endWord)) return 0;
+    unseen.remove(beginWord);
+    List<String> level = new ArrayList<>();
+    level.add(beginWord);
+    for (int steps = 1; !level.isEmpty(); steps++) {
+        List<String> next = new ArrayList<>();
+        for (String word : level) {
+            if (word.equals(endWord)) return steps;
+            char[] letters = word.toCharArray();
+            for (int i = 0; i < letters.length; i++) {
+                char original = letters[i];
+                for (char c = 'a'; c <= 'z'; c++) {
+                    letters[i] = c;
+                    String candidate = new String(letters);
+                    if (unseen.remove(candidate)) next.add(candidate);
+                }
+                letters[i] = original;
+            }
+        }
+        level = next;
+    }
+    return 0;
+}
+=== number-of-distinct-islands
+--- py
+def solve(grid):
+    rows, cols = len(grid), len(grid[0])
+    seen = set()
+    shapes = set()
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] != 1 or (r, c) in seen:
+                continue
+            seen.add((r, c))
+            stack, shape = [(r, c)], []
+            while stack:
+                x, y = stack.pop()
+                shape.append((x - r, y - c))
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == 1 and (nx, ny) not in seen:
+                        seen.add((nx, ny))
+                        stack.append((nx, ny))
+            shapes.add(tuple(sorted(shape)))
+    return len(shapes)
+--- js
+function solve(grid) {
+  const rows = grid.length, cols = grid[0].length;
+  const seen = grid.map((row) => row.map(() => false));
+  const shapes = new Set();
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      if (grid[r][c] !== 1 || seen[r][c]) continue;
+      seen[r][c] = true;
+      const stack = [[r, c]], shape = [];
+      while (stack.length) {
+        const [x, y] = stack.pop();
+        shape.push((x - r) + ":" + (y - c));
+        for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+          if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && grid[nx][ny] === 1 && !seen[nx][ny]) {
+            seen[nx][ny] = true;
+            stack.push([nx, ny]);
+          }
+        }
+      }
+      shapes.add(shape.sort().join(","));
+    }
+  return shapes.size;
+}
+--- java
+static int solve(int[][] grid) {
+    boolean[][] seen = new boolean[grid.length][grid[0].length];
+    Set<String> shapes = new HashSet<>();
+    for (int r = 0; r < grid.length; r++)
+        for (int c = 0; c < grid[0].length; c++) {
+            if (grid[r][c] != 1 || seen[r][c]) continue;
+            StringBuilder shape = new StringBuilder();
+            walk(grid, seen, r, c, r, c, shape);
+            shapes.add(shape.toString());
+        }
+    return shapes.size();
+}
+
+static void walk(int[][] grid, boolean[][] seen, int x, int y, int r, int c, StringBuilder shape) {
+    seen[x][y] = true;
+    shape.append(x - r).append(':').append(y - c).append(',');
+    int[][] moves = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    for (int[] m : moves) {
+        int nx = x + m[0], ny = y + m[1];
+        if (nx >= 0 && nx < grid.length && ny >= 0 && ny < grid[0].length && grid[nx][ny] == 1 && !seen[nx][ny]) walk(grid, seen, nx, ny, r, c, shape);
+    }
+}
+=== number-of-ways-to-arrive-at-destination
+--- py
+import heapq
+
+
+def solve(n, roads):
+    mod = 10 ** 9 + 7
+    adj = [[] for _ in range(n)]
+    for u, v, t in roads:
+        adj[u].append((v, t))
+        adj[v].append((u, t))
+    dist = [float("inf")] * n
+    ways = [0] * n
+    dist[0], ways[0] = 0, 1
+    heap = [(0, 0)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]:
+            continue
+        for v, w in adj[u]:
+            if d + w < dist[v]:
+                dist[v] = d + w
+                ways[v] = ways[u]
+                heapq.heappush(heap, (d + w, v))
+            elif d + w == dist[v]:
+                ways[v] = (ways[v] + ways[u]) % mod
+    return ways[n - 1] % mod
+--- js
+function solve(n, roads) {
+  const mod = 1000000007;
+  const adj = Array.from({ length: n }, () => []);
+  for (const [u, v, t] of roads) {
+    adj[u].push([v, t]);
+    adj[v].push([u, t]);
+  }
+  const dist = new Array(n).fill(Infinity), ways = new Array(n).fill(0), done = new Array(n).fill(false);
+  dist[0] = 0;
+  ways[0] = 1;
+  for (let round = 0; round < n; round++) {
+    let u = -1;
+    for (let i = 0; i < n; i++) if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0) break;
+    done[u] = true;
+    for (const [v, w] of adj[u]) {
+      if (dist[u] + w < dist[v]) {
+        dist[v] = dist[u] + w;
+        ways[v] = ways[u];
+      } else if (dist[u] + w === dist[v]) ways[v] = (ways[v] + ways[u]) % mod;
+    }
+  }
+  return ways[n - 1] % mod;
+}
+--- java
+static int solve(int n, int[][] roads) {
+    final long mod = 1_000_000_007L;
+    List<List<int[]>> adj = new ArrayList<>();
+    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    for (int[] r : roads) {
+        adj.get(r[0]).add(new int[] {r[1], r[2]});
+        adj.get(r[1]).add(new int[] {r[0], r[2]});
+    }
+    long[] dist = new long[n], ways = new long[n];
+    Arrays.fill(dist, Long.MAX_VALUE);
+    dist[0] = 0;
+    ways[0] = 1;
+    PriorityQueue<long[]> heap = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
+    heap.add(new long[] {0, 0});
+    while (!heap.isEmpty()) {
+        long[] top = heap.poll();
+        long d = top[0];
+        int u = (int) top[1];
+        if (d > dist[u]) continue;
+        for (int[] e : adj.get(u)) {
+            int v = e[0];
+            if (d + e[1] < dist[v]) {
+                dist[v] = d + e[1];
+                ways[v] = ways[u];
+                heap.add(new long[] {dist[v], v});
+            } else if (d + e[1] == dist[v]) ways[v] = (ways[v] + ways[u]) % mod;
+        }
+    }
+    return (int) (ways[n - 1] % mod);
+}
+=== minimum-multiplications-to-reach-end
+--- py
+from collections import deque
+
+
+def solve(arr, start, end):
+    mod = 100000
+    start %= mod
+    end %= mod
+    dist = [-1] * mod
+    dist[start] = 0
+    queue = deque([start])
+    while queue:
+        u = queue.popleft()
+        if u == end:
+            return dist[u]
+        for x in arr:
+            v = u * x % mod
+            if dist[v] < 0:
+                dist[v] = dist[u] + 1
+                queue.append(v)
+    return -1
+--- js
+function solve(arr, start, end) {
+  const mod = 100000;
+  start %= mod;
+  end %= mod;
+  const dist = new Array(mod).fill(-1);
+  dist[start] = 0;
+  const queue = [start];
+  for (let head = 0; head < queue.length; head++) {
+    const u = queue[head];
+    if (u === end) return dist[u];
+    for (const x of arr) {
+      const v = (u * (x % mod)) % mod;
+      if (dist[v] < 0) {
+        dist[v] = dist[u] + 1;
+        queue.push(v);
+      }
+    }
+  }
+  return -1;
+}
+--- java
+static int solve(int[] arr, int start, int end) {
+    final int mod = 100000;
+    start %= mod;
+    end %= mod;
+    int[] dist = new int[mod];
+    Arrays.fill(dist, -1);
+    dist[start] = 0;
+    int[] queue = new int[mod];
+    int head = 0, tail = 0;
+    queue[tail++] = start;
+    while (head < tail) {
+        int u = queue[head++];
+        if (u == end) return dist[u];
+        for (int x : arr) {
+            int v = (int) ((long) u * x % mod);
+            if (dist[v] < 0) {
+                dist[v] = dist[u] + 1;
+                queue[tail++] = v;
+            }
+        }
+    }
+    return -1;
+}
+=== snakes-and-ladders
+--- py
+from collections import deque
+
+
+def solve(board):
+    n = len(board)
+    cell = [0]
+    for k, row in enumerate(reversed(board)):
+        cell += row if k % 2 == 0 else row[::-1]
+    goal = n * n
+    dist = [-1] * (goal + 1)
+    dist[1] = 0
+    queue = deque([1])
+    while queue:
+        u = queue.popleft()
+        for v in range(u + 1, min(u + 6, goal) + 1):
+            if cell[v] != -1:
+                v = cell[v]
+            if dist[v] < 0:
+                dist[v] = dist[u] + 1
+                queue.append(v)
+    return dist[goal]
+--- js
+function solve(board) {
+  const n = board.length, goal = n * n, cell = [0];
+  for (let k = 0; k < n; k++) {
+    const row = board[n - 1 - k].slice();
+    if (k % 2 === 1) row.reverse();
+    cell.push(...row);
+  }
+  const dist = new Array(goal + 1).fill(-1);
+  dist[1] = 0;
+  const queue = [1];
+  for (let head = 0; head < queue.length; head++) {
+    const u = queue[head];
+    for (let step = 1; step <= 6 && u + step <= goal; step++) {
+      let v = u + step;
+      if (cell[v] !== -1) v = cell[v];
+      if (dist[v] < 0) {
+        dist[v] = dist[u] + 1;
+        queue.push(v);
+      }
+    }
+  }
+  return dist[goal];
+}
+--- java
+static int solve(int[][] board) {
+    int n = board.length, goal = n * n, num = 1;
+    int[] cell = new int[goal + 1];
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++) cell[num++] = board[n - 1 - k][k % 2 == 0 ? i : n - 1 - i];
+    int[] dist = new int[goal + 1];
+    Arrays.fill(dist, -1);
+    dist[1] = 0;
+    Deque<Integer> queue = new ArrayDeque<>();
+    queue.add(1);
+    while (!queue.isEmpty()) {
+        int u = queue.poll();
+        for (int step = 1; step <= 6 && u + step <= goal; step++) {
+            int v = u + step;
+            if (cell[v] != -1) v = cell[v];
+            if (dist[v] < 0) {
+                dist[v] = dist[u] + 1;
+                queue.add(v);
+            }
+        }
+    }
+    return dist[goal];
+}
+=== making-a-large-island
+--- py
+def solve(grid):
+    rows, cols = len(grid), len(grid[0])
+    label = [[0] * cols for _ in range(rows)]
+    size = [0]
+
+    def around(x, y):
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < rows and 0 <= ny < cols:
+                yield nx, ny
+
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == 1 and not label[r][c]:
+                island = len(size)
+                label[r][c] = island
+                stack, count = [(r, c)], 0
+                while stack:
+                    x, y = stack.pop()
+                    count += 1
+                    for nx, ny in around(x, y):
+                        if grid[nx][ny] == 1 and not label[nx][ny]:
+                            label[nx][ny] = island
+                            stack.append((nx, ny))
+                size.append(count)
+    best = max(size)
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == 0:
+                ids = {label[x][y] for x, y in around(r, c) if label[x][y]}
+                best = max(best, 1 + sum(size[i] for i in ids))
+    return best
+--- js
+function solve(grid) {
+  const rows = grid.length, cols = grid[0].length;
+  const label = grid.map((row) => row.map(() => 0));
+  const size = [0];
+  const around = (x, y) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && a < rows && b >= 0 && b < cols);
+  let best = 0;
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      if (grid[r][c] !== 1 || label[r][c]) continue;
+      const id = size.length, stack = [[r, c]];
+      label[r][c] = id;
+      let count = 0;
+      while (stack.length) {
+        const [x, y] = stack.pop();
+        count++;
+        for (const [nx, ny] of around(x, y))
+          if (grid[nx][ny] === 1 && !label[nx][ny]) {
+            label[nx][ny] = id;
+            stack.push([nx, ny]);
+          }
+      }
+      size.push(count);
+      best = Math.max(best, count);
+    }
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      if (grid[r][c] !== 0) continue;
+      const ids = new Set(around(r, c).map(([x, y]) => label[x][y]));
+      let total = 1;
+      for (const id of ids) total += size[id];
+      best = Math.max(best, total);
+    }
+  return best;
+}
+--- java
+static final int[][] MOVES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+static int solve(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length, best = 0;
+    int[][] label = new int[rows][cols];
+    List<Integer> size = new ArrayList<>();
+    size.add(0);
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++) {
+            if (grid[r][c] != 1 || label[r][c] != 0) continue;
+            int count = fill(grid, label, r, c, size.size());
+            size.add(count);
+            best = Math.max(best, count);
+        }
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++) {
+            if (grid[r][c] != 0) continue;
+            Set<Integer> ids = new HashSet<>();
+            for (int[] m : MOVES) {
+                int x = r + m[0], y = c + m[1];
+                if (x >= 0 && x < rows && y >= 0 && y < cols) ids.add(label[x][y]);
+            }
+            int total = 1;
+            for (int id : ids) total += size.get(id);
+            best = Math.max(best, total);
+        }
+    return best;
+}
+
+static int fill(int[][] grid, int[][] label, int x, int y, int id) {
+    if (x < 0 || x >= grid.length || y < 0 || y >= grid[0].length || grid[x][y] != 1 || label[x][y] != 0) return 0;
+    label[x][y] = id;
+    int count = 1;
+    for (int[] m : MOVES) count += fill(grid, label, x + m[0], y + m[1], id);
+    return count;
+}
+=== triangle
+--- py
+def solve(triangle):
+    best = list(triangle[-1])
+    for i in range(len(triangle) - 2, -1, -1):
+        for j in range(i + 1):
+            best[j] = triangle[i][j] + min(best[j], best[j + 1])
+    return best[0]
+--- js
+function solve(triangle) {
+  const best = triangle[triangle.length - 1].slice();
+  for (let i = triangle.length - 2; i >= 0; i--)
+    for (let j = 0; j <= i; j++) best[j] = triangle[i][j] + Math.min(best[j], best[j + 1]);
+  return best[0];
+}
+--- java
+static int solve(int[][] triangle) {
+    int[] best = triangle[triangle.length - 1].clone();
+    for (int i = triangle.length - 2; i >= 0; i--)
+        for (int j = 0; j <= i; j++) best[j] = triangle[i][j] + Math.min(best[j], best[j + 1]);
+    return best[0];
+}
+=== cherry-pickup-ii
+--- py
+def solve(grid):
+    rows, cols = len(grid), len(grid[0])
+    neg = -10 ** 9
+    nxt = [[grid[-1][a] + (grid[-1][b] if a != b else 0) for b in range(cols)] for a in range(cols)]
+    for r in range(rows - 2, -1, -1):
+        cur = [[neg] * cols for _ in range(cols)]
+        for a in range(cols):
+            for b in range(cols):
+                best = max(nxt[x][y] for x in range(max(a - 1, 0), min(a + 2, cols)) for y in range(max(b - 1, 0), min(b + 2, cols)))
+                cur[a][b] = grid[r][a] + (grid[r][b] if a != b else 0) + best
+        nxt = cur
+    return nxt[0][cols - 1]
+--- js
+function solve(grid) {
+  const rows = grid.length, cols = grid[0].length;
+  const gain = (r, a, b) => grid[r][a] + (a !== b ? grid[r][b] : 0);
+  let next = Array.from({ length: cols }, (_, a) => Array.from({ length: cols }, (_, b) => gain(rows - 1, a, b)));
+  for (let r = rows - 2; r >= 0; r--) {
+    next = Array.from({ length: cols }, (_, a) =>
+      Array.from({ length: cols }, (_, b) => {
+        let best = -Infinity;
+        for (let x = Math.max(a - 1, 0); x <= Math.min(a + 1, cols - 1); x++)
+          for (let y = Math.max(b - 1, 0); y <= Math.min(b + 1, cols - 1); y++) best = Math.max(best, next[x][y]);
+        return gain(r, a, b) + best;
+      }));
+  }
+  return next[0][cols - 1];
+}
+--- java
+static int solve(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length;
+    int[][] next = new int[cols][cols];
+    for (int a = 0; a < cols; a++)
+        for (int b = 0; b < cols; b++) next[a][b] = grid[rows - 1][a] + (a != b ? grid[rows - 1][b] : 0);
+    for (int r = rows - 2; r >= 0; r--) {
+        int[][] cur = new int[cols][cols];
+        for (int a = 0; a < cols; a++)
+            for (int b = 0; b < cols; b++) {
+                int best = Integer.MIN_VALUE;
+                for (int x = Math.max(a - 1, 0); x <= Math.min(a + 1, cols - 1); x++)
+                    for (int y = Math.max(b - 1, 0); y <= Math.min(b + 1, cols - 1); y++) best = Math.max(best, next[x][y]);
+                cur[a][b] = grid[r][a] + (a != b ? grid[r][b] : 0) + best;
+            }
+        next = cur;
+    }
+    return next[0][cols - 1];
+}
+=== minimum-subset-sum-difference
+--- py
+def solve(nums):
+    total = sum(nums)
+    sums = {0}
+    for x in nums:
+        sums |= {s + x for s in sums}
+    return min(abs(total - 2 * s) for s in sums)
+--- js
+function solve(nums) {
+  const total = nums.reduce((a, b) => a + b, 0);
+  const sums = new Set([0]);
+  for (const x of nums) for (const s of [...sums]) sums.add(s + x);
+  let best = Infinity;
+  for (const s of sums) best = Math.min(best, Math.abs(total - 2 * s));
+  return best;
+}
+--- java
+static int solve(int[] nums) {
+    int total = Arrays.stream(nums).sum();
+    Set<Integer> sums = new HashSet<>();
+    sums.add(0);
+    for (int x : nums) for (int s : new ArrayList<>(sums)) sums.add(s + x);
+    int best = Integer.MAX_VALUE;
+    for (int s : sums) best = Math.min(best, Math.abs(total - 2 * s));
+    return best;
+}
+=== count-partitions-with-given-difference
+--- py
+def solve(nums, d):
+    total = sum(nums)
+    if d > total or (total + d) % 2:
+        return 0
+    target = (total + d) // 2
+    if target < 0:
+        return 0
+    dp = [1] + [0] * target
+    for x in nums:
+        for s in range(target, x - 1, -1):
+            dp[s] += dp[s - x]
+    return dp[target]
+--- js
+function solve(nums, d) {
+  const total = nums.reduce((a, b) => a + b, 0);
+  if (d > total || (total + d) % 2 !== 0 || total + d < 0) return 0;
+  const target = (total + d) / 2;
+  const dp = new Array(target + 1).fill(0);
+  dp[0] = 1;
+  for (const x of nums) for (let s = target; s >= x; s--) dp[s] += dp[s - x];
+  return dp[target];
+}
+--- java
+static int solve(int[] nums, int d) {
+    int total = Arrays.stream(nums).sum();
+    if (d > total || (total + d) % 2 != 0 || total + d < 0) return 0;
+    int target = (total + d) / 2;
+    long[] dp = new long[target + 1];
+    dp[0] = 1;
+    for (int x : nums) for (int s = target; s >= x; s--) dp[s] += dp[s - x];
+    return (int) dp[target];
+}
+=== shortest-common-supersequence
+--- py
+def solve(s1, s2):
+    row = [0] * (len(s2) + 1)
+    for a in s1:
+        prev = 0
+        for j, b in enumerate(s2, 1):
+            prev, row[j] = row[j], prev + 1 if a == b else max(row[j], row[j - 1])
+    return len(s1) + len(s2) - row[-1]
+--- js
+function solve(s1, s2) {
+  const row = new Array(s2.length + 1).fill(0);
+  for (const a of s1) {
+    let prev = 0;
+    for (let j = 1; j <= s2.length; j++) {
+      const old = row[j];
+      row[j] = a === s2[j - 1] ? prev + 1 : Math.max(row[j], row[j - 1]);
+      prev = old;
+    }
+  }
+  return s1.length + s2.length - row[s2.length];
+}
+--- java
+static int solve(String s1, String s2) {
+    int[] row = new int[s2.length() + 1];
+    for (char a : s1.toCharArray()) {
+        int prev = 0;
+        for (int j = 1; j <= s2.length(); j++) {
+            int old = row[j];
+            row[j] = a == s2.charAt(j - 1) ? prev + 1 : Math.max(row[j], row[j - 1]);
+            prev = old;
+        }
+    }
+    return s1.length() + s2.length() - row[s2.length()];
+}
+=== minimum-number-of-deletions-and-insertions
+--- py
+def solve(s, t):
+    row = [0] * (len(t) + 1)
+    for a in s:
+        prev = 0
+        for j, b in enumerate(t, 1):
+            prev, row[j] = row[j], prev + 1 if a == b else max(row[j], row[j - 1])
+    return len(s) + len(t) - 2 * row[-1]
+--- js
+function solve(s, t) {
+  const row = new Array(t.length + 1).fill(0);
+  for (const a of s) {
+    let prev = 0;
+    for (let j = 1; j <= t.length; j++) {
+      const old = row[j];
+      row[j] = a === t[j - 1] ? prev + 1 : Math.max(row[j], row[j - 1]);
+      prev = old;
+    }
+  }
+  return s.length + t.length - 2 * row[t.length];
+}
+--- java
+static int solve(String s, String t) {
+    int[] row = new int[t.length() + 1];
+    for (char a : s.toCharArray()) {
+        int prev = 0;
+        for (int j = 1; j <= t.length(); j++) {
+            int old = row[j];
+            row[j] = a == t.charAt(j - 1) ? prev + 1 : Math.max(row[j], row[j - 1]);
+            prev = old;
+        }
+    }
+    return s.length() + t.length() - 2 * row[t.length()];
+}
+=== largest-divisible-subset
+--- py
+def solve(nums):
+    nums = sorted(nums)
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[i] % nums[j] == 0:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)
+--- js
+function solve(nums) {
+  const a = nums.slice().sort((x, y) => x - y);
+  const dp = a.map(() => 1);
+  for (let i = 0; i < a.length; i++)
+    for (let j = 0; j < i; j++) if (a[i] % a[j] === 0) dp[i] = Math.max(dp[i], dp[j] + 1);
+  return Math.max(...dp);
+}
+--- java
+static int solve(int[] nums) {
+    Arrays.sort(nums);
+    int[] dp = new int[nums.length];
+    int best = 0;
+    for (int i = 0; i < nums.length; i++) {
+        dp[i] = 1;
+        for (int j = 0; j < i; j++) if (nums[i] % nums[j] == 0) dp[i] = Math.max(dp[i], dp[j] + 1);
+        best = Math.max(best, dp[i]);
+    }
+    return best;
+}
+=== boolean-parenthesization
+--- py
+def solve(expr):
+    mod = 10 ** 9 + 7
+    vals, ops = expr[0::2], expr[1::2]
+    n = len(vals)
+    T = [[0] * n for _ in range(n)]
+    F = [[0] * n for _ in range(n)]
+    for i, v in enumerate(vals):
+        T[i][i] = int(v == "T")
+        F[i][i] = int(v == "F")
+    for length in range(2, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            for k in range(i, j):
+                lt, lf, rt, rf = T[i][k], F[i][k], T[k + 1][j], F[k + 1][j]
+                total = (lt + lf) * (rt + rf)
+                if ops[k] == "&":
+                    true = lt * rt
+                elif ops[k] == "|":
+                    true = total - lf * rf
+                else:
+                    true = lt * rf + lf * rt
+                T[i][j] = (T[i][j] + true) % mod
+                F[i][j] = (F[i][j] + total - true) % mod
+    return T[0][n - 1]
+--- js
+function solve(expr) {
+  const mod = 1000000007n;
+  const n = (expr.length + 1) / 2;
+  const T = Array.from({ length: n }, () => new Array(n).fill(0n));
+  const F = Array.from({ length: n }, () => new Array(n).fill(0n));
+  for (let i = 0; i < n; i++) {
+    T[i][i] = expr[2 * i] === "T" ? 1n : 0n;
+    F[i][i] = 1n - T[i][i];
+  }
+  for (let len = 2; len <= n; len++)
+    for (let i = 0; i + len - 1 < n; i++) {
+      const j = i + len - 1;
+      for (let k = i; k < j; k++) {
+        const lt = T[i][k], lf = F[i][k], rt = T[k + 1][j], rf = F[k + 1][j];
+        const total = (lt + lf) * (rt + rf), op = expr[2 * k + 1];
+        const yes = op === "&" ? lt * rt : op === "|" ? total - lf * rf : lt * rf + lf * rt;
+        T[i][j] = (T[i][j] + yes) % mod;
+        F[i][j] = (F[i][j] + total - yes) % mod;
+      }
+    }
+  return Number(T[0][n - 1]);
+}
+--- java
+static int solve(String expr) {
+    final long mod = 1_000_000_007L;
+    int n = (expr.length() + 1) / 2;
+    long[][] T = new long[n][n], F = new long[n][n];
+    for (int i = 0; i < n; i++) {
+        T[i][i] = expr.charAt(2 * i) == 'T' ? 1 : 0;
+        F[i][i] = 1 - T[i][i];
+    }
+    for (int len = 2; len <= n; len++)
+        for (int i = 0; i + len - 1 < n; i++) {
+            int j = i + len - 1;
+            for (int k = i; k < j; k++) {
+                long lt = T[i][k], lf = F[i][k], rt = T[k + 1][j], rf = F[k + 1][j];
+                long total = (lt + lf) % mod * ((rt + rf) % mod) % mod, yes;
+                char op = expr.charAt(2 * k + 1);
+                if (op == '&') yes = lt * rt % mod;
+                else if (op == '|') yes = (total - lf * rf % mod + mod) % mod;
+                else yes = (lt * rf + lf * rt) % mod;
+                T[i][j] = (T[i][j] + yes) % mod;
+                F[i][j] = (F[i][j] + total - yes + mod) % mod;
+            }
+        }
+    return (int) T[0][n - 1];
+}
+=== maximum-xor-with-an-element-from-array
+--- py
+def solve(nums, queries):
+    nums = sorted(nums)
+    order = sorted(range(len(queries)), key=lambda i: queries[i][1])
+    out = [-1] * len(queries)
+    root = {}
+    added = 0
+    for i in order:
+        x, limit = queries[i]
+        while added < len(nums) and nums[added] <= limit:
+            node = root
+            for b in range(30, -1, -1):
+                node = node.setdefault(nums[added] >> b & 1, {})
+            added += 1
+        if not added:
+            continue
+        node, best = root, 0
+        for b in range(30, -1, -1):
+            want = (x >> b & 1) ^ 1
+            if want in node:
+                best |= 1 << b
+                node = node[want]
+            else:
+                node = node[want ^ 1]
+        out[i] = best
+    return out
+--- js
+function solve(nums, queries) {
+  const a = nums.slice().sort((x, y) => x - y);
+  const order = queries.map((_, i) => i).sort((p, q) => queries[p][1] - queries[q][1]);
+  const out = queries.map(() => -1);
+  const root = [null, null];
+  let added = 0;
+  for (const i of order) {
+    const [x, limit] = queries[i];
+    for (; added < a.length && a[added] <= limit; added++) {
+      let node = root;
+      for (let b = 30; b >= 0; b--) {
+        const bit = (a[added] >> b) & 1;
+        if (!node[bit]) node[bit] = [null, null];
+        node = node[bit];
+      }
+    }
+    if (!added) continue;
+    let node = root, best = 0;
+    for (let b = 30; b >= 0; b--) {
+      const want = ((x >> b) & 1) ^ 1;
+      if (node[want]) {
+        best += 2 ** b;
+        node = node[want];
+      } else node = node[want ^ 1];
+    }
+    out[i] = best;
+  }
+  return out;
+}
+--- java
+static int[] solve(int[] nums, int[][] queries) {
+    Arrays.sort(nums);
+    Integer[] order = new Integer[queries.length];
+    for (int i = 0; i < order.length; i++) order[i] = i;
+    Arrays.sort(order, (p, q) -> Integer.compare(queries[p][1], queries[q][1]));
+    int[] out = new int[queries.length];
+    Arrays.fill(out, -1);
+    Object[] root = new Object[2];
+    int added = 0;
+    for (int i : order) {
+        for (; added < nums.length && nums[added] <= queries[i][1]; added++) {
+            Object[] node = root;
+            for (int b = 30; b >= 0; b--) {
+                int bit = nums[added] >> b & 1;
+                if (node[bit] == null) node[bit] = new Object[2];
+                node = (Object[]) node[bit];
+            }
+        }
+        if (added == 0) continue;
+        Object[] node = root;
+        int best = 0;
+        for (int b = 30; b >= 0; b--) {
+            int want = (queries[i][0] >> b & 1) ^ 1;
+            if (node[want] != null) {
+                best |= 1 << b;
+                node = (Object[]) node[want];
+            } else node = (Object[]) node[want ^ 1];
+        }
+        out[i] = best;
+    }
+    return out;
+}

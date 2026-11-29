@@ -1,0 +1,737 @@
+=== search-in-a-binary-search-tree
+--- py
+def solve(root, val):
+    while root and root.val != val:
+        root = root.left if val < root.val else root.right
+    return root
+--- js
+function solve(root, val) {
+  while (root && root.val !== val) root = val < root.val ? root.left : root.right;
+  return root;
+}
+--- java
+static TreeNode solve(TreeNode root, int val) {
+    while (root != null && root.val != val) root = val < root.val ? root.left : root.right;
+    return root;
+}
+=== insert-into-a-binary-search-tree
+--- py
+def solve(root, val):
+    if not root:
+        return TreeNode(val)
+    cur = root
+    while True:
+        if val < cur.val:
+            if not cur.left:
+                cur.left = TreeNode(val)
+                return root
+            cur = cur.left
+        else:
+            if not cur.right:
+                cur.right = TreeNode(val)
+                return root
+            cur = cur.right
+--- js
+function solve(root, val) {
+  if (!root) return new TreeNode(val);
+  let cur = root;
+  while (true) {
+    const side = val < cur.val ? "left" : "right";
+    if (!cur[side]) {
+      cur[side] = new TreeNode(val);
+      return root;
+    }
+    cur = cur[side];
+  }
+}
+--- java
+static TreeNode solve(TreeNode root, int val) {
+    if (root == null) return new TreeNode(val);
+    TreeNode cur = root;
+    while (true) {
+        if (val < cur.val) {
+            if (cur.left == null) { cur.left = new TreeNode(val); return root; }
+            cur = cur.left;
+        } else {
+            if (cur.right == null) { cur.right = new TreeNode(val); return root; }
+            cur = cur.right;
+        }
+    }
+}
+=== delete-node-in-a-bst
+--- py
+def solve(root, key):
+    if not root:
+        return None
+    if key < root.val:
+        root.left = solve(root.left, key)
+    elif key > root.val:
+        root.right = solve(root.right, key)
+    else:
+        if not root.left:
+            return root.right
+        if not root.right:
+            return root.left
+        successor = root.right
+        while successor.left:
+            successor = successor.left
+        root.val = successor.val
+        root.right = solve(root.right, successor.val)
+    return root
+--- js
+function solve(root, key) {
+  if (!root) return null;
+  if (key < root.val) root.left = solve(root.left, key);
+  else if (key > root.val) root.right = solve(root.right, key);
+  else {
+    if (!root.left) return root.right;
+    if (!root.right) return root.left;
+    let successor = root.right;
+    while (successor.left) successor = successor.left;
+    root.val = successor.val;
+    root.right = solve(root.right, successor.val);
+  }
+  return root;
+}
+--- java
+static TreeNode solve(TreeNode root, int key) {
+    if (root == null) return null;
+    if (key < root.val) root.left = solve(root.left, key);
+    else if (key > root.val) root.right = solve(root.right, key);
+    else {
+        if (root.left == null) return root.right;
+        if (root.right == null) return root.left;
+        TreeNode successor = root.right;
+        while (successor.left != null) successor = successor.left;
+        root.val = successor.val;
+        root.right = solve(root.right, successor.val);
+    }
+    return root;
+}
+=== convert-sorted-array-to-binary-search-tree
+--- py
+def solve(nums):
+    def build(lo, hi):
+        if lo > hi:
+            return None
+        mid = (lo + hi) // 2
+        node = TreeNode(nums[mid])
+        node.left = build(lo, mid - 1)
+        node.right = build(mid + 1, hi)
+        return node
+    return build(0, len(nums) - 1)
+--- js
+function solve(nums) {
+  const build = (lo, hi) => {
+    if (lo > hi) return null;
+    const mid = (lo + hi) >> 1;
+    const node = new TreeNode(nums[mid]);
+    node.left = build(lo, mid - 1);
+    node.right = build(mid + 1, hi);
+    return node;
+  };
+  return build(0, nums.length - 1);
+}
+--- java
+static TreeNode solve(int[] nums) {
+    return build(nums, 0, nums.length - 1);
+}
+
+static TreeNode build(int[] nums, int lo, int hi) {
+    if (lo > hi) return null;
+    int mid = (lo + hi) / 2;
+    TreeNode node = new TreeNode(nums[mid]);
+    node.left = build(nums, lo, mid - 1);
+    node.right = build(nums, mid + 1, hi);
+    return node;
+}
+=== range-sum-of-bst
+--- py
+def solve(root, low, high):
+    total = 0
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        if not node:
+            continue
+        if low <= node.val <= high:
+            total += node.val
+        if node.val > low:
+            stack.append(node.left)
+        if node.val < high:
+            stack.append(node.right)
+    return total
+--- js
+function solve(root, low, high) {
+  let total = 0;
+  const stack = [root];
+  while (stack.length) {
+    const node = stack.pop();
+    if (!node) continue;
+    if (node.val >= low && node.val <= high) total += node.val;
+    if (node.val > low) stack.push(node.left);
+    if (node.val < high) stack.push(node.right);
+  }
+  return total;
+}
+--- java
+static int solve(TreeNode root, int low, int high) {
+    if (root == null) return 0;
+    if (root.val < low) return solve(root.right, low, high);
+    if (root.val > high) return solve(root.left, low, high);
+    return root.val + solve(root.left, low, high) + solve(root.right, low, high);
+}
+=== minimum-absolute-difference-in-bst
+--- py
+def solve(root):
+    best, prev = float("inf"), None
+    stack, node = [], root
+    while stack or node:
+        while node:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        if prev is not None:
+            best = min(best, node.val - prev)
+        prev = node.val
+        node = node.right
+    return best
+--- js
+function solve(root) {
+  let best = Infinity, prev = null, node = root;
+  const stack = [];
+  while (stack.length || node) {
+    while (node) {
+      stack.push(node);
+      node = node.left;
+    }
+    node = stack.pop();
+    if (prev !== null) best = Math.min(best, node.val - prev);
+    prev = node.val;
+    node = node.right;
+  }
+  return best;
+}
+--- java
+static int solve(TreeNode root) {
+    int best = Integer.MAX_VALUE;
+    TreeNode prev = null, node = root;
+    Deque<TreeNode> stack = new ArrayDeque<>();
+    while (!stack.isEmpty() || node != null) {
+        while (node != null) {
+            stack.push(node);
+            node = node.left;
+        }
+        node = stack.pop();
+        if (prev != null) best = Math.min(best, node.val - prev.val);
+        prev = node;
+        node = node.right;
+    }
+    return best;
+}
+=== plus-one-linked-list
+--- py
+def solve(head):
+    dummy = ListNode(0)
+    dummy.next = head
+    last, node = dummy, head
+    while node:
+        if node.val != 9:
+            last = node
+        node = node.next
+    last.val += 1
+    node = last.next
+    while node:
+        node.val = 0
+        node = node.next
+    return dummy if dummy.val == 1 else dummy.next
+--- js
+function solve(head) {
+  const dummy = new ListNode(0);
+  dummy.next = head;
+  let last = dummy;
+  for (let n = head; n; n = n.next) if (n.val !== 9) last = n;
+  last.val++;
+  for (let n = last.next; n; n = n.next) n.val = 0;
+  return dummy.val === 1 ? dummy : dummy.next;
+}
+--- java
+static ListNode solve(ListNode head) {
+    ListNode dummy = new ListNode(0);
+    dummy.next = head;
+    ListNode last = dummy;
+    for (ListNode n = head; n != null; n = n.next) if (n.val != 9) last = n;
+    last.val++;
+    for (ListNode n = last.next; n != null; n = n.next) n.val = 0;
+    return dummy.val == 1 ? dummy : dummy.next;
+}
+=== delete-the-middle-node-of-a-linked-list
+--- py
+def solve(head):
+    if not head or not head.next:
+        return None
+    slow, fast = head, head.next.next
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    slow.next = slow.next.next
+    return head
+--- js
+function solve(head) {
+  if (!head || !head.next) return null;
+  let slow = head, fast = head.next.next;
+  while (fast && fast.next) {
+    slow = slow.next;
+    fast = fast.next.next;
+  }
+  slow.next = slow.next.next;
+  return head;
+}
+--- java
+static ListNode solve(ListNode head) {
+    if (head == null || head.next == null) return null;
+    ListNode slow = head, fast = head.next.next;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    slow.next = slow.next.next;
+    return head;
+}
+=== sort-linked-list-of-0s-1s-and-2s
+--- py
+def solve(head):
+    heads = [ListNode(0), ListNode(0), ListNode(0)]
+    tails = heads[:]
+    node = head
+    while node:
+        tails[node.val].next = node
+        tails[node.val] = node
+        node = node.next
+    tails[2].next = None
+    tails[1].next = heads[2].next
+    tails[0].next = heads[1].next or heads[2].next
+    return heads[0].next
+--- js
+function solve(head) {
+  const heads = [new ListNode(0), new ListNode(0), new ListNode(0)];
+  const tails = heads.slice();
+  for (let n = head; n; n = n.next) {
+    tails[n.val].next = n;
+    tails[n.val] = n;
+  }
+  tails[2].next = null;
+  tails[1].next = heads[2].next;
+  tails[0].next = heads[1].next || heads[2].next;
+  return heads[0].next;
+}
+--- java
+static ListNode solve(ListNode head) {
+    ListNode zero = new ListNode(0), one = new ListNode(0), two = new ListNode(0);
+    ListNode z = zero, o = one, t = two;
+    for (ListNode n = head; n != null; n = n.next) {
+        if (n.val == 0) { z.next = n; z = n; }
+        else if (n.val == 1) { o.next = n; o = n; }
+        else { t.next = n; t = n; }
+    }
+    t.next = null;
+    o.next = two.next;
+    z.next = one.next != null ? one.next : two.next;
+    return zero.next;
+}
+=== infix-to-postfix
+--- py
+def solve(s):
+    prec = {"^": 3, "*": 2, "/": 2, "+": 1, "-": 1}
+    out, ops = [], []
+    for c in s:
+        if c.isalpha():
+            out.append(c)
+        elif c == "(":
+            ops.append(c)
+        elif c == ")":
+            while ops and ops[-1] != "(":
+                out.append(ops.pop())
+            ops.pop()
+        else:
+            while ops and ops[-1] != "(" and (prec[ops[-1]] > prec[c] or (prec[ops[-1]] == prec[c] and c != "^")):
+                out.append(ops.pop())
+            ops.append(c)
+    while ops:
+        out.append(ops.pop())
+    return "".join(out)
+--- js
+function solve(s) {
+  const prec = { "^": 3, "*": 2, "/": 2, "+": 1, "-": 1 };
+  const out = [], ops = [];
+  const top = () => ops[ops.length - 1];
+  for (const c of s) {
+    if (/[a-z]/i.test(c)) out.push(c);
+    else if (c === "(") ops.push(c);
+    else if (c === ")") {
+      while (ops.length && top() !== "(") out.push(ops.pop());
+      ops.pop();
+    } else {
+      while (ops.length && top() !== "(" && (prec[top()] > prec[c] || (prec[top()] === prec[c] && c !== "^"))) out.push(ops.pop());
+      ops.push(c);
+    }
+  }
+  while (ops.length) out.push(ops.pop());
+  return out.join("");
+}
+--- java
+static int prec(char c) {
+    return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : 1;
+}
+
+static String solve(String s) {
+    StringBuilder out = new StringBuilder();
+    Deque<Character> ops = new ArrayDeque<>();
+    for (char c : s.toCharArray()) {
+        if (Character.isLetter(c)) out.append(c);
+        else if (c == '(') ops.push(c);
+        else if (c == ')') {
+            while (!ops.isEmpty() && ops.peek() != '(') out.append(ops.pop());
+            ops.pop();
+        } else {
+            while (!ops.isEmpty() && ops.peek() != '(' && (prec(ops.peek()) > prec(c) || (prec(ops.peek()) == prec(c) && c != '^'))) out.append(ops.pop());
+            ops.push(c);
+        }
+    }
+    while (!ops.isEmpty()) out.append(ops.pop());
+    return out.toString();
+}
+=== postfix-to-infix
+--- py
+def solve(s):
+    st = []
+    for c in s:
+        if c.isalpha():
+            st.append(c)
+        else:
+            right, left = st.pop(), st.pop()
+            st.append("(" + left + c + right + ")")
+    return st[-1]
+--- js
+function solve(s) {
+  const st = [];
+  for (const c of s) {
+    if (/[a-z]/i.test(c)) st.push(c);
+    else {
+      const right = st.pop(), left = st.pop();
+      st.push("(" + left + c + right + ")");
+    }
+  }
+  return st[st.length - 1];
+}
+--- java
+static String solve(String s) {
+    Deque<String> st = new ArrayDeque<>();
+    for (char c : s.toCharArray()) {
+        if (Character.isLetter(c)) st.push(String.valueOf(c));
+        else {
+            String right = st.pop(), left = st.pop();
+            st.push("(" + left + c + right + ")");
+        }
+    }
+    return st.peek();
+}
+=== prefix-to-postfix
+--- py
+def solve(s):
+    st = []
+    for c in reversed(s):
+        if c.isalpha():
+            st.append(c)
+        else:
+            left, right = st.pop(), st.pop()
+            st.append(left + right + c)
+    return st[-1]
+--- js
+function solve(s) {
+  const st = [];
+  for (let i = s.length - 1; i >= 0; i--) {
+    const c = s[i];
+    if (/[a-z]/i.test(c)) st.push(c);
+    else {
+      const left = st.pop(), right = st.pop();
+      st.push(left + right + c);
+    }
+  }
+  return st[st.length - 1];
+}
+--- java
+static String solve(String s) {
+    Deque<String> st = new ArrayDeque<>();
+    for (int i = s.length() - 1; i >= 0; i--) {
+        char c = s.charAt(i);
+        if (Character.isLetter(c)) st.push(String.valueOf(c));
+        else {
+            String left = st.pop(), right = st.pop();
+            st.push(left + right + c);
+        }
+    }
+    return st.peek();
+}
+=== postfix-to-prefix
+--- py
+def solve(s):
+    st = []
+    for c in s:
+        if c.isalpha():
+            st.append(c)
+        else:
+            right, left = st.pop(), st.pop()
+            st.append(c + left + right)
+    return st[-1]
+--- js
+function solve(s) {
+  const st = [];
+  for (const c of s) {
+    if (/[a-z]/i.test(c)) st.push(c);
+    else {
+      const right = st.pop(), left = st.pop();
+      st.push(c + left + right);
+    }
+  }
+  return st[st.length - 1];
+}
+--- java
+static String solve(String s) {
+    Deque<String> st = new ArrayDeque<>();
+    for (char c : s.toCharArray()) {
+        if (Character.isLetter(c)) st.push(String.valueOf(c));
+        else {
+            String right = st.pop(), left = st.pop();
+            st.push(c + left + right);
+        }
+    }
+    return st.peek();
+}
+=== minimum-cost-of-ropes
+--- py
+import heapq
+
+
+def solve(ropes):
+    heap = list(ropes)
+    heapq.heapify(heap)
+    total = 0
+    while len(heap) > 1:
+        joined = heapq.heappop(heap) + heapq.heappop(heap)
+        total += joined
+        heapq.heappush(heap, joined)
+    return total
+--- js
+function solve(ropes) {
+  // two sorted queues: original ropes, and joined ropes (created in increasing order)
+  const a = ropes.slice().sort((x, y) => x - y), b = [];
+  let i = 0, j = 0, total = 0;
+  const take = () => (j >= b.length || (i < a.length && a[i] <= b[j]) ? a[i++] : b[j++]);
+  for (let k = 1; k < a.length; k++) {
+    const joined = take() + take();
+    total += joined;
+    b.push(joined);
+  }
+  return total;
+}
+--- java
+static int solve(int[] ropes) {
+    PriorityQueue<Long> heap = new PriorityQueue<>();
+    for (int r : ropes) heap.add((long) r);
+    long total = 0;
+    while (heap.size() > 1) {
+        long joined = heap.poll() + heap.poll();
+        total += joined;
+        heap.add(joined);
+    }
+    return (int) total;
+}
+=== hand-of-straights
+--- py
+from collections import Counter
+
+
+def solve(hand, groupSize):
+    if len(hand) % groupSize:
+        return False
+    count = Counter(hand)
+    for card in sorted(count):
+        need = count[card]
+        if need == 0:
+            continue
+        for value in range(card, card + groupSize):
+            if count[value] < need:
+                return False
+            count[value] -= need
+    return True
+--- js
+function solve(hand, groupSize) {
+  if (hand.length % groupSize) return false;
+  const count = new Map();
+  for (const x of hand) count.set(x, (count.get(x) || 0) + 1);
+  for (const card of [...count.keys()].sort((a, b) => a - b)) {
+    const need = count.get(card);
+    if (need === 0) continue;
+    for (let v = card; v < card + groupSize; v++) {
+      if ((count.get(v) || 0) < need) return false;
+      count.set(v, count.get(v) - need);
+    }
+  }
+  return true;
+}
+--- java
+static boolean solve(int[] hand, int groupSize) {
+    if (hand.length % groupSize != 0) return false;
+    TreeMap<Integer, Integer> count = new TreeMap<>();
+    for (int x : hand) count.merge(x, 1, Integer::sum);
+    for (int card : new ArrayList<>(count.keySet())) {
+        int need = count.get(card);
+        if (need == 0) continue;
+        for (int v = card; v < card + groupSize; v++) {
+            if (count.getOrDefault(v, 0) < need) return false;
+            count.put(v, count.get(v) - need);
+        }
+    }
+    return true;
+}
+=== word-break-ii
+--- py
+def solve(s, wordDict):
+    words = set(wordDict)
+    memo = {len(s): [""]}
+
+    def go(i):
+        if i not in memo:
+            found = []
+            for j in range(i + 1, len(s) + 1):
+                w = s[i:j]
+                if w in words:
+                    found += [w + " " + rest if rest else w for rest in go(j)]
+            memo[i] = found
+        return memo[i]
+
+    return go(0)
+--- js
+function solve(s, wordDict) {
+  const words = new Set(wordDict), memo = new Map([[s.length, [""]]]);
+  const go = (i) => {
+    if (!memo.has(i)) {
+      const found = [];
+      for (let j = i + 1; j <= s.length; j++) {
+        const w = s.slice(i, j);
+        if (words.has(w)) for (const rest of go(j)) found.push(rest ? w + " " + rest : w);
+      }
+      memo.set(i, found);
+    }
+    return memo.get(i);
+  };
+  return go(0);
+}
+--- java
+static String[] solve(String s, String[] wordDict) {
+    return go(s, 0, new HashSet<>(Arrays.asList(wordDict)), new HashMap<>()).toArray(new String[0]);
+}
+
+static List<String> go(String s, int i, Set<String> words, Map<Integer, List<String>> memo) {
+    if (i == s.length()) return Collections.singletonList("");
+    if (memo.containsKey(i)) return memo.get(i);
+    List<String> found = new ArrayList<>();
+    for (int j = i + 1; j <= s.length(); j++) {
+        String w = s.substring(i, j);
+        if (!words.contains(w)) continue;
+        for (String rest : go(s, j, words, memo)) found.add(rest.isEmpty() ? w : w + " " + rest);
+    }
+    memo.put(i, found);
+    return found;
+}
+=== shortest-palindrome
+--- py
+def solve(s):
+    rev = s[::-1]
+    t = s + "#" + rev
+    pi = [0] * len(t)
+    for i in range(1, len(t)):
+        k = pi[i - 1]
+        while k and t[i] != t[k]:
+            k = pi[k - 1]
+        if t[i] == t[k]:
+            k += 1
+        pi[i] = k
+    return rev[:len(s) - pi[-1]] + s
+--- js
+function solve(s) {
+  const rev = [...s].reverse().join("");
+  const t = s + "#" + rev;
+  const pi = new Array(t.length).fill(0);
+  for (let i = 1; i < t.length; i++) {
+    let k = pi[i - 1];
+    while (k > 0 && t[i] !== t[k]) k = pi[k - 1];
+    if (t[i] === t[k]) k++;
+    pi[i] = k;
+  }
+  return rev.slice(0, s.length - pi[t.length - 1]) + s;
+}
+--- java
+static String solve(String s) {
+    String rev = new StringBuilder(s).reverse().toString();
+    String t = s + "#" + rev;
+    int[] pi = new int[t.length()];
+    for (int i = 1; i < t.length(); i++) {
+        int k = pi[i - 1];
+        while (k > 0 && t.charAt(i) != t.charAt(k)) k = pi[k - 1];
+        if (t.charAt(i) == t.charAt(k)) k++;
+        pi[i] = k;
+    }
+    return rev.substring(0, s.length() - pi[t.length() - 1]) + s;
+}
+=== rank-transform-of-an-array
+--- py
+def solve(arr):
+    rank = {v: i + 1 for i, v in enumerate(sorted(set(arr)))}
+    return [rank[v] for v in arr]
+--- js
+function solve(arr) {
+  const rank = new Map([...new Set(arr)].sort((a, b) => a - b).map((v, i) => [v, i + 1]));
+  return arr.map((v) => rank.get(v));
+}
+--- java
+static int[] solve(int[] arr) {
+    int[] sorted = Arrays.stream(arr).distinct().sorted().toArray();
+    int[] out = new int[arr.length];
+    for (int i = 0; i < arr.length; i++) out[i] = Arrays.binarySearch(sorted, arr[i]) + 1;
+    return out;
+}
+=== binary-subarrays-with-sum
+--- py
+def solve(nums, goal):
+    seen = {0: 1}
+    prefix = count = 0
+    for x in nums:
+        prefix += x
+        count += seen.get(prefix - goal, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
+--- js
+function solve(nums, goal) {
+  const seen = new Map([[0, 1]]);
+  let prefix = 0, count = 0;
+  for (const x of nums) {
+    prefix += x;
+    count += seen.get(prefix - goal) || 0;
+    seen.set(prefix, (seen.get(prefix) || 0) + 1);
+  }
+  return count;
+}
+--- java
+static int solve(int[] nums, int goal) {
+    int[] seen = new int[nums.length + 2];
+    seen[0] = 1;
+    int prefix = 0, count = 0;
+    for (int x : nums) {
+        prefix += x;
+        if (prefix >= goal) count += seen[prefix - goal];
+        seen[prefix]++;
+    }
+    return count;
+}
