@@ -23,7 +23,7 @@ edit(tests / "ProblemApiTest.java", [
     (r'(\$\.totalElements"\)\.value\()\d+(\)\)\s*\n\s*\.andExpect\(jsonPath\("\$\.totalPages"\))', rf'\g<1>{total}\2'),
     (r'(\$\.totalPages"\)\.value\()\d+', rf'\g<1>{math.ceil(total / 5)}'),
     (r'(param\("difficulty", "hard"\)\)\s*\n\s*\.andExpect\(status\(\)\.isOk\(\)\)\s*\n\s*\.andExpect\(jsonPath\("\$\.totalElements"\)\.value\()\d+', rf'\g<1>{hard}'),
-    (r'(param\("tag", "dynamic-programming"\)\)\s*\n\s*\.andExpect\(status\(\)\.isOk\(\)\)\s*\n\s*\.andExpect\(jsonPath\("\$\.totalElements"\)\.value\()\d+', rf'\g<1>{dp}'),
+    (r'(param\("tag", "dynamic-programming"\)(?:\.param\("size", "100"\))?\)\s*\n\s*\.andExpect\(status\(\)\.isOk\(\)\)\s*\n\s*\.andExpect\(jsonPath\("\$\.totalElements"\)\.value\()\d+', rf'\g<1>{dp}'),
     (r'(param\("q", "SUM"\)\)\s*\n\s*\.andExpect\(status\(\)\.isOk\(\)\)\s*\n\s*\.andExpect\(jsonPath\("\$\.totalElements"\)\.value\()\d+', rf'\g<1>{summ}'),
 ])
 text = (tests / "ProblemApiTest.java").read_text(encoding="utf-8")

@@ -422,6 +422,7 @@ export const LC_METHODS: Record<string, string> = {
   "valid-parenthesis-string": "checkValidString",
   "shortest-palindrome": "shortestPalindrome",
   "maximum-xor-with-an-element-from-array": "maximizeXor",
+  "xor-of-numbers-in-a-range": "findRangeXOR",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

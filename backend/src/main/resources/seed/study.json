@@ -3505,7 +3505,8 @@
   },
   "search-in-a-binary-search-tree": {
     "hints": [
-      "Compare with the node and go left or right, never both."
+      "Compare with the node and go left or right, never both.",
+      "Stop when you reach the value or fall off the tree."
     ],
     "approach": "Walk down from the root: go left if val is smaller, right if bigger, stop when equal or null. Return that node (its subtree).",
     "time": "O(h)",
@@ -3540,7 +3541,8 @@
   },
   "range-sum-of-bst": {
     "hints": [
-      "Use the BST order to skip whole subtrees."
+      "Use the BST order to skip whole subtrees.",
+      "If a node is below low, only its right subtree can count; above high, only its left."
     ],
     "approach": "If a node is below low, only its right side can count; if above high, only its left. Otherwise add it and visit both sides.",
     "time": "O(n)",
@@ -3575,7 +3577,8 @@
   },
   "sort-linked-list-of-0s-1s-and-2s": {
     "hints": [
-      "Three separate chains, then join them."
+      "Three separate chains, then join them.",
+      "A dummy head for each chain avoids special cases when one is empty."
     ],
     "approach": "Append each node to a 0, 1 or 2 chain, then connect the chains in order and end the last one with null.",
     "time": "O(n)",
@@ -3592,7 +3595,8 @@
   },
   "postfix-to-infix": {
     "hints": [
-      "A stack of sub-expressions works."
+      "A stack of sub-expressions works.",
+      "On an operator, pop two: the first popped is the right operand."
     ],
     "approach": "For each operator pop the right and left expressions, join them as (left op right) and push the result back.",
     "time": "O(n^2)",
@@ -3600,7 +3604,8 @@
   },
   "prefix-to-postfix": {
     "hints": [
-      "Read from the right so operands come first."
+      "Read from the right so operands come first.",
+      "On an operator, pop two and push left, right, operator."
     ],
     "approach": "Scan from the end. For an operator pop two expressions (first the left, then the right) and push left + right + operator.",
     "time": "O(n^2)",
@@ -3608,7 +3613,8 @@
   },
   "postfix-to-prefix": {
     "hints": [
-      "Same stack idea as postfix to infix."
+      "Same stack idea as postfix to infix.",
+      "On an operator, push operator, left, right."
     ],
     "approach": "For each operator pop right then left and push operator + left + right.",
     "time": "O(n^2)",
@@ -3652,7 +3658,8 @@
   },
   "find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance": {
     "hints": [
-      "All-pairs shortest paths with few cities: Floyd-Warshall."
+      "All-pairs shortest paths with few cities: Floyd-Warshall.",
+      "For each city count the others within the threshold; on a tie keep the larger index."
     ],
     "approach": "Run Floyd-Warshall, count the cities within the threshold for each city and keep the one with the smallest count (the greatest label on ties).",
     "time": "O(n^3)",
@@ -3669,7 +3676,8 @@
   },
   "ninja-training": {
     "hints": [
-      "Remember which activity you did yesterday."
+      "Remember which activity you did yesterday.",
+      "Keep the best total ending in each of the 3 activities and update day by day."
     ],
     "approach": "best[a] = points of today's activity a plus the best of yesterday's other activities. Roll this over the days.",
     "time": "O(n)",
@@ -3677,7 +3685,8 @@
   },
   "frog-jump": {
     "hints": [
-      "To reach stone i you came from i-1 or i-2."
+      "To reach stone i you came from i-1 or i-2.",
+      "Only the last two answers are needed, so O(1) space is enough."
     ],
     "approach": "cost(i) = min(cost(i-1) + |h[i]-h[i-1]|, cost(i-2) + |h[i]-h[i-2]|). Keep the last two values.",
     "time": "O(n)",
@@ -3694,7 +3703,8 @@
   },
   "best-time-to-buy-and-sell-stock-with-transaction-fee": {
     "hints": [
-      "Two states: holding a share or not."
+      "Two states: holding a share or not.",
+      "Charge the fee once, when you sell."
     ],
     "approach": "cash = max(cash, hold + price - fee) and hold = max(hold, cash - price), updated day by day.",
     "time": "O(n)",
@@ -3958,5 +3968,15 @@
     "approach": "Sort the numbers and the queries by limit. As the limit grows insert qualifying numbers into a bitwise trie, then for each query walk the trie preferring the bit opposite to x's to maximise the XOR; -1 if nothing is inserted yet.",
     "time": "O((n + q) * 31 + q log q)",
     "space": "O(n * 31)"
+  },
+  "xor-of-numbers-in-a-range": {
+    "hints": [
+      "Write down XOR of 0..n for small n.",
+      "The pattern repeats every 4.",
+      "Use prefix XOR to cut out the range."
+    ],
+    "approach": "XOR of 0..n follows a pattern of period four; the range is upTo(r) XOR upTo(l-1).",
+    "time": "O(1)",
+    "space": "O(1)"
   }
 }

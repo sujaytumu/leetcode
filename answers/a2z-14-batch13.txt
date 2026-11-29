@@ -1,0 +1,32 @@
+=== xor-of-numbers-in-a-range
+--- cpp
+int upTo(int n) {                                  // 0 ^ 1 ^ ... ^ n repeats every four numbers
+    if (n < 0) return 0;
+    int r = n % 4;
+    return r == 0 ? n : r == 1 ? 1 : r == 2 ? n + 1 : 0;
+}
+int solve(int l, int r) {
+    return upTo(r) ^ upTo(l - 1);
+}
+--- py
+def solve(l, r):
+    def up_to(n):
+        if n < 0:
+            return 0
+        return [n, 1, n + 1, 0][n % 4]
+
+    return up_to(r) ^ up_to(l - 1)
+--- js
+function solve(l, r) {
+  const upTo = (n) => (n < 0 ? 0 : [n, 1, n + 1, 0][n % 4]);
+  return upTo(r) ^ upTo(l - 1);
+}
+--- java
+    static int upTo(int n) {
+        if (n < 0) return 0;
+        int r = n % 4;
+        return r == 0 ? n : r == 1 ? 1 : r == 2 ? n + 1 : 0;
+    }
+    static int solve(int l, int r) {
+        return upTo(r) ^ upTo(l - 1);
+    }

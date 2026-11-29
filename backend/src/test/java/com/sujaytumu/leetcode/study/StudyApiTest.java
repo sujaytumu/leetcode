@@ -65,9 +65,9 @@ class StudyApiTest {
     @Test
     void dailyIndexIsDeterministicAndInRange() {
         LocalDate day = LocalDate.of(2026, 11, 16);
-        int first = StudyService.dailyIndex(422, day);
-        assertEquals(first, StudyService.dailyIndex(422, day));
-        assertEquals(true, first >= 0 && first < 422);
+        int first = StudyService.dailyIndex(423, day);
+        assertEquals(first, StudyService.dailyIndex(423, day));
+        assertEquals(true, first >= 0 && first < 423);
     }
 
     @Test

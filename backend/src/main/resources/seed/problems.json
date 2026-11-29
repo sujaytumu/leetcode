@@ -34819,6 +34819,96 @@
     "order": 401
   },
   {
+    "slug": "xor-of-numbers-in-a-range",
+    "title": "XOR of Numbers in a Given Range",
+    "difficulty": "EASY",
+    "tags": [
+      "math",
+      "bit-manipulation",
+      "striver-a2z"
+    ],
+    "description": "Return `l XOR (l+1) XOR ... XOR r`. Aim for `O(1)` time.\n\n### Input\nLine 1: `l`.\nLine 2: `r`.\n\n### Output\nThe XOR of the whole range.\n\n### Constraints\n- `0 <= l <= r <= 10^9`\n\n### Examples\n**Example 1**\n```text\nInput:\n1\n4\n\nOutput:\n4\n```\n\n**Example 2**\n```text\nInput:\n3\n5\n\nOutput:\n2\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int l, int r) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int l = Integer.parseInt(lines.get(pos++).trim());\n        int r = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(l, r);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(l, r):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    l = int(lines[pos]); pos += 1\n    r = int(lines[pos]); pos += 1\n    result = solve(l, r)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(l, r) {\n  // Write your solution here\n}\n\nconst l = parseInt(lines[pos++], 10);\nconst r = parseInt(lines[pos++], 10);\nconst result = solve(l, r);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(int l, int r) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int l = stoi(lines[pos++]);\n    int r = stoi(lines[pos++]);\n    int result = solve(l, r);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "1\n4\n",
+        "expectedOutput": "4\n",
+        "sample": true
+      },
+      {
+        "input": "3\n5\n",
+        "expectedOutput": "2\n",
+        "sample": true
+      },
+      {
+        "input": "0\n0\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "5\n5\n",
+        "expectedOutput": "5\n",
+        "sample": false
+      },
+      {
+        "input": "0\n7\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "4\n4\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "1\n1000\n",
+        "expectedOutput": "1000\n",
+        "sample": false
+      },
+      {
+        "input": "2\n2610\n",
+        "expectedOutput": "2610\n",
+        "sample": false
+      },
+      {
+        "input": "17\n2055\n",
+        "expectedOutput": "16\n",
+        "sample": false
+      },
+      {
+        "input": "255\n2739\n",
+        "expectedOutput": "255\n",
+        "sample": false
+      },
+      {
+        "input": "1000\n2502\n",
+        "expectedOutput": "2503\n",
+        "sample": false
+      },
+      {
+        "input": "65535\n68166\n",
+        "expectedOutput": "128440\n",
+        "sample": false
+      },
+      {
+        "input": "999999\n1000394\n",
+        "expectedOutput": "500\n",
+        "sample": false
+      },
+      {
+        "input": "100000000\n100002714\n",
+        "expectedOutput": "100002715\n",
+        "sample": false
+      }
+    ],
+    "order": 402
+  },
+  {
     "slug": "count-primes",
     "title": "Count Primes",
     "difficulty": "MEDIUM",
@@ -34901,7 +34991,7 @@
         "sample": false
       }
     ],
-    "order": 402
+    "order": 403
   },
   {
     "slug": "fast-power-mod",
@@ -34995,7 +35085,7 @@
         "sample": false
       }
     ],
-    "order": 403
+    "order": 404
   },
   {
     "slug": "reverse-integer",
@@ -35103,7 +35193,7 @@
         "sample": false
       }
     ],
-    "order": 404
+    "order": 405
   },
   {
     "slug": "rotate-image",
@@ -35190,7 +35280,7 @@
         "sample": false
       }
     ],
-    "order": 405
+    "order": 406
   },
   {
     "slug": "bitwise-and-of-numbers-range",
@@ -35294,7 +35384,7 @@
         "sample": false
       }
     ],
-    "order": 406
+    "order": 407
   },
   {
     "slug": "single-number-ii",
@@ -35394,7 +35484,7 @@
         "sample": false
       }
     ],
-    "order": 407
+    "order": 408
   },
   {
     "slug": "find-the-repeating-and-missing-number",
@@ -35451,7 +35541,7 @@
         "sample": false
       }
     ],
-    "order": 408
+    "order": 409
   },
   {
     "slug": "count-subarrays-with-given-xor",
@@ -35513,7 +35603,7 @@
         "sample": false
       }
     ],
-    "order": 409
+    "order": 410
   },
   {
     "slug": "string-to-integer-atoi",
@@ -35604,7 +35694,7 @@
         "sample": false
       }
     ],
-    "order": 410
+    "order": 411
   },
   {
     "slug": "integer-to-roman",
@@ -35700,7 +35790,7 @@
         "sample": false
       }
     ],
-    "order": 411
+    "order": 412
   },
   {
     "slug": "maximum-xor-of-two-numbers-in-an-array",
@@ -35787,7 +35877,7 @@
         "sample": false
       }
     ],
-    "order": 412
+    "order": 413
   },
   {
     "slug": "divide-two-integers",
@@ -35963,7 +36053,7 @@
         "sample": false
       }
     ],
-    "order": 413
+    "order": 414
   },
   {
     "slug": "single-number-iii",
@@ -36029,7 +36119,7 @@
         "sample": false
       }
     ],
-    "order": 414
+    "order": 415
   },
   {
     "slug": "permutation-sequence",
@@ -36095,7 +36185,7 @@
         "sample": false
       }
     ],
-    "order": 415
+    "order": 416
   },
   {
     "slug": "maximum-xor-with-an-element-from-array",
@@ -36157,7 +36247,7 @@
         "sample": false
       }
     ],
-    "order": 416
+    "order": 417
   },
   {
     "slug": "island-perimeter",
@@ -36246,7 +36336,7 @@
         "sample": false
       }
     ],
-    "order": 417
+    "order": 418
   },
   {
     "slug": "max-area-of-island",
@@ -36335,7 +36425,7 @@
         "sample": false
       }
     ],
-    "order": 418
+    "order": 419
   },
   {
     "slug": "spiral-matrix",
@@ -36445,7 +36535,7 @@
         "sample": false
       }
     ],
-    "order": 419
+    "order": 420
   },
   {
     "slug": "set-matrix-zeroes",
@@ -36532,7 +36622,7 @@
         "sample": false
       }
     ],
-    "order": 420
+    "order": 421
   },
   {
     "slug": "valid-sudoku",
@@ -36636,7 +36726,7 @@
         "sample": false
       }
     ],
-    "order": 421
+    "order": 422
   },
   {
     "slug": "game-of-life",
@@ -36730,6 +36820,6 @@
         "sample": false
       }
     ],
-    "order": 422
+    "order": 423
   }
 ]
