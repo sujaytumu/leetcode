@@ -3978,5 +3978,257 @@
     "approach": "XOR of 0..n follows a pattern of period four; the range is upTo(r) XOR upTo(l-1).",
     "time": "O(1)",
     "space": "O(1)"
+  },
+  "fibonacci-number": {
+    "hints": [
+      "Each term needs only the previous two.",
+      "Loop from the base cases upward."
+    ],
+    "approach": "Iterate, keeping the last two terms.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "sort-characters-by-frequency": {
+    "hints": [
+      "Count every character first.",
+      "Sort the (character, count) pairs."
+    ],
+    "approach": "Count, sort by count then character, and rebuild the string.",
+    "time": "O(n + k log k)",
+    "space": "O(k)"
+  },
+  "count-good-numbers": {
+    "hints": [
+      "Positions are independent.",
+      "Use fast exponentiation."
+    ],
+    "approach": "5 choices per even index and 4 per odd index; multiply the two powers.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  "expression-add-operators": {
+    "hints": [
+      "Try every split point and operator.",
+      "Remember the last term so `*` can bind to it."
+    ],
+    "approach": "Backtrack, carrying the running value and the last signed term.",
+    "time": "O(4^n)",
+    "space": "O(n)"
+  },
+  "prefix-to-infix": {
+    "hints": [
+      "Scan from right to left.",
+      "Keep sub-expressions on a stack."
+    ],
+    "approach": "On an operator pop two pieces and join them in brackets.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "infix-to-prefix": {
+    "hints": [
+      "Scan from right to left with an operator stack.",
+      "The associativity rule flips in this direction."
+    ],
+    "approach": "Shunting-yard on the reversed scan, then reverse the output.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "number-of-nges-to-the-right": {
+    "hints": [
+      "Only elements to the right matter.",
+      "With 100 queries a direct scan is fast enough."
+    ],
+    "approach": "For each query count the larger elements after it.",
+    "time": "O(n * q)",
+    "space": "O(1)"
+  },
+  "check-if-array-is-min-heap": {
+    "hints": [
+      "The parent of i is (i - 1) / 2.",
+      "Check every child once."
+    ],
+    "approach": "Compare each element with its parent.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "kth-largest-element-in-a-stream": {
+    "hints": [
+      "You never need more than k values.",
+      "A min-heap keeps the smallest of them on top."
+    ],
+    "approach": "Keep a min-heap of size k; its top is the answer.",
+    "time": "O((n + m) log k)",
+    "space": "O(k)"
+  },
+  "shortest-job-first": {
+    "hints": [
+      "Short jobs first keep others waiting less.",
+      "Add up the elapsed time before each job."
+    ],
+    "approach": "Sort and accumulate waiting times.",
+    "time": "O(n log n)",
+    "space": "O(1)"
+  },
+  "page-faults-in-lru": {
+    "hints": [
+      "You need quick lookup and quick reordering.",
+      "A linked list plus a hash map does both."
+    ],
+    "approach": "Simulate the cache with a list ordered by recency.",
+    "time": "O(n)",
+    "space": "O(capacity)"
+  },
+  "alien-dictionary": {
+    "hints": [
+      "Neighbouring words give one ordering rule each.",
+      "Then topologically sort the letters."
+    ],
+    "approach": "Build a graph from first differences and run Kahn with a min-heap.",
+    "time": "O(total length)",
+    "space": "O(1) letters"
+  },
+  "shortest-path-in-directed-acyclic-graph": {
+    "hints": [
+      "A DAG has a topological order.",
+      "Relax edges in that order."
+    ],
+    "approach": "Topological sort, then one relaxation pass.",
+    "time": "O(n + e)",
+    "space": "O(n + e)"
+  },
+  "word-ladder-ii": {
+    "hints": [
+      "BFS level by level gives shortest distances.",
+      "Store each word's parents, then walk back."
+    ],
+    "approach": "Level BFS recording parents, then backtrack from the end word.",
+    "time": "O(words * length * 26) plus output",
+    "space": "O(words * length)"
+  },
+  "number-of-islands-ii": {
+    "hints": [
+      "Land is only added, never removed.",
+      "Union-find merges neighbouring islands."
+    ],
+    "approach": "Add a cell as a new island and union it with land neighbours.",
+    "time": "O(k α(mn))",
+    "space": "O(mn)"
+  },
+  "count-palindromic-subsequences": {
+    "hints": [
+      "Think about s[i..j].",
+      "Subtract the overlap counted twice."
+    ],
+    "approach": "Interval DP over the two ends.",
+    "time": "O(n^2)",
+    "space": "O(n^2)"
+  },
+  "longest-happy-prefix": {
+    "hints": [
+      "This is exactly one KMP value.",
+      "Look at the last entry of the prefix function."
+    ],
+    "approach": "Compute the prefix function.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "repeated-string-match": {
+    "hints": [
+      "Repeat until at least as long as b.",
+      "One more copy is the most you could need."
+    ],
+    "approach": "KMP search in the repeated text and once more with an extra copy.",
+    "time": "O(n + m)",
+    "space": "O(m)"
+  },
+  "minimum-bracket-reversals": {
+    "hints": [
+      "Cancel matched pairs first.",
+      "What is left looks like }}}{{{."
+    ],
+    "approach": "Count unmatched opens and closes; each pair of the same kind needs one flip.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "requirements-to-construct-unique-binary-tree": {
+    "hints": [
+      "Which traversal tells left from right subtree?",
+      "You also need one that names the root."
+    ],
+    "approach": "True only when one type is inorder and the other differs.",
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "reverse-a-stack": {
+    "hints": [
+      "Pop everything with recursion.",
+      "Insert each value at the bottom on the way back."
+    ],
+    "approach": "Recursive reverse with an insert-at-bottom helper.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "prime-factors": {
+    "hints": [
+      "Only try divisors up to the square root.",
+      "Divide out each factor completely."
+    ],
+    "approach": "Trial division.",
+    "time": "O(sqrt n)",
+    "space": "O(1)"
+  },
+  "check-if-ith-bit-is-set": {
+    "hints": [
+      "Shift the bit to position 0.",
+      "Then AND with 1."
+    ],
+    "approach": "(n >> i) & 1.",
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "set-the-rightmost-unset-bit": {
+    "hints": [
+      "What does adding one do to the trailing ones?",
+      "OR n with n + 1."
+    ],
+    "approach": "n | (n + 1), unless all bits are already set.",
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "count-primes-in-ranges": {
+    "hints": [
+      "Sieve once up to the largest bound.",
+      "Prefix counts answer each query."
+    ],
+    "approach": "Sieve of Eratosthenes with prefix sums.",
+    "time": "O(N log log N + q)",
+    "space": "O(N)"
+  },
+  "pairs-with-given-sum-in-sorted-list": {
+    "hints": [
+      "The values are sorted.",
+      "Move inward from both ends."
+    ],
+    "approach": "Two pointers over the values.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "merge-two-bsts": {
+    "hints": [
+      "Inorder of a BST is sorted.",
+      "Merge two sorted arrays."
+    ],
+    "approach": "Two iterative inorder traversals and a merge.",
+    "time": "O(n + m)",
+    "space": "O(n + m)"
+  },
+  "minimize-max-distance-to-gas-station": {
+    "hints": [
+      "Each new station goes into the gap with the longest pieces.",
+      "A max-heap finds it quickly."
+    ],
+    "approach": "Greedy splitting with a max-heap.",
+    "time": "O((n + k) log n)",
+    "space": "O(n)"
   }
 }

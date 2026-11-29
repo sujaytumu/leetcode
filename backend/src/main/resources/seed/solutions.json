@@ -3850,5 +3850,173 @@
    "python": "class Solution:\n    def findRangeXOR(self, l: int, r: int) -> int:\n        def up_to(n):\n            if n < 0:\n                return 0\n            return [n, 1, n + 1, 0][n % 4]\n\n        return up_to(r) ^ up_to(l - 1)\n",
    "javascript": "/**\n * @param {number} l\n * @param {number} r\n * @return {number}\n */\nvar findRangeXOR = function(l, r) {\n  const upTo = (n) => (n < 0 ? 0 : [n, 1, n + 1, 0][n % 4]);\n  return upTo(r) ^ upTo(l - 1);\n};\n"
   }
+ },
+ "fibonacci-number": {
+  "editorial": "## Approach\n\nIterate, keeping the last two terms.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\n\nclass Solution {\npublic:\n    int fib(int n) {\n        int a = 0, b = 1;\n        for (int i = 0; i < n; i++) {                          // keep only the last two terms\n            int next = a + b;\n            a = b;\n            b = next;\n        }\n        return a;\n    }\n};\n"
+  }
+ },
+ "sort-characters-by-frequency": {
+  "editorial": "## Approach\n\nCount, sort by count then character, and rebuild the string.\n\n**Complexity:** O(n + k log k) time, O(k) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n + k log k) time, O(k) space\n\nclass Solution {\npublic:\n    string frequencySort(string s) {\n        unordered_map<char, int> count;\n        for (char c : s) count[c]++;\n        vector<pair<char, int>> order(count.begin(), count.end());\n        sort(order.begin(), order.end(), [](const pair<char, int> &x, const pair<char, int> &y) {\n            return x.second != y.second ? x.second > y.second : x.first < y.first;\n        });\n        string out;\n        for (auto &entry : order) out += string(entry.second, entry.first);\n        return out;\n    }\n};\n"
+  }
+ },
+ "count-good-numbers": {
+  "editorial": "## Approach\n\n5 choices per even index and 4 per odd index; multiply the two powers.\n\n**Complexity:** O(log n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(log n) time, O(1) space\n\nclass Solution {\npublic:\n    int countGoodNumbers(int n) {\n        const long long MOD = 1000000007;\n        auto power = [&](long long base, long long e) {\n            long long result = 1;\n            for (; e > 0; e >>= 1, base = base * base % MOD)\n                if (e & 1) result = result * base % MOD;\n            return result;\n        };\n        return (int)(power(5, (n + 1LL) / 2) * power(4, n / 2) % MOD);   // even indices: 5 choices, odd: 4\n    }\n};\n"
+  }
+ },
+ "expression-add-operators": {
+  "editorial": "## Approach\n\nBacktrack, carrying the running value and the last signed term.\n\n**Complexity:** O(4^n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(4^n) time, O(n) space\n\nclass Solution {\npublic:\n    vector<string> addOperators(string num, int target) {\n        vector<string> out;\n        function<void(size_t, string, long long, long long)> go = [&](size_t i, string expr, long long value, long long last) {\n            if (i == num.size()) {\n                if (value == target) out.push_back(expr);\n                return;\n            }\n            long long cur = 0;\n            for (size_t j = i; j < num.size(); j++) {\n                if (j > i && num[i] == '0') break;                 // no leading zeros\n                cur = cur * 10 + (num[j] - '0');\n                string part = num.substr(i, j - i + 1);\n                if (i == 0) {\n                    go(j + 1, part, cur, cur);\n                } else {\n                    go(j + 1, expr + \"+\" + part, value + cur, cur);\n                    go(j + 1, expr + \"-\" + part, value - cur, -cur);\n                    go(j + 1, expr + \"*\" + part, value - last + last * cur, last * cur);   // redo the last term\n                }\n            }\n        };\n        go(0, \"\", 0, 0);\n        return out;\n    }\n};\n"
+  }
+ },
+ "prefix-to-infix": {
+  "editorial": "## Approach\n\nOn an operator pop two pieces and join them in brackets.\n\n**Complexity:** O(n^2) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(n) space\n\nclass Solution {\npublic:\n    string prefixToInfix(string s) {\n        vector<string> st;\n        for (int i = (int)s.size() - 1; i >= 0; i--) {            // scan from the right\n            char c = s[i];\n            if (isalpha(c)) {\n                st.push_back(string(1, c));\n            } else {\n                string left = st.back(); st.pop_back();\n                string right = st.back(); st.pop_back();\n                st.push_back(\"(\" + left + c + right + \")\");\n            }\n        }\n        return st.back();\n    }\n};\n"
+  }
+ },
+ "infix-to-prefix": {
+  "editorial": "## Approach\n\nShunting-yard on the reversed scan, then reverse the output.\n\n**Complexity:** O(n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(n) space\n\nclass Solution {\npublic:\n    string infixToPrefix(string s) {\n        auto prec = [](char c) { return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : 1; };\n        string out;                                               // built backwards, reversed at the end\n        vector<char> ops;\n        for (int i = (int)s.size() - 1; i >= 0; i--) {\n            char c = s[i];\n            if (isalpha(c)) {\n                out += c;\n            } else if (c == ')') {\n                ops.push_back(c);\n            } else if (c == '(') {\n                while (ops.back() != ')') { out += ops.back(); ops.pop_back(); }\n                ops.pop_back();\n            } else {\n                // right to left, so the associativity rule flips: only '^' pops its equals\n                while (!ops.empty() && ops.back() != ')' && (prec(ops.back()) > prec(c) || (prec(ops.back()) == prec(c) && c == '^'))) {\n                    out += ops.back();\n                    ops.pop_back();\n                }\n                ops.push_back(c);\n            }\n        }\n        while (!ops.empty()) { out += ops.back(); ops.pop_back(); }\n        reverse(out.begin(), out.end());\n        return out;\n    }\n};\n"
+  }
+ },
+ "number-of-nges-to-the-right": {
+  "editorial": "## Approach\n\nFor each query count the larger elements after it.\n\n**Complexity:** O(n * q) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * q) time, O(1) space\n\nclass Solution {\npublic:\n    vector<int> count_NGE(vector<int>& nums, vector<int>& indices) {\n        vector<int> out;\n        for (int i : indices) {\n            int count = 0;\n            for (size_t j = i + 1; j < nums.size(); j++)\n                if (nums[j] > nums[i]) count++;\n            out.push_back(count);\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "check-if-array-is-min-heap": {
+  "editorial": "## Approach\n\nCompare each element with its parent.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\n\nclass Solution {\npublic:\n    bool isMinHeap(vector<int>& nums) {\n        for (size_t i = 1; i < nums.size(); i++)\n            if (nums[(i - 1) / 2] > nums[i]) return false;       // a child smaller than its parent\n        return true;\n    }\n};\n"
+  }
+ },
+ "kth-largest-element-in-a-stream": {
+  "editorial": "## Approach\n\nKeep a min-heap of size k; its top is the answer.\n\n**Complexity:** O((n + m) log k) time, O(k) space.",
+  "solutions": {
+   "cpp": "// Optimised: O((n + m) log k) time, O(k) space\n\nclass Solution {\npublic:\n    vector<int> kthLargest(int k, vector<int>& nums, vector<int>& adds) {\n        priority_queue<int, vector<int>, greater<int>> top;       // the k largest so far\n        auto push = [&](int v) {\n            top.push(v);\n            if ((int)top.size() > k) top.pop();\n        };\n        for (int v : nums) push(v);\n        vector<int> out;\n        for (int v : adds) {\n            push(v);\n            out.push_back(top.top());\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "shortest-job-first": {
+  "editorial": "## Approach\n\nSort and accumulate waiting times.\n\n**Complexity:** O(n log n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n log n) time, O(1) space\n\nclass Solution {\npublic:\n    int solve(vector<int> jobs) {\n        sort(jobs.begin(), jobs.end());\n        long long elapsed = 0, waiting = 0;\n        for (int job : jobs) {\n            waiting += elapsed;\n            elapsed += job;\n        }\n        return (int)(waiting / (long long)jobs.size());\n    }\n};\n"
+  }
+ },
+ "page-faults-in-lru": {
+  "editorial": "## Approach\n\nSimulate the cache with a list ordered by recency.\n\n**Complexity:** O(n) time, O(capacity) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(capacity) space\n\nclass Solution {\npublic:\n    int pageFaults(vector<int>& pages, int capacity) {\n        list<int> recent;                                         // most recently used at the front\n        unordered_map<int, list<int>::iterator> where;\n        int faults = 0;\n        for (int page : pages) {\n            auto it = where.find(page);\n            if (it != where.end()) {\n                recent.erase(it->second);\n            } else {\n                faults++;\n                if ((int)recent.size() == capacity) {\n                    where.erase(recent.back());\n                    recent.pop_back();\n                }\n            }\n            recent.push_front(page);\n            where[page] = recent.begin();\n        }\n        return faults;\n    }\n};\n"
+  }
+ },
+ "alien-dictionary": {
+  "editorial": "## Approach\n\nBuild a graph from first differences and run Kahn with a min-heap.\n\n**Complexity:** O(total length) time, O(1) letters space.",
+  "solutions": {
+   "cpp": "// Optimised: O(total length) time, O(1) letters space\n\nclass Solution {\npublic:\n    string alienOrder(vector<string>& words) {\n        map<char, set<char>> after;\n        map<char, int> indegree;\n        for (auto &w : words)\n            for (char c : w) indegree[c];\n        for (size_t i = 0; i + 1 < words.size(); i++) {\n            const string &a = words[i], &b = words[i + 1];\n            size_t j = 0;\n            while (j < a.size() && j < b.size() && a[j] == b[j]) j++;\n            if (j < a.size() && j < b.size()) {\n                if (after[a[j]].insert(b[j]).second) indegree[b[j]]++;\n            } else if (a.size() > b.size()) {\n                return \"-1\";                                      // a longer word cannot come before its prefix\n            }\n        }\n        priority_queue<char, vector<char>, greater<char>> ready;  // smallest letter first\n        for (auto &entry : indegree)\n            if (entry.second == 0) ready.push(entry.first);\n        string order;\n        while (!ready.empty()) {\n            char c = ready.top(); ready.pop();\n            order += c;\n            for (char d : after[c])\n                if (--indegree[d] == 0) ready.push(d);\n        }\n        return order.size() == indegree.size() ? order : \"-1\";   // a cycle leaves letters out\n    }\n};\n"
+  }
+ },
+ "shortest-path-in-directed-acyclic-graph": {
+  "editorial": "## Approach\n\nTopological sort, then one relaxation pass.\n\n**Complexity:** O(n + e) time, O(n + e) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n + e) time, O(n + e) space\n\nclass Solution {\npublic:\n    vector<int> shortestPath(int n, vector<vector<int>>& edges) {\n        vector<vector<pair<int, int>>> adj(n);\n        vector<int> indegree(n, 0);\n        for (auto &e : edges) {\n            adj[e[0]].push_back({e[1], e[2]});\n            indegree[e[1]]++;\n        }\n        vector<int> order;\n        for (int i = 0; i < n; i++)\n            if (indegree[i] == 0) order.push_back(i);\n        for (size_t head = 0; head < order.size(); head++)\n            for (auto &edge : adj[order[head]])\n                if (--indegree[edge.first] == 0) order.push_back(edge.first);\n        const long long INF = 1e18;\n        vector<long long> dist(n, INF);\n        dist[0] = 0;\n        for (int u : order) {                                     // relax in topological order\n            if (dist[u] == INF) continue;\n            for (auto &edge : adj[u]) dist[edge.first] = min(dist[edge.first], dist[u] + edge.second);\n        }\n        vector<int> out;\n        for (long long d : dist) out.push_back(d == INF ? -1 : (int)d);\n        return out;\n    }\n};\n"
+  }
+ },
+ "word-ladder-ii": {
+  "editorial": "## Approach\n\nLevel BFS recording parents, then backtrack from the end word.\n\n**Complexity:** O(words * length * 26) plus output time, O(words * length) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(words * length * 26) plus output time, O(words * length) space\n\nclass Solution {\npublic:\n    vector<string> findLadders(string beginWord, string endWord, vector<string>& wordList) {\n        unordered_set<string> unused(wordList.begin(), wordList.end());\n        unused.erase(beginWord);\n        unordered_map<string, vector<string>> parents;\n        vector<string> level = {beginWord};\n        bool found = beginWord == endWord;\n        while (!level.empty() && !found) {                        // BFS one level at a time\n            unordered_set<string> next;\n            for (const string &word : level) {\n                string candidate = word;\n                for (size_t i = 0; i < word.size(); i++) {\n                    for (char c = 'a'; c <= 'z'; c++) {\n                        candidate[i] = c;\n                        if (unused.count(candidate)) {\n                            parents[candidate].push_back(word);\n                            next.insert(candidate);\n                        }\n                    }\n                    candidate[i] = word[i];\n                }\n            }\n            for (const string &w : next) unused.erase(w);\n            found = next.count(endWord) > 0;\n            level.assign(next.begin(), next.end());\n        }\n        vector<string> out;\n        if (!found) return out;\n        function<void(const string &, const string &)> back = [&](const string &word, const string &tail) {\n            if (word == beginWord) {\n                out.push_back(tail);\n                return;\n            }\n            for (const string &p : parents[word]) back(p, p + \" \" + tail);\n        };\n        back(endWord, endWord);                                   // walk the parent links back to the start\n        return out;\n    }\n};\n"
+  }
+ },
+ "number-of-islands-ii": {
+  "editorial": "## Approach\n\nAdd a cell as a new island and union it with land neighbours.\n\n**Complexity:** O(k α(mn)) time, O(mn) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(k α(mn)) time, O(mn) space\n\nclass Solution {\npublic:\n    vector<int> numIslands2(int m, int n, vector<vector<int>>& positions) {\n        vector<int> parent(m * n, -1), out;\n        function<int(int)> find = [&](int x) {\n            while (parent[x] != x) {\n                parent[x] = parent[parent[x]];\n                x = parent[x];\n            }\n            return x;\n        };\n        int count = 0;\n        int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};\n        for (auto &p : positions) {\n            int id = p[0] * n + p[1];\n            if (parent[id] < 0) {                                 // a repeated cell changes nothing\n                parent[id] = id;\n                count++;\n                for (int d = 0; d < 4; d++) {\n                    int r = p[0] + dr[d], c = p[1] + dc[d];\n                    if (r < 0 || r >= m || c < 0 || c >= n || parent[r * n + c] < 0) continue;\n                    int a = find(id), b = find(r * n + c);\n                    if (a != b) {\n                        parent[b] = a;\n                        count--;\n                    }\n                }\n            }\n            out.push_back(count);\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "count-palindromic-subsequences": {
+  "editorial": "## Approach\n\nInterval DP over the two ends.\n\n**Complexity:** O(n^2) time, O(n^2) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(n^2) space\n\nclass Solution {\npublic:\n    int countPalindromicSubsequences(string s) {\n        const long long MOD = 1000000007;\n        int n = s.size();\n        vector<vector<long long>> dp(n + 1, vector<long long>(n + 1, 0));\n        for (int i = n - 1; i >= 0; i--) {\n            dp[i][i] = 1;\n            for (int j = i + 1; j < n; j++) {\n                long long inner = i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0;\n                if (s[i] == s[j]) dp[i][j] = (dp[i + 1][j] + dp[i][j - 1] + 1) % MOD;\n                else dp[i][j] = (dp[i + 1][j] + dp[i][j - 1] - inner + MOD) % MOD;\n            }\n        }\n        return (int)dp[0][n - 1];\n    }\n};\n"
+  }
+ },
+ "longest-happy-prefix": {
+  "editorial": "## Approach\n\nCompute the prefix function.\n\n**Complexity:** O(n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(n) space\n\nclass Solution {\npublic:\n    string longestPrefix(string s) {\n        vector<int> pi(s.size(), 0);                              // KMP prefix function\n        for (size_t i = 1; i < s.size(); i++) {\n            int k = pi[i - 1];\n            while (k > 0 && s[i] != s[k]) k = pi[k - 1];\n            if (s[i] == s[k]) k++;\n            pi[i] = k;\n        }\n        return s.substr(0, pi.back());\n    }\n};\n"
+  }
+ },
+ "repeated-string-match": {
+  "editorial": "## Approach\n\nKMP search in the repeated text and once more with an extra copy.\n\n**Complexity:** O(n + m) time, O(m) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n + m) time, O(m) space\n\nclass Solution {\npublic:\n    int repeatedStringMatch(string a, string b) {\n        string text = a;\n        int times = 1;\n        while (text.size() < b.size()) {\n            text += a;\n            times++;\n        }\n        string pattern = b + \"#\";\n        vector<int> pi(pattern.size(), 0);\n        for (size_t i = 1; i < b.size(); i++) {\n            int k = pi[i - 1];\n            while (k > 0 && pattern[i] != pattern[k]) k = pi[k - 1];\n            if (pattern[i] == pattern[k]) k++;\n            pi[i] = k;\n        }\n        auto contains = [&](const string &t) {                   // KMP search\n            int k = 0;\n            for (char c : t) {\n                while (k > 0 && c != b[k]) k = pi[k - 1];\n                if (c == b[k]) k++;\n                if (k == (int)b.size()) return true;\n            }\n            return false;\n        };\n        if (contains(text)) return times;\n        return contains(text + a) ? times + 1 : -1;              // one extra copy covers every start offset\n    }\n};\n"
+  }
+ },
+ "minimum-bracket-reversals": {
+  "editorial": "## Approach\n\nCount unmatched opens and closes; each pair of the same kind needs one flip.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\n\nclass Solution {\npublic:\n    int countRev(string s) {\n        if (s.size() % 2) return -1;\n        int open = 0, close = 0;                                  // unmatched brackets of each kind\n        for (char c : s) {\n            if (c == '{') open++;\n            else if (open > 0) open--;\n            else close++;\n        }\n        return (open + 1) / 2 + (close + 1) / 2;\n    }\n};\n"
+  }
+ },
+ "requirements-to-construct-unique-binary-tree": {
+  "editorial": "## Approach\n\nTrue only when one type is inorder and the other differs.\n\n**Complexity:** O(1) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(1) time, O(1) space\n\nclass Solution {\npublic:\n    bool isPossible(int a, int b) {\n        return a != b && (a == 2 || b == 2);                      // inorder plus one of the other two\n    }\n};\n"
+  }
+ },
+ "reverse-a-stack": {
+  "editorial": "## Approach\n\nRecursive reverse with an insert-at-bottom helper.\n\n**Complexity:** O(n^2) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(n) space\n\nclass Solution {\npublic:\n    vector<int> reverseStack(vector<int>& stack) {\n        function<void(int)> insertAtBottom = [&](int value) {\n            if (stack.empty()) {\n                stack.push_back(value);\n                return;\n            }\n            int top = stack.back();\n            stack.pop_back();\n            insertAtBottom(value);\n            stack.push_back(top);\n        };\n        function<void()> flip = [&]() {\n            if (stack.empty()) return;\n            int top = stack.back();\n            stack.pop_back();\n            flip();\n            insertAtBottom(top);                                  // the old top ends up at the bottom\n        };\n        flip();\n        return stack;\n    }\n};\n"
+  }
+ },
+ "prime-factors": {
+  "editorial": "## Approach\n\nTrial division.\n\n**Complexity:** O(sqrt n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(sqrt n) time, O(1) space\n\nclass Solution {\npublic:\n    vector<int> primeFactors(int n) {\n        vector<int> out;\n        for (long long p = 2; p * p <= n; p++) {\n            if (n % p) continue;\n            out.push_back((int)p);\n            while (n % p == 0) n /= p;\n        }\n        if (n > 1) out.push_back(n);                              // what remains is a prime\n        return out;\n    }\n};\n"
+  }
+ },
+ "check-if-ith-bit-is-set": {
+  "editorial": "## Approach\n\n(n >> i) & 1.\n\n**Complexity:** O(1) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(1) time, O(1) space\n\nclass Solution {\npublic:\n    bool checkKthBit(int n, int i) {\n        return (n >> i) & 1;\n    }\n};\n"
+  }
+ },
+ "set-the-rightmost-unset-bit": {
+  "editorial": "## Approach\n\nn | (n + 1), unless all bits are already set.\n\n**Complexity:** O(1) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(1) time, O(1) space\n\nclass Solution {\npublic:\n    int setBit(int n) {\n        if (n == 0) return 1;\n        if ((n & (n + 1LL)) == 0) return n;                       // all bits already set\n        return n | (n + 1);\n    }\n};\n"
+  }
+ },
+ "count-primes-in-ranges": {
+  "editorial": "## Approach\n\nSieve of Eratosthenes with prefix sums.\n\n**Complexity:** O(N log log N + q) time, O(N) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(N log log N + q) time, O(N) space\n\nclass Solution {\npublic:\n    vector<int> countPrimes(vector<vector<int>>& queries) {\n        int top = 1;\n        for (auto &q : queries) top = max(top, q[1]);\n        vector<char> composite(top + 1, 0);\n        vector<int> upTo(top + 1, 0);                             // upTo[v]: primes in [0, v]\n        for (int v = 2; v <= top; v++) {\n            upTo[v] = upTo[v - 1];\n            if (composite[v]) continue;\n            upTo[v]++;\n            for (long long m = (long long)v * v; m <= top; m += v) composite[m] = 1;\n        }\n        vector<int> out;\n        for (auto &q : queries) out.push_back(upTo[q[1]] - (q[0] > 0 ? upTo[q[0] - 1] : 0));\n        return out;\n    }\n};\n"
+  }
+ },
+ "pairs-with-given-sum-in-sorted-list": {
+  "editorial": "## Approach\n\nTwo pointers over the values.\n\n**Complexity:** O(n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(n) space\n\nclass Solution {\npublic:\n    vector<vector<int>> findPairs(ListNode* head, int target) {\n        vector<int> v;\n        for (ListNode *n = head; n; n = n->next) v.push_back(n->val);\n        vector<vector<int>> out;\n        int i = 0, j = (int)v.size() - 1;\n        while (i < j) {                                           // two pointers from both ends\n            int sum = v[i] + v[j];\n            if (sum == target) out.push_back({v[i++], v[j--]});\n            else if (sum < target) i++;\n            else j--;\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "merge-two-bsts": {
+  "editorial": "## Approach\n\nTwo iterative inorder traversals and a merge.\n\n**Complexity:** O(n + m) time, O(n + m) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n + m) time, O(n + m) space\n\nclass Solution {\npublic:\n    vector<int> mergeBSTs(TreeNode* root1, TreeNode* root2) {\n        auto inorder = [](TreeNode *root) {\n            vector<int> out;\n            vector<TreeNode *> st;\n            while (root || !st.empty()) {\n                while (root) { st.push_back(root); root = root->left; }\n                root = st.back(); st.pop_back();\n                out.push_back(root->val);\n                root = root->right;\n            }\n            return out;\n        };\n        vector<int> a = inorder(root1), b = inorder(root2), out;\n        merge(a.begin(), a.end(), b.begin(), b.end(), back_inserter(out));\n        return out;\n    }\n};\n"
+  }
+ },
+ "minimize-max-distance-to-gas-station": {
+  "editorial": "## Approach\n\nGreedy splitting with a max-heap.\n\n**Complexity:** O((n + k) log n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O((n + k) log n) time, O(n) space\n\nclass Solution {\npublic:\n    double findSmallestMaxDist(vector<int>& stations, int k) {\n        int gaps = (int)stations.size() - 1;\n        vector<int> parts(gaps, 1);\n        priority_queue<pair<double, int>> widest;                 // (piece length, gap index)\n        for (int i = 0; i < gaps; i++) widest.push({(double)(stations[i + 1] - stations[i]), i});\n        while (k-- > 0) {                                         // always split the gap with the longest piece\n            int i = widest.top().second;\n            widest.pop();\n            parts[i]++;\n            widest.push({(double)(stations[i + 1] - stations[i]) / parts[i], i});\n        }\n        return widest.top().first;\n    }\n};\n"
+  }
  }
 }

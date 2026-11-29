@@ -1,0 +1,486 @@
+=== fibonacci-number
+--- cpp
+int solve(int n) {
+    int a = 0, b = 1;
+    for (int i = 0; i < n; i++) {                          // keep only the last two terms
+        int next = a + b;
+        a = b;
+        b = next;
+    }
+    return a;
+}
+=== sort-characters-by-frequency
+--- cpp
+string solve(string s) {
+    unordered_map<char, int> count;
+    for (char c : s) count[c]++;
+    vector<pair<char, int>> order(count.begin(), count.end());
+    sort(order.begin(), order.end(), [](const pair<char, int> &x, const pair<char, int> &y) {
+        return x.second != y.second ? x.second > y.second : x.first < y.first;
+    });
+    string out;
+    for (auto &entry : order) out += string(entry.second, entry.first);
+    return out;
+}
+=== count-good-numbers
+--- cpp
+int solve(int n) {
+    const long long MOD = 1000000007;
+    auto power = [&](long long base, long long e) {
+        long long result = 1;
+        for (; e > 0; e >>= 1, base = base * base % MOD)
+            if (e & 1) result = result * base % MOD;
+        return result;
+    };
+    return (int)(power(5, (n + 1LL) / 2) * power(4, n / 2) % MOD);   // even indices: 5 choices, odd: 4
+}
+=== expression-add-operators
+--- cpp
+vector<string> solve(string num, int target) {
+    vector<string> out;
+    function<void(size_t, string, long long, long long)> go = [&](size_t i, string expr, long long value, long long last) {
+        if (i == num.size()) {
+            if (value == target) out.push_back(expr);
+            return;
+        }
+        long long cur = 0;
+        for (size_t j = i; j < num.size(); j++) {
+            if (j > i && num[i] == '0') break;                 // no leading zeros
+            cur = cur * 10 + (num[j] - '0');
+            string part = num.substr(i, j - i + 1);
+            if (i == 0) {
+                go(j + 1, part, cur, cur);
+            } else {
+                go(j + 1, expr + "+" + part, value + cur, cur);
+                go(j + 1, expr + "-" + part, value - cur, -cur);
+                go(j + 1, expr + "*" + part, value - last + last * cur, last * cur);   // redo the last term
+            }
+        }
+    };
+    go(0, "", 0, 0);
+    return out;
+}
+=== prefix-to-infix
+--- cpp
+string solve(string s) {
+    vector<string> st;
+    for (int i = (int)s.size() - 1; i >= 0; i--) {            // scan from the right
+        char c = s[i];
+        if (isalpha(c)) {
+            st.push_back(string(1, c));
+        } else {
+            string left = st.back(); st.pop_back();
+            string right = st.back(); st.pop_back();
+            st.push_back("(" + left + c + right + ")");
+        }
+    }
+    return st.back();
+}
+=== infix-to-prefix
+--- cpp
+string solve(string s) {
+    auto prec = [](char c) { return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : 1; };
+    string out;                                               // built backwards, reversed at the end
+    vector<char> ops;
+    for (int i = (int)s.size() - 1; i >= 0; i--) {
+        char c = s[i];
+        if (isalpha(c)) {
+            out += c;
+        } else if (c == ')') {
+            ops.push_back(c);
+        } else if (c == '(') {
+            while (ops.back() != ')') { out += ops.back(); ops.pop_back(); }
+            ops.pop_back();
+        } else {
+            // right to left, so the associativity rule flips: only '^' pops its equals
+            while (!ops.empty() && ops.back() != ')' && (prec(ops.back()) > prec(c) || (prec(ops.back()) == prec(c) && c == '^'))) {
+                out += ops.back();
+                ops.pop_back();
+            }
+            ops.push_back(c);
+        }
+    }
+    while (!ops.empty()) { out += ops.back(); ops.pop_back(); }
+    reverse(out.begin(), out.end());
+    return out;
+}
+=== number-of-nges-to-the-right
+--- cpp
+vector<int> solve(vector<int> nums, vector<int> indices) {
+    vector<int> out;
+    for (int i : indices) {
+        int count = 0;
+        for (size_t j = i + 1; j < nums.size(); j++)
+            if (nums[j] > nums[i]) count++;
+        out.push_back(count);
+    }
+    return out;
+}
+=== check-if-array-is-min-heap
+--- cpp
+bool solve(vector<int> nums) {
+    for (size_t i = 1; i < nums.size(); i++)
+        if (nums[(i - 1) / 2] > nums[i]) return false;       // a child smaller than its parent
+    return true;
+}
+=== kth-largest-element-in-a-stream
+--- cpp
+vector<int> solve(int k, vector<int> nums, vector<int> adds) {
+    priority_queue<int, vector<int>, greater<int>> top;       // the k largest so far
+    auto push = [&](int v) {
+        top.push(v);
+        if ((int)top.size() > k) top.pop();
+    };
+    for (int v : nums) push(v);
+    vector<int> out;
+    for (int v : adds) {
+        push(v);
+        out.push_back(top.top());
+    }
+    return out;
+}
+=== shortest-job-first
+--- cpp
+int solve(vector<int> jobs) {
+    sort(jobs.begin(), jobs.end());
+    long long elapsed = 0, waiting = 0;
+    for (int job : jobs) {
+        waiting += elapsed;
+        elapsed += job;
+    }
+    return (int)(waiting / (long long)jobs.size());
+}
+=== page-faults-in-lru
+--- cpp
+int solve(vector<int> pages, int capacity) {
+    list<int> recent;                                         // most recently used at the front
+    unordered_map<int, list<int>::iterator> where;
+    int faults = 0;
+    for (int page : pages) {
+        auto it = where.find(page);
+        if (it != where.end()) {
+            recent.erase(it->second);
+        } else {
+            faults++;
+            if ((int)recent.size() == capacity) {
+                where.erase(recent.back());
+                recent.pop_back();
+            }
+        }
+        recent.push_front(page);
+        where[page] = recent.begin();
+    }
+    return faults;
+}
+=== alien-dictionary
+--- cpp
+string solve(vector<string> words) {
+    map<char, set<char>> after;
+    map<char, int> indegree;
+    for (auto &w : words)
+        for (char c : w) indegree[c];
+    for (size_t i = 0; i + 1 < words.size(); i++) {
+        const string &a = words[i], &b = words[i + 1];
+        size_t j = 0;
+        while (j < a.size() && j < b.size() && a[j] == b[j]) j++;
+        if (j < a.size() && j < b.size()) {
+            if (after[a[j]].insert(b[j]).second) indegree[b[j]]++;
+        } else if (a.size() > b.size()) {
+            return "-1";                                      // a longer word cannot come before its prefix
+        }
+    }
+    priority_queue<char, vector<char>, greater<char>> ready;  // smallest letter first
+    for (auto &entry : indegree)
+        if (entry.second == 0) ready.push(entry.first);
+    string order;
+    while (!ready.empty()) {
+        char c = ready.top(); ready.pop();
+        order += c;
+        for (char d : after[c])
+            if (--indegree[d] == 0) ready.push(d);
+    }
+    return order.size() == indegree.size() ? order : "-1";   // a cycle leaves letters out
+}
+=== shortest-path-in-directed-acyclic-graph
+--- cpp
+vector<int> solve(int n, vector<vector<int>> edges) {
+    vector<vector<pair<int, int>>> adj(n);
+    vector<int> indegree(n, 0);
+    for (auto &e : edges) {
+        adj[e[0]].push_back({e[1], e[2]});
+        indegree[e[1]]++;
+    }
+    vector<int> order;
+    for (int i = 0; i < n; i++)
+        if (indegree[i] == 0) order.push_back(i);
+    for (size_t head = 0; head < order.size(); head++)
+        for (auto &edge : adj[order[head]])
+            if (--indegree[edge.first] == 0) order.push_back(edge.first);
+    const long long INF = 1e18;
+    vector<long long> dist(n, INF);
+    dist[0] = 0;
+    for (int u : order) {                                     // relax in topological order
+        if (dist[u] == INF) continue;
+        for (auto &edge : adj[u]) dist[edge.first] = min(dist[edge.first], dist[u] + edge.second);
+    }
+    vector<int> out;
+    for (long long d : dist) out.push_back(d == INF ? -1 : (int)d);
+    return out;
+}
+=== word-ladder-ii
+--- cpp
+vector<string> solve(string beginWord, string endWord, vector<string> wordList) {
+    unordered_set<string> unused(wordList.begin(), wordList.end());
+    unused.erase(beginWord);
+    unordered_map<string, vector<string>> parents;
+    vector<string> level = {beginWord};
+    bool found = beginWord == endWord;
+    while (!level.empty() && !found) {                        // BFS one level at a time
+        unordered_set<string> next;
+        for (const string &word : level) {
+            string candidate = word;
+            for (size_t i = 0; i < word.size(); i++) {
+                for (char c = 'a'; c <= 'z'; c++) {
+                    candidate[i] = c;
+                    if (unused.count(candidate)) {
+                        parents[candidate].push_back(word);
+                        next.insert(candidate);
+                    }
+                }
+                candidate[i] = word[i];
+            }
+        }
+        for (const string &w : next) unused.erase(w);
+        found = next.count(endWord) > 0;
+        level.assign(next.begin(), next.end());
+    }
+    vector<string> out;
+    if (!found) return out;
+    function<void(const string &, const string &)> back = [&](const string &word, const string &tail) {
+        if (word == beginWord) {
+            out.push_back(tail);
+            return;
+        }
+        for (const string &p : parents[word]) back(p, p + " " + tail);
+    };
+    back(endWord, endWord);                                   // walk the parent links back to the start
+    return out;
+}
+=== number-of-islands-ii
+--- cpp
+vector<int> solve(int m, int n, vector<vector<int>> positions) {
+    vector<int> parent(m * n, -1), out;
+    function<int(int)> find = [&](int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    };
+    int count = 0;
+    int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};
+    for (auto &p : positions) {
+        int id = p[0] * n + p[1];
+        if (parent[id] < 0) {                                 // a repeated cell changes nothing
+            parent[id] = id;
+            count++;
+            for (int d = 0; d < 4; d++) {
+                int r = p[0] + dr[d], c = p[1] + dc[d];
+                if (r < 0 || r >= m || c < 0 || c >= n || parent[r * n + c] < 0) continue;
+                int a = find(id), b = find(r * n + c);
+                if (a != b) {
+                    parent[b] = a;
+                    count--;
+                }
+            }
+        }
+        out.push_back(count);
+    }
+    return out;
+}
+=== count-palindromic-subsequences
+--- cpp
+int solve(string s) {
+    const long long MOD = 1000000007;
+    int n = s.size();
+    vector<vector<long long>> dp(n + 1, vector<long long>(n + 1, 0));
+    for (int i = n - 1; i >= 0; i--) {
+        dp[i][i] = 1;
+        for (int j = i + 1; j < n; j++) {
+            long long inner = i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0;
+            if (s[i] == s[j]) dp[i][j] = (dp[i + 1][j] + dp[i][j - 1] + 1) % MOD;
+            else dp[i][j] = (dp[i + 1][j] + dp[i][j - 1] - inner + MOD) % MOD;
+        }
+    }
+    return (int)dp[0][n - 1];
+}
+=== longest-happy-prefix
+--- cpp
+string solve(string s) {
+    vector<int> pi(s.size(), 0);                              // KMP prefix function
+    for (size_t i = 1; i < s.size(); i++) {
+        int k = pi[i - 1];
+        while (k > 0 && s[i] != s[k]) k = pi[k - 1];
+        if (s[i] == s[k]) k++;
+        pi[i] = k;
+    }
+    return s.substr(0, pi.back());
+}
+=== repeated-string-match
+--- cpp
+int solve(string a, string b) {
+    string text = a;
+    int times = 1;
+    while (text.size() < b.size()) {
+        text += a;
+        times++;
+    }
+    string pattern = b + "#";
+    vector<int> pi(pattern.size(), 0);
+    for (size_t i = 1; i < b.size(); i++) {
+        int k = pi[i - 1];
+        while (k > 0 && pattern[i] != pattern[k]) k = pi[k - 1];
+        if (pattern[i] == pattern[k]) k++;
+        pi[i] = k;
+    }
+    auto contains = [&](const string &t) {                   // KMP search
+        int k = 0;
+        for (char c : t) {
+            while (k > 0 && c != b[k]) k = pi[k - 1];
+            if (c == b[k]) k++;
+            if (k == (int)b.size()) return true;
+        }
+        return false;
+    };
+    if (contains(text)) return times;
+    return contains(text + a) ? times + 1 : -1;              // one extra copy covers every start offset
+}
+=== minimum-bracket-reversals
+--- cpp
+int solve(string s) {
+    if (s.size() % 2) return -1;
+    int open = 0, close = 0;                                  // unmatched brackets of each kind
+    for (char c : s) {
+        if (c == '{') open++;
+        else if (open > 0) open--;
+        else close++;
+    }
+    return (open + 1) / 2 + (close + 1) / 2;
+}
+=== requirements-to-construct-unique-binary-tree
+--- cpp
+bool solve(int a, int b) {
+    return a != b && (a == 2 || b == 2);                      // inorder plus one of the other two
+}
+=== reverse-a-stack
+--- cpp
+vector<int> solve(vector<int> stack) {
+    function<void(int)> insertAtBottom = [&](int value) {
+        if (stack.empty()) {
+            stack.push_back(value);
+            return;
+        }
+        int top = stack.back();
+        stack.pop_back();
+        insertAtBottom(value);
+        stack.push_back(top);
+    };
+    function<void()> flip = [&]() {
+        if (stack.empty()) return;
+        int top = stack.back();
+        stack.pop_back();
+        flip();
+        insertAtBottom(top);                                  // the old top ends up at the bottom
+    };
+    flip();
+    return stack;
+}
+=== prime-factors
+--- cpp
+vector<int> solve(int n) {
+    vector<int> out;
+    for (long long p = 2; p * p <= n; p++) {
+        if (n % p) continue;
+        out.push_back((int)p);
+        while (n % p == 0) n /= p;
+    }
+    if (n > 1) out.push_back(n);                              // what remains is a prime
+    return out;
+}
+=== check-if-ith-bit-is-set
+--- cpp
+bool solve(int n, int i) {
+    return (n >> i) & 1;
+}
+=== set-the-rightmost-unset-bit
+--- cpp
+int solve(int n) {
+    if (n == 0) return 1;
+    if ((n & (n + 1LL)) == 0) return n;                       // all bits already set
+    return n | (n + 1);
+}
+=== count-primes-in-ranges
+--- cpp
+vector<int> solve(vector<vector<int>> queries) {
+    int top = 1;
+    for (auto &q : queries) top = max(top, q[1]);
+    vector<char> composite(top + 1, 0);
+    vector<int> upTo(top + 1, 0);                             // upTo[v]: primes in [0, v]
+    for (int v = 2; v <= top; v++) {
+        upTo[v] = upTo[v - 1];
+        if (composite[v]) continue;
+        upTo[v]++;
+        for (long long m = (long long)v * v; m <= top; m += v) composite[m] = 1;
+    }
+    vector<int> out;
+    for (auto &q : queries) out.push_back(upTo[q[1]] - (q[0] > 0 ? upTo[q[0] - 1] : 0));
+    return out;
+}
+=== pairs-with-given-sum-in-sorted-list
+--- cpp
+vector<vector<int>> solve(ListNode *head, int target) {
+    vector<int> v;
+    for (ListNode *n = head; n; n = n->next) v.push_back(n->val);
+    vector<vector<int>> out;
+    int i = 0, j = (int)v.size() - 1;
+    while (i < j) {                                           // two pointers from both ends
+        int sum = v[i] + v[j];
+        if (sum == target) out.push_back({v[i++], v[j--]});
+        else if (sum < target) i++;
+        else j--;
+    }
+    return out;
+}
+=== merge-two-bsts
+--- cpp
+vector<int> solve(TreeNode *root1, TreeNode *root2) {
+    auto inorder = [](TreeNode *root) {
+        vector<int> out;
+        vector<TreeNode *> st;
+        while (root || !st.empty()) {
+            while (root) { st.push_back(root); root = root->left; }
+            root = st.back(); st.pop_back();
+            out.push_back(root->val);
+            root = root->right;
+        }
+        return out;
+    };
+    vector<int> a = inorder(root1), b = inorder(root2), out;
+    merge(a.begin(), a.end(), b.begin(), b.end(), back_inserter(out));
+    return out;
+}
+=== minimize-max-distance-to-gas-station
+--- cpp
+double solve(vector<int> stations, int k) {
+    int gaps = (int)stations.size() - 1;
+    vector<int> parts(gaps, 1);
+    priority_queue<pair<double, int>> widest;                 // (piece length, gap index)
+    for (int i = 0; i < gaps; i++) widest.push({(double)(stations[i + 1] - stations[i]), i});
+    while (k-- > 0) {                                         // always split the gap with the longest piece
+        int i = widest.top().second;
+        widest.pop();
+        parts[i]++;
+        widest.push({(double)(stations[i + 1] - stations[i]) / parts[i], i});
+    }
+    return widest.top().first;
+}
