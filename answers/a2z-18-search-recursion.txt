@@ -1,0 +1,151 @@
+=== n-queens
+--- cpp
+vector<vector<int>> solve(int n) {
+    vector<vector<int>> out;
+    vector<int> cur;
+    vector<char> col(n, 0), diag1(2 * n, 0), diag2(2 * n, 0);   // used column, r - c + n, r + c
+    function<void(int)> go = [&](int r) {
+        if (r == n) { out.push_back(cur); return; }
+        for (int c = 0; c < n; c++) {
+            if (col[c] || diag1[r - c + n] || diag2[r + c]) continue;
+            col[c] = diag1[r - c + n] = diag2[r + c] = 1;
+            cur.push_back(c + 1);                              // columns are reported from 1
+            go(r + 1);
+            cur.pop_back();
+            col[c] = diag1[r - c + n] = diag2[r + c] = 0;
+        }
+    };
+    go(0);
+    return out;
+}
+=== palindrome-partitioning
+--- cpp
+vector<string> solve(string s) {
+    int n = s.size();
+    vector<vector<char>> pal(n, vector<char>(n, 0));         // pal[i][j] = s[i..j] is a palindrome
+    for (int i = n - 1; i >= 0; i--)
+        for (int j = i; j < n; j++)
+            pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+    vector<string> out;
+    vector<string> cur;
+    function<void(int)> go = [&](int start) {
+        if (start == n) {
+            string line;
+            for (size_t i = 0; i < cur.size(); i++) line += (i ? " " : "") + cur[i];
+            out.push_back(line);
+            return;
+        }
+        for (int end = start; end < n; end++)
+            if (pal[start][end]) {
+                cur.push_back(s.substr(start, end - start + 1));
+                go(end + 1);
+                cur.pop_back();
+            }
+    };
+    go(0);
+    return out;
+}
+=== painters-partition-problem
+--- cpp
+int solve(vector<int> boards, int k) {
+    // binary search the finishing time; greedily give each painter as many boards as fit
+    int lo = *max_element(boards.begin(), boards.end()), hi = accumulate(boards.begin(), boards.end(), 0);
+    auto paintersNeeded = [&](int limit) {
+        int used = 1, load = 0;
+        for (int b : boards) {
+            if (load + b > limit) { used++; load = b; }
+            else load += b;
+        }
+        return used;
+    };
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (paintersNeeded(mid) <= k) hi = mid; else lo = mid + 1;
+    }
+    return lo;
+}
+=== merge-sorted-arrays-without-extra-space
+--- cpp
+vector<vector<int>> solve(vector<int> a, vector<int> b) {
+    int n = a.size(), m = b.size();
+    // gap method: compare elements `gap` apart across the two arrays, halving the gap each round
+    auto at = [&](int i) -> int & { return i < n ? a[i] : b[i - n]; };
+    for (int gap = (n + m + 1) / 2; gap > 0; gap = gap == 1 ? 0 : (gap + 1) / 2)
+        for (int i = 0; i + gap < n + m; i++)
+            if (at(i) > at(i + gap)) swap(at(i), at(i + gap));
+    return {a, b};
+}
+=== count-total-set-bits
+--- cpp
+int solve(int n) {
+    // bit i is 1 for half of every block of 2^(i+1) numbers; count the full blocks and the partial one
+    long long total = 0, count = (long long)n + 1;
+    for (int i = 0; (1LL << i) <= n; i++) {
+        long long block = 1LL << (i + 1);
+        total += count / block * (1LL << i) + max(0LL, count % block - (1LL << i));
+    }
+    return (int)total;
+}
+=== frog-jump-with-k-distance
+--- cpp
+int solve(vector<int> heights, int k) {
+    int n = heights.size();
+    vector<int> best(n, INT_MAX);
+    best[0] = 0;
+    for (int i = 1; i < n; i++)
+        for (int j = max(0, i - k); j < i; j++)
+            best[i] = min(best[i], best[j] + abs(heights[i] - heights[j]));
+    return best[n - 1];
+}
+=== cherry-pickup
+--- cpp
+int solve(vector<vector<int>> grid) {
+    int n = grid.size();
+    const int NEG = -1e9;
+    // two walkers go from the top-left to the bottom-right at the same time; after t steps walker 1 is in row r1, walker 2 in row r2
+    vector<vector<int>> dp(n, vector<int>(n, NEG));
+    dp[0][0] = grid[0][0];
+    for (int t = 1; t <= 2 * n - 2; t++) {
+        vector<vector<int>> nd(n, vector<int>(n, NEG));
+        for (int r1 = max(0, t - n + 1); r1 <= min(n - 1, t); r1++)
+            for (int r2 = max(0, t - n + 1); r2 <= min(n - 1, t); r2++) {
+                int c1 = t - r1, c2 = t - r2;
+                if (grid[r1][c1] == -1 || grid[r2][c2] == -1) continue;
+                int best = dp[r1][r2];
+                if (r1) best = max(best, dp[r1 - 1][r2]);
+                if (r2) best = max(best, dp[r1][r2 - 1]);
+                if (r1 && r2) best = max(best, dp[r1 - 1][r2 - 1]);
+                if (best < 0) continue;
+                nd[r1][r2] = best + grid[r1][c1] + (r1 != r2 ? grid[r2][c2] : 0);   // a shared cell is picked only once
+            }
+        dp = nd;
+    }
+    return max(0, dp[n - 1][n - 1]);
+}
+=== minimum-difference-subset-sum
+--- cpp
+int solve(vector<int> nums) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    bitset<5001> reach;                                        // reach[s] = some subset sums to s
+    reach[0] = 1;
+    for (int x : nums) reach |= reach << x;
+    int best = total;
+    for (int s = 0; s <= total / 2; s++)
+        if (reach[s]) best = min(best, total - 2 * s);
+    return best;
+}
+=== minimum-window-substring
+--- cpp
+string solve(string s, string t) {
+    vector<int> need(128, 0);
+    for (char c : t) need[(int)c]++;
+    int missing = t.size(), bestLen = INT_MAX, bestStart = 0, left = 0;
+    for (int right = 0; right < (int)s.size(); right++) {
+        if (need[(int)s[right]]-- > 0) missing--;              // this character was still needed
+        while (missing == 0) {                                 // window is valid: shrink from the left
+            if (right - left + 1 < bestLen) { bestLen = right - left + 1; bestStart = left; }
+            if (++need[(int)s[left++]] > 0) missing++;
+        }
+    }
+    return bestLen == INT_MAX ? "" : s.substr(bestStart, bestLen);
+}

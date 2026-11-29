@@ -43,10 +43,10 @@ class StudyApiTest {
         mvc.perform(get("/api/plans"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value("striver-sde"))
-                .andExpect(jsonPath("$[0].total").value(246))
+                .andExpect(jsonPath("$[0].total").value(255))
                 .andExpect(jsonPath("$[?(@.id=='warmup')].total").value(hasItem(115)))
                 .andExpect(jsonPath("$[?(@.id=='warmup')].solved").value(hasItem(0)))
-                .andExpect(jsonPath("$[?(@.id=='hard')].total").value(hasItem(63)));
+                .andExpect(jsonPath("$[?(@.id=='hard')].total").value(hasItem(67)));
     }
 
     @Test
@@ -65,9 +65,9 @@ class StudyApiTest {
     @Test
     void dailyIndexIsDeterministicAndInRange() {
         LocalDate day = LocalDate.of(2026, 11, 16);
-        int first = StudyService.dailyIndex(463, day);
-        assertEquals(first, StudyService.dailyIndex(463, day));
-        assertEquals(true, first >= 0 && first < 463);
+        int first = StudyService.dailyIndex(472, day);
+        assertEquals(first, StudyService.dailyIndex(472, day));
+        assertEquals(true, first >= 0 && first < 472);
     }
 
     @Test

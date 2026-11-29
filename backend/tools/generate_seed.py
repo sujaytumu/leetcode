@@ -6850,6 +6850,11 @@ _have12 = {p["slug"] for p in PROBLEMS}
 SDE_BATCH_12 = [p for p in make_batch_12(mk, a2z_rng) if p["slug"] not in _have12]
 PROBLEMS += SDE_BATCH_12
 
+from sde_batch16 import make_batch as make_batch_16  # noqa: E402  (N-Queens boards, palindrome splits, painter's partition and other classics)
+_have16 = {p["slug"] for p in PROBLEMS}
+SDE_BATCH_16 = [p for p in make_batch_16(mk, a2z_rng) if p["slug"] not in _have16]
+PROBLEMS += SDE_BATCH_16
+
 from sde_batch13 import make_batch as make_batch_13  # noqa: E402  (XOR of a range)
 _have13 = {p["slug"] for p in PROBLEMS}
 A2Z_BATCH_13 = [p for p in make_batch_13(mk, a2z_rng) if p["slug"] not in _have13]
@@ -6891,6 +6896,8 @@ STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_11}
 STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_11}
 STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_12}
 STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_12}
+STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_16}
+STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_16}
 STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_13}
 STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_14}
 STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_15}

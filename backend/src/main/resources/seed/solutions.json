@@ -4090,5 +4090,59 @@
   "solutions": {
    "cpp": "// Optimised: O(n log n) time, O(1) space\n\nclass Solution {\npublic:\n    int maximumUnits(vector<vector<int>>& boxTypes, int truckSize) {\n        sort(boxTypes.begin(), boxTypes.end(), [](const vector<int> &a, const vector<int> &b) { return a[1] > b[1]; });\n        int units = 0;\n        for (auto &box : boxTypes) {\n            int take = min(truckSize, box[0]);                    // richest boxes first\n            units += take * box[1];\n            truckSize -= take;\n            if (truckSize == 0) break;\n        }\n        return units;\n    }\n};\n"
   }
+ },
+ "n-queens": {
+  "editorial": "## Approach\n\nBacktracking row by row with boolean arrays for columns and the two diagonals; record the column of each queen when all rows are filled.\n\n**Complexity:** O(n!) worst case, far less with pruning time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n!) worst case, far less with pruning time, O(n) space\n\nclass Solution {\npublic:\n    vector<vector<int>> solveNQueens(int n) {\n        vector<vector<int>> out;\n        vector<int> cur;\n        vector<char> col(n, 0), diag1(2 * n, 0), diag2(2 * n, 0);   // used column, r - c + n, r + c\n        function<void(int)> go = [&](int r) {\n            if (r == n) { out.push_back(cur); return; }\n            for (int c = 0; c < n; c++) {\n                if (col[c] || diag1[r - c + n] || diag2[r + c]) continue;\n                col[c] = diag1[r - c + n] = diag2[r + c] = 1;\n                cur.push_back(c + 1);                              // columns are reported from 1\n                go(r + 1);\n                cur.pop_back();\n                col[c] = diag1[r - c + n] = diag2[r + c] = 0;\n            }\n        };\n        go(0);\n        return out;\n    }\n};\n"
+  }
+ },
+ "palindrome-partitioning": {
+  "editorial": "## Approach\n\nBacktracking over cut positions with a palindrome table pal[i][j] so each check is O(1).\n\n**Complexity:** O(n * 2^n) time, O(n^2) table plus recursion depth space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * 2^n) time, O(n^2) table plus recursion depth space\n\nclass Solution {\npublic:\n    vector<string> partition(string s) {\n        int n = s.size();\n        vector<vector<char>> pal(n, vector<char>(n, 0));         // pal[i][j] = s[i..j] is a palindrome\n        for (int i = n - 1; i >= 0; i--)\n            for (int j = i; j < n; j++)\n                pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);\n        vector<string> out;\n        vector<string> cur;\n        function<void(int)> go = [&](int start) {\n            if (start == n) {\n                string line;\n                for (size_t i = 0; i < cur.size(); i++) line += (i ? \" \" : \"\") + cur[i];\n                out.push_back(line);\n                return;\n            }\n            for (int end = start; end < n; end++)\n                if (pal[start][end]) {\n                    cur.push_back(s.substr(start, end - start + 1));\n                    go(end + 1);\n                    cur.pop_back();\n                }\n        };\n        go(0);\n        return out;\n    }\n};\n"
+  }
+ },
+ "painters-partition-problem": {
+  "editorial": "## Approach\n\nBinary search on the answer: for a limit, give each painter consecutive boards until adding another would exceed it, counting painters; shrink the limit while at most k are needed.\n\n**Complexity:** O(n log(sum)) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n log(sum)) time, O(1) space\n\nclass Solution {\npublic:\n    int paintersPartition(vector<int>& boards, int k) {\n        // binary search the finishing time; greedily give each painter as many boards as fit\n        int lo = *max_element(boards.begin(), boards.end()), hi = accumulate(boards.begin(), boards.end(), 0);\n        auto paintersNeeded = [&](int limit) {\n            int used = 1, load = 0;\n            for (int b : boards) {\n                if (load + b > limit) { used++; load = b; }\n                else load += b;\n            }\n            return used;\n        };\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (paintersNeeded(mid) <= k) hi = mid; else lo = mid + 1;\n        }\n        return lo;\n    }\n};\n"
+  }
+ },
+ "merge-sorted-arrays-without-extra-space": {
+  "editorial": "## Approach\n\nGap method: start with gap = ceil((n + m) / 2), swap out-of-order pairs gap apart across both arrays, reduce the gap to ceil(gap / 2) until it is 0.\n\n**Complexity:** O((n + m) log(n + m)) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O((n + m) log(n + m)) time, O(1) space\n\nclass Solution {\npublic:\n    vector<vector<int>> mergeWithoutExtraSpace(vector<int>& a, vector<int>& b) {\n        int n = a.size(), m = b.size();\n        // gap method: compare elements `gap` apart across the two arrays, halving the gap each round\n        auto at = [&](int i) -> int & { return i < n ? a[i] : b[i - n]; };\n        for (int gap = (n + m + 1) / 2; gap > 0; gap = gap == 1 ? 0 : (gap + 1) / 2)\n            for (int i = 0; i + gap < n + m; i++)\n                if (at(i) > at(i + gap)) swap(at(i), at(i + gap));\n        return {a, b};\n    }\n};\n"
+  }
+ },
+ "count-total-set-bits": {
+  "editorial": "## Approach\n\nFor every bit i: full = (n + 1) / 2^(i+1) * 2^i, plus max(0, (n + 1) % 2^(i+1) - 2^i); sum over all bits.\n\n**Complexity:** O(log n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(log n) time, O(1) space\n\nclass Solution {\npublic:\n    int countTotalSetBits(int n) {\n        // bit i is 1 for half of every block of 2^(i+1) numbers; count the full blocks and the partial one\n        long long total = 0, count = (long long)n + 1;\n        for (int i = 0; (1LL << i) <= n; i++) {\n            long long block = 1LL << (i + 1);\n            total += count / block * (1LL << i) + max(0LL, count % block - (1LL << i));\n        }\n        return (int)total;\n    }\n};\n"
+  }
+ },
+ "frog-jump-with-k-distance": {
+  "editorial": "## Approach\n\nDP: best[i] = min over j in [i - k, i - 1] of best[j] + abs(h[i] - h[j]).\n\n**Complexity:** O(n * k) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * k) time, O(n) space\n\nclass Solution {\npublic:\n    int frogJumpK(vector<int>& heights, int k) {\n        int n = heights.size();\n        vector<int> best(n, INT_MAX);\n        best[0] = 0;\n        for (int i = 1; i < n; i++)\n            for (int j = max(0, i - k); j < i; j++)\n                best[i] = min(best[i], best[j] + abs(heights[i] - heights[j]));\n        return best[n - 1];\n    }\n};\n"
+  }
+ },
+ "cherry-pickup": {
+  "editorial": "## Approach\n\nDP over steps t: dp[r1][r2] is the best total with walkers in rows r1 and r2; transitions come from the four combinations of (down, right) for both, skipping thorns.\n\n**Complexity:** O(n^3) time, O(n^2) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^3) time, O(n^2) space\n\nclass Solution {\npublic:\n    int cherryPickup(vector<vector<int>>& grid) {\n        int n = grid.size();\n        const int NEG = -1e9;\n        // two walkers go from the top-left to the bottom-right at the same time; after t steps walker 1 is in row r1, walker 2 in row r2\n        vector<vector<int>> dp(n, vector<int>(n, NEG));\n        dp[0][0] = grid[0][0];\n        for (int t = 1; t <= 2 * n - 2; t++) {\n            vector<vector<int>> nd(n, vector<int>(n, NEG));\n            for (int r1 = max(0, t - n + 1); r1 <= min(n - 1, t); r1++)\n                for (int r2 = max(0, t - n + 1); r2 <= min(n - 1, t); r2++) {\n                    int c1 = t - r1, c2 = t - r2;\n                    if (grid[r1][c1] == -1 || grid[r2][c2] == -1) continue;\n                    int best = dp[r1][r2];\n                    if (r1) best = max(best, dp[r1 - 1][r2]);\n                    if (r2) best = max(best, dp[r1][r2 - 1]);\n                    if (r1 && r2) best = max(best, dp[r1 - 1][r2 - 1]);\n                    if (best < 0) continue;\n                    nd[r1][r2] = best + grid[r1][c1] + (r1 != r2 ? grid[r2][c2] : 0);   // a shared cell is picked only once\n                }\n            dp = nd;\n        }\n        return max(0, dp[n - 1][n - 1]);\n    }\n};\n"
+  }
+ },
+ "minimum-difference-subset-sum": {
+  "editorial": "## Approach\n\nSubset-sum DP: reach |= reach << x for every number; the answer is min over reachable s <= total / 2 of total - 2 * s.\n\n**Complexity:** O(n * total / 64) time, O(total) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * total / 64) time, O(total) space\n\nclass Solution {\npublic:\n    int minSubsetSumDifference(vector<int>& nums) {\n        int total = accumulate(nums.begin(), nums.end(), 0);\n        bitset<5001> reach;                                        // reach[s] = some subset sums to s\n        reach[0] = 1;\n        for (int x : nums) reach |= reach << x;\n        int best = total;\n        for (int s = 0; s <= total / 2; s++)\n            if (reach[s]) best = min(best, total - 2 * s);\n        return best;\n    }\n};\n"
+  }
+ },
+ "minimum-window-substring": {
+  "editorial": "## Approach\n\nSliding window with a need-count array and a `missing` counter: extend right; when missing is 0, record the window and move left forward until it becomes invalid.\n\n**Complexity:** O(n + m) time, O(1) for a fixed alphabet space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n + m) time, O(1) for a fixed alphabet space\n\nclass Solution {\npublic:\n    string minWindow(string s, string t) {\n        vector<int> need(128, 0);\n        for (char c : t) need[(int)c]++;\n        int missing = t.size(), bestLen = INT_MAX, bestStart = 0, left = 0;\n        for (int right = 0; right < (int)s.size(); right++) {\n            if (need[(int)s[right]]-- > 0) missing--;              // this character was still needed\n            while (missing == 0) {                                 // window is valid: shrink from the left\n                if (right - left + 1 < bestLen) { bestLen = right - left + 1; bestStart = left; }\n                if (++need[(int)s[left++]] > 0) missing++;\n            }\n        }\n        return bestLen == INT_MAX ? \"\" : s.substr(bestStart, bestLen);\n    }\n};\n"
+  }
  }
 }

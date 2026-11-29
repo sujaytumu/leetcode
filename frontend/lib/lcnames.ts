@@ -462,6 +462,15 @@ export const LC_METHODS: Record<string, string> = {
   "gray-code": "grayCode",
   "boats-to-save-people": "numRescueBoats",
   "maximum-units-on-a-truck": "maximumUnits",
+  "n-queens": "solveNQueens",
+  "palindrome-partitioning": "partition",
+  "painters-partition-problem": "paintersPartition",
+  "merge-sorted-arrays-without-extra-space": "mergeWithoutExtraSpace",
+  "count-total-set-bits": "countTotalSetBits",
+  "frog-jump-with-k-distance": "frogJumpK",
+  "cherry-pickup": "cherryPickup",
+  "minimum-difference-subset-sum": "minSubsetSumDifference",
+  "minimum-window-substring": "minWindow",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

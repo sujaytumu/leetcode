@@ -4337,5 +4337,95 @@
     "approach": "Sort by units per box descending and take as many boxes of each type as still fit.",
     "time": "O(n log n)",
     "space": "O(1)"
+  },
+  "n-queens": {
+    "hints": [
+      "Place one queen per row, so rows never clash.",
+      "Track used columns and both diagonals: r - c and r + c are constant along a diagonal.",
+      "Try each column in the row, recurse, then undo."
+    ],
+    "approach": "Backtracking row by row with boolean arrays for columns and the two diagonals; record the column of each queen when all rows are filled.",
+    "time": "O(n!) worst case, far less with pruning",
+    "space": "O(n)"
+  },
+  "palindrome-partitioning": {
+    "hints": [
+      "Precompute which substrings are palindromes.",
+      "Cut the first piece at every position where it is a palindrome and recurse on the rest.",
+      "Record the pieces when you reach the end of the string."
+    ],
+    "approach": "Backtracking over cut positions with a palindrome table pal[i][j] so each check is O(1).",
+    "time": "O(n * 2^n)",
+    "space": "O(n^2) table plus recursion depth"
+  },
+  "painters-partition-problem": {
+    "hints": [
+      "The answer is a time between the longest board and the sum of all boards.",
+      "Given a time limit, a greedy pass tells how many painters are needed.",
+      "Binary search the smallest limit that needs at most k painters."
+    ],
+    "approach": "Binary search on the answer: for a limit, give each painter consecutive boards until adding another would exceed it, counting painters; shrink the limit while at most k are needed.",
+    "time": "O(n log(sum))",
+    "space": "O(1)"
+  },
+  "merge-sorted-arrays-without-extra-space": {
+    "hints": [
+      "Treat the two arrays as one long array of n + m elements.",
+      "Compare and swap elements that are `gap` apart, then halve the gap.",
+      "This is the gap (Shell sort) method and finishes when the gap reaches 1."
+    ],
+    "approach": "Gap method: start with gap = ceil((n + m) / 2), swap out-of-order pairs gap apart across both arrays, reduce the gap to ceil(gap / 2) until it is 0.",
+    "time": "O((n + m) log(n + m))",
+    "space": "O(1)"
+  },
+  "count-total-set-bits": {
+    "hints": [
+      "Look at one bit position at a time.",
+      "Bit i is 1 for half of every block of 2^(i+1) consecutive numbers.",
+      "Count the full blocks, then add the part of the last block that is still 1."
+    ],
+    "approach": "For every bit i: full = (n + 1) / 2^(i+1) * 2^i, plus max(0, (n + 1) % 2^(i+1) - 2^i); sum over all bits.",
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  "frog-jump-with-k-distance": {
+    "hints": [
+      "best[i] is the cheapest way to reach stone i.",
+      "Stone i can be reached from any of the k stones before it.",
+      "Take the minimum over those k options."
+    ],
+    "approach": "DP: best[i] = min over j in [i - k, i - 1] of best[j] + abs(h[i] - h[j]).",
+    "time": "O(n * k)",
+    "space": "O(n)"
+  },
+  "cherry-pickup": {
+    "hints": [
+      "Going back is the same as a second walk down from the start.",
+      "Move both walkers at the same time: after t steps they share the same r + c.",
+      "State is (row of walker 1, row of walker 2); count a shared cell once."
+    ],
+    "approach": "DP over steps t: dp[r1][r2] is the best total with walkers in rows r1 and r2; transitions come from the four combinations of (down, right) for both, skipping thorns.",
+    "time": "O(n^3)",
+    "space": "O(n^2)"
+  },
+  "minimum-difference-subset-sum": {
+    "hints": [
+      "If one group sums to s, the other sums to total - s.",
+      "So you want the reachable sum s closest to total / 2.",
+      "Find every reachable subset sum with a bitset or boolean DP."
+    ],
+    "approach": "Subset-sum DP: reach |= reach << x for every number; the answer is min over reachable s <= total / 2 of total - 2 * s.",
+    "time": "O(n * total / 64)",
+    "space": "O(total)"
+  },
+  "minimum-window-substring": {
+    "hints": [
+      "Count how many of each character t needs.",
+      "Grow the right end until the window has everything, then shrink from the left while it still does.",
+      "Remember the shortest valid window seen."
+    ],
+    "approach": "Sliding window with a need-count array and a `missing` counter: extend right; when missing is 0, record the window and move left forward until it becomes invalid.",
+    "time": "O(n + m)",
+    "space": "O(1) for a fixed alphabet"
   }
 }
