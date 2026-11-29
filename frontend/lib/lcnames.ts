@@ -450,6 +450,18 @@ export const LC_METHODS: Record<string, string> = {
   "pairs-with-given-sum-in-sorted-list": "findPairs",
   "merge-two-bsts": "mergeBSTs",
   "minimize-max-distance-to-gas-station": "findSmallestMaxDist",
+  "subarray-sums-divisible-by-k": "subarraysDivByK",
+  "queue-reconstruction-by-height": "reconstructQueue",
+  "find-all-duplicates-in-an-array": "findDuplicates",
+  "decode-string": "decodeString",
+  "zigzag-conversion": "convert",
+  "basic-calculator-ii": "calculate",
+  "minimum-sum-partition": "minDifference",
+  "ones-and-zeroes": "findMaxForm",
+  "maximum-length-of-repeated-subarray": "findLength",
+  "gray-code": "grayCode",
+  "boats-to-save-people": "numRescueBoats",
+  "maximum-units-on-a-truck": "maximumUnits",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

@@ -27,8 +27,8 @@ class ProblemApiTest {
     void listsSeededProblemsWithPaging() throws Exception {
         mvc.perform(get("/api/problems").param("size", "5"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(451))
-                .andExpect(jsonPath("$.totalPages").value(91))
+                .andExpect(jsonPath("$.totalElements").value(463))
+                .andExpect(jsonPath("$.totalPages").value(93))
                 .andExpect(jsonPath("$.items.length()").value(5))
                 .andExpect(jsonPath("$.items[0].slug").value("two-sum"))
                 .andExpect(jsonPath("$.items[0].number").value(1))
@@ -54,7 +54,7 @@ class ProblemApiTest {
     void filtersByTag() throws Exception {
         mvc.perform(get("/api/problems").param("tag", "dynamic-programming").param("size", "100"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(87))
+                .andExpect(jsonPath("$.totalElements").value(90))
                 .andExpect(jsonPath("$.items[*].slug").value(hasItem("coin-change")));
     }
 
@@ -62,7 +62,7 @@ class ProblemApiTest {
     void searchesTitleAndSlugAndTreatsWildcardsLiterally() throws Exception {
         mvc.perform(get("/api/problems").param("q", "SUM"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(46))
+                .andExpect(jsonPath("$.totalElements").value(48))
                 .andExpect(jsonPath("$.items[0].slug").value("two-sum"));
 
         mvc.perform(get("/api/problems").param("q", "%"))
@@ -124,7 +124,7 @@ class ProblemApiTest {
     void sortsByDifficultyAndKeepsStudyOrderWithinEachLevel() throws Exception {
         mvc.perform(get("/api/problems").param("sort", "difficulty").param("dir", "desc").param("size", "100"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(451))
+                .andExpect(jsonPath("$.totalElements").value(463))
                 .andExpect(jsonPath("$.items[0].difficulty").value("HARD"));
         mvc.perform(get("/api/problems").param("sort", "difficulty").param("dir", "asc").param("size", "3"))
                 .andExpect(jsonPath("$.items[0].difficulty").value("EASY"))
@@ -140,14 +140,14 @@ class ProblemApiTest {
         mvc.perform(get("/api/problems").param("sort", "title").param("size", "2"))
                 .andExpect(jsonPath("$.items[0].title").value("0/1 Knapsack"));
         mvc.perform(get("/api/problems").param("sort", "number").param("dir", "desc").param("size", "1"))
-                .andExpect(jsonPath("$.items[0].number").value(451));
+                .andExpect(jsonPath("$.items[0].number").value(463));
     }
 
     @Test
     void sortingByAcceptanceStillReturnsEveryProblemWhenNobodyHasSubmitted() throws Exception {
         mvc.perform(get("/api/problems").param("sort", "acceptance").param("size", "100"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(451));
+                .andExpect(jsonPath("$.totalElements").value(463));
     }
 
     @Test

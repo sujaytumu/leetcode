@@ -1,0 +1,171 @@
+=== subarray-sums-divisible-by-k
+--- cpp
+int solve(vector<int> nums, int k) {
+    vector<int> seen(k, 0);                                   // how many prefixes have each remainder
+    seen[0] = 1;
+    int prefix = 0, answer = 0;
+    for (int x : nums) {
+        prefix = ((prefix + x) % k + k) % k;
+        answer += seen[prefix]++;                             // equal remainders bound a divisible subarray
+    }
+    return answer;
+}
+=== queue-reconstruction-by-height
+--- cpp
+vector<vector<int>> solve(vector<vector<int>> people) {
+    sort(people.begin(), people.end(), [](const vector<int> &a, const vector<int> &b) {
+        return a[0] != b[0] ? a[0] > b[0] : a[1] < b[1];      // tallest first
+    });
+    vector<vector<int>> queue;
+    for (auto &p : people) queue.insert(queue.begin() + p[1], p);   // shorter people never change a taller one's count
+    return queue;
+}
+=== find-all-duplicates-in-an-array
+--- cpp
+vector<int> solve(vector<int> nums) {
+    vector<int> result;
+    for (int x : nums) {
+        int i = abs(x) - 1;                                   // use the sign at index |x|-1 as a "seen" flag
+        if (nums[i] < 0) result.push_back(abs(x));
+        else nums[i] = -nums[i];
+    }
+    sort(result.begin(), result.end());
+    return result;
+}
+=== decode-string
+--- cpp
+string solve(string s) {
+    vector<string> prefixes;
+    vector<int> repeats;
+    string current;
+    int k = 0;
+    for (char c : s) {
+        if (isdigit(c)) {
+            k = k * 10 + (c - '0');
+        } else if (c == '[') {
+            repeats.push_back(k);
+            prefixes.push_back(current);
+            current.clear();
+            k = 0;
+        } else if (c == ']') {
+            string repeated;
+            for (int i = 0; i < repeats.back(); i++) repeated += current;
+            current = prefixes.back() + repeated;
+            repeats.pop_back();
+            prefixes.pop_back();
+        } else {
+            current += c;
+        }
+    }
+    return current;
+}
+=== zigzag-conversion
+--- cpp
+string solve(string s, int numRows) {
+    if (numRows == 1) return s;
+    vector<string> rows(numRows);
+    int row = 0, step = 1;
+    for (char c : s) {
+        rows[row] += c;
+        if (row == 0) step = 1;
+        else if (row == numRows - 1) step = -1;
+        row += step;
+    }
+    string result;
+    for (auto &r : rows) result += r;
+    return result;
+}
+=== basic-calculator-ii
+--- cpp
+int solve(string s) {
+    long long result = 0, last = 0, number = 0;
+    char op = '+';
+    for (size_t i = 0; i <= s.size(); i++) {
+        char c = i < s.size() ? s[i] : '+';                   // a final '+' flushes the last number
+        if (isdigit(c)) {
+            number = number * 10 + (c - '0');
+            continue;
+        }
+        if (op == '+') { result += last; last = number; }
+        else if (op == '-') { result += last; last = -number; }
+        else if (op == '*') last *= number;                   // * and / only change the pending term
+        else last /= number;
+        op = c;
+        number = 0;
+    }
+    return (int)(result + last);
+}
+=== minimum-sum-partition
+--- cpp
+int solve(vector<int> nums) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    bitset<2501> reachable;
+    reachable[0] = 1;
+    for (int x : nums) reachable |= reachable << x;           // every subset sum that can be formed
+    int best = total;
+    for (int s = 0; s <= total / 2; s++)
+        if (reachable[s]) best = min(best, total - 2 * s);
+    return best;
+}
+=== ones-and-zeroes
+--- cpp
+int solve(vector<string> strs, int m, int n) {
+    vector<vector<int>> best(m + 1, vector<int>(n + 1, 0));   // best[z][o] = most strings using at most z zeros and o ones
+    for (auto &str : strs) {
+        int zeros = count(str.begin(), str.end(), '0'), ones = (int)str.size() - zeros;
+        for (int z = m; z >= zeros; z--)
+            for (int o = n; o >= ones; o--)
+                best[z][o] = max(best[z][o], best[z - zeros][o - ones] + 1);
+    }
+    return best[m][n];
+}
+=== maximum-length-of-repeated-subarray
+--- cpp
+int solve(vector<int> nums1, vector<int> nums2) {
+    int n = nums1.size(), m = nums2.size(), best = 0;
+    vector<vector<int>> run(n + 1, vector<int>(m + 1, 0));    // run[i][j] = common suffix length ending at i-1, j-1
+    for (int i = 1; i <= n; i++)
+        for (int j = 1; j <= m; j++)
+            if (nums1[i - 1] == nums2[j - 1]) {
+                run[i][j] = run[i - 1][j - 1] + 1;
+                best = max(best, run[i][j]);
+            }
+    return best;
+}
+=== gray-code
+--- cpp
+vector<int> solve(int n) {
+    vector<int> code = {0};
+    for (int bit = 0; bit < n; bit++) {                       // mirror the list and set the new top bit on the copy
+        for (int j = (int)code.size() - 1; j >= 0; j--) {
+            int value = code[j] | (1 << bit);
+            code.push_back(value);
+        }
+    }
+    return code;
+}
+=== boats-to-save-people
+--- cpp
+int solve(vector<int> people, int limit) {
+    sort(people.begin(), people.end());
+    int lo = 0, hi = (int)people.size() - 1, boats = 0;
+    while (lo <= hi) {
+        if (people[lo] + people[hi] <= limit) lo++;           // the lightest rides with the heaviest if they fit
+        hi--;
+        boats++;
+    }
+    return boats;
+}
+=== maximum-units-on-a-truck
+--- cpp
+int solve(vector<vector<int>> boxTypes, int truckSize) {
+    sort(boxTypes.begin(), boxTypes.end(), [](const vector<int> &a, const vector<int> &b) { return a[1] > b[1]; });
+    int units = 0;
+    for (auto &box : boxTypes) {
+        int take = min(truckSize, box[0]);                    // richest boxes first
+        units += take * box[1];
+        truckSize -= take;
+        if (truckSize == 0) break;
+    }
+    return units;
+}

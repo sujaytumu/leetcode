@@ -4230,5 +4230,112 @@
     "approach": "Greedy splitting with a max-heap.",
     "time": "O((n + k) log n)",
     "space": "O(n)"
+  },
+  "subarray-sums-divisible-by-k": {
+    "hints": [
+      "Two equal prefix remainders mean the subarray between them is divisible by k.",
+      "Count how many prefixes have each remainder (fix negative remainders)."
+    ],
+    "approach": "Prefix remainders with a counter: each prefix adds the number of earlier prefixes with the same remainder.",
+    "time": "O(n)",
+    "space": "O(k)"
+  },
+  "queue-reconstruction-by-height": {
+    "hints": [
+      "Place the tallest people first: shorter people never affect them.",
+      "Insert each person at index k in the growing queue."
+    ],
+    "approach": "Sort by height descending then k ascending, and insert every person at position k.",
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "find-all-duplicates-in-an-array": {
+    "hints": [
+      "Values are in 1..n, so a value can point to an index.",
+      "Flip the sign at that index; a second visit finds it already negative."
+    ],
+    "approach": "Use the array itself as a seen-flag by negating nums[|x|-1]; a value seen twice is a duplicate. Sort the answer.",
+    "time": "O(n log n)",
+    "space": "O(1) extra"
+  },
+  "decode-string": {
+    "hints": [
+      "Brackets nest, so a stack fits.",
+      "Keep the text before each bracket and its repeat count."
+    ],
+    "approach": "On '[' push the current text and count; on ']' repeat the current text count times and append it to the saved text.",
+    "time": "O(output)",
+    "space": "O(depth)"
+  },
+  "zigzag-conversion": {
+    "hints": [
+      "Rows are visited down then up.",
+      "Keep a direction that flips at the first and last row."
+    ],
+    "approach": "Append each character to its current row, bouncing the row index between 0 and numRows-1, then join the rows.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "basic-calculator-ii": {
+    "hints": [
+      "Multiplication and division bind tighter, so finish them before adding.",
+      "Keep the last term pending."
+    ],
+    "approach": "Scan once keeping the previous operator and a pending term: + and - flush it, * and / change it. Add the pending term at the end.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "minimum-sum-partition": {
+    "hints": [
+      "The difference is total - 2 x (one subset's sum).",
+      "Which subset sums are reachable?"
+    ],
+    "approach": "Mark every reachable subset sum (a bitset shifted by each number) and pick the one nearest to half of the total.",
+    "time": "O(n x S)",
+    "space": "O(S)"
+  },
+  "ones-and-zeroes": {
+    "hints": [
+      "It is a knapsack with two capacities.",
+      "Count zeros and ones in each string."
+    ],
+    "approach": "best[z][o] is the most strings within z zeros and o ones; for each string update downwards so it is used once.",
+    "time": "O(k x m x n)",
+    "space": "O(m x n)"
+  },
+  "maximum-length-of-repeated-subarray": {
+    "hints": [
+      "It is the longest common substring on arrays.",
+      "Extend a common suffix when the elements match."
+    ],
+    "approach": "run[i][j] = run[i-1][j-1] + 1 when nums1[i-1] equals nums2[j-1], else 0. The answer is the largest value.",
+    "time": "O(n x m)",
+    "space": "O(n x m)"
+  },
+  "gray-code": {
+    "hints": [
+      "Mirror the list you already have.",
+      "The copy gets the new highest bit set."
+    ],
+    "approach": "Start with [0]. For each bit, append the existing numbers in reverse order with that bit set.",
+    "time": "O(2^n)",
+    "space": "O(2^n)"
+  },
+  "boats-to-save-people": {
+    "hints": [
+      "Each boat holds at most two people.",
+      "Pair the heaviest with the lightest if they fit."
+    ],
+    "approach": "Sort, then with two pointers: the lightest rides with the heaviest when the sum fits; otherwise the heaviest goes alone.",
+    "time": "O(n log n)",
+    "space": "O(1)"
+  },
+  "maximum-units-on-a-truck": {
+    "hints": [
+      "Take the boxes with the most units first."
+    ],
+    "approach": "Sort by units per box descending and take as many boxes of each type as still fit.",
+    "time": "O(n log n)",
+    "space": "O(1)"
   }
 }

@@ -6860,6 +6860,11 @@ _have14 = {p["slug"] for p in PROBLEMS}
 A2Z_BATCH_14 = [p for p in make_batch_14(mk, a2z_rng) if p["slug"] not in _have14]
 PROBLEMS += A2Z_BATCH_14
 
+from sde_batch15 import make_batch as make_batch_15  # noqa: E402  (queue reconstruction, decode string, zigzag, calculator, partition and substring DP, gray code, greedy)
+_have15 = {p["slug"] for p in PROBLEMS}
+A2Z_BATCH_15 = [p for p in make_batch_15(mk, a2z_rng) if p["slug"] not in _have15]
+PROBLEMS += A2Z_BATCH_15
+
 
 # Curated sheets: the slugs that belong to each study plan. The tags are added on top of each problem's own tags, so
 # regenerating the seed keeps the plans intact (plans.json lists the tag).
@@ -6888,6 +6893,7 @@ STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_12}
 STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_12}
 STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_13}
 STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_14}
+STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_15}
 # Already-seeded problems that are also on the real Striver SDE sheet (tag only; their tests and answers exist).
 STRIVER_SDE |= set(['count-inversions', 'reverse-pairs', 'majority-element-ii', 'largest-subarray-with-0-sum', 'count-subarrays-with-given-xor', 'find-the-repeating-and-missing-number', 'search-a-2d-matrix-ii', 'nth-root-of-an-integer', 'single-element-in-a-sorted-array', 'kth-element-of-two-sorted-arrays', 'aggressive-cows', 'median-in-a-row-wise-sorted-matrix', 'split-array-largest-sum', 'subset-sums', 'subsets-ii', 'combination-sum-ii', 'combination-sum-count', 'palindrome-partitioning-count', 'permutation-sequence', 'permutations', 'n-queens-count', 'm-coloring-problem', 'next-greater-element-ii', 'reverse-words-in-a-string', 'string-to-integer-atoi', 'longest-common-prefix', 'count-and-say', 'longest-palindromic-substring-length', 'binary-tree-right-side-view', 'count-complete-tree-nodes'])
 
