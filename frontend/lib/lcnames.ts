@@ -471,6 +471,11 @@ export const LC_METHODS: Record<string, string> = {
   "cherry-pickup": "cherryPickup",
   "minimum-difference-subset-sum": "minSubsetSumDifference",
   "minimum-window-substring": "minWindow",
+  "group-anagrams": "groupAnagrams",
+  "accounts-merge": "accountsMerge",
+  "disjoint-set-union": "dsuCommands",
+  "bst-iterator": "bstIterator",
+  "longest-palindromic-substring": "longestPalindrome",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

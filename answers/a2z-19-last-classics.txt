@@ -1,0 +1,101 @@
+=== group-anagrams
+--- cpp
+vector<string> solve(vector<string> words) {
+    map<string, vector<string>> groups;                    // key = the word's letters in sorted order
+    for (auto &w : words) {
+        string key = w;
+        sort(key.begin(), key.end());
+        groups[key].push_back(w);
+    }
+    vector<string> out;
+    for (auto &entry : groups) {
+        auto &g = entry.second;
+        sort(g.begin(), g.end());
+        string line;
+        for (size_t i = 0; i < g.size(); i++) line += (i ? " " : "") + g[i];
+        out.push_back(line);
+    }
+    return out;
+}
+=== accounts-merge
+--- cpp
+vector<string> solve(vector<string> accounts) {
+    unordered_map<string, int> id;                         // email -> index
+    vector<string> email, name;                            // index -> email, owner name
+    vector<int> parent;
+    function<int(int)> find = [&](int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); };
+    for (auto &line : accounts) {
+        istringstream in(line);
+        string owner, e;
+        in >> owner;
+        int first = -1;
+        while (in >> e) {
+            if (!id.count(e)) { id[e] = email.size(); email.push_back(e); name.push_back(owner); parent.push_back(parent.size()); }
+            int cur = id[e];
+            if (first == -1) first = cur;
+            else parent[find(cur)] = find(first);          // emails on one account belong to one person
+        }
+    }
+    map<int, set<string>> groups;                          // root -> sorted emails
+    for (size_t i = 0; i < email.size(); i++) groups[find(i)].insert(email[i]);
+    vector<string> out;
+    for (auto &entry : groups) {
+        string line = name[entry.first];
+        for (auto &e : entry.second) line += " " + e;
+        out.push_back(line);
+    }
+    return out;
+}
+=== disjoint-set-union
+--- cpp
+vector<int> solve(int n, vector<string> ops) {
+    vector<int> parent(n), sz(n, 1), out;
+    iota(parent.begin(), parent.end(), 0);
+    function<int(int)> find = [&](int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); };   // path compression
+    for (auto &line : ops) {
+        istringstream in(line);
+        string cmd; int a, b;
+        in >> cmd >> a;
+        if (cmd == "union") {
+            in >> b;
+            a = find(a); b = find(b);
+            if (a == b) continue;
+            if (sz[a] < sz[b]) swap(a, b);                 // union by size: hang the smaller tree under the bigger
+            parent[b] = a;
+            sz[a] += sz[b];
+        } else if (cmd == "connected") {
+            in >> b;
+            out.push_back(find(a) == find(b) ? 1 : 0);
+        } else out.push_back(sz[find(a)]);
+    }
+    return out;
+}
+=== bst-iterator
+--- cpp
+vector<int> solve(TreeNode *root, vector<string> ops) {
+    stack<TreeNode *> st;                                  // the path to the next value: O(h) memory
+    auto pushLeft = [&](TreeNode *node) { for (; node; node = node->left) st.push(node); };
+    pushLeft(root);
+    vector<int> out;
+    for (auto &op : ops) {
+        if (op == "next") {
+            TreeNode *node = st.top(); st.pop();
+            out.push_back(node->val);
+            pushLeft(node->right);                         // after a node, continue with its right subtree
+        } else out.push_back(st.empty() ? 0 : 1);
+    }
+    return out;
+}
+=== longest-palindromic-substring
+--- cpp
+string solve(string s) {
+    int n = s.size(), bestStart = 0, bestLen = 1;
+    // expand around every centre (odd and even); a strictly longer palindrome replaces the best, so ties keep the leftmost
+    for (int centre = 0; centre < 2 * n - 1; centre++) {
+        int l = centre / 2, r = l + centre % 2;
+        while (l >= 0 && r < n && s[l] == s[r]) { l--; r++; }
+        int len = r - l - 1;
+        if (len > bestLen) { bestLen = len; bestStart = l + 1; }
+    }
+    return s.substr(bestStart, bestLen);
+}

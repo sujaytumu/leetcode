@@ -4427,5 +4427,55 @@
     "approach": "Sliding window with a need-count array and a `missing` counter: extend right; when missing is 0, record the window and move left forward until it becomes invalid.",
     "time": "O(n + m)",
     "space": "O(1) for a fixed alphabet"
+  },
+  "group-anagrams": {
+    "hints": [
+      "Two words are anagrams when their letters, sorted, are equal.",
+      "Use the sorted letters as a hash-map key.",
+      "Collect every word under its key."
+    ],
+    "approach": "Hash map from the sorted word to the list of words with that key; sort each group's words for a stable output.",
+    "time": "O(n * L log L)",
+    "space": "O(n * L)"
+  },
+  "accounts-merge": {
+    "hints": [
+      "Accounts that share an email belong to the same person.",
+      "Treat each email as a node and union the emails of one account.",
+      "Group emails by their root, sort them and attach the owner's name."
+    ],
+    "approach": "Disjoint set over emails: union all emails of each account, then collect every set, sort its emails and print the name plus the emails.",
+    "time": "O(E log E) for E emails",
+    "space": "O(E)"
+  },
+  "disjoint-set-union": {
+    "hints": [
+      "Keep one parent pointer per node; the root names the group.",
+      "Path compression flattens the tree on every find.",
+      "Union by size attaches the smaller tree under the larger one and keeps a size at the root."
+    ],
+    "approach": "DSU with path compression and union by size: find(x) returns the root, union links two roots, size[root] answers size queries.",
+    "time": "Almost O(1) per command (inverse Ackermann)",
+    "space": "O(n)"
+  },
+  "bst-iterator": {
+    "hints": [
+      "In-order on a BST is ascending order.",
+      "Do not store all values: keep a stack holding the path to the next node.",
+      "After returning a node, push the left spine of its right child."
+    ],
+    "approach": "Controlled in-order traversal with an explicit stack: push the left spine at the start; next() pops a node and pushes the left spine of its right subtree; hasNext() checks that the stack is not empty.",
+    "time": "O(1) amortised per call",
+    "space": "O(h)"
+  },
+  "longest-palindromic-substring": {
+    "hints": [
+      "Every palindrome grows out of its centre.",
+      "There are 2n - 1 centres (letters and gaps between letters).",
+      "Expand while both ends match and keep the longest; only a strictly longer one replaces the best."
+    ],
+    "approach": "Expand around each of the 2n - 1 centres, tracking the best start and length.",
+    "time": "O(n^2)",
+    "space": "O(1)"
   }
 }

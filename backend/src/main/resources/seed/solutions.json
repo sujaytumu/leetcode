@@ -4144,5 +4144,35 @@
   "solutions": {
    "cpp": "// Optimised: O(n + m) time, O(1) for a fixed alphabet space\n\nclass Solution {\npublic:\n    string minWindow(string s, string t) {\n        vector<int> need(128, 0);\n        for (char c : t) need[(int)c]++;\n        int missing = t.size(), bestLen = INT_MAX, bestStart = 0, left = 0;\n        for (int right = 0; right < (int)s.size(); right++) {\n            if (need[(int)s[right]]-- > 0) missing--;              // this character was still needed\n            while (missing == 0) {                                 // window is valid: shrink from the left\n                if (right - left + 1 < bestLen) { bestLen = right - left + 1; bestStart = left; }\n                if (++need[(int)s[left++]] > 0) missing++;\n            }\n        }\n        return bestLen == INT_MAX ? \"\" : s.substr(bestStart, bestLen);\n    }\n};\n"
   }
+ },
+ "group-anagrams": {
+  "editorial": "## Approach\n\nHash map from the sorted word to the list of words with that key; sort each group's words for a stable output.\n\n**Complexity:** O(n * L log L) time, O(n * L) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n * L log L) time, O(n * L) space\n\nclass Solution {\npublic:\n    vector<string> groupAnagrams(vector<string>& words) {\n        map<string, vector<string>> groups;                    // key = the word's letters in sorted order\n        for (auto &w : words) {\n            string key = w;\n            sort(key.begin(), key.end());\n            groups[key].push_back(w);\n        }\n        vector<string> out;\n        for (auto &entry : groups) {\n            auto &g = entry.second;\n            sort(g.begin(), g.end());\n            string line;\n            for (size_t i = 0; i < g.size(); i++) line += (i ? \" \" : \"\") + g[i];\n            out.push_back(line);\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "accounts-merge": {
+  "editorial": "## Approach\n\nDisjoint set over emails: union all emails of each account, then collect every set, sort its emails and print the name plus the emails.\n\n**Complexity:** O(E log E) for E emails time, O(E) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(E log E) for E emails time, O(E) space\n\nclass Solution {\npublic:\n    vector<string> accountsMerge(vector<string>& accounts) {\n        unordered_map<string, int> id;                         // email -> index\n        vector<string> email, name;                            // index -> email, owner name\n        vector<int> parent;\n        function<int(int)> find = [&](int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); };\n        for (auto &line : accounts) {\n            istringstream in(line);\n            string owner, e;\n            in >> owner;\n            int first = -1;\n            while (in >> e) {\n                if (!id.count(e)) { id[e] = email.size(); email.push_back(e); name.push_back(owner); parent.push_back(parent.size()); }\n                int cur = id[e];\n                if (first == -1) first = cur;\n                else parent[find(cur)] = find(first);          // emails on one account belong to one person\n            }\n        }\n        map<int, set<string>> groups;                          // root -> sorted emails\n        for (size_t i = 0; i < email.size(); i++) groups[find(i)].insert(email[i]);\n        vector<string> out;\n        for (auto &entry : groups) {\n            string line = name[entry.first];\n            for (auto &e : entry.second) line += \" \" + e;\n            out.push_back(line);\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "disjoint-set-union": {
+  "editorial": "## Approach\n\nDSU with path compression and union by size: find(x) returns the root, union links two roots, size[root] answers size queries.\n\n**Complexity:** Almost O(1) per command (inverse Ackermann) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: Almost O(1) per command (inverse Ackermann) time, O(n) space\n\nclass Solution {\npublic:\n    vector<int> dsuCommands(int n, vector<string>& ops) {\n        vector<int> parent(n), sz(n, 1), out;\n        iota(parent.begin(), parent.end(), 0);\n        function<int(int)> find = [&](int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); };   // path compression\n        for (auto &line : ops) {\n            istringstream in(line);\n            string cmd; int a, b;\n            in >> cmd >> a;\n            if (cmd == \"union\") {\n                in >> b;\n                a = find(a); b = find(b);\n                if (a == b) continue;\n                if (sz[a] < sz[b]) swap(a, b);                 // union by size: hang the smaller tree under the bigger\n                parent[b] = a;\n                sz[a] += sz[b];\n            } else if (cmd == \"connected\") {\n                in >> b;\n                out.push_back(find(a) == find(b) ? 1 : 0);\n            } else out.push_back(sz[find(a)]);\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "bst-iterator": {
+  "editorial": "## Approach\n\nControlled in-order traversal with an explicit stack: push the left spine at the start; next() pops a node and pushes the left spine of its right subtree; hasNext() checks that the stack is not empty.\n\n**Complexity:** O(1) amortised per call time, O(h) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(1) amortised per call time, O(h) space\n\nclass Solution {\npublic:\n    vector<int> bstIterator(TreeNode* root, vector<string>& ops) {\n        stack<TreeNode *> st;                                  // the path to the next value: O(h) memory\n        auto pushLeft = [&](TreeNode *node) { for (; node; node = node->left) st.push(node); };\n        pushLeft(root);\n        vector<int> out;\n        for (auto &op : ops) {\n            if (op == \"next\") {\n                TreeNode *node = st.top(); st.pop();\n                out.push_back(node->val);\n                pushLeft(node->right);                         // after a node, continue with its right subtree\n            } else out.push_back(st.empty() ? 0 : 1);\n        }\n        return out;\n    }\n};\n"
+  }
+ },
+ "longest-palindromic-substring": {
+  "editorial": "## Approach\n\nExpand around each of the 2n - 1 centres, tracking the best start and length.\n\n**Complexity:** O(n^2) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n^2) time, O(1) space\n\nclass Solution {\npublic:\n    string longestPalindrome(string s) {\n        int n = s.size(), bestStart = 0, bestLen = 1;\n        // expand around every centre (odd and even); a strictly longer palindrome replaces the best, so ties keep the leftmost\n        for (int centre = 0; centre < 2 * n - 1; centre++) {\n            int l = centre / 2, r = l + centre % 2;\n            while (l >= 0 && r < n && s[l] == s[r]) { l--; r++; }\n            int len = r - l - 1;\n            if (len > bestLen) { bestLen = len; bestStart = l + 1; }\n        }\n        return s.substr(bestStart, bestLen);\n    }\n};\n"
+  }
  }
 }

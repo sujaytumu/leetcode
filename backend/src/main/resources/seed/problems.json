@@ -3415,6 +3415,92 @@
     "order": 43
   },
   {
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "string",
+      "hash-table",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Group the words that are anagrams of each other (the same letters in a different order). Write each group as one line with its words in ascending order separated by single spaces. Equal words belong to the same group.\n\n### Input\nLine 1: `n`, then `n` lines, one word each.\n\n### Output\nOne group per line. The starter code sorts the lines for you.\n\n### Constraints\n- `1 <= n <= 150`\n- `1 <= length <= 6`\n- Lowercase English letters\n\n### Examples\n**Example 1**\n```text\nInput:\n6\neat\ntea\ntan\nate\nnat\nbat\n\nOutput:\nate eat tea\nbat\nnat tan\n```\n\n**Example 2**\n```text\nInput:\n1\na\n\nOutput:\na\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static String[] solve(String[] words) {\n        // Write your solution here\n        return new String[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int wordsRows = Integer.parseInt(new StringTokenizer(lines.get(pos++)).nextToken());\n        String[] words = new String[wordsRows];\n        for (int i = 0; i < wordsRows; i++) words[i] = lines.get(pos++);\n        String[] result = solve(words);\n        String[] sorted = result.clone();\n        Arrays.sort(sorted);\n        for (String row : sorted) System.out.println(row);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(words):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    words_rows = int(lines[pos].split()[0]); pos += 1\n    words = lines[pos:pos + words_rows]; pos += words_rows\n    result = solve(words)\n    for s in sorted(result):\n        print(s)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(words) {\n  // Write your solution here\n}\n\nconst wordsRows = parseInt(lines[pos++].trim().split(/\\s+/)[0], 10);\nconst words = lines.slice(pos, pos + wordsRows);\npos += wordsRows;\nconst result = solve(words);\nconsole.log([...result].sort().join(\"\\n\"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<string> solve(vector<string> words) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int wordsRows = stoi(lines[pos++]);\n    vector<string> words(lines.begin() + pos, lines.begin() + pos + wordsRows);\n    pos += wordsRows;\n    vector<string> result = solve(words);\n    sort(result.begin(), result.end());\n    for (auto &s : result) cout << s << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "6\neat\ntea\ntan\nate\nnat\nbat\n",
+        "expectedOutput": "ate eat tea\nbat\nnat tan\n",
+        "sample": true
+      },
+      {
+        "input": "1\na\n",
+        "expectedOutput": "a\n",
+        "sample": true
+      },
+      {
+        "input": "3\nab\nba\nab\n",
+        "expectedOutput": "ab ab ba\n",
+        "sample": false
+      },
+      {
+        "input": "5\nabc\ndef\ncab\nfed\nbca\n",
+        "expectedOutput": "abc bca cab\ndef fed\n",
+        "sample": false
+      },
+      {
+        "input": "4\naa\na\naaa\naa\n",
+        "expectedOutput": "a\naa aa\naaa\n",
+        "sample": false
+      },
+      {
+        "input": "5\nlisten\nsilent\nenlist\ngoogle\ngogole\n",
+        "expectedOutput": "enlist listen silent\ngogole google\n",
+        "sample": false
+      },
+      {
+        "input": "3\nx\ny\nz\n",
+        "expectedOutput": "x\ny\nz\n",
+        "sample": false
+      },
+      {
+        "input": "8\ncaa\ncb\nbcb\nb\nbac\na\naab\nc\n",
+        "expectedOutput": "a\naab\nb\nbac\nbcb\nc\ncaa\ncb\n",
+        "sample": false
+      },
+      {
+        "input": "15\nd\ncb\nacb\nbc\ncada\nada\nb\ncd\nca\na\nddd\nccd\ndac\nbb\nd\n",
+        "expectedOutput": "a\nacb\nada\nb\nbb\nbc cb\nca\ncada\nccd\ncd\nd d\ndac\nddd\n",
+        "sample": false
+      },
+      {
+        "input": "30\nabc\nc\na\nbbcc\nccaa\nab\nca\nca\nc\ncbb\nb\nbabc\nbb\nbab\nc\nb\nbabb\nb\naa\nab\nbca\na\nabca\nacc\ncaab\nbacb\nbacb\nc\nbb\na\n",
+        "expectedOutput": "a a a\naa\nab ab\nabc bca\nabca caab\nacc\nb b b\nbab\nbabb\nbabc bacb bacb\nbb bb\nbbcc\nc c c c\nca ca\ncbb\nccaa\n",
+        "sample": false
+      },
+      {
+        "input": "60\naadc\naac\ndca\nba\nbb\nd\nbac\nacd\ndbdd\ncbd\nd\nabadb\ndc\ncdd\nc\ndbdc\ndbdad\nc\na\nacca\nbcbd\nacb\nbbc\ncddbb\ncada\nbccc\na\nb\nbdb\naac\nccb\naaac\ncbbdc\nba\na\ndda\nb\ndcb\ndc\ndad\nac\nacdaa\nb\ndadc\nbcc\ncada\nac\nac\nbdbd\na\ndcbac\nd\ncd\nba\nbb\ncb\na\nd\nd\ncba\n",
+        "expectedOutput": "a a a a a\naaac\naac aac\naadc cada cada\nabadb\nac ac ac\nacb bac cba\nacca\nacd dca\nacdaa\nb b b\nba ba ba\nbb bb\nbbc\nbcbd\nbcc ccb\nbccc\nbdb\nbdbd\nc c\ncb\ncbbdc\ncbd dcb\ncd dc dc\ncdd\ncddbb\nd d d d d\ndad dda\ndadc\ndbdad\ndbdc\ndbdd\ndcbac\n",
+        "sample": false
+      },
+      {
+        "input": "100\ndedae\nabb\nbc\nbcd\nba\nbdd\nbdccc\nbeddbe\nce\ncb\nbdbcad\neaacdd\nccdbb\ncc\ndaeecb\nde\nbdad\ndaec\necb\nccdea\ned\nd\nade\nacca\ncdae\ndaa\nabeec\nedcdc\ncaaa\nccbbc\nbabeda\ne\nceea\ncdc\nbeca\ne\nc\nebdaeb\nca\nbbac\nebdd\nda\nb\nac\nc\nba\naea\ndcbbe\ndddaa\neeccd\nbe\nddbadd\nabace\nbedd\nbddbd\nba\neccebe\na\naa\nbbccd\nadbe\neaeac\ndbcc\nda\nc\na\nddbbbc\ndcd\neca\nbcac\nacbcab\ndaccce\nbabcad\nbe\nababe\nbeec\nec\nacc\ne\ncedb\nacadb\ncbdbe\ndae\nbeaee\nebdd\nbbd\nbaad\nbbdadb\nba\neaeec\ne\nbcdcb\naeddba\ndcada\nedccb\ndc\necaee\nba\nc\ndcbabb\n",
+        "expectedOutput": "a a\naa\nababe\nabace\nabb\nabeec\nac ca\nacadb\nacbcab\nacc\nacca\nadbe\nade dae\naea\naeddba\nb\nba ba ba ba ba\nbaad\nbabcad\nbabeda\nbbac\nbbccd bcdcb ccdbb\nbbd\nbbdadb\nbc cb\nbcac\nbcd\nbdad\nbdbcad\nbdccc\nbdd\nbddbd\nbe be\nbeaee\nbeca\nbedd ebdd ebdd\nbeddbe\nbeec\nc c c c\ncaaa\ncbdbe dcbbe\ncc\nccbbc\nccdea\ncdae daec\ncdc\nce ec\ncedb\nceea\nd\nda da\ndaa\ndaccce\ndaeecb\ndbcc\ndc\ndcada\ndcbabb\ndcd\nddbadd\nddbbbc\ndddaa\nde ed\ndedae\ne e e e\neaacdd\neaeac\neaeec ecaee\nebdaeb\neca\necb\neccebe\nedccb\nedcdc\neeccd\n",
+        "sample": false
+      },
+      {
+        "input": "150\na\nbb\na\naaaa\nbabaa\na\na\nbaba\nb\naba\nbab\nbaabb\na\na\naba\nba\nbbabb\na\nbaa\naba\nabaab\naabb\na\na\nba\nbb\nb\nbbabb\nb\nbbaab\nb\nba\naba\na\na\naba\nab\naabaa\naab\na\nbaa\nbaba\naa\nabb\nabbb\nba\nb\nbbbaa\nbbbba\nb\naaaaa\nabaa\naba\nbaa\nbaaaa\nbbb\naaaaa\nbabb\naa\naaab\na\nbabb\nab\nab\nbaab\nbbb\nab\naaaaa\nbbbaa\nbaabb\nabaa\nbab\na\nbaab\naa\nabba\na\nb\na\nb\nbbb\naaa\nabbbb\nbbbaa\nab\nb\nbb\nbb\naabb\nababb\nbaa\naab\nb\nababb\nb\naaba\naba\naabb\nb\nabaa\nab\nb\nabaa\nbaba\naaab\nabbab\nabab\na\na\nbbab\nbb\nbbaba\naba\na\nab\nbbab\nb\nbb\nb\nbaaaa\nbaaba\nabbab\nb\na\nbaabb\nabaa\nb\nba\nb\nbaabb\naaab\nabaa\nbbba\nbb\nbbaa\nbab\naba\naab\nbaa\nbaab\nbbb\nbaa\nbb\nbab\nbb\na\nab\nbabbb\nbbaaa\nbaabb\n",
+        "expectedOutput": "a a a a a a a a a a a a a a a a a a a a a\naa aa aa\naaa\naaaa\naaaaa aaaaa aaaaa\naaab aaab aaab aaba abaa abaa abaa abaa abaa abaa\naab aab aab aba aba aba aba aba aba aba aba aba baa baa baa baa baa baa\naabaa baaaa baaaa\naabb aabb aabb abab abba baab baab baab baba baba baba bbaa\nab ab ab ab ab ab ab ab ba ba ba ba ba\nabaab baaba babaa bbaaa\nababb ababb abbab abbab baabb baabb baabb baabb baabb bbaab bbaba bbbaa bbbaa bbbaa\nabb bab bab bab bab\nabbb babb babb bbab bbab bbba\nabbbb babbb bbabb bbabb bbbba\nb b b b b b b b b b b b b b b b b b\nbb bb bb bb bb bb bb bb bb\nbbb bbb bbb bbb\n",
+        "sample": false
+      }
+    ],
+    "order": 44
+  },
+  {
     "slug": "first-missing-positive",
     "title": "First Missing Positive",
     "difficulty": "HARD",
@@ -3506,7 +3592,7 @@
         "sample": false
       }
     ],
-    "order": 44
+    "order": 45
   },
   {
     "slug": "reverse-pairs",
@@ -3568,7 +3654,7 @@
         "sample": false
       }
     ],
-    "order": 45
+    "order": 46
   },
   {
     "slug": "minimum-characters-to-make-palindrome",
@@ -3653,7 +3739,7 @@
         "sample": false
       }
     ],
-    "order": 46
+    "order": 47
   },
   {
     "slug": "shortest-palindrome",
@@ -3764,7 +3850,7 @@
         "sample": false
       }
     ],
-    "order": 47
+    "order": 48
   },
   {
     "slug": "longest-happy-prefix",
@@ -3839,7 +3925,7 @@
         "sample": false
       }
     ],
-    "order": 48
+    "order": 49
   },
   {
     "slug": "valid-palindrome",
@@ -3944,7 +4030,7 @@
         "sample": false
       }
     ],
-    "order": 49
+    "order": 50
   },
   {
     "slug": "remove-duplicates-from-sorted-array",
@@ -4035,7 +4121,7 @@
         "sample": false
       }
     ],
-    "order": 50
+    "order": 51
   },
   {
     "slug": "move-zeroes",
@@ -4125,7 +4211,7 @@
         "sample": false
       }
     ],
-    "order": 51
+    "order": 52
   },
   {
     "slug": "squares-of-a-sorted-array",
@@ -4225,7 +4311,7 @@
         "sample": false
       }
     ],
-    "order": 52
+    "order": 53
   },
   {
     "slug": "valid-palindrome-ii",
@@ -4354,7 +4440,7 @@
         "sample": false
       }
     ],
-    "order": 53
+    "order": 54
   },
   {
     "slug": "merge-sorted-array",
@@ -4441,7 +4527,7 @@
         "sample": false
       }
     ],
-    "order": 54
+    "order": 55
   },
   {
     "slug": "union-of-two-sorted-arrays",
@@ -4501,7 +4587,7 @@
         "sample": false
       }
     ],
-    "order": 55
+    "order": 56
   },
   {
     "slug": "find-the-index-of-the-first-occurrence-in-a-string",
@@ -4566,7 +4652,7 @@
         "sample": false
       }
     ],
-    "order": 56
+    "order": 57
   },
   {
     "slug": "3sum-count",
@@ -4627,7 +4713,7 @@
         "sample": false
       }
     ],
-    "order": 57
+    "order": 58
   },
   {
     "slug": "rotate-array",
@@ -4733,7 +4819,7 @@
         "sample": false
       }
     ],
-    "order": 58
+    "order": 59
   },
   {
     "slug": "sort-colors",
@@ -4835,7 +4921,7 @@
         "sample": false
       }
     ],
-    "order": 59
+    "order": 60
   },
   {
     "slug": "next-permutation",
@@ -4951,7 +5037,7 @@
         "sample": false
       }
     ],
-    "order": 60
+    "order": 61
   },
   {
     "slug": "3sum-closest",
@@ -5051,7 +5137,7 @@
         "sample": false
       }
     ],
-    "order": 61
+    "order": 62
   },
   {
     "slug": "4sum-count",
@@ -5117,7 +5203,7 @@
         "sample": false
       }
     ],
-    "order": 62
+    "order": 63
   },
   {
     "slug": "rearrange-array-elements-by-sign",
@@ -5172,7 +5258,7 @@
         "sample": false
       }
     ],
-    "order": 63
+    "order": 64
   },
   {
     "slug": "reverse-words-in-a-string",
@@ -5238,7 +5324,7 @@
         "sample": false
       }
     ],
-    "order": 64
+    "order": 65
   },
   {
     "slug": "compare-version-numbers",
@@ -5328,7 +5414,7 @@
         "sample": false
       }
     ],
-    "order": 65
+    "order": 66
   },
   {
     "slug": "three-sum",
@@ -5430,7 +5516,7 @@
         "sample": false
       }
     ],
-    "order": 66
+    "order": 67
   },
   {
     "slug": "four-sum",
@@ -5512,7 +5598,7 @@
         "sample": false
       }
     ],
-    "order": 67
+    "order": 68
   },
   {
     "slug": "3sum",
@@ -5600,7 +5686,7 @@
         "sample": false
       }
     ],
-    "order": 68
+    "order": 69
   },
   {
     "slug": "4sum",
@@ -5677,7 +5763,7 @@
         "sample": false
       }
     ],
-    "order": 69
+    "order": 70
   },
   {
     "slug": "merge-sorted-arrays-without-extra-space",
@@ -5763,7 +5849,128 @@
         "sample": false
       }
     ],
-    "order": 70
+    "order": 71
+  },
+  {
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "string",
+      "two-pointers",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Return the longest substring of `s` that reads the same forwards and backwards. If several have the longest length, return the one that starts first.\n\n### Input\nA line with the string `s`.\n\n### Output\nThe longest palindromic substring.\n\n### Constraints\n- `1 <= s.length <= 1000`\n- Lowercase English letters\n\n### Examples\n**Example 1**\n```text\nInput:\nbabad\n\nOutput:\nbab\n```\n\n**Example 2**\n```text\nInput:\ncbbd\n\nOutput:\nbb\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static String solve(String s) {\n        // Write your solution here\n        return \"\";\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s = lines.get(pos++);\n        String result = solve(s);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(s):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s = lines[pos]; pos += 1\n    result = solve(s)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s) {\n  // Write your solution here\n}\n\nconst s = lines[pos++];\nconst result = solve(s);\nconsole.log(result);\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring solve(string s) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s = lines[pos++];\n    string result = solve(s);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "babad\n",
+        "expectedOutput": "bab\n",
+        "sample": true
+      },
+      {
+        "input": "cbbd\n",
+        "expectedOutput": "bb\n",
+        "sample": true
+      },
+      {
+        "input": "a\n",
+        "expectedOutput": "a\n",
+        "sample": false
+      },
+      {
+        "input": "ab\n",
+        "expectedOutput": "a\n",
+        "sample": false
+      },
+      {
+        "input": "aaaa\n",
+        "expectedOutput": "aaaa\n",
+        "sample": false
+      },
+      {
+        "input": "racecar\n",
+        "expectedOutput": "racecar\n",
+        "sample": false
+      },
+      {
+        "input": "forgeeksskeegfor\n",
+        "expectedOutput": "geeksskeeg\n",
+        "sample": false
+      },
+      {
+        "input": "abacdfgdcaba\n",
+        "expectedOutput": "aba\n",
+        "sample": false
+      },
+      {
+        "input": "abcde\n",
+        "expectedOutput": "a\n",
+        "sample": false
+      },
+      {
+        "input": "bb\n",
+        "expectedOutput": "bb\n",
+        "sample": false
+      },
+      {
+        "input": "abba\n",
+        "expectedOutput": "abba\n",
+        "sample": false
+      },
+      {
+        "input": "aabbaa\n",
+        "expectedOutput": "aabbaa\n",
+        "sample": false
+      },
+      {
+        "input": "baaaaabaaaba\n",
+        "expectedOutput": "baaaaab\n",
+        "sample": false
+      },
+      {
+        "input": "baccabcbcaaacbabbbcbaacbbccaba\n",
+        "expectedOutput": "bcaaacb\n",
+        "sample": false
+      },
+      {
+        "input": "adcabadcbdbcbbbddcddcdddccdaddbbadbadccbbacbcccaaabdcbdababbdcddddabadcddaddddbb\n",
+        "expectedOutput": "ddcddcdd\n",
+        "sample": false
+      },
+      {
+        "input": "bbaabaaababaabbbabaabbaababaabaaaabbbbabbbaaabaabbbbbbbaabababbbababaabbaaaaaababbbaaababbaaaababbabbaabaaabaabaababbaaaaaabbbaabaabababaaabbabaaabbbbaaababbbabaaaaaaaabbbbbbbabaabaaaaaabbbbaaabbaaaab\n",
+        "expectedOutput": "bbaabababbbababaabb\n",
+        "sample": false
+      },
+      {
+        "input": "cbaacbbabccbbbaababaabcabaccaaacacabaacabcacbccacabbbcaaaabcaccbcaaaabaaaccabaabaaccbccacaaaacbabcbccbabbcabcabacacaacaaabbcccbaacbacaccbababaaabccabacbcabcbbbabaaacacbaccccbbaacbbacabaacacccabaaabcbbabbcbbbcbcbcacbbbccbaaabbbbaaaabbcbbbbabccbaaaababacabcccbbccabcaacbaabbcbccaaaccbcabbcbbbabcacacccbcaaacabcacbcbacccacccaabaacbaabaccaabaccaaabccaaaccacacaabacabaabaabaaccbacccaaabbcbcaabccbaaccbbbac\n",
+        "expectedOutput": "cbccaaaccbc\n",
+        "sample": false
+      },
+      {
+        "input": "bbabaabababbaaaaababaaababbbbbbbaababbbbbbaabaaaabbbbaababbbbaaabaabbabaaabbaabaaaabbabbbaaabbabbbabaaaaaabbaaabaaabbbbaabaaaaaaababaabbabababaababbbababaaaabbabbbbabaaaaaaabbabbaaaaaaabbababaaabbbbbbbaaabaababbabaababaabbbaabababbabbaaaaaaaaababbbbbbabbabbabbbbabbabbaaaaaaaaabbaabbabaaaabbbaaaababbabbababbbbbbabbabbabbaaabbbaabbbabaaabaaaabbbaaabbbaababaaaaaaaaabaabaaabbbababbbabbbbbaabaaaabababbbbabbaaaabbbaababbbbaaabaaaaaaabbbbaaabbaabbabaaababaababbbbaaabbbabbbbbaababbbbbababbbbaababaaabbaabaabbaaabbaabbababaabbbbbaaabababbbbabbbbaaababaabababbbaabbbbabbbbabaabbbaababababababaababababaabaaababbbabbaaaaabbaababababbabbbbbbaabbbaaabbbbaabbbabbbaaaabaabbabbbbaabbabbaababbabbbbbbbbaabbaaaab\n",
+        "expectedOutput": "baaaaaaabbabbaaaaaaab\n",
+        "sample": false
+      },
+      {
+        "input": "eabddaaeaedeebbbdcecaaddccbebabecbccdaaabacdbcaadbcceaeacebbacdebcacbbdcbcdeddbdabdadceedbecaedeabdbcedecadacacceedbdcbdeaccdcecccbcbeebbeabcdeccaaacdeabdedeabbededeacbeedadeedcecdacccbbdedbbcaccacaacaebcebacaeeebbedcdeeaccbbdcdcbbcbcddedaeebcbcaeadacacbdcbceabecddddddaabedecabcccadbcadbaccedacacccebdbceaabdeaedebaabccaeedcdecaaaecbcabedecbeddcdcccdcebabeaedaadccaeaedbeedbcdeaabaceacebcddcbdbeacdcbccacaabbabbcdbabcdeaacbecaabddacaeceeabdbbdbcccedaeaedcacddeecabadeedcecbdddbadbdcbdcdaedabdeeaadcabeaddeaedbebbebecbadbdeaabdbbceeaaecbccacecbccadcbdeabccddadbccabebeabbdbecbadccdbadcbacbcecaaedbacaceabadedaacdaaccdcceeaecbdaaeecbcceebacaecaedecddedcbbedbebdbebaaddeccadcedeadebdaebaaedaddaeaacdabcedcddedadbbcdbbeedcedbceedcdeaebdeceabacaccbeacbbcbbcacebeeadaacbceedcdaedeaccbdcbedbebabcaacacdbebceeeeeaccecebbbdcebecdbebaddeabbcbebdcacaaeddcbeccbeeebecaeadcbeaecceeacdbdaeaacdbdabbcdeedaccbedecacdbaccebddcaebaacecdbeaccdabeebddebcebebdeaeeadddeeceacbabcdaddbabbbaebadacbceeddecbabeebabbcabacecdd\n",
+        "expectedOutput": "cbbdedbbc\n",
+        "sample": false
+      },
+      {
+        "input": "aabaababbbaaaaaabbbabbabbaaabbaabbabbaabbbbaabbbaaabbbbaaaaabbbaababbaaabbbabbbbbaababaababaaabbaabbbbbaabababaaaaabbabaababaababbbbaabbababaababbababbaaaabbbaabbaaaaaabbaabbbbbabbbbbababaaabbbabaabbbbbbaabbbababbaababbabaaabbaaababbaaaaabbbabbbbbbbaabbaabbabbababbabaabaabbbbbabbbabbaababbbbabbbaaaaaaaabbbabbbbabaabbabbbabbbbbaabaababbababbabbaabbaabbbbbbbabbbaaaaabbabaaabbaaababbabaabbababbbaabbbbbbaababbbaaabababbbbbabbbbbaabbaaaaaabbaabbbaaaabbababbabaabababbaabbbbabaababaababbaaaaabababaabbbbbaabbaaababaababaabbbbbabbbaaabbabaabbbaaaaabbbbaaabbbaabbbbaabbabbaabbaaabbabbabbbaaaaaabbbabaabaa\n",
+        "expectedOutput": "aabaababbbaaaaaabbbabbabbaaabbaabbabbaabbbbaabbbaaabbbbaaaaabbbaababbaaabbbabbbbbaababaababaaabbaabbbbbaabababaaaaabbabaababaababbbbaabbababaababbababbaaaabbbaabbaaaaaabbaabbbbbabbbbbababaaabbbabaabbbbbbaabbbababbaababbabaaabbaaababbaaaaabbbabbbbbbbaabbaabbabbababbabaabaabbbbbabbbabbaababbbbabbbaaaaaaaabbbabbbbabaabbabbbabbbbbaabaababbababbabbaabbaabbbbbbbabbbaaaaabbabaaabbaaababbabaabbababbbaabbbbbbaababbbaaabababbbbbabbbbbaabbaaaaaabbaabbbaaaabbababbabaabababbaabbbbabaababaababbaaaaabababaabbbbbaabbaaababaababaabbbbbabbbaaabbabaabbbaaaaabbbbaaabbbaabbbbaabbabbaabbaaabbabbabbbaaaaaabbbabaabaa\n",
+        "sample": false
+      }
+    ],
+    "order": 72
   },
   {
     "slug": "longest-substring-without-repeating-characters",
@@ -5871,7 +6078,7 @@
         "sample": false
       }
     ],
-    "order": 71
+    "order": 73
   },
   {
     "slug": "minimum-size-subarray-sum",
@@ -5966,7 +6173,7 @@
         "sample": false
       }
     ],
-    "order": 72
+    "order": 74
   },
   {
     "slug": "longest-repeating-character-replacement",
@@ -6062,7 +6269,7 @@
         "sample": false
       }
     ],
-    "order": 73
+    "order": 75
   },
   {
     "slug": "permutation-in-string",
@@ -6152,7 +6359,7 @@
         "sample": false
       }
     ],
-    "order": 74
+    "order": 76
   },
   {
     "slug": "longest-substring-with-at-most-k-distinct-characters",
@@ -6253,7 +6460,7 @@
         "sample": false
       }
     ],
-    "order": 75
+    "order": 77
   },
   {
     "slug": "count-number-of-nice-subarrays",
@@ -6330,7 +6537,7 @@
         "sample": false
       }
     ],
-    "order": 76
+    "order": 78
   },
   {
     "slug": "fruit-into-baskets",
@@ -6417,7 +6624,7 @@
         "sample": false
       }
     ],
-    "order": 77
+    "order": 79
   },
   {
     "slug": "max-consecutive-ones-iii",
@@ -6493,7 +6700,7 @@
         "sample": false
       }
     ],
-    "order": 78
+    "order": 80
   },
   {
     "slug": "maximum-points-you-can-obtain-from-cards",
@@ -6570,7 +6777,7 @@
         "sample": false
       }
     ],
-    "order": 79
+    "order": 81
   },
   {
     "slug": "number-of-substrings-containing-all-three-characters",
@@ -6651,7 +6858,7 @@
         "sample": false
       }
     ],
-    "order": 80
+    "order": 82
   },
   {
     "slug": "binary-subarrays-with-sum",
@@ -6718,7 +6925,7 @@
         "sample": false
       }
     ],
-    "order": 81
+    "order": 83
   },
   {
     "slug": "minimum-window-substring-length",
@@ -6775,7 +6982,7 @@
         "sample": false
       }
     ],
-    "order": 82
+    "order": 84
   },
   {
     "slug": "subarrays-with-k-different-integers",
@@ -6852,7 +7059,7 @@
         "sample": false
       }
     ],
-    "order": 83
+    "order": 85
   },
   {
     "slug": "minimum-window-substring",
@@ -6949,7 +7156,7 @@
         "sample": false
       }
     ],
-    "order": 84
+    "order": 86
   },
   {
     "slug": "valid-parentheses",
@@ -7051,7 +7258,7 @@
         "sample": false
       }
     ],
-    "order": 85
+    "order": 87
   },
   {
     "slug": "remove-outermost-parentheses",
@@ -7111,7 +7318,7 @@
         "sample": false
       }
     ],
-    "order": 86
+    "order": 88
   },
   {
     "slug": "maximum-nesting-depth-of-the-parentheses",
@@ -7171,7 +7378,7 @@
         "sample": false
       }
     ],
-    "order": 87
+    "order": 89
   },
   {
     "slug": "implement-queue-using-stacks",
@@ -7242,7 +7449,7 @@
         "sample": false
       }
     ],
-    "order": 88
+    "order": 90
   },
   {
     "slug": "implement-stack-using-queues",
@@ -7313,7 +7520,7 @@
         "sample": false
       }
     ],
-    "order": 89
+    "order": 91
   },
   {
     "slug": "daily-temperatures",
@@ -7405,7 +7612,7 @@
         "sample": false
       }
     ],
-    "order": 90
+    "order": 92
   },
   {
     "slug": "evaluate-reverse-polish-notation",
@@ -7520,7 +7727,7 @@
         "sample": false
       }
     ],
-    "order": 91
+    "order": 93
   },
   {
     "slug": "next-greater-element-ii",
@@ -7612,7 +7819,7 @@
         "sample": false
       }
     ],
-    "order": 92
+    "order": 94
   },
   {
     "slug": "car-fleet",
@@ -7702,7 +7909,7 @@
         "sample": false
       }
     ],
-    "order": 93
+    "order": 95
   },
   {
     "slug": "sum-of-subarray-minimums",
@@ -7808,7 +8015,7 @@
         "sample": false
       }
     ],
-    "order": 94
+    "order": 96
   },
   {
     "slug": "minimum-add-to-make-parentheses-valid",
@@ -7908,7 +8115,7 @@
         "sample": false
       }
     ],
-    "order": 95
+    "order": 97
   },
   {
     "slug": "next-smaller-element",
@@ -7985,7 +8192,7 @@
         "sample": false
       }
     ],
-    "order": 96
+    "order": 98
   },
   {
     "slug": "stock-span-problem",
@@ -8057,7 +8264,7 @@
         "sample": false
       }
     ],
-    "order": 97
+    "order": 99
   },
   {
     "slug": "celebrity-problem",
@@ -8114,7 +8321,7 @@
         "sample": false
       }
     ],
-    "order": 98
+    "order": 100
   },
   {
     "slug": "next-greater-element",
@@ -8186,7 +8393,7 @@
         "sample": false
       }
     ],
-    "order": 99
+    "order": 101
   },
   {
     "slug": "sort-a-stack",
@@ -8253,7 +8460,7 @@
         "sample": false
       }
     ],
-    "order": 100
+    "order": 102
   },
   {
     "slug": "lru-cache",
@@ -8326,7 +8533,7 @@
         "sample": false
       }
     ],
-    "order": 101
+    "order": 103
   },
   {
     "slug": "min-stack",
@@ -8392,7 +8599,7 @@
         "sample": false
       }
     ],
-    "order": 102
+    "order": 104
   },
   {
     "slug": "remove-k-digits",
@@ -8490,7 +8697,7 @@
         "sample": false
       }
     ],
-    "order": 103
+    "order": 105
   },
   {
     "slug": "asteroid-collision",
@@ -8576,7 +8783,7 @@
         "sample": false
       }
     ],
-    "order": 104
+    "order": 106
   },
   {
     "slug": "sum-of-subarray-ranges",
@@ -8653,7 +8860,7 @@
         "sample": false
       }
     ],
-    "order": 105
+    "order": 107
   },
   {
     "slug": "infix-to-postfix",
@@ -8759,7 +8966,7 @@
         "sample": false
       }
     ],
-    "order": 106
+    "order": 108
   },
   {
     "slug": "postfix-to-infix",
@@ -8855,7 +9062,7 @@
         "sample": false
       }
     ],
-    "order": 107
+    "order": 109
   },
   {
     "slug": "prefix-to-postfix",
@@ -8951,7 +9158,7 @@
         "sample": false
       }
     ],
-    "order": 108
+    "order": 110
   },
   {
     "slug": "postfix-to-prefix",
@@ -9047,7 +9254,7 @@
         "sample": false
       }
     ],
-    "order": 109
+    "order": 111
   },
   {
     "slug": "prefix-to-infix",
@@ -9132,7 +9339,7 @@
         "sample": false
       }
     ],
-    "order": 110
+    "order": 112
   },
   {
     "slug": "infix-to-prefix",
@@ -9237,7 +9444,7 @@
         "sample": false
       }
     ],
-    "order": 111
+    "order": 113
   },
   {
     "slug": "minimum-bracket-reversals",
@@ -9323,7 +9530,7 @@
         "sample": false
       }
     ],
-    "order": 112
+    "order": 114
   },
   {
     "slug": "reverse-a-stack",
@@ -9383,7 +9590,7 @@
         "sample": false
       }
     ],
-    "order": 113
+    "order": 115
   },
   {
     "slug": "decode-string",
@@ -9474,7 +9681,7 @@
         "sample": false
       }
     ],
-    "order": 114
+    "order": 116
   },
   {
     "slug": "basic-calculator-ii",
@@ -9550,7 +9757,7 @@
         "sample": false
       }
     ],
-    "order": 115
+    "order": 117
   },
   {
     "slug": "trapping-rain-water",
@@ -9648,7 +9855,7 @@
         "sample": false
       }
     ],
-    "order": 116
+    "order": 118
   },
   {
     "slug": "largest-rectangle-in-histogram",
@@ -9746,7 +9953,7 @@
         "sample": false
       }
     ],
-    "order": 117
+    "order": 119
   },
   {
     "slug": "maximum-of-minimums-for-every-window-size",
@@ -9818,7 +10025,7 @@
         "sample": false
       }
     ],
-    "order": 118
+    "order": 120
   },
   {
     "slug": "lfu-cache",
@@ -9890,7 +10097,7 @@
         "sample": false
       }
     ],
-    "order": 119
+    "order": 121
   },
   {
     "slug": "binary-search",
@@ -9985,7 +10192,7 @@
         "sample": false
       }
     ],
-    "order": 120
+    "order": 122
   },
   {
     "slug": "search-insert-position",
@@ -10075,7 +10282,7 @@
         "sample": false
       }
     ],
-    "order": 121
+    "order": 123
   },
   {
     "slug": "sqrt-x",
@@ -10185,7 +10392,7 @@
         "sample": false
       }
     ],
-    "order": 122
+    "order": 124
   },
   {
     "slug": "lower-bound",
@@ -10260,7 +10467,7 @@
         "sample": false
       }
     ],
-    "order": 123
+    "order": 125
   },
   {
     "slug": "upper-bound",
@@ -10335,7 +10542,7 @@
         "sample": false
       }
     ],
-    "order": 124
+    "order": 126
   },
   {
     "slug": "floor-and-ceil-in-sorted-array",
@@ -10410,7 +10617,7 @@
         "sample": false
       }
     ],
-    "order": 125
+    "order": 127
   },
   {
     "slug": "count-occurrences-in-sorted-array",
@@ -10485,7 +10692,7 @@
         "sample": false
       }
     ],
-    "order": 126
+    "order": 128
   },
   {
     "slug": "row-with-maximum-ones",
@@ -10545,7 +10752,7 @@
         "sample": false
       }
     ],
-    "order": 127
+    "order": 129
   },
   {
     "slug": "kth-missing-positive-number",
@@ -10605,7 +10812,7 @@
         "sample": false
       }
     ],
-    "order": 128
+    "order": 130
   },
   {
     "slug": "find-minimum-in-rotated-sorted-array",
@@ -10690,7 +10897,7 @@
         "sample": false
       }
     ],
-    "order": 129
+    "order": 131
   },
   {
     "slug": "search-in-rotated-sorted-array",
@@ -10797,7 +11004,7 @@
         "sample": false
       }
     ],
-    "order": 130
+    "order": 132
   },
   {
     "slug": "two-sum-ii-input-array-is-sorted",
@@ -10892,7 +11099,7 @@
         "sample": false
       }
     ],
-    "order": 131
+    "order": 133
   },
   {
     "slug": "koko-eating-bananas",
@@ -10978,7 +11185,7 @@
         "sample": false
       }
     ],
-    "order": 132
+    "order": 134
   },
   {
     "slug": "capacity-to-ship-packages",
@@ -11063,7 +11270,7 @@
         "sample": false
       }
     ],
-    "order": 133
+    "order": 135
   },
   {
     "slug": "find-the-duplicate-number",
@@ -11175,7 +11382,7 @@
         "sample": false
       }
     ],
-    "order": 134
+    "order": 136
   },
   {
     "slug": "find-first-and-last-position-of-element-in-sorted-array",
@@ -11305,7 +11512,7 @@
         "sample": false
       }
     ],
-    "order": 135
+    "order": 137
   },
   {
     "slug": "search-a-2d-matrix",
@@ -11426,7 +11633,7 @@
         "sample": false
       }
     ],
-    "order": 136
+    "order": 138
   },
   {
     "slug": "search-in-rotated-sorted-array-ii",
@@ -11491,7 +11698,7 @@
         "sample": false
       }
     ],
-    "order": 137
+    "order": 139
   },
   {
     "slug": "rotation-count-in-rotated-sorted-array",
@@ -11556,7 +11763,7 @@
         "sample": false
       }
     ],
-    "order": 138
+    "order": 140
   },
   {
     "slug": "single-element-in-a-sorted-array",
@@ -11622,7 +11829,7 @@
         "sample": false
       }
     ],
-    "order": 139
+    "order": 141
   },
   {
     "slug": "find-peak-element",
@@ -11677,7 +11884,7 @@
         "sample": false
       }
     ],
-    "order": 140
+    "order": 142
   },
   {
     "slug": "nth-root-of-an-integer",
@@ -11768,7 +11975,7 @@
         "sample": false
       }
     ],
-    "order": 141
+    "order": 143
   },
   {
     "slug": "minimum-days-to-make-m-bouquets",
@@ -11838,7 +12045,7 @@
         "sample": false
       }
     ],
-    "order": 142
+    "order": 144
   },
   {
     "slug": "smallest-divisor-given-a-threshold",
@@ -11903,7 +12110,7 @@
         "sample": false
       }
     ],
-    "order": 143
+    "order": 145
   },
   {
     "slug": "search-a-2d-matrix-ii",
@@ -11954,7 +12161,7 @@
         "sample": false
       }
     ],
-    "order": 144
+    "order": 146
   },
   {
     "slug": "pow-x-n",
@@ -12115,7 +12322,7 @@
         "sample": false
       }
     ],
-    "order": 145
+    "order": 147
   },
   {
     "slug": "find-minimum-in-rotated-sorted-array-ii",
@@ -12180,7 +12387,7 @@
         "sample": false
       }
     ],
-    "order": 146
+    "order": 148
   },
   {
     "slug": "aggressive-cows",
@@ -12247,7 +12454,7 @@
         "sample": false
       }
     ],
-    "order": 147
+    "order": 149
   },
   {
     "slug": "kth-element-of-two-sorted-arrays",
@@ -12308,7 +12515,7 @@
         "sample": false
       }
     ],
-    "order": 148
+    "order": 150
   },
   {
     "slug": "median-in-a-row-wise-sorted-matrix",
@@ -12364,7 +12571,7 @@
         "sample": false
       }
     ],
-    "order": 149
+    "order": 151
   },
   {
     "slug": "median-of-two-sorted-arrays",
@@ -12442,7 +12649,7 @@
         "sample": false
       }
     ],
-    "order": 150
+    "order": 152
   },
   {
     "slug": "allocate-books",
@@ -12523,7 +12730,7 @@
         "sample": false
       }
     ],
-    "order": 151
+    "order": 153
   },
   {
     "slug": "painters-partition-problem",
@@ -12624,7 +12831,7 @@
         "sample": false
       }
     ],
-    "order": 152
+    "order": 154
   },
   {
     "slug": "reverse-linked-list",
@@ -12725,7 +12932,7 @@
         "sample": false
       }
     ],
-    "order": 153
+    "order": 155
   },
   {
     "slug": "merge-two-sorted-lists",
@@ -12822,7 +13029,7 @@
         "sample": false
       }
     ],
-    "order": 154
+    "order": 156
   },
   {
     "slug": "middle-of-the-linked-list",
@@ -12918,7 +13125,7 @@
         "sample": false
       }
     ],
-    "order": 155
+    "order": 157
   },
   {
     "slug": "palindrome-linked-list",
@@ -13025,7 +13232,7 @@
         "sample": false
       }
     ],
-    "order": 156
+    "order": 158
   },
   {
     "slug": "remove-duplicates-from-sorted-list",
@@ -13109,7 +13316,7 @@
         "sample": false
       }
     ],
-    "order": 157
+    "order": 159
   },
   {
     "slug": "remove-linked-list-elements",
@@ -13192,7 +13399,7 @@
         "sample": false
       }
     ],
-    "order": 158
+    "order": 160
   },
   {
     "slug": "linked-list-cycle",
@@ -13289,7 +13496,7 @@
         "sample": false
       }
     ],
-    "order": 159
+    "order": 161
   },
   {
     "slug": "intersection-of-two-linked-lists",
@@ -13400,7 +13607,7 @@
         "sample": false
       }
     ],
-    "order": 160
+    "order": 162
   },
   {
     "slug": "pairs-with-given-sum-in-sorted-list",
@@ -13465,7 +13672,7 @@
         "sample": false
       }
     ],
-    "order": 161
+    "order": 163
   },
   {
     "slug": "remove-nth-node-from-end-of-list",
@@ -13557,7 +13764,7 @@
         "sample": false
       }
     ],
-    "order": 162
+    "order": 164
   },
   {
     "slug": "add-two-numbers",
@@ -13649,7 +13856,7 @@
         "sample": false
       }
     ],
-    "order": 163
+    "order": 165
   },
   {
     "slug": "swap-nodes-in-pairs",
@@ -13742,7 +13949,7 @@
         "sample": false
       }
     ],
-    "order": 164
+    "order": 166
   },
   {
     "slug": "odd-even-linked-list",
@@ -13831,7 +14038,7 @@
         "sample": false
       }
     ],
-    "order": 165
+    "order": 167
   },
   {
     "slug": "sort-list",
@@ -13922,7 +14129,7 @@
         "sample": false
       }
     ],
-    "order": 166
+    "order": 168
   },
   {
     "slug": "reorder-list",
@@ -14016,7 +14223,7 @@
         "sample": false
       }
     ],
-    "order": 167
+    "order": 169
   },
   {
     "slug": "rotate-list",
@@ -14112,7 +14319,7 @@
         "sample": false
       }
     ],
-    "order": 168
+    "order": 170
   },
   {
     "slug": "partition-list",
@@ -14206,7 +14413,7 @@
         "sample": false
       }
     ],
-    "order": 169
+    "order": 171
   },
   {
     "slug": "remove-duplicates-from-sorted-list-ii",
@@ -14295,7 +14502,7 @@
         "sample": false
       }
     ],
-    "order": 170
+    "order": 172
   },
   {
     "slug": "reverse-linked-list-ii",
@@ -14388,7 +14595,7 @@
         "sample": false
       }
     ],
-    "order": 171
+    "order": 173
   },
   {
     "slug": "maximum-twin-sum-of-a-linked-list",
@@ -14477,7 +14684,7 @@
         "sample": false
       }
     ],
-    "order": 172
+    "order": 174
   },
   {
     "slug": "flatten-binary-tree-to-linked-list",
@@ -14549,7 +14756,7 @@
         "sample": false
       }
     ],
-    "order": 173
+    "order": 175
   },
   {
     "slug": "starting-point-of-loop-in-a-linked-list",
@@ -14650,7 +14857,7 @@
         "sample": false
       }
     ],
-    "order": 174
+    "order": 176
   },
   {
     "slug": "length-of-loop-in-a-linked-list",
@@ -14751,7 +14958,7 @@
         "sample": false
       }
     ],
-    "order": 175
+    "order": 177
   },
   {
     "slug": "plus-one-linked-list",
@@ -14822,7 +15029,7 @@
         "sample": false
       }
     ],
-    "order": 176
+    "order": 178
   },
   {
     "slug": "delete-the-middle-node-of-a-linked-list",
@@ -14888,7 +15095,7 @@
         "sample": false
       }
     ],
-    "order": 177
+    "order": 179
   },
   {
     "slug": "sort-linked-list-of-0s-1s-and-2s",
@@ -14954,7 +15161,7 @@
         "sample": false
       }
     ],
-    "order": 178
+    "order": 180
   },
   {
     "slug": "reverse-nodes-in-k-group",
@@ -15055,7 +15262,7 @@
         "sample": false
       }
     ],
-    "order": 179
+    "order": 181
   },
   {
     "slug": "maximum-depth-of-binary-tree",
@@ -15153,7 +15360,7 @@
         "sample": false
       }
     ],
-    "order": 180
+    "order": 182
   },
   {
     "slug": "invert-binary-tree",
@@ -15240,7 +15447,7 @@
         "sample": false
       }
     ],
-    "order": 181
+    "order": 183
   },
   {
     "slug": "symmetric-tree",
@@ -15337,7 +15544,7 @@
         "sample": false
       }
     ],
-    "order": 182
+    "order": 184
   },
   {
     "slug": "same-tree",
@@ -15443,7 +15650,7 @@
         "sample": false
       }
     ],
-    "order": 183
+    "order": 185
   },
   {
     "slug": "diameter-of-binary-tree",
@@ -15534,7 +15741,7 @@
         "sample": false
       }
     ],
-    "order": 184
+    "order": 186
   },
   {
     "slug": "binary-tree-inorder-traversal",
@@ -15626,7 +15833,7 @@
         "sample": false
       }
     ],
-    "order": 185
+    "order": 187
   },
   {
     "slug": "path-sum",
@@ -15745,7 +15952,7 @@
         "sample": false
       }
     ],
-    "order": 186
+    "order": 188
   },
   {
     "slug": "balanced-binary-tree",
@@ -15836,7 +16043,7 @@
         "sample": false
       }
     ],
-    "order": 187
+    "order": 189
   },
   {
     "slug": "subtree-of-another-tree",
@@ -15950,7 +16157,7 @@
         "sample": false
       }
     ],
-    "order": 188
+    "order": 190
   },
   {
     "slug": "minimum-depth-of-binary-tree",
@@ -16050,7 +16257,7 @@
         "sample": false
       }
     ],
-    "order": 189
+    "order": 191
   },
   {
     "slug": "count-complete-tree-nodes",
@@ -16147,7 +16354,7 @@
         "sample": false
       }
     ],
-    "order": 190
+    "order": 192
   },
   {
     "slug": "binary-tree-preorder-traversal",
@@ -16219,7 +16426,7 @@
         "sample": false
       }
     ],
-    "order": 191
+    "order": 193
   },
   {
     "slug": "binary-tree-postorder-traversal",
@@ -16291,7 +16498,7 @@
         "sample": false
       }
     ],
-    "order": 192
+    "order": 194
   },
   {
     "slug": "two-sum-iv-input-is-a-bst",
@@ -16418,7 +16625,7 @@
         "sample": false
       }
     ],
-    "order": 193
+    "order": 195
   },
   {
     "slug": "search-in-a-binary-search-tree",
@@ -16489,7 +16696,7 @@
         "sample": false
       }
     ],
-    "order": 194
+    "order": 196
   },
   {
     "slug": "convert-sorted-array-to-binary-search-tree",
@@ -16556,7 +16763,7 @@
         "sample": false
       }
     ],
-    "order": 195
+    "order": 197
   },
   {
     "slug": "range-sum-of-bst",
@@ -16618,7 +16825,7 @@
         "sample": false
       }
     ],
-    "order": 196
+    "order": 198
   },
   {
     "slug": "minimum-absolute-difference-in-bst",
@@ -16680,7 +16887,7 @@
         "sample": false
       }
     ],
-    "order": 197
+    "order": 199
   },
   {
     "slug": "requirements-to-construct-unique-binary-tree",
@@ -16744,7 +16951,7 @@
         "sample": false
       }
     ],
-    "order": 198
+    "order": 200
   },
   {
     "slug": "binary-tree-right-side-view",
@@ -16841,7 +17048,7 @@
         "sample": false
       }
     ],
-    "order": 199
+    "order": 201
   },
   {
     "slug": "validate-binary-search-tree",
@@ -16959,7 +17166,7 @@
         "sample": false
       }
     ],
-    "order": 200
+    "order": 202
   },
   {
     "slug": "kth-smallest-element-in-a-bst",
@@ -17051,7 +17258,7 @@
         "sample": false
       }
     ],
-    "order": 201
+    "order": 203
   },
   {
     "slug": "count-good-nodes-in-binary-tree",
@@ -17140,7 +17347,7 @@
         "sample": false
       }
     ],
-    "order": 202
+    "order": 204
   },
   {
     "slug": "lowest-common-ancestor-of-a-binary-search-tree",
@@ -17231,7 +17438,7 @@
         "sample": false
       }
     ],
-    "order": 203
+    "order": 205
   },
   {
     "slug": "lowest-common-ancestor-of-a-binary-tree",
@@ -17318,7 +17525,7 @@
         "sample": false
       }
     ],
-    "order": 204
+    "order": 206
   },
   {
     "slug": "binary-tree-level-order-traversal",
@@ -17420,7 +17627,7 @@
         "sample": false
       }
     ],
-    "order": 205
+    "order": 207
   },
   {
     "slug": "sum-root-to-leaf-numbers",
@@ -17519,7 +17726,7 @@
         "sample": false
       }
     ],
-    "order": 206
+    "order": 208
   },
   {
     "slug": "house-robber-iii",
@@ -17609,7 +17816,7 @@
         "sample": false
       }
     ],
-    "order": 207
+    "order": 209
   },
   {
     "slug": "path-sum-iii",
@@ -17713,7 +17920,7 @@
         "sample": false
       }
     ],
-    "order": 208
+    "order": 210
   },
   {
     "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
@@ -17809,7 +18016,7 @@
         "sample": false
       }
     ],
-    "order": 209
+    "order": 211
   },
   {
     "slug": "binary-tree-zigzag-level-order-traversal",
@@ -17905,7 +18112,7 @@
         "sample": false
       }
     ],
-    "order": 210
+    "order": 212
   },
   {
     "slug": "left-view-of-binary-tree",
@@ -17977,7 +18184,7 @@
         "sample": false
       }
     ],
-    "order": 211
+    "order": 213
   },
   {
     "slug": "top-view-of-binary-tree",
@@ -18049,7 +18256,7 @@
         "sample": false
       }
     ],
-    "order": 212
+    "order": 214
   },
   {
     "slug": "bottom-view-of-binary-tree",
@@ -18121,7 +18328,7 @@
         "sample": false
       }
     ],
-    "order": 213
+    "order": 215
   },
   {
     "slug": "root-to-node-path-in-a-binary-tree",
@@ -18188,7 +18395,7 @@
         "sample": false
       }
     ],
-    "order": 214
+    "order": 216
   },
   {
     "slug": "maximum-width-of-binary-tree",
@@ -18269,7 +18476,7 @@
         "sample": false
       }
     ],
-    "order": 215
+    "order": 217
   },
   {
     "slug": "boundary-traversal-of-binary-tree",
@@ -18355,7 +18562,7 @@
         "sample": false
       }
     ],
-    "order": 216
+    "order": 218
   },
   {
     "slug": "construct-binary-tree-from-inorder-and-postorder-traversal",
@@ -18417,7 +18624,7 @@
         "sample": false
       }
     ],
-    "order": 217
+    "order": 219
   },
   {
     "slug": "children-sum-property",
@@ -18528,7 +18735,7 @@
         "sample": false
       }
     ],
-    "order": 218
+    "order": 220
   },
   {
     "slug": "ceil-in-a-bst",
@@ -18654,7 +18861,7 @@
         "sample": false
       }
     ],
-    "order": 219
+    "order": 221
   },
   {
     "slug": "floor-in-a-bst",
@@ -18780,7 +18987,7 @@
         "sample": false
       }
     ],
-    "order": 220
+    "order": 222
   },
   {
     "slug": "inorder-successor-in-bst",
@@ -18861,7 +19068,7 @@
         "sample": false
       }
     ],
-    "order": 221
+    "order": 223
   },
   {
     "slug": "construct-binary-search-tree-from-preorder-traversal",
@@ -18943,7 +19150,7 @@
         "sample": false
       }
     ],
-    "order": 222
+    "order": 224
   },
   {
     "slug": "recover-binary-search-tree",
@@ -19015,7 +19222,7 @@
         "sample": false
       }
     ],
-    "order": 223
+    "order": 225
   },
   {
     "slug": "amount-of-time-for-binary-tree-to-be-infected",
@@ -19087,7 +19294,7 @@
         "sample": false
       }
     ],
-    "order": 224
+    "order": 226
   },
   {
     "slug": "all-nodes-distance-k-in-binary-tree",
@@ -19159,7 +19366,7 @@
         "sample": false
       }
     ],
-    "order": 225
+    "order": 227
   },
   {
     "slug": "insert-into-a-binary-search-tree",
@@ -19225,7 +19432,7 @@
         "sample": false
       }
     ],
-    "order": 226
+    "order": 228
   },
   {
     "slug": "delete-node-in-a-bst",
@@ -19306,7 +19513,7 @@
         "sample": false
       }
     ],
-    "order": 227
+    "order": 229
   },
   {
     "slug": "merge-two-bsts",
@@ -19366,7 +19573,79 @@
         "sample": false
       }
     ],
-    "order": 228
+    "order": 230
+  },
+  {
+    "slug": "bst-iterator",
+    "title": "BST Iterator",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "tree",
+      "bst",
+      "design",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Build an iterator over a binary search tree that walks the values in ascending (in-order) order. `next` returns the next smallest value; `hasNext` returns `1` if there is one more value, else `0`. `next` is only called when a value remains. Try to use only `O(h)` extra memory, where `h` is the tree height. Return the results of all commands in order.\n\n### Input\nLine 1: `n`, the number of tokens.\nLine 2: the BST in level order (`null` for a missing child).\nLine 3: `m`, the number of commands.\nThen `m` lines: `next` or `hasNext`.\n\n### Output\nThe results as space-separated integers.\n\n### Constraints\n- `1 <= nodes <= 100`\n- `1 <= val <= 200`, all distinct, a valid BST\n- `1 <= m <= 300`\n\n### Examples\n**Example 1**\n```text\nInput:\n7\n7 3 15 null null 9 20\n9\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\n\nOutput:\n3 7 1 9 1 15 1 20 0\n```\n\n**Example 2**\n```text\nInput:\n1\n5\n3\nhasNext\nnext\nhasNext\n\nOutput:\n1 5 0\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static class TreeNode {\n        int val;\n        TreeNode left, right;\n        TreeNode(int val) { this.val = val; }\n    }\n\n    static TreeNode buildTree(String[] t) {\n        if (t.length == 0 || t[0].equals(\"null\")) return null;\n        TreeNode root = new TreeNode(Integer.parseInt(t[0]));\n        Deque<TreeNode> queue = new ArrayDeque<>();\n        queue.add(root);\n        int i = 1;\n        while (!queue.isEmpty() && i < t.length) {\n            TreeNode node = queue.poll();\n            if (i < t.length && !t[i].equals(\"null\")) {\n                node.left = new TreeNode(Integer.parseInt(t[i]));\n                queue.add(node.left);\n            }\n            i++;\n            if (i < t.length && !t[i].equals(\"null\")) {\n                node.right = new TreeNode(Integer.parseInt(t[i]));\n                queue.add(node.right);\n            }\n            i++;\n        }\n        return root;\n    }\n\n    static String treeString(TreeNode root) {\n        List<String> out = new ArrayList<>();\n        Deque<TreeNode> queue = new LinkedList<>(); // allows null entries\n        queue.add(root);\n        while (!queue.isEmpty()) {\n            TreeNode node = queue.poll();\n            if (node == null) { out.add(\"null\"); continue; }\n            out.add(String.valueOf(node.val));\n            queue.add(node.left);\n            queue.add(node.right);\n        }\n        while (!out.isEmpty() && out.get(out.size() - 1).equals(\"null\")) out.remove(out.size() - 1);\n        return String.join(\" \", out);\n    }\n\n    static int[] solve(TreeNode root, String[] ops) {\n        // Write your solution here\n        return new int[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int rootLen = Integer.parseInt(lines.get(pos++).trim());\n        String[] rootTok = rootLen > 0 ? lines.get(pos).trim().split(\"\\\\s+\") : new String[0];\n        pos++;\n        TreeNode root = buildTree(rootTok);\n        int opsRows = Integer.parseInt(new StringTokenizer(lines.get(pos++)).nextToken());\n        String[] ops = new String[opsRows];\n        for (int i = 0; i < opsRows; i++) ops[i] = lines.get(pos++);\n        int[] result = solve(root, ops);\n        System.out.println(Arrays.stream(result).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n    }\n}\n",
+      "python": "import sys\n\n\nfrom collections import deque\n\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef build_tree(tokens):\n    if not tokens or tokens[0] == \"null\":\n        return None\n    root = TreeNode(int(tokens[0]))\n    queue = deque([root])\n    i = 1\n    while queue and i < len(tokens):\n        node = queue.popleft()\n        if i < len(tokens) and tokens[i] != \"null\":\n            node.left = TreeNode(int(tokens[i]))\n            queue.append(node.left)\n        i += 1\n        if i < len(tokens) and tokens[i] != \"null\":\n            node.right = TreeNode(int(tokens[i]))\n            queue.append(node.right)\n        i += 1\n    return root\n\n\ndef tree_tokens(root):\n    out = []\n    queue = deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(\"null\")\n        else:\n            out.append(str(node.val))\n            queue.append(node.left)\n            queue.append(node.right)\n    while out and out[-1] == \"null\":\n        out.pop()\n    return out\n\n\ndef solve(root, ops):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    root_len = int(lines[pos]); pos += 1\n    root = build_tree(lines[pos].split() if root_len > 0 else []); pos += 1\n    ops_rows = int(lines[pos].split()[0]); pos += 1\n    ops = lines[pos:pos + ops_rows]; pos += ops_rows\n    result = solve(root, ops)\n    print(\" \".join(map(str, result)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nclass TreeNode {\n  constructor(val = 0, left = null, right = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\n\nfunction buildTree(t) {\n  if (t.length === 0 || t[0] === \"null\") return null;\n  const root = new TreeNode(Number(t[0]));\n  const queue = [root];\n  let head = 0;\n  let i = 1;\n  while (head < queue.length && i < t.length) {\n    const node = queue[head++];\n    if (i < t.length && t[i] !== \"null\") { node.left = new TreeNode(Number(t[i])); queue.push(node.left); }\n    i++;\n    if (i < t.length && t[i] !== \"null\") { node.right = new TreeNode(Number(t[i])); queue.push(node.right); }\n    i++;\n  }\n  return root;\n}\n\nfunction treeString(root) {\n  const out = [];\n  const queue = [root];\n  let head = 0;\n  while (head < queue.length) {\n    const node = queue[head++];\n    if (!node) { out.push(\"null\"); continue; }\n    out.push(String(node.val));\n    queue.push(node.left, node.right);\n  }\n  while (out.length && out[out.length - 1] === \"null\") out.pop();\n  return out.join(\" \");\n}\n\nfunction solve(root, ops) {\n  // Write your solution here\n}\n\nconst rootLen = parseInt(lines[pos++], 10);\nconst root = buildTree(rootLen > 0 ? lines[pos].trim().split(/\\s+/) : []);\npos++;\nconst opsRows = parseInt(lines[pos++].trim().split(/\\s+/)[0], 10);\nconst ops = lines.slice(pos, pos + opsRows);\npos += opsRows;\nconst result = solve(root, ops);\nconsole.log(result.join(\" \"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left, *right;\n    TreeNode(int v) : val(v), left(nullptr), right(nullptr) {}\n};\n\nTreeNode *buildTree(const vector<string> &t) {\n    if (t.empty() || t[0] == \"null\") return nullptr;\n    TreeNode *root = new TreeNode(stoi(t[0]));\n    queue<TreeNode *> q;\n    q.push(root);\n    size_t i = 1;\n    while (!q.empty() && i < t.size()) {\n        TreeNode *node = q.front();\n        q.pop();\n        if (i < t.size() && t[i] != \"null\") { node->left = new TreeNode(stoi(t[i])); q.push(node->left); }\n        i++;\n        if (i < t.size() && t[i] != \"null\") { node->right = new TreeNode(stoi(t[i])); q.push(node->right); }\n        i++;\n    }\n    return root;\n}\n\nstring treeString(TreeNode *root) {\n    vector<string> out;\n    queue<TreeNode *> q;\n    q.push(root);\n    while (!q.empty()) {\n        TreeNode *node = q.front();\n        q.pop();\n        if (!node) { out.push_back(\"null\"); continue; }\n        out.push_back(to_string(node->val));\n        q.push(node->left);\n        q.push(node->right);\n    }\n    while (!out.empty() && out.back() == \"null\") out.pop_back();\n    string s;\n    for (size_t i = 0; i < out.size(); i++) {\n        if (i) s += \" \";\n        s += out[i];\n    }\n    return s;\n}\n\nvector<int> solve(TreeNode * root, vector<string> ops) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int rootLen = stoi(lines[pos++]);\n    vector<string> rootTok;\n    if (rootLen > 0) {\n        istringstream iss(lines[pos]);\n        string tok;\n        while (iss >> tok) rootTok.push_back(tok);\n    }\n    pos++;\n    TreeNode *root = buildTree(rootTok);\n    int opsRows = stoi(lines[pos++]);\n    vector<string> ops(lines.begin() + pos, lines.begin() + pos + opsRows);\n    pos += opsRows;\n    vector<int> result = solve(root, ops);\n    for (size_t i = 0; i < result.size(); i++) {\n        if (i) cout << \" \";\n        cout << result[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "7\n7 3 15 null null 9 20\n9\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\n",
+        "expectedOutput": "3 7 1 9 1 15 1 20 0\n",
+        "sample": true
+      },
+      {
+        "input": "1\n5\n3\nhasNext\nnext\nhasNext\n",
+        "expectedOutput": "1 5 0\n",
+        "sample": true
+      },
+      {
+        "input": "3\n2 1 3\n4\nnext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "1 2 3 0\n",
+        "sample": false
+      },
+      {
+        "input": "4\n3 2 null 1\n5\nhasNext\nnext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "1 1 2 3 0\n",
+        "sample": false
+      },
+      {
+        "input": "11\n8 7 12 null null 11 19 null null null 20\n7\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "7 8 11 12 19 20 0\n",
+        "sample": false
+      },
+      {
+        "input": "17\n12 3 15 2 6 null 16 null null null 9 null 24 null null 23 26\n15\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "2 3 6 1 9 1 1 12 1 15 16 23 24 26 0\n",
+        "sample": false
+      },
+      {
+        "input": "36\n52 19 55 3 43 null null 2 5 30 48 null null null 18 29 38 null null 6 null 23 null 33 null null 11 21 null null 35 null 13 null null 34\n28\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "1 2 3 5 6 1 11 13 18 19 21 23 29 30 33 1 34 1 35 38 43 1 1 48 1 52 55 0\n",
+        "sample": false
+      },
+      {
+        "input": "75\n67 28 83 22 34 71 86 20 25 29 42 68 82 null 95 6 null 24 null null null 36 53 null null 75 null 89 97 4 14 23 null null null 51 65 73 79 87 null null 98 1 5 null 18 null null 45 null 55 null null null 76 80 null null null null null 3 null null null null 43 null null null null null null 81\n58\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nhasNext\nhasNext\nhasNext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nhasNext\nhasNext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "1 3 4 5 6 1 14 18 20 1 22 23 24 1 1 25 28 29 1 34 1 36 42 1 1 1 43 45 51 1 53 1 55 65 67 1 1 68 1 1 71 73 1 75 76 79 80 81 82 83 86 87 89 1 95 97 98 0\n",
+        "sample": false
+      },
+      {
+        "input": "138\n10 4 97 1 7 52 100 null 2 null null 34 87 null 101 null null 22 51 78 94 null 135 21 27 35 null 75 84 93 96 128 143 13 null 24 32 null 48 55 null 80 86 92 null null null 110 131 142 149 null 18 null 26 null null 40 null 53 60 null null null null 89 null null 120 129 134 140 null 146 150 null 20 null null 39 46 null null 56 74 null null 115 121 null null null null null null null 148 null null 19 null 36 null null 47 null 58 64 null 112 118 null 124 null null null null null null null null null null null 65 null null 116 null 122 null null 73 null null null null 67\n106\nnext\nhasNext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "1 1 1 1 2 1 4 7 1 1 10 1 13 18 1 19 20 21 22 24 26 1 1 27 32 1 1 34 35 36 39 1 1 40 1 46 47 48 1 51 52 53 1 1 55 56 58 60 64 65 1 67 1 1 73 74 75 1 78 80 84 86 87 89 92 1 93 94 1 1 96 97 100 101 110 1 1 1 112 1 115 116 118 120 121 122 124 1 128 129 131 134 1 135 1 140 142 1 143 1 146 1 148 149 150 0\n",
+        "sample": false
+      },
+      {
+        "input": "196\n7 6 62 5 null 38 175 3 null 37 44 67 181 null null 16 null 42 59 64 73 178 197 12 21 null 43 46 60 null 65 72 163 null 179 190 199 11 15 17 30 null null 45 52 null null null 66 71 null 98 170 null null 188 null 198 200 8 null null null null null 28 33 null null 50 56 null null null null 84 138 169 172 183 null null null null null null null 23 null 32 36 48 null null null 77 88 119 141 164 null null null null 187 null null null null 34 null null null null 78 85 89 102 123 139 145 null 165 185 null null null null null null null null 91 100 113 122 124 null null 144 149 null 167 null null null null null null 110 114 121 null null 133 142 null 146 162 null null 108 null null 118 null null 129 134 null null null 148 161 null 107 109 115 null 127 null null null null null 153 null null null null null null 116 null null 150\n144\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nhasNext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nhasNext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nnext\nhasNext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nnext\nnext\nnext\nnext\nnext\nnext\nhasNext\nhasNext\nnext\nnext\nhasNext\n",
+        "expectedOutput": "3 5 6 1 7 1 8 1 11 1 1 12 15 16 17 21 1 23 28 30 32 33 34 36 37 38 1 42 1 43 44 45 46 1 48 50 1 52 56 59 1 1 60 1 62 64 65 66 1 67 1 1 1 71 72 73 77 1 1 78 1 1 84 85 88 89 1 1 91 98 1 100 102 107 108 109 110 1 113 114 115 116 1 1 1 118 1 119 121 122 123 124 1 1 1 127 129 133 134 1 138 139 1 141 142 1 144 145 146 148 1 149 150 1 1 153 161 162 1 163 1 164 165 167 169 170 172 175 178 179 181 183 1 185 187 188 190 197 198 1 1 199 200 0\n",
+        "sample": false
+      }
+    ],
+    "order": 231
   },
   {
     "slug": "binary-tree-maximum-path-sum",
@@ -19464,7 +19743,7 @@
         "sample": false
       }
     ],
-    "order": 229
+    "order": 232
   },
   {
     "slug": "vertical-order-traversal-of-a-binary-tree",
@@ -19542,7 +19821,7 @@
         "sample": false
       }
     ],
-    "order": 230
+    "order": 233
   },
   {
     "slug": "largest-bst-subtree",
@@ -19664,7 +19943,7 @@
         "sample": false
       }
     ],
-    "order": 231
+    "order": 234
   },
   {
     "slug": "last-stone-weight",
@@ -19758,7 +20037,7 @@
         "sample": false
       }
     ],
-    "order": 232
+    "order": 235
   },
   {
     "slug": "check-if-array-is-min-heap",
@@ -19838,7 +20117,7 @@
         "sample": false
       }
     ],
-    "order": 233
+    "order": 236
   },
   {
     "slug": "kth-largest-element-in-a-stream",
@@ -19893,7 +20172,7 @@
         "sample": false
       }
     ],
-    "order": 234
+    "order": 237
   },
   {
     "slug": "kth-largest-element-in-an-array",
@@ -19977,7 +20256,7 @@
         "sample": false
       }
     ],
-    "order": 235
+    "order": 238
   },
   {
     "slug": "top-k-frequent-elements",
@@ -20075,7 +20354,7 @@
         "sample": false
       }
     ],
-    "order": 236
+    "order": 239
   },
   {
     "slug": "meeting-rooms-ii",
@@ -20171,7 +20450,7 @@
         "sample": false
       }
     ],
-    "order": 237
+    "order": 240
   },
   {
     "slug": "task-scheduler",
@@ -20272,7 +20551,7 @@
         "sample": false
       }
     ],
-    "order": 238
+    "order": 241
   },
   {
     "slug": "ugly-number-ii",
@@ -20382,7 +20661,7 @@
         "sample": false
       }
     ],
-    "order": 239
+    "order": 242
   },
   {
     "slug": "kth-smallest-element-in-a-sorted-matrix",
@@ -20472,7 +20751,7 @@
         "sample": false
       }
     ],
-    "order": 240
+    "order": 243
   },
   {
     "slug": "merge-k-sorted-arrays",
@@ -20528,7 +20807,7 @@
         "sample": false
       }
     ],
-    "order": 241
+    "order": 244
   },
   {
     "slug": "implement-min-heap",
@@ -20599,7 +20878,7 @@
         "sample": false
       }
     ],
-    "order": 242
+    "order": 245
   },
   {
     "slug": "minimum-cost-of-ropes",
@@ -20665,7 +20944,7 @@
         "sample": false
       }
     ],
-    "order": 243
+    "order": 246
   },
   {
     "slug": "hand-of-straights",
@@ -20767,7 +21046,7 @@
         "sample": false
       }
     ],
-    "order": 244
+    "order": 247
   },
   {
     "slug": "sliding-window-maximum",
@@ -20866,7 +21145,7 @@
         "sample": false
       }
     ],
-    "order": 245
+    "order": 248
   },
   {
     "slug": "k-maximum-sum-combinations",
@@ -20928,7 +21207,7 @@
         "sample": false
       }
     ],
-    "order": 246
+    "order": 249
   },
   {
     "slug": "find-median-from-data-stream",
@@ -21020,7 +21299,7 @@
         "sample": false
       }
     ],
-    "order": 247
+    "order": 250
   },
   {
     "slug": "minimize-max-distance-to-gas-station",
@@ -21091,7 +21370,7 @@
         "sample": false
       }
     ],
-    "order": 248
+    "order": 251
   },
   {
     "slug": "binary-strings-without-adjacent-ones",
@@ -21151,7 +21430,7 @@
         "sample": false
       }
     ],
-    "order": 249
+    "order": 252
   },
   {
     "slug": "word-search",
@@ -21242,7 +21521,7 @@
         "sample": false
       }
     ],
-    "order": 250
+    "order": 253
   },
   {
     "slug": "count-subsets-with-sum",
@@ -21336,7 +21615,7 @@
         "sample": false
       }
     ],
-    "order": 251
+    "order": 254
   },
   {
     "slug": "distinct-permutations-count",
@@ -21401,7 +21680,7 @@
         "sample": false
       }
     ],
-    "order": 252
+    "order": 255
   },
   {
     "slug": "generate-parentheses-count",
@@ -21452,7 +21731,7 @@
         "sample": false
       }
     ],
-    "order": 253
+    "order": 256
   },
   {
     "slug": "palindrome-partitioning-count",
@@ -21549,7 +21828,7 @@
         "sample": false
       }
     ],
-    "order": 254
+    "order": 257
   },
   {
     "slug": "combination-sum-count",
@@ -21616,7 +21895,7 @@
         "sample": false
       }
     ],
-    "order": 255
+    "order": 258
   },
   {
     "slug": "subsets",
@@ -21672,7 +21951,7 @@
         "sample": false
       }
     ],
-    "order": 256
+    "order": 259
   },
   {
     "slug": "subsets-ii",
@@ -21723,7 +22002,7 @@
         "sample": false
       }
     ],
-    "order": 257
+    "order": 260
   },
   {
     "slug": "combination-sum-ii",
@@ -21779,7 +22058,7 @@
         "sample": false
       }
     ],
-    "order": 258
+    "order": 261
   },
   {
     "slug": "combination-sum-iii",
@@ -21843,7 +22122,7 @@
         "sample": false
       }
     ],
-    "order": 259
+    "order": 262
   },
   {
     "slug": "permutations",
@@ -21895,7 +22174,7 @@
         "sample": false
       }
     ],
-    "order": 260
+    "order": 263
   },
   {
     "slug": "letter-combinations-of-a-phone-number",
@@ -21955,7 +22234,7 @@
         "sample": false
       }
     ],
-    "order": 261
+    "order": 264
   },
   {
     "slug": "subset-sums",
@@ -22006,7 +22285,7 @@
         "sample": false
       }
     ],
-    "order": 262
+    "order": 265
   },
   {
     "slug": "rat-in-a-maze",
@@ -22061,7 +22340,7 @@
         "sample": false
       }
     ],
-    "order": 263
+    "order": 266
   },
   {
     "slug": "count-subsequences-with-sum-k",
@@ -22122,7 +22401,7 @@
         "sample": false
       }
     ],
-    "order": 264
+    "order": 267
   },
   {
     "slug": "subsequences-with-sum-k",
@@ -22177,7 +22456,7 @@
         "sample": false
       }
     ],
-    "order": 265
+    "order": 268
   },
   {
     "slug": "rat-in-a-maze-count",
@@ -22258,7 +22537,7 @@
         "sample": false
       }
     ],
-    "order": 266
+    "order": 269
   },
   {
     "slug": "combination-sum",
@@ -22345,7 +22624,7 @@
         "sample": false
       }
     ],
-    "order": 267
+    "order": 270
   },
   {
     "slug": "palindrome-partitioning",
@@ -22441,7 +22720,7 @@
         "sample": false
       }
     ],
-    "order": 268
+    "order": 271
   },
   {
     "slug": "n-queens-count",
@@ -22506,7 +22785,7 @@
         "sample": false
       }
     ],
-    "order": 269
+    "order": 272
   },
   {
     "slug": "sudoku-solver",
@@ -22577,7 +22856,7 @@
         "sample": false
       }
     ],
-    "order": 270
+    "order": 273
   },
   {
     "slug": "word-break-ii",
@@ -22649,7 +22928,7 @@
         "sample": false
       }
     ],
-    "order": 271
+    "order": 274
   },
   {
     "slug": "n-queens",
@@ -22714,7 +22993,7 @@
         "sample": false
       }
     ],
-    "order": 272
+    "order": 275
   },
   {
     "slug": "expression-add-operators",
@@ -22795,7 +23074,7 @@
         "sample": false
       }
     ],
-    "order": 273
+    "order": 276
   },
   {
     "slug": "find-if-path-exists-in-graph",
@@ -22885,7 +23164,7 @@
         "sample": false
       }
     ],
-    "order": 274
+    "order": 277
   },
   {
     "slug": "find-the-town-judge",
@@ -22965,7 +23244,7 @@
         "sample": false
       }
     ],
-    "order": 275
+    "order": 278
   },
   {
     "slug": "bfs-of-graph",
@@ -23071,7 +23350,7 @@
         "sample": false
       }
     ],
-    "order": 276
+    "order": 279
   },
   {
     "slug": "dfs-of-graph",
@@ -23177,7 +23456,7 @@
         "sample": false
       }
     ],
-    "order": 277
+    "order": 280
   },
   {
     "slug": "flood-fill",
@@ -23239,7 +23518,7 @@
         "sample": false
       }
     ],
-    "order": 278
+    "order": 281
   },
   {
     "slug": "number-of-islands",
@@ -23336,7 +23615,7 @@
         "sample": false
       }
     ],
-    "order": 279
+    "order": 282
   },
   {
     "slug": "course-schedule",
@@ -23429,7 +23708,7 @@
         "sample": false
       }
     ],
-    "order": 280
+    "order": 283
   },
   {
     "slug": "number-of-connected-components",
@@ -23525,7 +23804,7 @@
         "sample": false
       }
     ],
-    "order": 281
+    "order": 284
   },
   {
     "slug": "rotting-oranges",
@@ -23623,7 +23902,7 @@
         "sample": false
       }
     ],
-    "order": 282
+    "order": 285
   },
   {
     "slug": "shortest-path-in-binary-matrix",
@@ -23719,7 +23998,7 @@
         "sample": false
       }
     ],
-    "order": 283
+    "order": 286
   },
   {
     "slug": "perfect-squares",
@@ -23794,7 +24073,7 @@
         "sample": false
       }
     ],
-    "order": 284
+    "order": 287
   },
   {
     "slug": "longest-consecutive-sequence",
@@ -23887,7 +24166,7 @@
         "sample": false
       }
     ],
-    "order": 285
+    "order": 288
   },
   {
     "slug": "network-delay-time",
@@ -23984,7 +24263,7 @@
         "sample": false
       }
     ],
-    "order": 286
+    "order": 289
   },
   {
     "slug": "number-of-provinces",
@@ -24070,7 +24349,7 @@
         "sample": false
       }
     ],
-    "order": 287
+    "order": 290
   },
   {
     "slug": "redundant-connection",
@@ -24161,7 +24440,7 @@
         "sample": false
       }
     ],
-    "order": 288
+    "order": 291
   },
   {
     "slug": "min-cost-to-connect-all-points",
@@ -24258,7 +24537,7 @@
         "sample": false
       }
     ],
-    "order": 289
+    "order": 292
   },
   {
     "slug": "surrounded-regions",
@@ -24340,7 +24619,7 @@
         "sample": false
       }
     ],
-    "order": 290
+    "order": 293
   },
   {
     "slug": "01-matrix",
@@ -24436,7 +24715,7 @@
         "sample": false
       }
     ],
-    "order": 291
+    "order": 294
   },
   {
     "slug": "is-graph-bipartite",
@@ -24533,7 +24812,7 @@
         "sample": false
       }
     ],
-    "order": 292
+    "order": 295
   },
   {
     "slug": "cheapest-flights-within-k-stops",
@@ -24619,7 +24898,7 @@
         "sample": false
       }
     ],
-    "order": 293
+    "order": 296
   },
   {
     "slug": "path-with-minimum-effort",
@@ -24716,7 +24995,7 @@
         "sample": false
       }
     ],
-    "order": 294
+    "order": 297
   },
   {
     "slug": "detect-cycle-in-an-undirected-graph",
@@ -24898,7 +25177,7 @@
         "sample": false
       }
     ],
-    "order": 295
+    "order": 298
   },
   {
     "slug": "detect-cycle-in-a-directed-graph",
@@ -25045,7 +25324,7 @@
         "sample": false
       }
     ],
-    "order": 296
+    "order": 299
   },
   {
     "slug": "topological-sort",
@@ -25158,7 +25437,7 @@
         "sample": false
       }
     ],
-    "order": 297
+    "order": 300
   },
   {
     "slug": "shortest-path-in-undirected-graph",
@@ -25224,7 +25503,7 @@
         "sample": false
       }
     ],
-    "order": 298
+    "order": 301
   },
   {
     "slug": "dijkstra-algorithm",
@@ -25291,7 +25570,7 @@
         "sample": false
       }
     ],
-    "order": 299
+    "order": 302
   },
   {
     "slug": "bellman-ford-algorithm",
@@ -25398,7 +25677,7 @@
         "sample": false
       }
     ],
-    "order": 300
+    "order": 303
   },
   {
     "slug": "floyd-warshall",
@@ -25470,7 +25749,7 @@
         "sample": false
       }
     ],
-    "order": 301
+    "order": 304
   },
   {
     "slug": "minimum-spanning-tree",
@@ -25538,7 +25817,7 @@
         "sample": false
       }
     ],
-    "order": 302
+    "order": 305
   },
   {
     "slug": "eventual-safe-states",
@@ -25645,7 +25924,7 @@
         "sample": false
       }
     ],
-    "order": 303
+    "order": 306
   },
   {
     "slug": "number-of-operations-to-make-network-connected",
@@ -25757,7 +26036,7 @@
         "sample": false
       }
     ],
-    "order": 304
+    "order": 307
   },
   {
     "slug": "course-schedule-ii",
@@ -25848,7 +26127,7 @@
         "sample": false
       }
     ],
-    "order": 305
+    "order": 308
   },
   {
     "slug": "number-of-enclaves",
@@ -25921,7 +26200,7 @@
         "sample": false
       }
     ],
-    "order": 306
+    "order": 309
   },
   {
     "slug": "find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance",
@@ -25982,7 +26261,7 @@
         "sample": false
       }
     ],
-    "order": 307
+    "order": 310
   },
   {
     "slug": "most-stones-removed-with-same-row-or-column",
@@ -26048,7 +26327,7 @@
         "sample": false
       }
     ],
-    "order": 308
+    "order": 311
   },
   {
     "slug": "number-of-distinct-islands",
@@ -26126,7 +26405,7 @@
         "sample": false
       }
     ],
-    "order": 309
+    "order": 312
   },
   {
     "slug": "number-of-ways-to-arrive-at-destination",
@@ -26208,7 +26487,7 @@
         "sample": false
       }
     ],
-    "order": 310
+    "order": 313
   },
   {
     "slug": "minimum-multiplications-to-reach-end",
@@ -26299,7 +26578,7 @@
         "sample": false
       }
     ],
-    "order": 311
+    "order": 314
   },
   {
     "slug": "snakes-and-ladders",
@@ -26361,7 +26640,7 @@
         "sample": false
       }
     ],
-    "order": 312
+    "order": 315
   },
   {
     "slug": "shortest-path-in-directed-acyclic-graph",
@@ -26421,7 +26700,154 @@
         "sample": false
       }
     ],
-    "order": 313
+    "order": 316
+  },
+  {
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "string",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Each account line is a name followed by its emails. Two accounts belong to the same person if they share at least one email (names alone prove nothing). Merge the accounts of each person and write one line per person: the name, then all their emails in ascending order, separated by single spaces.\n\n### Input\nLine 1: `n`, the number of accounts.\nThen `n` lines, each `name email1 email2 ...`.\n\n### Output\nOne merged account per line. The starter code sorts the lines for you.\n\n### Constraints\n- `1 <= n <= 150`\n- Every account has at least one email\n- An email always belongs to people with the same name\n\n### Examples\n**Example 1**\n```text\nInput:\n4\nJohn a@x.com b@x.com\nJohn c@x.com\nMary d@x.com\nJohn b@x.com c@x.com\n\nOutput:\nJohn a@x.com b@x.com c@x.com\nMary d@x.com\n```\n\n**Example 2**\n```text\nInput:\n3\nA a@m.com\nA b@m.com\nA a@m.com\n\nOutput:\nA a@m.com\nA b@m.com\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static String[] solve(String[] accounts) {\n        // Write your solution here\n        return new String[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int accountsRows = Integer.parseInt(new StringTokenizer(lines.get(pos++)).nextToken());\n        String[] accounts = new String[accountsRows];\n        for (int i = 0; i < accountsRows; i++) accounts[i] = lines.get(pos++);\n        String[] result = solve(accounts);\n        String[] sorted = result.clone();\n        Arrays.sort(sorted);\n        for (String row : sorted) System.out.println(row);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(accounts):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    accounts_rows = int(lines[pos].split()[0]); pos += 1\n    accounts = lines[pos:pos + accounts_rows]; pos += accounts_rows\n    result = solve(accounts)\n    for s in sorted(result):\n        print(s)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(accounts) {\n  // Write your solution here\n}\n\nconst accountsRows = parseInt(lines[pos++].trim().split(/\\s+/)[0], 10);\nconst accounts = lines.slice(pos, pos + accountsRows);\npos += accountsRows;\nconst result = solve(accounts);\nconsole.log([...result].sort().join(\"\\n\"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<string> solve(vector<string> accounts) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int accountsRows = stoi(lines[pos++]);\n    vector<string> accounts(lines.begin() + pos, lines.begin() + pos + accountsRows);\n    pos += accountsRows;\n    vector<string> result = solve(accounts);\n    sort(result.begin(), result.end());\n    for (auto &s : result) cout << s << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "4\nJohn a@x.com b@x.com\nJohn c@x.com\nMary d@x.com\nJohn b@x.com c@x.com\n",
+        "expectedOutput": "John a@x.com b@x.com c@x.com\nMary d@x.com\n",
+        "sample": true
+      },
+      {
+        "input": "3\nA a@m.com\nA b@m.com\nA a@m.com\n",
+        "expectedOutput": "A a@m.com\nA b@m.com\n",
+        "sample": true
+      },
+      {
+        "input": "1\nBob z@m.com\n",
+        "expectedOutput": "Bob z@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "3\nX p@m.com q@m.com\nY q@m.com r@m.com\nZ s@m.com\n",
+        "expectedOutput": "X p@m.com q@m.com r@m.com\nZ s@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "4\nAnn e1@m.com\nAnn e2@m.com\nAnn e3@m.com\nAnn e1@m.com e2@m.com e3@m.com\n",
+        "expectedOutput": "Ann e1@m.com e2@m.com e3@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "6\nDi e9@m.com\nAnn e6@m.com\nEd e10@m.com\nDi e9@m.com\nEd e10@m.com\nCy e8@m.com\n",
+        "expectedOutput": "Ann e6@m.com\nCy e8@m.com\nDi e9@m.com\nEd e10@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "10\nCy e8@m.com e14@m.com e2@m.com\nCy e8@m.com e14@m.com\nEd e4@m.com e10@m.com e16@m.com\nEd e10@m.com e16@m.com e4@m.com\nAnn e0@m.com e6@m.com\nFlo e5@m.com\nAnn e6@m.com e12@m.com e0@m.com\nDi e9@m.com e15@m.com\nBob e7@m.com e1@m.com e13@m.com\nDi e15@m.com e3@m.com e9@m.com\n",
+        "expectedOutput": "Ann e0@m.com e12@m.com e6@m.com\nBob e13@m.com e1@m.com e7@m.com\nCy e14@m.com e2@m.com e8@m.com\nDi e15@m.com e3@m.com e9@m.com\nEd e10@m.com e16@m.com e4@m.com\nFlo e5@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "20\nAnn e6@m.com e18@m.com\nAnn e12@m.com e18@m.com\nBob e19@m.com e1@m.com\nAnn e18@m.com e6@m.com\nEd e22@m.com e4@m.com\nEd e4@m.com e16@m.com e22@m.com\nDi e9@m.com e15@m.com\nDi e21@m.com e15@m.com\nCy e14@m.com e20@m.com e2@m.com e8@m.com\nCy e8@m.com\nEd e22@m.com e16@m.com e10@m.com\nCy e8@m.com e20@m.com e2@m.com\nDi e3@m.com\nEd e22@m.com e10@m.com\nBob e1@m.com\nDi e9@m.com\nBob e7@m.com e13@m.com\nAnn e12@m.com e0@m.com e18@m.com e6@m.com\nFlo e23@m.com e11@m.com e17@m.com\nDi e15@m.com e21@m.com\n",
+        "expectedOutput": "Ann e0@m.com e12@m.com e18@m.com e6@m.com\nBob e13@m.com e7@m.com\nBob e19@m.com e1@m.com\nCy e14@m.com e20@m.com e2@m.com e8@m.com\nDi e15@m.com e21@m.com e9@m.com\nDi e3@m.com\nEd e10@m.com e16@m.com e22@m.com e4@m.com\nFlo e11@m.com e17@m.com e23@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "40\nAnn e24@m.com\nEd e4@m.com e22@m.com\nBob e7@m.com\nDi e9@m.com\nBob e1@m.com\nBob e25@m.com e19@m.com e1@m.com e13@m.com\nEd e34@m.com e28@m.com e10@m.com e22@m.com\nCy e20@m.com e44@m.com e14@m.com\nDi e15@m.com\nCy e38@m.com\nEd e40@m.com e34@m.com e46@m.com\nFlo e41@m.com e29@m.com e17@m.com\nEd e10@m.com e16@m.com e4@m.com e40@m.com\nDi e27@m.com e39@m.com\nDi e45@m.com e21@m.com e3@m.com e33@m.com\nDi e45@m.com\nDi e45@m.com e27@m.com e33@m.com e21@m.com\nAnn e12@m.com e0@m.com e6@m.com\nEd e22@m.com e4@m.com e34@m.com\nDi e3@m.com\nAnn e18@m.com e36@m.com\nFlo e23@m.com e5@m.com e35@m.com e47@m.com\nAnn e0@m.com e42@m.com\nEd e10@m.com e34@m.com e40@m.com e22@m.com\nEd e28@m.com e40@m.com\nEd e16@m.com e22@m.com\nFlo e17@m.com\nDi e15@m.com e33@m.com e45@m.com e39@m.com\nBob e25@m.com e1@m.com e31@m.com e37@m.com\nDi e27@m.com e15@m.com\nAnn e36@m.com e24@m.com e42@m.com\nAnn e12@m.com\nFlo e35@m.com e11@m.com e47@m.com e23@m.com\nAnn e12@m.com e30@m.com e42@m.com\nBob e37@m.com e13@m.com e7@m.com e43@m.com\nBob e13@m.com e19@m.com e37@m.com\nCy e14@m.com e8@m.com\nAnn e24@m.com e36@m.com e42@m.com\nAnn e6@m.com\nFlo e47@m.com\n",
+        "expectedOutput": "Ann e0@m.com e12@m.com e18@m.com e24@m.com e30@m.com e36@m.com e42@m.com e6@m.com\nBob e13@m.com e19@m.com e1@m.com e25@m.com e31@m.com e37@m.com e43@m.com e7@m.com\nCy e14@m.com e20@m.com e44@m.com e8@m.com\nCy e38@m.com\nDi e15@m.com e21@m.com e27@m.com e33@m.com e39@m.com e3@m.com e45@m.com\nDi e9@m.com\nEd e10@m.com e16@m.com e22@m.com e28@m.com e34@m.com e40@m.com e46@m.com e4@m.com\nFlo e11@m.com e23@m.com e35@m.com e47@m.com e5@m.com\nFlo e17@m.com e29@m.com e41@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "80\nFlo e29@m.com e53@m.com e23@m.com e83@m.com\nBob e85@m.com e25@m.com e13@m.com e55@m.com\nFlo e71@m.com e17@m.com\nAnn e18@m.com e30@m.com\nEd e10@m.com e76@m.com\nDi e39@m.com e81@m.com e21@m.com e51@m.com\nDi e9@m.com\nEd e28@m.com e40@m.com e22@m.com e46@m.com\nEd e76@m.com e58@m.com e16@m.com e40@m.com\nBob e37@m.com e25@m.com e67@m.com e85@m.com\nCy e32@m.com e86@m.com e56@m.com\nFlo e65@m.com e41@m.com\nBob e85@m.com e19@m.com e49@m.com\nDi e51@m.com e27@m.com e15@m.com e87@m.com\nEd e58@m.com e22@m.com\nFlo e65@m.com e29@m.com\nDi e39@m.com e63@m.com e9@m.com\nBob e67@m.com e37@m.com e13@m.com\nFlo e47@m.com e77@m.com\nAnn e24@m.com e36@m.com e18@m.com e0@m.com\nAnn e30@m.com e84@m.com e42@m.com\nDi e51@m.com e63@m.com e33@m.com e45@m.com\nEd e10@m.com\nFlo e23@m.com\nEd e40@m.com\nBob e31@m.com\nFlo e17@m.com e35@m.com\nAnn e66@m.com e24@m.com e30@m.com e0@m.com\nCy e68@m.com e50@m.com e74@m.com e8@m.com\nFlo e35@m.com e41@m.com\nAnn e0@m.com e66@m.com e84@m.com\nDi e57@m.com\nDi e45@m.com\nEd e58@m.com e34@m.com e16@m.com e82@m.com\nEd e40@m.com\nEd e88@m.com e34@m.com e52@m.com e40@m.com\nAnn e6@m.com e42@m.com e36@m.com e72@m.com\nEd e88@m.com e46@m.com\nFlo e71@m.com\nFlo e77@m.com e29@m.com e59@m.com\nEd e64@m.com\nAnn e12@m.com\nBob e85@m.com\nEd e76@m.com\nEd e10@m.com\nAnn e66@m.com e12@m.com\nBob e13@m.com e7@m.com\nCy e44@m.com e62@m.com\nDi e57@m.com e45@m.com e87@m.com e69@m.com\nFlo e59@m.com\nFlo e77@m.com\nCy e80@m.com\nFlo e65@m.com e59@m.com\nAnn e18@m.com e60@m.com e0@m.com\nBob e67@m.com\nCy e8@m.com e14@m.com\nBob e31@m.com e7@m.com\nEd e4@m.com e22@m.com e40@m.com e88@m.com\nCy e32@m.com e44@m.com e62@m.com\nBob e49@m.com\nAnn e60@m.com\nBob e79@m.com\nEd e82@m.com\nCy e74@m.com e32@m.com e80@m.com\nDi e87@m.com e57@m.com e69@m.com e27@m.com\nDi e9@m.com e63@m.com e87@m.com\nBob e49@m.com e25@m.com e43@m.com\nCy e44@m.com e80@m.com e8@m.com\nDi e39@m.com e21@m.com e63@m.com\nBob e73@m.com e85@m.com e31@m.com e37@m.com\nAnn e18@m.com e66@m.com\nCy e80@m.com e62@m.com e68@m.com e20@m.com\nEd e70@m.com e10@m.com e4@m.com e76@m.com\nBob e79@m.com e85@m.com e43@m.com\nFlo e47@m.com e83@m.com e23@m.com\nDi e9@m.com\nFlo e89@m.com e11@m.com\nFlo e47@m.com\nAnn e60@m.com e36@m.com\nAnn e84@m.com e78@m.com e24@m.com e60@m.com\n",
+        "expectedOutput": "Ann e0@m.com e12@m.com e18@m.com e24@m.com e30@m.com e36@m.com e42@m.com e60@m.com e66@m.com e6@m.com e72@m.com e78@m.com e84@m.com\nBob e13@m.com e19@m.com e25@m.com e31@m.com e37@m.com e43@m.com e49@m.com e55@m.com e67@m.com e73@m.com e79@m.com e7@m.com e85@m.com\nCy e14@m.com e20@m.com e32@m.com e44@m.com e50@m.com e56@m.com e62@m.com e68@m.com e74@m.com e80@m.com e86@m.com e8@m.com\nDi e15@m.com e21@m.com e27@m.com e33@m.com e39@m.com e45@m.com e51@m.com e57@m.com e63@m.com e69@m.com e81@m.com e87@m.com e9@m.com\nEd e10@m.com e16@m.com e22@m.com e28@m.com e34@m.com e40@m.com e46@m.com e4@m.com e52@m.com e58@m.com e70@m.com e76@m.com e82@m.com e88@m.com\nEd e64@m.com\nFlo e11@m.com e89@m.com\nFlo e17@m.com e23@m.com e29@m.com e35@m.com e41@m.com e47@m.com e53@m.com e59@m.com e65@m.com e71@m.com e77@m.com e83@m.com\n",
+        "sample": false
+      },
+      {
+        "input": "150\nEd e124@m.com\nAnn e0@m.com e6@m.com e48@m.com e30@m.com\nAnn e6@m.com e12@m.com e90@m.com e0@m.com\nDi e27@m.com e3@m.com e117@m.com\nFlo e137@m.com e131@m.com\nFlo e17@m.com e137@m.com e35@m.com e89@m.com\nFlo e5@m.com e89@m.com e11@m.com e83@m.com\nAnn e138@m.com e78@m.com e36@m.com e96@m.com\nDi e39@m.com\nFlo e71@m.com\nDi e9@m.com e117@m.com e75@m.com\nDi e141@m.com e81@m.com\nEd e76@m.com e34@m.com e70@m.com e112@m.com\nAnn e108@m.com e78@m.com\nAnn e138@m.com e108@m.com\nBob e49@m.com e1@m.com e37@m.com\nCy e38@m.com e14@m.com e44@m.com e110@m.com\nBob e43@m.com e79@m.com\nAnn e42@m.com e126@m.com e30@m.com e114@m.com\nDi e39@m.com\nAnn e144@m.com\nAnn e120@m.com\nAnn e24@m.com e120@m.com\nAnn e18@m.com e66@m.com\nCy e104@m.com\nFlo e131@m.com e149@m.com e29@m.com e137@m.com\nFlo e65@m.com\nFlo e89@m.com e77@m.com\nFlo e137@m.com e23@m.com e143@m.com e11@m.com\nBob e49@m.com e133@m.com\nEd e76@m.com e10@m.com\nBob e43@m.com\nFlo e65@m.com e149@m.com\nFlo e29@m.com\nCy e2@m.com e50@m.com e128@m.com\nAnn e90@m.com\nCy e140@m.com e14@m.com\nFlo e5@m.com\nBob e55@m.com e79@m.com\nFlo e143@m.com e5@m.com\nDi e93@m.com e75@m.com\nCy e74@m.com\nDi e105@m.com e69@m.com\nFlo e89@m.com e137@m.com\nCy e122@m.com\nAnn e132@m.com e0@m.com e66@m.com e144@m.com\nDi e63@m.com e75@m.com e105@m.com e69@m.com\nFlo e131@m.com\nCy e110@m.com e26@m.com\nEd e130@m.com e28@m.com\nCy e50@m.com e62@m.com\nDi e69@m.com e117@m.com e111@m.com\nDi e9@m.com e57@m.com e27@m.com\nFlo e83@m.com e95@m.com\nAnn e36@m.com e72@m.com e96@m.com\nFlo e23@m.com e83@m.com\nFlo e131@m.com e59@m.com e89@m.com e143@m.com\nFlo e53@m.com\nBob e85@m.com e97@m.com\nCy e68@m.com e8@m.com e62@m.com\nAnn e90@m.com e12@m.com e18@m.com\nFlo e125@m.com e137@m.com e89@m.com e29@m.com\nAnn e18@m.com\nCy e14@m.com e26@m.com e2@m.com\nEd e16@m.com\nEd e10@m.com e28@m.com e136@m.com\nAnn e36@m.com\nFlo e5@m.com\nCy e80@m.com e110@m.com e56@m.com\nCy e62@m.com e98@m.com e104@m.com e26@m.com\nBob e139@m.com e115@m.com\nFlo e95@m.com\nFlo e17@m.com e95@m.com e107@m.com\nDi e75@m.com e135@m.com e117@m.com e27@m.com\nFlo e83@m.com e5@m.com e65@m.com e53@m.com\nCy e14@m.com e98@m.com e68@m.com\nEd e148@m.com e16@m.com\nFlo e77@m.com e83@m.com\nEd e58@m.com e4@m.com e148@m.com\nDi e51@m.com\nDi e45@m.com e9@m.com e27@m.com\nAnn e126@m.com e72@m.com\nCy e74@m.com e116@m.com\nCy e86@m.com e146@m.com\nCy e38@m.com e140@m.com e32@m.com\nBob e67@m.com e121@m.com e103@m.com\nDi e117@m.com e75@m.com\nEd e82@m.com e76@m.com e112@m.com\nDi e111@m.com e9@m.com e51@m.com e15@m.com\nDi e27@m.com\nFlo e5@m.com e107@m.com e89@m.com\nAnn e114@m.com e144@m.com e72@m.com e30@m.com\nCy e116@m.com\nDi e141@m.com\nAnn e120@m.com\nCy e68@m.com\nEd e148@m.com e28@m.com\nFlo e131@m.com e95@m.com e71@m.com e77@m.com\nEd e22@m.com e112@m.com\nAnn e132@m.com e30@m.com\nCy e26@m.com e32@m.com e14@m.com\nFlo e149@m.com e125@m.com\nDi e117@m.com e45@m.com e27@m.com\nFlo e47@m.com e5@m.com\nEd e136@m.com e22@m.com e148@m.com\nCy e8@m.com\nAnn e72@m.com e66@m.com e12@m.com e132@m.com\nAnn e90@m.com e84@m.com e108@m.com e144@m.com\nEd e76@m.com e34@m.com e58@m.com\nAnn e120@m.com e96@m.com\nAnn e144@m.com e96@m.com e6@m.com e132@m.com\nEd e76@m.com e100@m.com e64@m.com e70@m.com\nAnn e18@m.com\nCy e26@m.com e32@m.com e56@m.com\nFlo e77@m.com e71@m.com e95@m.com e5@m.com\nBob e103@m.com e133@m.com e109@m.com\nBob e13@m.com e1@m.com\nAnn e60@m.com\nDi e75@m.com e123@m.com e69@m.com\nFlo e149@m.com e5@m.com e107@m.com\nCy e44@m.com\nBob e73@m.com e7@m.com e61@m.com e43@m.com\nEd e52@m.com\nEd e82@m.com e76@m.com e52@m.com e88@m.com\nFlo e89@m.com e137@m.com\nBob e145@m.com e31@m.com\nCy e146@m.com e104@m.com\nFlo e35@m.com\nDi e57@m.com\nCy e110@m.com\nEd e136@m.com\nDi e57@m.com\nCy e68@m.com e74@m.com e80@m.com e92@m.com\nBob e109@m.com e115@m.com e145@m.com e73@m.com\nAnn e24@m.com e36@m.com e96@m.com e138@m.com\nDi e111@m.com e147@m.com e75@m.com e123@m.com\nDi e27@m.com e105@m.com\nCy e38@m.com e122@m.com\nFlo e83@m.com e11@m.com\nEd e16@m.com\nCy e140@m.com e20@m.com\nCy e116@m.com\nCy e62@m.com e50@m.com e128@m.com\nAnn e48@m.com e90@m.com\nFlo e83@m.com\nFlo e17@m.com\nBob e103@m.com e115@m.com\nDi e141@m.com e3@m.com\nCy e104@m.com e92@m.com e38@m.com\nAnn e84@m.com e36@m.com e60@m.com e114@m.com\n",
+        "expectedOutput": "Ann e0@m.com e108@m.com e114@m.com e120@m.com e126@m.com e12@m.com e132@m.com e138@m.com e144@m.com e18@m.com e24@m.com e30@m.com e36@m.com e42@m.com e48@m.com e60@m.com e66@m.com e6@m.com e72@m.com e78@m.com e84@m.com e90@m.com e96@m.com\nBob e103@m.com e109@m.com e115@m.com e121@m.com e133@m.com e139@m.com e13@m.com e145@m.com e1@m.com e31@m.com e37@m.com e43@m.com e49@m.com e55@m.com e61@m.com e67@m.com e73@m.com e79@m.com e7@m.com\nBob e85@m.com e97@m.com\nCy e104@m.com e110@m.com e116@m.com e122@m.com e128@m.com e140@m.com e146@m.com e14@m.com e20@m.com e26@m.com e2@m.com e32@m.com e38@m.com e44@m.com e50@m.com e56@m.com e62@m.com e68@m.com e74@m.com e80@m.com e86@m.com e8@m.com e92@m.com e98@m.com\nDi e105@m.com e111@m.com e117@m.com e123@m.com e135@m.com e141@m.com e147@m.com e15@m.com e27@m.com e3@m.com e45@m.com e51@m.com e57@m.com e63@m.com e69@m.com e75@m.com e81@m.com e93@m.com e9@m.com\nDi e39@m.com\nEd e100@m.com e10@m.com e112@m.com e130@m.com e136@m.com e148@m.com e16@m.com e22@m.com e28@m.com e34@m.com e4@m.com e52@m.com e58@m.com e64@m.com e70@m.com e76@m.com e82@m.com e88@m.com\nEd e124@m.com\nFlo e107@m.com e11@m.com e125@m.com e131@m.com e137@m.com e143@m.com e149@m.com e17@m.com e23@m.com e29@m.com e35@m.com e47@m.com e53@m.com e59@m.com e5@m.com e65@m.com e71@m.com e77@m.com e83@m.com e89@m.com e95@m.com\n",
+        "sample": false
+      }
+    ],
+    "order": 317
+  },
+  {
+    "slug": "disjoint-set-union",
+    "title": "Disjoint Set Union",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "design",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Start with `n` separate nodes `0` to `n - 1`. Run the commands in order: `union a b` joins the groups of `a` and `b`; `connected a b` reports `1` if they are in the same group, else `0`; `size a` reports how many nodes are in the group of `a`. Aim for almost constant time per command (union by size and path compression). Return the results of all `connected` and `size` commands.\n\n### Input\nLine 1: `n`.\nLine 2: `m`, the number of commands.\nThen `m` lines, each one command.\n\n### Output\nThe results as space-separated integers.\n\n### Constraints\n- `1 <= n <= 100`\n- `1 <= m <= 300`\n- At least one `connected` or `size` command\n\n### Examples\n**Example 1**\n```text\nInput:\n5\n8\nunion 0 1\nunion 1 2\nconnected 0 2\nconnected 0 3\nsize 0\nunion 3 4\nsize 4\nconnected 2 4\n\nOutput:\n1 0 3 2 0\n```\n\n**Example 2**\n```text\nInput:\n1\n2\nsize 0\nconnected 0 0\n\nOutput:\n1 1\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[] solve(int n, String[] ops) {\n        // Write your solution here\n        return new int[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int n = Integer.parseInt(lines.get(pos++).trim());\n        int opsRows = Integer.parseInt(new StringTokenizer(lines.get(pos++)).nextToken());\n        String[] ops = new String[opsRows];\n        for (int i = 0; i < opsRows; i++) ops[i] = lines.get(pos++);\n        int[] result = solve(n, ops);\n        System.out.println(Arrays.stream(result).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(n, ops):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    n = int(lines[pos]); pos += 1\n    ops_rows = int(lines[pos].split()[0]); pos += 1\n    ops = lines[pos:pos + ops_rows]; pos += ops_rows\n    result = solve(n, ops)\n    print(\" \".join(map(str, result)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(n, ops) {\n  // Write your solution here\n}\n\nconst n = parseInt(lines[pos++], 10);\nconst opsRows = parseInt(lines[pos++].trim().split(/\\s+/)[0], 10);\nconst ops = lines.slice(pos, pos + opsRows);\npos += opsRows;\nconst result = solve(n, ops);\nconsole.log(result.join(\" \"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> solve(int n, vector<string> ops) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int n = stoi(lines[pos++]);\n    int opsRows = stoi(lines[pos++]);\n    vector<string> ops(lines.begin() + pos, lines.begin() + pos + opsRows);\n    pos += opsRows;\n    vector<int> result = solve(n, ops);\n    for (size_t i = 0; i < result.size(); i++) {\n        if (i) cout << \" \";\n        cout << result[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "5\n8\nunion 0 1\nunion 1 2\nconnected 0 2\nconnected 0 3\nsize 0\nunion 3 4\nsize 4\nconnected 2 4\n",
+        "expectedOutput": "1 0 3 2 0\n",
+        "sample": true
+      },
+      {
+        "input": "1\n2\nsize 0\nconnected 0 0\n",
+        "expectedOutput": "1 1\n",
+        "sample": true
+      },
+      {
+        "input": "3\n4\nconnected 0 1\nunion 0 1\nconnected 0 1\nsize 1\n",
+        "expectedOutput": "0 1 2\n",
+        "sample": false
+      },
+      {
+        "input": "4\n5\nunion 0 1\nunion 2 3\nunion 1 2\nsize 3\nconnected 0 3\n",
+        "expectedOutput": "4 1\n",
+        "sample": false
+      },
+      {
+        "input": "6\n13\nconnected 4 0\nsize 1\nsize 3\nsize 0\nconnected 3 4\nunion 4 4\nsize 4\nunion 0 2\nsize 5\nconnected 3 2\nunion 2 0\nunion 2 2\nsize 1\n",
+        "expectedOutput": "0 1 1 1 0 1 1 0 1\n",
+        "sample": false
+      },
+      {
+        "input": "10\n26\nsize 6\nsize 4\nunion 5 5\nunion 6 7\nsize 1\nsize 2\nunion 3 4\nsize 3\nconnected 1 9\nunion 1 2\nunion 7 3\nunion 7 8\nunion 0 1\nunion 3 2\nunion 7 0\nunion 0 6\nunion 3 4\nunion 6 8\nsize 1\nunion 5 8\nsize 5\nsize 4\nunion 9 1\nunion 3 8\nsize 6\nsize 8\n",
+        "expectedOutput": "1 1 1 1 2 0 8 9 9 10 10\n",
+        "sample": false
+      },
+      {
+        "input": "20\n61\nunion 13 3\nunion 6 9\nunion 11 1\nsize 19\nunion 15 7\nconnected 17 9\nconnected 13 7\nsize 2\nsize 6\nconnected 10 2\nconnected 1 0\nconnected 7 14\nunion 5 10\nunion 0 9\nunion 8 16\nunion 4 17\nunion 16 10\nconnected 1 8\nunion 4 3\nunion 8 2\nconnected 5 9\nsize 4\nsize 5\nunion 13 16\nsize 11\nunion 8 8\nunion 17 5\nsize 7\nconnected 15 15\nconnected 11 19\nunion 8 5\nsize 14\nunion 14 18\nunion 1 12\nunion 3 13\nunion 6 19\nunion 14 12\nunion 1 8\nunion 3 16\nunion 0 8\nconnected 10 0\nconnected 19 18\nsize 6\nunion 13 8\nconnected 15 17\nconnected 11 10\nunion 14 4\nunion 2 6\nsize 2\nunion 10 6\nsize 16\nsize 16\nunion 4 14\nunion 4 11\nunion 12 12\nunion 1 10\nconnected 0 9\nunion 17 14\nunion 11 14\nconnected 1 9\nsize 15\n",
+        "expectedOutput": "1 0 0 1 2 0 0 0 0 0 4 5 2 2 1 0 1 1 1 18 0 1 18 18 18 1 1 2\n",
+        "sample": false
+      },
+      {
+        "input": "40\n121\nsize 30\nunion 28 30\nunion 39 7\nunion 32 24\nunion 20 15\nconnected 7 38\nunion 16 0\nconnected 14 11\nunion 35 22\nsize 12\nconnected 2 2\nconnected 31 25\nunion 26 6\nunion 21 4\nunion 11 1\nunion 38 22\nsize 19\nsize 23\nsize 25\nunion 9 37\nunion 24 7\nunion 34 33\nunion 37 10\nsize 6\nconnected 8 13\nsize 33\nconnected 15 17\nconnected 27 6\nconnected 19 5\nunion 17 7\nunion 7 24\nunion 11 39\nunion 22 3\nunion 27 16\nsize 36\nunion 33 22\nsize 28\nunion 10 22\nconnected 4 39\nsize 23\nconnected 6 33\nconnected 21 36\nunion 4 12\nunion 9 11\nunion 23 11\nconnected 6 8\nunion 0 4\nconnected 25 6\nunion 19 7\nunion 16 33\nunion 15 38\nconnected 10 9\nunion 16 17\nunion 36 38\nconnected 10 3\nconnected 4 29\nunion 35 36\nconnected 10 35\nunion 7 23\nconnected 17 14\nunion 3 0\nsize 15\nunion 26 30\nsize 20\nsize 24\nunion 14 12\nunion 28 4\nunion 15 16\nunion 10 26\nunion 18 25\nunion 29 2\nsize 28\nunion 0 28\nconnected 5 1\nunion 2 11\nunion 33 34\nconnected 2 34\nunion 25 22\nunion 10 25\nconnected 7 15\nunion 4 14\nunion 9 31\nconnected 20 14\nunion 29 26\nsize 8\nsize 0\nconnected 35 26\nunion 11 35\nconnected 25 17\nunion 1 24\nunion 30 31\nsize 17\nunion 25 37\nunion 4 16\nsize 34\nconnected 28 16\nunion 29 12\nunion 14 4\nunion 37 24\nunion 14 18\nunion 33 4\nunion 17 39\nunion 28 6\nunion 16 14\nunion 0 36\nconnected 20 33\nunion 35 9\nunion 32 8\nunion 35 7\nsize 38\nunion 28 13\nsize 26\nconnected 13 5\nsize 28\nunion 15 23\nsize 17\nsize 7\nunion 5 16\nconnected 16 9\nconnected 1 38\nsize 2\n",
+        "expectedOutput": "1 0 0 1 1 0 1 1 1 2 0 2 0 0 0 1 2 0 1 0 0 0 0 1 1 0 1 0 27 27 27 32 0 1 1 1 1 37 1 1 37 37 1 1 38 39 0 39 39 39 1 1 40\n",
+        "sample": false
+      },
+      {
+        "input": "80\n251\nconnected 49 43\nconnected 51 57\nsize 26\nconnected 74 76\nunion 2 44\nunion 67 48\nsize 0\nunion 7 32\nunion 9 66\nconnected 7 45\nunion 74 23\nunion 23 33\nunion 52 78\nunion 38 69\nconnected 65 55\nunion 33 24\nsize 77\nconnected 0 21\nconnected 64 65\nunion 4 20\nunion 8 68\nunion 26 51\nsize 28\nsize 74\nunion 36 15\nconnected 35 52\nconnected 23 37\nunion 25 23\nsize 70\nconnected 54 29\nsize 71\nsize 4\nsize 39\nunion 4 68\nunion 60 24\nunion 70 65\nconnected 43 77\nunion 44 26\nconnected 2 5\nunion 46 13\nconnected 60 71\nunion 46 75\nsize 51\nunion 0 20\nunion 54 23\nunion 50 68\nunion 5 7\nunion 41 12\nunion 25 11\nconnected 0 56\nconnected 69 51\nconnected 12 45\nconnected 17 75\nconnected 1 53\nunion 28 32\nconnected 39 48\nsize 0\nunion 33 59\nunion 51 55\nunion 53 57\nunion 23 5\nunion 51 55\nconnected 29 11\nunion 36 73\nunion 14 70\nunion 15 4\nconnected 29 70\nunion 46 48\nsize 65\nunion 67 70\nunion 2 63\nsize 20\nunion 34 44\nunion 9 28\nunion 66 75\nunion 23 72\nunion 70 38\nsize 19\nunion 71 42\nunion 30 47\nconnected 72 66\nunion 74 45\nconnected 12 48\nunion 3 1\nsize 28\nunion 55 17\nconnected 43 2\nunion 40 44\nsize 61\nunion 49 79\nunion 65 65\nsize 39\nunion 6 62\nunion 35 12\nunion 12 24\nunion 56 16\nunion 19 69\nunion 33 14\nunion 60 46\nsize 60\nconnected 13 41\nunion 36 67\nsize 67\nsize 24\nunion 52 12\nsize 7\nunion 54 77\nunion 7 30\nconnected 12 18\nunion 34 35\nunion 20 32\nunion 51 73\nsize 53\nunion 7 66\nsize 15\nconnected 7 21\nsize 50\nunion 43 40\nunion 5 18\nunion 49 36\nunion 59 36\nunion 58 74\nconnected 79 57\nsize 54\nconnected 1 77\nconnected 65 76\nsize 0\nunion 2 12\nconnected 16 12\nunion 76 20\nunion 6 24\nunion 65 8\nunion 19 47\nunion 43 19\nsize 70\nunion 28 66\nsize 73\nunion 19 17\nunion 57 30\nunion 75 60\nunion 44 47\nunion 74 49\nsize 39\nunion 6 10\nunion 58 41\nunion 16 5\nunion 29 74\nsize 51\nconnected 66 30\nunion 50 59\nconnected 43 66\nconnected 73 68\nunion 8 24\nconnected 3 65\nconnected 17 0\nsize 3\nsize 5\nunion 15 44\nconnected 61 52\nunion 70 58\nconnected 75 78\nunion 4 76\nunion 4 31\nunion 39 63\nconnected 61 66\nunion 64 47\nunion 69 30\nunion 30 62\nconnected 38 31\nunion 72 37\nconnected 49 30\nconnected 62 61\nconnected 63 38\nunion 37 30\nunion 35 13\nconnected 24 9\nconnected 65 23\nunion 8 17\nconnected 56 34\nsize 20\nconnected 67 1\nunion 44 19\nsize 31\nconnected 29 40\nconnected 71 64\nunion 55 17\nsize 2\nsize 51\nunion 49 34\nunion 33 58\nsize 37\nconnected 16 14\nunion 40 41\nconnected 3 51\nunion 18 18\nconnected 18 14\nsize 7\nunion 70 8\nunion 47 14\nunion 31 25\nunion 10 22\nconnected 78 52\nsize 38\nconnected 72 39\nunion 52 37\nunion 23 8\nsize 68\nsize 45\nunion 33 47\nunion 64 1\nconnected 54 7\nunion 8 40\nconnected 27 34\nconnected 66 68\nsize 49\nunion 28 14\nsize 5\nunion 2 39\nconnected 44 9\nunion 17 52\nunion 54 50\nconnected 54 23\nunion 14 54\nsize 25\nunion 64 47\nsize 48\nunion 44 27\nunion 15 35\nsize 52\nunion 63 72\nunion 58 63\nconnected 11 69\nsize 34\nconnected 43 78\nunion 65 77\nunion 20 34\nconnected 9 53\nunion 29 9\nunion 8 48\nsize 44\nunion 36 60\nsize 36\nunion 73 40\nconnected 17 72\nconnected 18 14\nsize 53\nconnected 7 55\nsize 17\nsize 18\nunion 66 20\nsize 40\n",
+        "expectedOutput": "0 0 1 0 1 0 0 1 0 0 1 4 0 0 1 0 1 2 1 0 0 0 4 0 0 0 0 0 0 6 0 0 3 9 1 1 0 27 0 1 1 31 1 40 40 42 0 2 54 0 54 0 59 0 0 59 0 62 62 1 68 1 1 1 0 1 2 68 0 1 0 1 1 0 1 1 1 1 72 0 72 1 0 72 72 72 1 0 1 72 1 73 1 73 73 1 0 1 75 75 1 1 75 75 76 1 76 1 1 76 76 1 1 76 1 76 76 76\n",
+        "sample": false
+      },
+      {
+        "input": "100\n301\nconnected 13 31\nunion 18 81\nunion 53 24\nconnected 87 79\nsize 93\nunion 42 21\nconnected 55 91\nconnected 5 10\nconnected 99 84\nunion 72 99\nsize 80\nunion 50 11\nunion 4 61\nconnected 75 54\nconnected 6 23\nunion 29 20\nunion 20 70\nsize 48\nunion 53 39\nunion 35 90\nunion 78 90\nunion 96 59\nunion 23 13\nunion 57 28\nunion 33 54\nconnected 38 93\nunion 21 42\nconnected 67 53\nunion 51 5\nsize 9\nconnected 30 9\nunion 66 93\nconnected 54 11\nsize 96\nsize 10\nsize 57\nconnected 37 58\nconnected 84 50\nunion 91 82\nsize 25\nunion 75 84\nunion 43 0\nconnected 34 68\nconnected 26 26\nsize 97\nunion 86 79\nsize 24\nunion 10 31\nconnected 44 7\nconnected 37 71\nunion 71 12\nconnected 88 1\nunion 79 67\nsize 10\nunion 48 96\nconnected 95 71\nunion 8 24\nunion 70 48\nunion 29 92\nconnected 12 0\nunion 91 38\nunion 8 76\nconnected 27 28\nsize 73\nunion 20 24\nconnected 91 53\nunion 33 42\nsize 32\nunion 93 62\nunion 62 78\nunion 91 63\nunion 46 56\nconnected 89 41\nunion 98 84\nunion 75 97\nsize 24\nsize 66\nsize 17\nsize 28\nunion 39 5\nsize 48\nunion 35 8\nunion 68 74\nsize 79\nsize 76\nunion 0 24\nconnected 75 73\nconnected 32 87\nunion 99 57\nunion 21 64\nunion 25 79\nunion 44 31\nunion 5 33\nsize 42\nsize 64\nconnected 56 47\nconnected 83 32\nsize 36\nunion 86 41\nconnected 98 90\nconnected 78 27\nconnected 8 40\nsize 58\nunion 22 33\nconnected 97 28\nconnected 9 42\nconnected 75 45\nsize 47\nsize 2\nconnected 24 9\nunion 46 24\nunion 16 33\nunion 66 92\nunion 14 56\nsize 2\nsize 9\nconnected 64 43\nconnected 61 14\nconnected 24 54\nunion 39 17\nsize 37\nunion 6 64\nunion 39 92\nunion 5 28\nunion 49 62\nsize 69\nsize 56\nconnected 8 36\nsize 90\nsize 91\nsize 74\nsize 40\nsize 74\nconnected 10 29\nsize 1\nconnected 67 29\nunion 47 15\nconnected 8 50\nconnected 15 40\nunion 71 1\nunion 90 32\nunion 6 55\nconnected 70 59\nunion 21 98\nsize 42\nconnected 14 3\nconnected 15 84\nunion 12 67\nunion 10 22\nsize 68\nconnected 93 81\nunion 80 7\nsize 22\nsize 93\nunion 97 19\nsize 68\nunion 98 7\nconnected 0 86\nunion 60 54\nsize 44\nsize 19\nconnected 27 46\nunion 80 90\nunion 75 84\nunion 75 39\nconnected 19 76\nconnected 54 95\nunion 34 40\nsize 35\nunion 46 35\nunion 59 75\nconnected 54 10\nunion 65 25\nconnected 34 84\nconnected 6 34\nunion 53 66\nunion 83 92\nunion 62 24\nunion 95 95\nconnected 91 6\nunion 63 16\nconnected 93 45\nconnected 80 74\nconnected 69 83\nconnected 67 35\nconnected 76 50\nsize 16\nsize 43\nunion 63 74\nunion 37 51\nsize 17\nsize 76\nconnected 73 13\nconnected 23 63\nunion 55 69\nunion 1 48\nconnected 1 7\nunion 64 99\nsize 63\nconnected 83 19\nconnected 13 18\nsize 8\nsize 66\nunion 78 18\nconnected 68 63\nsize 93\nunion 41 23\nconnected 8 93\nunion 87 13\nconnected 43 65\nunion 94 34\nunion 40 90\nunion 70 53\nunion 47 78\nsize 92\nconnected 84 0\nconnected 96 85\nunion 89 78\nunion 38 9\nconnected 18 83\nsize 12\nunion 88 70\nsize 66\nunion 80 91\nunion 32 73\nsize 62\nunion 68 13\nconnected 44 97\nsize 61\nconnected 3 70\nsize 88\nconnected 11 6\nunion 11 45\nunion 91 57\nunion 1 32\nconnected 86 97\nsize 10\nsize 54\nunion 18 82\nconnected 47 75\nunion 65 48\nunion 5 76\nunion 15 41\nsize 15\nsize 64\nsize 4\nunion 14 25\nsize 56\nconnected 17 58\nconnected 66 62\nsize 41\nsize 9\nsize 90\nsize 74\nunion 21 95\nunion 29 66\nunion 96 96\nconnected 65 17\nunion 43 62\nunion 80 97\nunion 48 26\nunion 3 8\nconnected 64 28\nconnected 27 84\nunion 30 17\nunion 16 45\nunion 70 72\nconnected 98 69\nconnected 59 59\nsize 51\nunion 36 48\nunion 64 37\nunion 66 50\nunion 77 45\nsize 20\nconnected 63 32\nunion 75 20\nconnected 98 66\nunion 49 90\nunion 67 70\nunion 86 64\nunion 37 11\nunion 70 96\nsize 37\nunion 49 99\nunion 69 19\nunion 64 99\nsize 32\nconnected 60 78\nunion 94 52\nconnected 79 16\nunion 51 95\nunion 5 35\nconnected 60 13\nconnected 16 60\nunion 43 86\nsize 69\nunion 10 21\nunion 82 38\nsize 36\nsize 39\n",
+        "expectedOutput": "0 0 1 0 0 0 1 0 0 1 0 0 1 0 0 2 1 2 0 0 1 0 1 1 3 0 0 0 2 0 0 0 1 0 1 0 12 6 1 2 14 3 20 0 0 27 27 0 0 1 0 0 0 1 0 0 0 1 1 0 1 1 1 0 1 1 1 39 0 39 4 2 1 2 0 1 0 0 0 1 45 0 0 2 0 48 48 2 0 52 52 0 1 0 52 1 0 0 0 0 0 0 0 0 57 57 60 60 0 0 1 70 1 0 70 70 1 72 1 1 80 1 0 1 82 83 84 1 2 0 84 0 1 84 84 1 84 84 2 84 0 1 84 84 84 84 1 1 0 1 1 91 93 1 1 93 93 1 1 1 1 94 94 94\n",
+        "sample": false
+      }
+    ],
+    "order": 318
   },
   {
     "slug": "swim-in-rising-water",
@@ -26518,7 +26944,7 @@
         "sample": false
       }
     ],
-    "order": 314
+    "order": 319
   },
   {
     "slug": "m-coloring-problem",
@@ -26574,7 +27000,7 @@
         "sample": false
       }
     ],
-    "order": 315
+    "order": 320
   },
   {
     "slug": "strongly-connected-components-kosaraju",
@@ -26680,7 +27106,7 @@
         "sample": false
       }
     ],
-    "order": 316
+    "order": 321
   },
   {
     "slug": "critical-connections-in-a-network",
@@ -26791,7 +27217,7 @@
         "sample": false
       }
     ],
-    "order": 317
+    "order": 322
   },
   {
     "slug": "articulation-point-in-graph",
@@ -26902,7 +27328,7 @@
         "sample": false
       }
     ],
-    "order": 318
+    "order": 323
   },
   {
     "slug": "word-ladder",
@@ -26974,7 +27400,7 @@
         "sample": false
       }
     ],
-    "order": 319
+    "order": 324
   },
   {
     "slug": "making-a-large-island",
@@ -27056,7 +27482,7 @@
         "sample": false
       }
     ],
-    "order": 320
+    "order": 325
   },
   {
     "slug": "alien-dictionary",
@@ -27132,7 +27558,7 @@
         "sample": false
       }
     ],
-    "order": 321
+    "order": 326
   },
   {
     "slug": "word-ladder-ii",
@@ -27193,7 +27619,7 @@
         "sample": false
       }
     ],
-    "order": 322
+    "order": 327
   },
   {
     "slug": "number-of-islands-ii",
@@ -27254,7 +27680,7 @@
         "sample": false
       }
     ],
-    "order": 323
+    "order": 328
   },
   {
     "slug": "best-time-to-buy-and-sell-stock",
@@ -27351,7 +27777,7 @@
         "sample": false
       }
     ],
-    "order": 324
+    "order": 329
   },
   {
     "slug": "climbing-stairs",
@@ -27452,7 +27878,7 @@
         "sample": false
       }
     ],
-    "order": 325
+    "order": 330
   },
   {
     "slug": "min-cost-climbing-stairs",
@@ -27541,7 +27967,7 @@
         "sample": false
       }
     ],
-    "order": 326
+    "order": 331
   },
   {
     "slug": "counting-bits",
@@ -27620,7 +28046,7 @@
         "sample": false
       }
     ],
-    "order": 327
+    "order": 332
   },
   {
     "slug": "is-subsequence",
@@ -27715,7 +28141,7 @@
         "sample": false
       }
     ],
-    "order": 328
+    "order": 333
   },
   {
     "slug": "pascals-triangle",
@@ -27811,7 +28237,7 @@
         "sample": false
       }
     ],
-    "order": 329
+    "order": 334
   },
   {
     "slug": "frog-jump",
@@ -27876,7 +28302,7 @@
         "sample": false
       }
     ],
-    "order": 330
+    "order": 335
   },
   {
     "slug": "maximum-subarray",
@@ -27973,7 +28399,7 @@
         "sample": false
       }
     ],
-    "order": 331
+    "order": 336
   },
   {
     "slug": "coin-change",
@@ -28069,7 +28495,7 @@
         "sample": false
       }
     ],
-    "order": 332
+    "order": 337
   },
   {
     "slug": "house-robber",
@@ -28160,7 +28586,7 @@
         "sample": false
       }
     ],
-    "order": 333
+    "order": 338
   },
   {
     "slug": "longest-increasing-subsequence",
@@ -28248,7 +28674,7 @@
         "sample": false
       }
     ],
-    "order": 334
+    "order": 339
   },
   {
     "slug": "jump-game",
@@ -28345,7 +28771,7 @@
         "sample": false
       }
     ],
-    "order": 335
+    "order": 340
   },
   {
     "slug": "unique-paths",
@@ -28446,7 +28872,7 @@
         "sample": false
       }
     ],
-    "order": 336
+    "order": 341
   },
   {
     "slug": "maximum-product-subarray",
@@ -28537,7 +28963,7 @@
         "sample": false
       }
     ],
-    "order": 337
+    "order": 342
   },
   {
     "slug": "longest-palindromic-substring-length",
@@ -28633,7 +29059,7 @@
         "sample": false
       }
     ],
-    "order": 338
+    "order": 343
   },
   {
     "slug": "longest-common-subsequence",
@@ -28725,7 +29151,7 @@
         "sample": false
       }
     ],
-    "order": 339
+    "order": 344
   },
   {
     "slug": "partition-equal-subset-sum",
@@ -28816,7 +29242,7 @@
         "sample": false
       }
     ],
-    "order": 340
+    "order": 345
   },
   {
     "slug": "maximal-square",
@@ -28910,7 +29336,7 @@
         "sample": false
       }
     ],
-    "order": 341
+    "order": 346
   },
   {
     "slug": "decode-ways",
@@ -29009,7 +29435,7 @@
         "sample": false
       }
     ],
-    "order": 342
+    "order": 347
   },
   {
     "slug": "unique-paths-ii",
@@ -29099,7 +29525,7 @@
         "sample": false
       }
     ],
-    "order": 343
+    "order": 348
   },
   {
     "slug": "house-robber-ii",
@@ -29194,7 +29620,7 @@
         "sample": false
       }
     ],
-    "order": 344
+    "order": 349
   },
   {
     "slug": "jump-game-ii",
@@ -29285,7 +29711,7 @@
         "sample": false
       }
     ],
-    "order": 345
+    "order": 350
   },
   {
     "slug": "minimum-path-sum",
@@ -29380,7 +29806,7 @@
         "sample": false
       }
     ],
-    "order": 346
+    "order": 351
   },
   {
     "slug": "word-break",
@@ -29502,7 +29928,7 @@
         "sample": false
       }
     ],
-    "order": 347
+    "order": 352
   },
   {
     "slug": "palindromic-substrings",
@@ -29617,7 +30043,7 @@
         "sample": false
       }
     ],
-    "order": 348
+    "order": 353
   },
   {
     "slug": "target-sum",
@@ -29712,7 +30138,7 @@
         "sample": false
       }
     ],
-    "order": 349
+    "order": 354
   },
   {
     "slug": "delete-and-earn",
@@ -29816,7 +30242,7 @@
         "sample": false
       }
     ],
-    "order": 350
+    "order": 355
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
@@ -29921,7 +30347,7 @@
         "sample": false
       }
     ],
-    "order": 351
+    "order": 356
   },
   {
     "slug": "minimum-falling-path-sum",
@@ -30011,7 +30437,7 @@
         "sample": false
       }
     ],
-    "order": 352
+    "order": 357
   },
   {
     "slug": "integer-break",
@@ -30120,7 +30546,7 @@
         "sample": false
       }
     ],
-    "order": 353
+    "order": 358
   },
   {
     "slug": "coin-change-ii",
@@ -30220,7 +30646,7 @@
         "sample": false
       }
     ],
-    "order": 354
+    "order": 359
   },
   {
     "slug": "maximum-sum-circular-subarray",
@@ -30319,7 +30745,7 @@
         "sample": false
       }
     ],
-    "order": 355
+    "order": 360
   },
   {
     "slug": "zero-one-knapsack",
@@ -30410,7 +30836,7 @@
         "sample": false
       }
     ],
-    "order": 356
+    "order": 361
   },
   {
     "slug": "rod-cutting",
@@ -30491,7 +30917,7 @@
         "sample": false
       }
     ],
-    "order": 357
+    "order": 362
   },
   {
     "slug": "longest-palindromic-subsequence",
@@ -30592,7 +31018,7 @@
         "sample": false
       }
     ],
-    "order": 358
+    "order": 363
   },
   {
     "slug": "subset-sum-equal-to-target",
@@ -30683,7 +31109,7 @@
         "sample": false
       }
     ],
-    "order": 359
+    "order": 364
   },
   {
     "slug": "longest-common-substring",
@@ -30764,7 +31190,7 @@
         "sample": false
       }
     ],
-    "order": 360
+    "order": 365
   },
   {
     "slug": "maximum-sum-increasing-subsequence",
@@ -30855,7 +31281,7 @@
         "sample": false
       }
     ],
-    "order": 361
+    "order": 366
   },
   {
     "slug": "longest-bitonic-subsequence",
@@ -30946,7 +31372,7 @@
         "sample": false
       }
     ],
-    "order": 362
+    "order": 367
   },
   {
     "slug": "number-of-longest-increasing-subsequences",
@@ -31032,7 +31458,7 @@
         "sample": false
       }
     ],
-    "order": 363
+    "order": 368
   },
   {
     "slug": "0-1-knapsack",
@@ -31102,7 +31528,7 @@
         "sample": false
       }
     ],
-    "order": 364
+    "order": 369
   },
   {
     "slug": "unbounded-knapsack",
@@ -31182,7 +31608,7 @@
         "sample": false
       }
     ],
-    "order": 365
+    "order": 370
   },
   {
     "slug": "ninja-training",
@@ -31242,7 +31668,7 @@
         "sample": false
       }
     ],
-    "order": 366
+    "order": 371
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
@@ -31303,7 +31729,7 @@
         "sample": false
       }
     ],
-    "order": 367
+    "order": 372
   },
   {
     "slug": "triangle",
@@ -31368,7 +31794,7 @@
         "sample": false
       }
     ],
-    "order": 368
+    "order": 373
   },
   {
     "slug": "minimum-subset-sum-difference",
@@ -31438,7 +31864,7 @@
         "sample": false
       }
     ],
-    "order": 369
+    "order": 374
   },
   {
     "slug": "count-partitions-with-given-difference",
@@ -31503,7 +31929,7 @@
         "sample": false
       }
     ],
-    "order": 370
+    "order": 375
   },
   {
     "slug": "minimum-number-of-deletions-and-insertions",
@@ -31579,7 +32005,7 @@
         "sample": false
       }
     ],
-    "order": 371
+    "order": 376
   },
   {
     "slug": "longest-string-chain",
@@ -31646,7 +32072,7 @@
         "sample": false
       }
     ],
-    "order": 372
+    "order": 377
   },
   {
     "slug": "largest-divisible-subset",
@@ -31717,7 +32143,7 @@
         "sample": false
       }
     ],
-    "order": 373
+    "order": 378
   },
   {
     "slug": "partition-array-for-maximum-sum",
@@ -31788,7 +32214,7 @@
         "sample": false
       }
     ],
-    "order": 374
+    "order": 379
   },
   {
     "slug": "count-square-submatrices-with-all-ones",
@@ -31859,7 +32285,7 @@
         "sample": false
       }
     ],
-    "order": 375
+    "order": 380
   },
   {
     "slug": "valid-parenthesis-string",
@@ -31981,7 +32407,7 @@
         "sample": false
       }
     ],
-    "order": 376
+    "order": 381
   },
   {
     "slug": "frog-jump-with-k-distance",
@@ -32067,7 +32493,7 @@
         "sample": false
       }
     ],
-    "order": 377
+    "order": 382
   },
   {
     "slug": "minimum-difference-subset-sum",
@@ -32153,7 +32579,7 @@
         "sample": false
       }
     ],
-    "order": 378
+    "order": 383
   },
   {
     "slug": "minimum-sum-partition",
@@ -32217,7 +32643,7 @@
         "sample": false
       }
     ],
-    "order": 379
+    "order": 384
   },
   {
     "slug": "ones-and-zeroes",
@@ -32277,7 +32703,7 @@
         "sample": false
       }
     ],
-    "order": 380
+    "order": 385
   },
   {
     "slug": "maximum-length-of-repeated-subarray",
@@ -32337,7 +32763,7 @@
         "sample": false
       }
     ],
-    "order": 381
+    "order": 386
   },
   {
     "slug": "edit-distance",
@@ -32434,7 +32860,7 @@
         "sample": false
       }
     ],
-    "order": 382
+    "order": 387
   },
   {
     "slug": "longest-valid-parentheses",
@@ -32539,7 +32965,7 @@
         "sample": false
       }
     ],
-    "order": 383
+    "order": 388
   },
   {
     "slug": "split-array-largest-sum",
@@ -32626,7 +33052,7 @@
         "sample": false
       }
     ],
-    "order": 384
+    "order": 389
   },
   {
     "slug": "distinct-subsequences",
@@ -32736,7 +33162,7 @@
         "sample": false
       }
     ],
-    "order": 385
+    "order": 390
   },
   {
     "slug": "regular-expression-matching",
@@ -32875,7 +33301,7 @@
         "sample": false
       }
     ],
-    "order": 386
+    "order": 391
   },
   {
     "slug": "burst-balloons",
@@ -32975,7 +33401,7 @@
         "sample": false
       }
     ],
-    "order": 387
+    "order": 392
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iii",
@@ -33075,7 +33501,7 @@
         "sample": false
       }
     ],
-    "order": 388
+    "order": 393
   },
   {
     "slug": "interleaving-string",
@@ -33194,7 +33620,7 @@
         "sample": false
       }
     ],
-    "order": 389
+    "order": 394
   },
   {
     "slug": "wildcard-matching",
@@ -33354,7 +33780,7 @@
         "sample": false
       }
     ],
-    "order": 390
+    "order": 395
   },
   {
     "slug": "maximal-rectangle",
@@ -33452,7 +33878,7 @@
         "sample": false
       }
     ],
-    "order": 391
+    "order": 396
   },
   {
     "slug": "matrix-chain-multiplication",
@@ -33538,7 +33964,7 @@
         "sample": false
       }
     ],
-    "order": 392
+    "order": 397
   },
   {
     "slug": "palindrome-partitioning-ii",
@@ -33649,7 +34075,7 @@
         "sample": false
       }
     ],
-    "order": 393
+    "order": 398
   },
   {
     "slug": "egg-dropping-puzzle",
@@ -33771,7 +34197,7 @@
         "sample": false
       }
     ],
-    "order": 394
+    "order": 399
   },
   {
     "slug": "maximum-profit-in-job-scheduling",
@@ -33853,7 +34279,7 @@
         "sample": false
       }
     ],
-    "order": 395
+    "order": 400
   },
   {
     "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
@@ -33944,7 +34370,7 @@
         "sample": false
       }
     ],
-    "order": 396
+    "order": 401
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iv",
@@ -34009,7 +34435,7 @@
         "sample": false
       }
     ],
-    "order": 397
+    "order": 402
   },
   {
     "slug": "minimum-cost-to-cut-a-stick",
@@ -34069,7 +34495,7 @@
         "sample": false
       }
     ],
-    "order": 398
+    "order": 403
   },
   {
     "slug": "cherry-pickup-ii",
@@ -34140,7 +34566,7 @@
         "sample": false
       }
     ],
-    "order": 399
+    "order": 404
   },
   {
     "slug": "shortest-common-supersequence",
@@ -34216,7 +34642,7 @@
         "sample": false
       }
     ],
-    "order": 400
+    "order": 405
   },
   {
     "slug": "boolean-parenthesization",
@@ -34307,7 +34733,7 @@
         "sample": false
       }
     ],
-    "order": 401
+    "order": 406
   },
   {
     "slug": "cherry-pickup",
@@ -34403,7 +34829,7 @@
         "sample": false
       }
     ],
-    "order": 402
+    "order": 407
   },
   {
     "slug": "count-palindromic-subsequences",
@@ -34478,7 +34904,7 @@
         "sample": false
       }
     ],
-    "order": 403
+    "order": 408
   },
   {
     "slug": "assign-cookies",
@@ -34574,7 +35000,7 @@
         "sample": false
       }
     ],
-    "order": 404
+    "order": 409
   },
   {
     "slug": "can-place-flowers",
@@ -34673,7 +35099,7 @@
         "sample": false
       }
     ],
-    "order": 405
+    "order": 410
   },
   {
     "slug": "lemonade-change",
@@ -34798,7 +35224,7 @@
         "sample": false
       }
     ],
-    "order": 406
+    "order": 411
   },
   {
     "slug": "minimum-number-of-coins",
@@ -34899,7 +35325,7 @@
         "sample": false
       }
     ],
-    "order": 407
+    "order": 412
   },
   {
     "slug": "shortest-job-first",
@@ -34964,7 +35390,7 @@
         "sample": false
       }
     ],
-    "order": 408
+    "order": 413
   },
   {
     "slug": "maximum-units-on-a-truck",
@@ -35019,7 +35445,7 @@
         "sample": false
       }
     ],
-    "order": 409
+    "order": 414
   },
   {
     "slug": "container-with-most-water",
@@ -35110,7 +35536,7 @@
         "sample": false
       }
     ],
-    "order": 410
+    "order": 415
   },
   {
     "slug": "gas-station",
@@ -35194,7 +35620,7 @@
         "sample": false
       }
     ],
-    "order": 411
+    "order": 416
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-ii",
@@ -35284,7 +35710,7 @@
         "sample": false
       }
     ],
-    "order": 412
+    "order": 417
   },
   {
     "slug": "partition-labels",
@@ -35379,7 +35805,7 @@
         "sample": false
       }
     ],
-    "order": 413
+    "order": 418
   },
   {
     "slug": "n-meetings-in-one-room",
@@ -35451,7 +35877,7 @@
         "sample": false
       }
     ],
-    "order": 414
+    "order": 419
   },
   {
     "slug": "minimum-platforms",
@@ -35523,7 +35949,7 @@
         "sample": false
       }
     ],
-    "order": 415
+    "order": 420
   },
   {
     "slug": "job-sequencing-problem",
@@ -35595,7 +36021,7 @@
         "sample": false
       }
     ],
-    "order": 416
+    "order": 421
   },
   {
     "slug": "fractional-knapsack",
@@ -35656,7 +36082,7 @@
         "sample": false
       }
     ],
-    "order": 417
+    "order": 422
   },
   {
     "slug": "page-faults-in-lru",
@@ -35722,7 +36148,7 @@
         "sample": false
       }
     ],
-    "order": 418
+    "order": 423
   },
   {
     "slug": "queue-reconstruction-by-height",
@@ -35783,7 +36209,7 @@
         "sample": false
       }
     ],
-    "order": 419
+    "order": 424
   },
   {
     "slug": "boats-to-save-people",
@@ -35849,7 +36275,7 @@
         "sample": false
       }
     ],
-    "order": 420
+    "order": 425
   },
   {
     "slug": "candy",
@@ -35949,7 +36375,7 @@
         "sample": false
       }
     ],
-    "order": 421
+    "order": 426
   },
   {
     "slug": "non-overlapping-intervals",
@@ -36045,7 +36471,7 @@
         "sample": false
       }
     ],
-    "order": 422
+    "order": 427
   },
   {
     "slug": "insert-interval",
@@ -36140,7 +36566,7 @@
         "sample": false
       }
     ],
-    "order": 423
+    "order": 428
   },
   {
     "slug": "minimum-number-of-arrows-to-burst-balloons",
@@ -36235,7 +36661,7 @@
         "sample": false
       }
     ],
-    "order": 424
+    "order": 429
   },
   {
     "slug": "palindrome-number",
@@ -36343,7 +36769,7 @@
         "sample": false
       }
     ],
-    "order": 425
+    "order": 430
   },
   {
     "slug": "single-number",
@@ -36438,7 +36864,7 @@
         "sample": false
       }
     ],
-    "order": 426
+    "order": 431
   },
   {
     "slug": "missing-number",
@@ -36524,7 +36950,7 @@
         "sample": false
       }
     ],
-    "order": 427
+    "order": 432
   },
   {
     "slug": "number-of-1-bits",
@@ -36618,7 +37044,7 @@
         "sample": false
       }
     ],
-    "order": 428
+    "order": 433
   },
   {
     "slug": "power-of-two",
@@ -36723,7 +37149,7 @@
         "sample": false
       }
     ],
-    "order": 429
+    "order": 434
   },
   {
     "slug": "happy-number",
@@ -36797,7 +37223,7 @@
         "sample": false
       }
     ],
-    "order": 430
+    "order": 435
   },
   {
     "slug": "roman-to-integer",
@@ -36903,7 +37329,7 @@
         "sample": false
       }
     ],
-    "order": 431
+    "order": 436
   },
   {
     "slug": "excel-sheet-column-number",
@@ -36997,7 +37423,7 @@
         "sample": false
       }
     ],
-    "order": 432
+    "order": 437
   },
   {
     "slug": "plus-one",
@@ -37091,7 +37517,7 @@
         "sample": false
       }
     ],
-    "order": 433
+    "order": 438
   },
   {
     "slug": "hamming-distance",
@@ -37194,7 +37620,7 @@
         "sample": false
       }
     ],
-    "order": 434
+    "order": 439
   },
   {
     "slug": "sum-of-two-integers",
@@ -37298,7 +37724,7 @@
         "sample": false
       }
     ],
-    "order": 435
+    "order": 440
   },
   {
     "slug": "count-digits",
@@ -37367,7 +37793,7 @@
         "sample": false
       }
     ],
-    "order": 436
+    "order": 441
   },
   {
     "slug": "gcd-of-two-numbers",
@@ -37436,7 +37862,7 @@
         "sample": false
       }
     ],
-    "order": 437
+    "order": 442
   },
   {
     "slug": "armstrong-number",
@@ -37515,7 +37941,7 @@
         "sample": false
       }
     ],
-    "order": 438
+    "order": 443
   },
   {
     "slug": "divisors-of-a-number",
@@ -37589,7 +38015,7 @@
         "sample": false
       }
     ],
-    "order": 439
+    "order": 444
   },
   {
     "slug": "check-prime-number",
@@ -37668,7 +38094,7 @@
         "sample": false
       }
     ],
-    "order": 440
+    "order": 445
   },
   {
     "slug": "largest-odd-number-in-a-string",
@@ -37738,7 +38164,7 @@
         "sample": false
       }
     ],
-    "order": 441
+    "order": 446
   },
   {
     "slug": "minimum-bit-flips-to-convert-number",
@@ -37828,7 +38254,7 @@
         "sample": false
       }
     ],
-    "order": 442
+    "order": 447
   },
   {
     "slug": "xor-of-numbers-in-a-range",
@@ -37918,7 +38344,7 @@
         "sample": false
       }
     ],
-    "order": 443
+    "order": 448
   },
   {
     "slug": "fibonacci-number",
@@ -37993,7 +38419,7 @@
         "sample": false
       }
     ],
-    "order": 444
+    "order": 449
   },
   {
     "slug": "prime-factors",
@@ -38072,7 +38498,7 @@
         "sample": false
       }
     ],
-    "order": 445
+    "order": 450
   },
   {
     "slug": "check-if-ith-bit-is-set",
@@ -38141,7 +38567,7 @@
         "sample": false
       }
     ],
-    "order": 446
+    "order": 451
   },
   {
     "slug": "set-the-rightmost-unset-bit",
@@ -38220,7 +38646,7 @@
         "sample": false
       }
     ],
-    "order": 447
+    "order": 452
   },
   {
     "slug": "count-primes",
@@ -38305,7 +38731,7 @@
         "sample": false
       }
     ],
-    "order": 448
+    "order": 453
   },
   {
     "slug": "fast-power-mod",
@@ -38399,7 +38825,7 @@
         "sample": false
       }
     ],
-    "order": 449
+    "order": 454
   },
   {
     "slug": "reverse-integer",
@@ -38507,7 +38933,7 @@
         "sample": false
       }
     ],
-    "order": 450
+    "order": 455
   },
   {
     "slug": "rotate-image",
@@ -38594,7 +39020,7 @@
         "sample": false
       }
     ],
-    "order": 451
+    "order": 456
   },
   {
     "slug": "bitwise-and-of-numbers-range",
@@ -38698,7 +39124,7 @@
         "sample": false
       }
     ],
-    "order": 452
+    "order": 457
   },
   {
     "slug": "single-number-ii",
@@ -38798,7 +39224,7 @@
         "sample": false
       }
     ],
-    "order": 453
+    "order": 458
   },
   {
     "slug": "find-the-repeating-and-missing-number",
@@ -38855,7 +39281,7 @@
         "sample": false
       }
     ],
-    "order": 454
+    "order": 459
   },
   {
     "slug": "count-subarrays-with-given-xor",
@@ -38917,7 +39343,7 @@
         "sample": false
       }
     ],
-    "order": 455
+    "order": 460
   },
   {
     "slug": "string-to-integer-atoi",
@@ -39008,7 +39434,7 @@
         "sample": false
       }
     ],
-    "order": 456
+    "order": 461
   },
   {
     "slug": "integer-to-roman",
@@ -39104,7 +39530,7 @@
         "sample": false
       }
     ],
-    "order": 457
+    "order": 462
   },
   {
     "slug": "maximum-xor-of-two-numbers-in-an-array",
@@ -39191,7 +39617,7 @@
         "sample": false
       }
     ],
-    "order": 458
+    "order": 463
   },
   {
     "slug": "divide-two-integers",
@@ -39367,7 +39793,7 @@
         "sample": false
       }
     ],
-    "order": 459
+    "order": 464
   },
   {
     "slug": "single-number-iii",
@@ -39433,7 +39859,7 @@
         "sample": false
       }
     ],
-    "order": 460
+    "order": 465
   },
   {
     "slug": "count-total-set-bits",
@@ -39563,7 +39989,7 @@
         "sample": false
       }
     ],
-    "order": 461
+    "order": 466
   },
   {
     "slug": "count-good-numbers",
@@ -39643,7 +40069,7 @@
         "sample": false
       }
     ],
-    "order": 462
+    "order": 467
   },
   {
     "slug": "count-primes-in-ranges",
@@ -39703,7 +40129,7 @@
         "sample": false
       }
     ],
-    "order": 463
+    "order": 468
   },
   {
     "slug": "gray-code",
@@ -39773,7 +40199,7 @@
         "sample": false
       }
     ],
-    "order": 464
+    "order": 469
   },
   {
     "slug": "permutation-sequence",
@@ -39839,7 +40265,7 @@
         "sample": false
       }
     ],
-    "order": 465
+    "order": 470
   },
   {
     "slug": "maximum-xor-with-an-element-from-array",
@@ -39901,7 +40327,7 @@
         "sample": false
       }
     ],
-    "order": 466
+    "order": 471
   },
   {
     "slug": "island-perimeter",
@@ -39990,7 +40416,7 @@
         "sample": false
       }
     ],
-    "order": 467
+    "order": 472
   },
   {
     "slug": "max-area-of-island",
@@ -40079,7 +40505,7 @@
         "sample": false
       }
     ],
-    "order": 468
+    "order": 473
   },
   {
     "slug": "spiral-matrix",
@@ -40189,7 +40615,7 @@
         "sample": false
       }
     ],
-    "order": 469
+    "order": 474
   },
   {
     "slug": "set-matrix-zeroes",
@@ -40276,7 +40702,7 @@
         "sample": false
       }
     ],
-    "order": 470
+    "order": 475
   },
   {
     "slug": "valid-sudoku",
@@ -40380,7 +40806,7 @@
         "sample": false
       }
     ],
-    "order": 471
+    "order": 476
   },
   {
     "slug": "game-of-life",
@@ -40474,6 +40900,6 @@
         "sample": false
       }
     ],
-    "order": 472
+    "order": 477
   }
 ]
