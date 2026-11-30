@@ -4393,5 +4393,45 @@
     "approach": "Expand around each of the 2n - 1 centres, tracking the best start and length.",
     "time": "O(n^2)",
     "space": "O(1)"
+  },
+  "clone-linked-list-with-random-pointer": {
+    "hints": [
+      "A copy needs to know which new node matches which old node.",
+      "A hash map old -> new does it in O(n) extra space.",
+      "Or weave each copy right after its original: then copy.random = original.random.next, and finally unweave."
+    ],
+    "approach": "Three passes without a map: insert a copy after every node; set each copy's random from the original's random's next; separate the two lists again.",
+    "time": "O(n)",
+    "space": "O(1) extra (the copies themselves are the answer)"
+  },
+  "flatten-a-linked-list": {
+    "hints": [
+      "Every chain is already sorted, like in merge sort.",
+      "Merging two sorted lists linked by bottom is a known routine.",
+      "Merge the chains one after another (or recursively from the right)."
+    ],
+    "approach": "Detach the chain heads, then repeatedly merge the accumulated result with the next chain using the two-sorted-lists merge on bottom pointers.",
+    "time": "O(total nodes * m) with sequential merging",
+    "space": "O(1)"
+  },
+  "morris-inorder-traversal": {
+    "hints": [
+      "Recursion and stacks cost O(h) memory; can the tree store the way back itself?",
+      "The in-order predecessor of a node is the rightmost node of its left subtree.",
+      "Make that node point back to the current node (a thread), walk left, and remove the thread when you return."
+    ],
+    "approach": "Morris traversal: if there is no left child, visit and go right; otherwise find the predecessor; if its right is empty set it to the current node and go left; if it already points to the current node, remove it, visit, and go right.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "morris-preorder-traversal": {
+    "hints": [
+      "Same threading idea as Morris in-order.",
+      "The difference is when you record the node.",
+      "Record it the first time you arrive (when you create the thread); with no left child record and go right."
+    ],
+    "approach": "Morris traversal with the visit moved to the moment the thread is created (or when there is no left child).",
+    "time": "O(n)",
+    "space": "O(1)"
   }
 }

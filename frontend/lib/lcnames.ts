@@ -467,6 +467,10 @@ export const LC_METHODS: Record<string, string> = {
   "disjoint-set-union": "dsuCommands",
   "bst-iterator": "bstIterator",
   "longest-palindromic-substring": "longestPalindrome",
+  "clone-linked-list-with-random-pointer": "copyRandomList",
+  "flatten-a-linked-list": "flatten",
+  "morris-inorder-traversal": "morrisInorder",
+  "morris-preorder-traversal": "morrisPreorder",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

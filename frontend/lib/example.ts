@@ -36,7 +36,9 @@ export function parseInputSpec(python: string): Stmt[] | null {
     if ((m = /^(\w+) = build_list\(list\(map\(int, lines\[pos\]\.split\(\)\)\) if \1_len > 0 else \[\]\); pos \+= 1$/.exec(l))) { out.push({ kind: "list", name: m[1] }); continue; }
     // Linked-list kinds: a list given as values plus a loop position, or two lists that share a tail.
     if ((m = /^(\w+)_vals = list\(map\(int, lines\[pos\]\.split\(\)\)\) if \1_len > 0 else \[\]; pos \+= 1$/.exec(l))) { out.push({ kind: "ints", name: m[1] }); continue; }
-    if (/^\w+ = (build_cycle_list\(\w+_vals, \w+_loop\)|build_shared\(\w+_vals, \w+_vals, \w+_shared\)|_SECOND\[0\])$/.test(l)) continue; // builds nodes, reads no input
+    if ((m = /^(\w+)_rands = list\(map\(int, lines\[pos\]\.split\(\)\)\) if \1_len > 0 else \[\]; pos \+= 1$/.exec(l))) { out.push({ kind: "ints", name: "random" }); continue; } // random index per node
+    if (/^\w+ = (build_cycle_list\(\w+_vals, \w+_loop\)|build_shared\(\w+_vals, \w+_vals, \w+_shared\)|build_random_list\(\w+_vals, \w+_rands\)|_SECOND\[0\])$/.test(l)) continue; // builds nodes, reads no input
+    if (/^(\w+) = build_flat_list\(\1\)$/.test(l)) continue; // the chains were read as a matrix; this links them
     // A decimal number such as x = 2.00000
     if ((m = /^(\w+) = float\(lines\[pos\]\); pos \+= 1$/.exec(l))) { out.push({ kind: "dbl", name: m[1] }); continue; }
     return null; // a statement this formatter does not know
@@ -104,6 +106,11 @@ export function formatOutput(python: string, expected: string): string | null {
   if (/" "\.join\(map\(str, (list_values\(result\)|result)\)\)|tree_tokens\(result\)/.test(tail)) return arr(words(lines.join(" ")).map(literal));
   if (tail.includes('"true" if result else "false"')) return lines.join("").trim();
   if (/^print\((node_index\(result\)|f"\{result:\.5f\}")\)$/.test(tail.trim())) return lines.join("").trim(); // a node's position, or a 5-decimal number
+  if (/^print_flat_list\(result\)$/.test(tail.trim())) return arr(words(lines.join(" ")).map(literal)); // flattened values
+  if (/^print_random_list\(result\)$/.test(tail.trim())) { // "value randomIndex" per node, shown like LeetCode: [[7,null],[13,0]]
+    if (lines.some((l) => !/^-?\d+ -?\d+$/.test(l.trim()))) return lines.join(" ").trim(); // INVALID: ... message
+    return arr(lines.map((l) => { const [v, r] = l.trim().split(" "); return `[${v},${r === "-1" ? "null" : r}]`; }));
+  }
   if (/^print\(result\)$/.test(tail.trim())) {
     const v = lines.join("\n").trim();
     return NUM.test(v) || v === "true" || v === "false" || v === "null" ? v : JSON.stringify(v);

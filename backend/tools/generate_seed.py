@@ -54,6 +54,12 @@ def fmt_input(params, args):
             lines += [str(len(a)), " ".join(map(str, a)), str(len(b)), " ".join(map(str, b)), str(k)]
         elif typ == "xlistB":                         # built together with xlistA: no input lines of its own
             pass
+        elif typ == "randlist":                       # (values, random index per node or -1)
+            vals, rands = val
+            lines += [str(len(vals)), " ".join(map(str, vals)), " ".join(map(str, rands))]
+        elif typ == "flatlist":                       # rows: each row is one sorted `bottom` chain; chain heads are linked by `next`
+            lines.append(str(len(val)))
+            lines += [" ".join(map(str, row)) for row in val]
         else:
             raise ValueError(typ)
     return "\n".join(lines) + "\n"
@@ -64,6 +70,10 @@ def fmt_output(ret, val):
         return f"{val}\n"
     if ret == "double":
         return f"{val:.5f}\n"
+    if ret == "randlist":                             # list of (value, random index or -1), one per line
+        return "\n".join(f"{v} {i}" for v, i in val) + "\n"
+    if ret == "flatlist":                             # values along the `bottom` chain
+        return " ".join(map(str, val)) + "\n"
     if ret == "int":
         return f"{val}\n"
     if ret == "bool":
@@ -226,7 +236,7 @@ def build_shared(a_vals, b_vals, k):
         cur = cur.next
     _SECOND[0] = head_b
     return head_a
-""".strip("\\n").split("\\n") + ["", ""]
+""".split("\n") + ["", ""]
 JAVA_NODES = """
     static ArrayList<ListNode> NODES = new ArrayList<>();
     static ListNode SECOND = null;
@@ -256,7 +266,7 @@ JAVA_NODES = """
         SECOND = headB;
         return headA;
     }
-""".strip("\\n").split("\\n") + [""]
+""".split("\n") + [""]
 JS_NODES = """
 const NODES = [];
 let SECOND = null;
@@ -284,7 +294,7 @@ function buildShared(a, b, k) {
   SECOND = headB;
   return headA;
 }
-""".strip("\\n").split("\\n") + [""]
+""".split("\n") + [""]
 CPP_NODES = """
 vector<ListNode *> NODES;
 ListNode *SECOND = nullptr;
@@ -314,7 +324,266 @@ ListNode *buildShared(const vector<int> &a, const vector<int> &b, int k) {
     SECOND = headB;
     return headA;
 }
-""".strip("\\n").split("\\n") + [""]
+""".split("\n") + [""]
+
+
+PY_RAND = """
+class Node:
+    def __init__(self, val=0, next=None, random=None):
+        self.val = val
+        self.next = next
+        self.random = random
+
+
+_ORIGINAL = []
+
+
+def build_random_list(vals, rands):
+    nodes = [Node(v) for v in vals]
+    for i, node in enumerate(nodes):
+        if i + 1 < len(nodes):
+            node.next = nodes[i + 1]
+        if rands[i] >= 0:
+            node.random = nodes[rands[i]]
+    _ORIGINAL.extend(nodes)
+    return nodes[0] if nodes else None
+
+
+def print_random_list(head):
+    nodes = []
+    cur = head
+    while cur is not None and len(nodes) <= len(_ORIGINAL) + 1000:
+        nodes.append(cur)
+        cur = cur.next
+    if len(nodes) > len(_ORIGINAL) + 1000:
+        print("INVALID: the copy is not a finite list")
+        return
+    index = {id(n): i for i, n in enumerate(nodes)}
+    original = {id(n) for n in _ORIGINAL}
+    if any(id(n) in original for n in nodes):
+        print("INVALID: the copy reuses nodes of the original list")
+        return
+    if any(n.random is not None and id(n.random) not in index for n in nodes):
+        print("INVALID: a random pointer of the copy leaves the copy")
+        return
+    for n in nodes:
+        print(n.val, index[id(n.random)] if n.random is not None else -1)
+""".strip("\n").split("\n") + ["", ""]
+PY_FLAT = """
+class Node:
+    def __init__(self, val=0, next=None, bottom=None):
+        self.val = val
+        self.next = next
+        self.bottom = bottom
+
+
+def build_flat_list(rows):
+    heads = []
+    for row in rows:
+        head = None
+        for v in reversed(row):
+            head = Node(v, None, head)
+        heads.append(head)
+    for a, b in zip(heads, heads[1:]):
+        a.next = b
+    return heads[0] if heads else None
+
+
+def print_flat_list(head):
+    out = []
+    while head is not None and len(out) < 1000000:
+        out.append(str(head.val))
+        head = head.bottom
+    print(" ".join(out))
+""".strip("\n").split("\n") + ["", ""]
+JAVA_RAND = """
+    static class Node {
+        int val;
+        Node next, random;
+        Node(int val) { this.val = val; }
+    }
+
+    static ArrayList<Node> ORIGINAL = new ArrayList<>();
+
+    static Node buildRandomList(int[] vals, int[] rands) {
+        Node[] nodes = new Node[vals.length];
+        for (int i = 0; i < vals.length; i++) nodes[i] = new Node(vals[i]);
+        for (int i = 0; i < vals.length; i++) {
+            if (i + 1 < vals.length) nodes[i].next = nodes[i + 1];
+            if (rands[i] >= 0) nodes[i].random = nodes[rands[i]];
+            ORIGINAL.add(nodes[i]);
+        }
+        return vals.length > 0 ? nodes[0] : null;
+    }
+
+    static void printRandomList(Node head) {
+        List<Node> nodes = new ArrayList<>();
+        for (Node cur = head; cur != null && nodes.size() <= ORIGINAL.size() + 1000; cur = cur.next) nodes.add(cur);
+        if (nodes.size() > ORIGINAL.size() + 1000) { System.out.println("INVALID: the copy is not a finite list"); return; }
+        IdentityHashMap<Node, Integer> index = new IdentityHashMap<>();
+        for (int i = 0; i < nodes.size(); i++) index.put(nodes.get(i), i);
+        IdentityHashMap<Node, Boolean> original = new IdentityHashMap<>();
+        for (Node n : ORIGINAL) original.put(n, true);
+        for (Node n : nodes) if (original.containsKey(n)) { System.out.println("INVALID: the copy reuses nodes of the original list"); return; }
+        for (Node n : nodes) if (n.random != null && !index.containsKey(n.random)) { System.out.println("INVALID: a random pointer of the copy leaves the copy"); return; }
+        for (Node n : nodes) System.out.println(n.val + " " + (n.random == null ? -1 : index.get(n.random)));
+    }
+""".strip("\n").split("\n") + [""]
+JAVA_FLAT = """
+    static class Node {
+        int val;
+        Node next, bottom;
+        Node(int val) { this.val = val; }
+    }
+
+    static Node buildFlatList(int[][] rows) {
+        Node first = null, previousHead = null;
+        for (int[] row : rows) {
+            Node head = null, tail = null;
+            for (int v : row) {
+                Node n = new Node(v);
+                if (head == null) head = n; else tail.bottom = n;
+                tail = n;
+            }
+            if (first == null) first = head;
+            if (previousHead != null) previousHead.next = head;
+            previousHead = head;
+        }
+        return first;
+    }
+
+    static void printFlatList(Node head) {
+        StringBuilder sb = new StringBuilder();
+        int guard = 0;
+        for (Node cur = head; cur != null && guard++ < 1000000; cur = cur.bottom) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(cur.val);
+        }
+        System.out.println(sb);
+    }
+""".strip("\n").split("\n") + [""]
+JS_RAND = """
+class Node {
+  constructor(val = 0, next = null, random = null) {
+    this.val = val;
+    this.next = next;
+    this.random = random;
+  }
+}
+
+const ORIGINAL = new Set();
+
+function buildRandomList(vals, rands) {
+  const nodes = vals.map((v) => new Node(v));
+  nodes.forEach((node, i) => {
+    if (i + 1 < nodes.length) node.next = nodes[i + 1];
+    if (rands[i] >= 0) node.random = nodes[rands[i]];
+    ORIGINAL.add(node);
+  });
+  return nodes.length ? nodes[0] : null;
+}
+
+function printRandomList(head) {
+  const nodes = [];
+  for (let cur = head; cur && nodes.length <= ORIGINAL.size + 1000; cur = cur.next) nodes.push(cur);
+  if (nodes.length > ORIGINAL.size + 1000) { console.log("INVALID: the copy is not a finite list"); return; }
+  const index = new Map(nodes.map((n, i) => [n, i]));
+  if (nodes.some((n) => ORIGINAL.has(n))) { console.log("INVALID: the copy reuses nodes of the original list"); return; }
+  if (nodes.some((n) => n.random && !index.has(n.random))) { console.log("INVALID: a random pointer of the copy leaves the copy"); return; }
+  for (const n of nodes) console.log(n.val + " " + (n.random ? index.get(n.random) : -1));
+}
+""".strip("\n").split("\n") + [""]
+JS_FLAT = """
+class Node {
+  constructor(val = 0, next = null, bottom = null) {
+    this.val = val;
+    this.next = next;
+    this.bottom = bottom;
+  }
+}
+
+function buildFlatList(rows) {
+  const heads = rows.map((row) => {
+    let head = null;
+    for (let i = row.length - 1; i >= 0; i--) head = new Node(row[i], null, head);
+    return head;
+  });
+  for (let i = 0; i + 1 < heads.length; i++) heads[i].next = heads[i + 1];
+  return heads.length ? heads[0] : null;
+}
+
+function printFlatList(head) {
+  const out = [];
+  for (let cur = head; cur && out.length < 1000000; cur = cur.bottom) out.push(cur.val);
+  console.log(out.join(" "));
+}
+""".strip("\n").split("\n") + [""]
+CPP_RAND = """
+struct Node {
+    int val;
+    Node *next;
+    Node *random;
+    Node(int v) : val(v), next(nullptr), random(nullptr) {}
+};
+
+unordered_set<Node *> ORIGINAL;
+
+Node *buildRandomList(const vector<int> &vals, const vector<int> &rands) {
+    vector<Node *> nodes;
+    for (int v : vals) nodes.push_back(new Node(v));
+    for (size_t i = 0; i < nodes.size(); i++) {
+        if (i + 1 < nodes.size()) nodes[i]->next = nodes[i + 1];
+        if (rands[i] >= 0) nodes[i]->random = nodes[rands[i]];
+        ORIGINAL.insert(nodes[i]);
+    }
+    return nodes.empty() ? nullptr : nodes[0];
+}
+
+void printRandomList(Node *head) {
+    vector<Node *> nodes;
+    for (Node *cur = head; cur && nodes.size() <= ORIGINAL.size() + 1000; cur = cur->next) nodes.push_back(cur);
+    if (nodes.size() > ORIGINAL.size() + 1000) { cout << "INVALID: the copy is not a finite list\\n"; return; }
+    unordered_map<Node *, int> index;
+    for (size_t i = 0; i < nodes.size(); i++) index[nodes[i]] = i;
+    for (Node *n : nodes) if (ORIGINAL.count(n)) { cout << "INVALID: the copy reuses nodes of the original list\\n"; return; }
+    for (Node *n : nodes) if (n->random && !index.count(n->random)) { cout << "INVALID: a random pointer of the copy leaves the copy\\n"; return; }
+    for (Node *n : nodes) cout << n->val << " " << (n->random ? index[n->random] : -1) << "\\n";
+}
+""".strip("\n").split("\n") + [""]
+CPP_FLAT = """
+struct Node {
+    int val;
+    Node *next;
+    Node *bottom;
+    Node(int v) : val(v), next(nullptr), bottom(nullptr) {}
+};
+
+Node *buildFlatList(const vector<vector<int>> &rows) {
+    Node *first = nullptr, *previousHead = nullptr;
+    for (auto &row : rows) {
+        Node *head = nullptr, *tail = nullptr;
+        for (int v : row) {
+            Node *n = new Node(v);
+            if (!head) head = n; else tail->bottom = n;
+            tail = n;
+        }
+        if (!first) first = head;
+        if (previousHead) previousHead->next = head;
+        previousHead = head;
+    }
+    return first;
+}
+
+void printFlatList(Node *head) {
+    string out;
+    int guard = 0;
+    for (Node *cur = head; cur && guard++ < 1000000; cur = cur->bottom) {
+        if (!out.empty()) out += " ";
+        out += to_string(cur->val);
+    }
+    cout << out << "\\n";
+}
+""".strip("\n").split("\n") + [""]
 
 
 def cap(name):
@@ -323,7 +592,7 @@ def cap(name):
 
 def starter_python(params, ret):
     names = ", ".join(n for n, _ in params)
-    prelude = (PY_LIST if uses_list(params, ret) else []) + (PY_NODES if uses_nodes(params, ret) else []) + (PY_TREE if uses(params, ret, "tree") else [])
+    prelude = (PY_LIST if uses_list(params, ret) else []) + (PY_NODES if uses_nodes(params, ret) else []) + (PY_RAND if uses(params, ret, "randlist") else []) + (PY_FLAT if uses(params, ret, "flatlist") else []) + (PY_TREE if uses(params, ret, "tree") else [])
     body = ["import sys"] + ([""] if not prelude or prelude[0].startswith("from") else []) + [""]
     body += prelude
     body += [f"def solve({names}):", "    # Write your solution here", "    pass", "", "", "def main():",
@@ -362,6 +631,15 @@ def starter_python(params, ret):
                      f"    {n} = build_shared({n}_vals, {b}_vals, {b}_shared)"]
         elif t == "xlistB":
             body += [f"    {n} = _SECOND[0]"]
+        elif t == "randlist":
+            body += [f"    {n}_len = int(lines[pos]); pos += 1",
+                     f"    {n}_vals = list(map(int, lines[pos].split())) if {n}_len > 0 else []; pos += 1",
+                     f"    {n}_rands = list(map(int, lines[pos].split())) if {n}_len > 0 else []; pos += 1",
+                     f"    {n} = build_random_list({n}_vals, {n}_rands)"]
+        elif t == "flatlist":
+            body += [f"    {n}_len = int(lines[pos]); pos += 1",
+                     f"    {n} = [list(map(int, lines[pos + i].split())) for i in range({n}_len)]; pos += {n}_len",
+                     f"    {n} = build_flat_list({n})"]
         elif t == "tree":
             body += [f"    {n}_len = int(lines[pos]); pos += 1",
                      f"    {n} = build_tree(lines[pos].split() if {n}_len > 0 else []); pos += 1"]
@@ -378,6 +656,8 @@ def starter_python(params, ret):
         "strs": ["    for s in sorted(result):", "        print(s)"],
         "str": ["    print(result)"],
         "node": ["    print(node_index(result))"],
+        "randlist": ["    print_random_list(result)"],
+        "flatlist": ["    print_flat_list(result)"],
         "double": ['    print(f"{result:.5f}")'],
     }[ret]
     body += ["", "", 'if __name__ == "__main__":', "    main()", ""]
@@ -385,18 +665,18 @@ def starter_python(params, ret):
 
 
 JAVA_T = {"int": "int", "str": "String", "int[]": "int[]", "int[][]": "int[][]", "grid": "String[]", "strs": "String[]", "list": "ListNode", "tree": "TreeNode",
-          "double": "double", "cyclelist": "ListNode", "xlistA": "ListNode", "xlistB": "ListNode"}
+          "double": "double", "cyclelist": "ListNode", "xlistA": "ListNode", "xlistB": "ListNode", "randlist": "Node", "flatlist": "Node"}
 JAVA_RET = {"int": "int", "bool": "boolean", "int[]": "int[]", "int[][]": "int[][]", "list": "ListNode", "tree": "TreeNode",
             "sets": "int[][]", "rows": "int[][]", "strs": "String[]", "str": "String",
-            "double": "double", "node": "ListNode"}
+            "double": "double", "node": "ListNode", "randlist": "Node", "flatlist": "Node"}
 JAVA_DEFAULT = {"int": "0", "bool": "false", "int[]": "new int[0]", "int[][]": "new int[0][]", "list": "null", "tree": "null",
-                "sets": "new int[0][]", "rows": "new int[0][]", "strs": "new String[0]", "str": '""', "double": "0.0", "node": "null"}
+                "sets": "new int[0][]", "rows": "new int[0][]", "strs": "new String[0]", "str": '""', "double": "0.0", "node": "null", "randlist": "null", "flatlist": "null"}
 
 
 def starter_java(params, ret):
     sig = ", ".join(f"{JAVA_T[t]} {n}" for n, t in params)
     names = ", ".join(n for n, _ in params)
-    prelude = (JAVA_LIST if uses_list(params, ret) else []) + (JAVA_NODES if uses_nodes(params, ret) else []) + (JAVA_TREE if uses(params, ret, "tree") else [])
+    prelude = (JAVA_LIST if uses_list(params, ret) else []) + (JAVA_NODES if uses_nodes(params, ret) else []) + (JAVA_RAND if uses(params, ret, "randlist") else []) + (JAVA_FLAT if uses(params, ret, "flatlist") else []) + (JAVA_TREE if uses(params, ret, "tree") else [])
     out = ["import java.io.*;", "import java.util.*;", "import java.util.stream.*;", "", "public class Main {"] + prelude
     out += [f"    static {JAVA_RET[ret]} solve({sig}) {{", "        // Write your solution here",
            f"        return {JAVA_DEFAULT[ret]};", "    }", "",
@@ -463,6 +743,28 @@ def starter_java(params, ret):
                     f"        ListNode {n} = buildShared({n}AVals, {n}BVals, {n}Shared);"]
         elif t == "xlistB":
             out += [f"        ListNode {n} = SECOND;"]
+        elif t == "randlist":
+            out += [f"        int {n}Len = Integer.parseInt(lines.get(pos++).trim());",
+                    f"        int[] {n}Vals = new int[{n}Len];",
+                    f"        int[] {n}Rands = new int[{n}Len];",
+                    f"        if ({n}Len > 0) {{",
+                    f"            StringTokenizer st = new StringTokenizer(lines.get(pos));",
+                    f"            for (int i = 0; i < {n}Len; i++) {n}Vals[i] = Integer.parseInt(st.nextToken());",
+                    "        }", "        pos++;",
+                    f"        if ({n}Len > 0) {{",
+                    f"            StringTokenizer st = new StringTokenizer(lines.get(pos));",
+                    f"            for (int i = 0; i < {n}Len; i++) {n}Rands[i] = Integer.parseInt(st.nextToken());",
+                    "        }", "        pos++;",
+                    f"        Node {n} = buildRandomList({n}Vals, {n}Rands);"]
+        elif t == "flatlist":
+            out += [f"        int {n}Len = Integer.parseInt(lines.get(pos++).trim());",
+                    f"        int[][] {n}Rows = new int[{n}Len][];",
+                    f"        for (int i = 0; i < {n}Len; i++) {{",
+                    "            StringTokenizer st = new StringTokenizer(lines.get(pos++));",
+                    f"            {n}Rows[i] = new int[st.countTokens()];",
+                    f"            for (int j = 0; j < {n}Rows[i].length; j++) {n}Rows[i][j] = Integer.parseInt(st.nextToken());",
+                    "        }",
+                    f"        Node {n} = buildFlatList({n}Rows);"]
         elif t == "tree":
             out += [f"        int {n}Len = Integer.parseInt(lines.get(pos++).trim());",
                     f"        String[] {n}Tok = {n}Len > 0 ? lines.get(pos).trim().split(\"\\\\s+\") : new String[0];",
@@ -488,6 +790,8 @@ def starter_java(params, ret):
                  "        for (String row : sorted) System.out.println(row);"],
         "str": ["        System.out.println(result);"],
         "node": ["        System.out.println(nodeIndex(result));"],
+        "randlist": ["        printRandomList(result);"],
+        "flatlist": ["        printFlatList(result);"],
         "double": ['        System.out.println(String.format(Locale.ROOT, "%.5f", result));'],
     }[ret]
     out += ["    }", "}", ""]
@@ -496,7 +800,7 @@ def starter_java(params, ret):
 
 def starter_js(params, ret):
     names = ", ".join(n for n, _ in params)
-    prelude = (JS_LIST if uses_list(params, ret) else []) + (JS_NODES if uses_nodes(params, ret) else []) + (JS_TREE if uses(params, ret, "tree") else [])
+    prelude = (JS_LIST if uses_list(params, ret) else []) + (JS_NODES if uses_nodes(params, ret) else []) + (JS_RAND if uses(params, ret, "randlist") else []) + (JS_FLAT if uses(params, ret, "flatlist") else []) + (JS_TREE if uses(params, ret, "tree") else [])
     out = ['const lines = require("fs").readFileSync(0, "utf8").split("\\n").map((l) => l.replace(/\\r$/, ""));',
            "let pos = 0;", ""] + prelude
     out += [f"function solve({names}) {{", "  // Write your solution here", "}", ""]
@@ -533,6 +837,15 @@ def starter_js(params, ret):
                     f"const {n} = buildShared({n}AVals, {n}BVals, {n}Shared);"]
         elif t == "xlistB":
             out += [f"const {n} = SECOND;"]
+        elif t == "randlist":
+            out += [f"const {n}Len = parseInt(lines[pos++], 10);",
+                    f"const {n}Vals = {n}Len > 0 ? lines[pos].trim().split(\" \").map(Number) : [];", "pos++;",
+                    f"const {n}Rands = {n}Len > 0 ? lines[pos].trim().split(\" \").map(Number) : [];", "pos++;",
+                    f"const {n} = buildRandomList({n}Vals, {n}Rands);"]
+        elif t == "flatlist":
+            out += [f"const {n}Len = parseInt(lines[pos++], 10);", f"const {n}Rows = [];",
+                    f"for (let i = 0; i < {n}Len; i++) {n}Rows.push(lines[pos++].trim().split(\" \").map(Number));",
+                    f"const {n} = buildFlatList({n}Rows);"]
         elif t == "tree":
             out += [f"const {n}Len = parseInt(lines[pos++], 10);",
                     f"const {n} = buildTree({n}Len > 0 ? lines[pos].trim().split(/\\s+/) : []);", "pos++;"]
@@ -554,6 +867,8 @@ def starter_js(params, ret):
         "strs": ['console.log([...result].sort().join("\\n"));'],
         "str": ["console.log(result);"],
         "node": ["console.log(String(nodeIndex(result)));"],
+        "randlist": ["printRandomList(result);"],
+        "flatlist": ["printFlatList(result);"],
         "double": ["console.log(result.toFixed(5));"],
     }[ret]
     out += [""]
@@ -562,17 +877,17 @@ def starter_js(params, ret):
 
 CPP_T = {"int": "int", "str": "string", "int[]": "vector<int>", "int[][]": "vector<vector<int>>", "grid": "vector<string>", "strs": "vector<string>",
          "list": "ListNode *", "tree": "TreeNode *",
-         "double": "double", "cyclelist": "ListNode *", "xlistA": "ListNode *", "xlistB": "ListNode *"}
+         "double": "double", "cyclelist": "ListNode *", "xlistA": "ListNode *", "xlistB": "ListNode *", "randlist": "Node *", "flatlist": "Node *"}
 CPP_RET = {"int": "int", "bool": "bool", "int[]": "vector<int>", "int[][]": "vector<vector<int>>", "list": "ListNode *", "tree": "TreeNode *",
-           "sets": "vector<vector<int>>", "rows": "vector<vector<int>>", "strs": "vector<string>", "str": "string", "double": "double", "node": "ListNode *"}
+           "sets": "vector<vector<int>>", "rows": "vector<vector<int>>", "strs": "vector<string>", "str": "string", "double": "double", "node": "ListNode *", "randlist": "Node *", "flatlist": "Node *"}
 CPP_DEFAULT = {"int": "0", "bool": "false", "int[]": "{}", "int[][]": "{}", "list": "nullptr", "tree": "nullptr",
-               "sets": "{}", "rows": "{}", "strs": "{}", "str": "{}", "double": "0.0", "node": "nullptr"}
+               "sets": "{}", "rows": "{}", "strs": "{}", "str": "{}", "double": "0.0", "node": "nullptr", "randlist": "nullptr", "flatlist": "nullptr"}
 
 
 def starter_cpp(params, ret):
     sig = ", ".join(f"{CPP_T[t]} {n}" for n, t in params)
     names = ", ".join(n for n, _ in params)
-    prelude = (CPP_LIST if uses_list(params, ret) else []) + (CPP_NODES if uses_nodes(params, ret) else []) + (CPP_TREE if uses(params, ret, "tree") else [])
+    prelude = (CPP_LIST if uses_list(params, ret) else []) + (CPP_NODES if uses_nodes(params, ret) else []) + (CPP_RAND if uses(params, ret, "randlist") else []) + (CPP_FLAT if uses(params, ret, "flatlist") else []) + (CPP_TREE if uses(params, ret, "tree") else [])
     out = ["#include <bits/stdc++.h>", "using namespace std;", ""] + prelude
     out += [f"{CPP_RET[ret]} solve({sig}) {{", "    // Write your solution here", f"    return {CPP_DEFAULT[ret]};", "}", "",
            "int main() {", "    ios::sync_with_stdio(false);", "    cin.tie(nullptr);",
@@ -622,6 +937,18 @@ def starter_cpp(params, ret):
                     f"    ListNode *{n} = buildShared({n}AVals, {n}BVals, {n}Shared);"]
         elif t == "xlistB":
             out += [f"    ListNode *{n} = SECOND;"]
+        elif t == "randlist":
+            out += [f"    int {n}Len = stoi(lines[pos++]);", f"    vector<int> {n}Vals({n}Len), {n}Rands({n}Len);",
+                    f"    if ({n}Len > 0) {{", "        istringstream iss(lines[pos]);",
+                    f"        for (auto &v : {n}Vals) iss >> v;", "    }", "    pos++;",
+                    f"    if ({n}Len > 0) {{", "        istringstream iss(lines[pos]);",
+                    f"        for (auto &v : {n}Rands) iss >> v;", "    }", "    pos++;",
+                    f"    Node *{n} = buildRandomList({n}Vals, {n}Rands);"]
+        elif t == "flatlist":
+            out += [f"    int {n}Len = stoi(lines[pos++]);", f"    vector<vector<int>> {n}Rows({n}Len);",
+                    f"    for (int i = 0; i < {n}Len; i++) {{", "        istringstream iss(lines[pos++]);",
+                    f"        int v;", f"        while (iss >> v) {n}Rows[i].push_back(v);", "    }",
+                    f"    Node *{n} = buildFlatList({n}Rows);"]
         elif t == "tree":
             out += [f"    int {n}Len = stoi(lines[pos++]);", f"    vector<string> {n}Tok;",
                     f"    if ({n}Len > 0) {{", "        istringstream iss(lines[pos]);", "        string tok;",
@@ -646,6 +973,8 @@ def starter_cpp(params, ret):
         "strs": ["    sort(result.begin(), result.end());", '    for (auto &s : result) cout << s << "\\n";'],
         "str": ['    cout << result << "\\n";'],
         "node": ['    cout << nodeIndex(result) << "\\n";'],
+        "randlist": ['    printRandomList(result);'],
+        "flatlist": ['    printFlatList(result);'],
         "double": ['    cout << fixed << setprecision(5) << result << "\\n";'],
     }[ret]
     out += ["    return 0;", "}", ""]
@@ -6875,6 +7204,11 @@ _have17 = {p["slug"] for p in PROBLEMS}
 SDE_BATCH_17 = [p for p in make_batch_17(mk, a2z_rng) if p["slug"] not in _have17]
 PROBLEMS += SDE_BATCH_17
 
+from sde_batch18 import make_batch as make_batch_18  # noqa: E402  (clone with random pointers, flatten, Morris traversals)
+_have18 = {p["slug"] for p in PROBLEMS}
+SDE_BATCH_18 = [p for p in make_batch_18(mk, a2z_rng) if p["slug"] not in _have18]
+PROBLEMS += SDE_BATCH_18
+
 
 # Curated sheets: the slugs that belong to each study plan. The tags are added on top of each problem's own tags, so
 # regenerating the seed keeps the plans intact (plans.json lists the tag).
@@ -6908,6 +7242,8 @@ STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_14}
 STRIVER_A2Z |= {p["slug"] for p in A2Z_BATCH_15}
 STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_17}
 STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_17}
+STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_18}
+STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_18}
 # Already-seeded problems that are also on the real Striver SDE sheet (tag only; their tests and answers exist).
 STRIVER_SDE |= set(['count-inversions', 'reverse-pairs', 'majority-element-ii', 'largest-subarray-with-0-sum', 'count-subarrays-with-given-xor', 'find-the-repeating-and-missing-number', 'search-a-2d-matrix-ii', 'nth-root-of-an-integer', 'single-element-in-a-sorted-array', 'kth-element-of-two-sorted-arrays', 'aggressive-cows', 'median-in-a-row-wise-sorted-matrix', 'split-array-largest-sum', 'subset-sums', 'subsets-ii', 'combination-sum-ii', 'combination-sum-count', 'palindrome-partitioning-count', 'permutation-sequence', 'permutations', 'n-queens-count', 'm-coloring-problem', 'next-greater-element-ii', 'reverse-words-in-a-string', 'string-to-integer-atoi', 'longest-common-prefix', 'count-and-say', 'longest-palindromic-substring-length', 'binary-tree-right-side-view', 'count-complete-tree-nodes'])
 

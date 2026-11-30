@@ -1,0 +1,68 @@
+=== clone-linked-list-with-random-pointer
+--- cpp
+Node *solve(Node *head) {
+    if (!head) return nullptr;
+    for (Node *cur = head; cur; cur = cur->next->next) {   // 1) weave a copy right after every original node
+        Node *copy = new Node(cur->val);
+        copy->next = cur->next;
+        cur->next = copy;
+    }
+    for (Node *cur = head; cur; cur = cur->next->next)     // 2) a copy's random is the copy of the original's random
+        if (cur->random) cur->next->random = cur->random->next;
+    Node *copyHead = head->next;
+    for (Node *cur = head; cur;) {                         // 3) unweave: restore the original and detach the copy
+        Node *copy = cur->next;
+        cur->next = copy->next;
+        cur = cur->next;
+        copy->next = cur ? cur->next : nullptr;
+    }
+    return copyHead;
+}
+=== flatten-a-linked-list
+--- cpp
+Node *solve(Node *head) {
+    vector<Node *> heads;                                  // the head of every chain
+    for (Node *cur = head; cur; cur = cur->next) heads.push_back(cur);
+    for (Node *h : heads) h->next = nullptr;               // the result is linked through bottom only
+    Node *result = nullptr;
+    for (Node *h : heads) {                                // merge the chains one by one, like merging two sorted lists
+        Node dummy(0);
+        Node *tail = &dummy, *a = result, *b = h;
+        while (a && b) {
+            if (a->val <= b->val) { tail->bottom = a; a = a->bottom; }
+            else { tail->bottom = b; b = b->bottom; }
+            tail = tail->bottom;
+        }
+        tail->bottom = a ? a : b;
+        result = dummy.bottom;
+    }
+    return result;
+}
+=== morris-inorder-traversal
+--- cpp
+vector<int> solve(TreeNode *root) {
+    vector<int> out;
+    TreeNode *cur = root;
+    while (cur) {
+        if (!cur->left) { out.push_back(cur->val); cur = cur->right; continue; }
+        TreeNode *pred = cur->left;                        // in-order predecessor: rightmost node of the left subtree
+        while (pred->right && pred->right != cur) pred = pred->right;
+        if (!pred->right) { pred->right = cur; cur = cur->left; }          // first visit: thread back to cur, go left
+        else { pred->right = nullptr; out.push_back(cur->val); cur = cur->right; }   // second visit: remove thread, visit
+    }
+    return out;
+}
+=== morris-preorder-traversal
+--- cpp
+vector<int> solve(TreeNode *root) {
+    vector<int> out;
+    TreeNode *cur = root;
+    while (cur) {
+        if (!cur->left) { out.push_back(cur->val); cur = cur->right; continue; }
+        TreeNode *pred = cur->left;
+        while (pred->right && pred->right != cur) pred = pred->right;
+        if (!pred->right) { out.push_back(cur->val); pred->right = cur; cur = cur->left; }   // visit on the first arrival
+        else { pred->right = nullptr; cur = cur->right; }
+    }
+    return out;
+}

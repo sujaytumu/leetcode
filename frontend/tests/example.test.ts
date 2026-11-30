@@ -69,3 +69,13 @@ test("pointer-style linked lists and decimals show as LeetCode-style arguments",
   assert.equal(formatOutput(py("pow-x-n"), "9.26100\n"), "9.26100");
   assert.equal(formatOutput(py("linked-list-cycle"), "true\n"), "true");
 });
+
+test("random-pointer and multi-level lists show as LeetCode-style arguments", () => {
+  const seed = JSON.parse(readFileSync(new URL("../../backend/src/main/resources/seed/problems.json", import.meta.url), "utf8")) as { slug: string; starterCode: Record<string, string> }[];
+  const py = (slug: string) => seed.find((p) => p.slug === slug)!.starterCode.python;
+  assert.equal(formatInput(py("clone-linked-list-with-random-pointer"), "5\n7 13 11 10 1\n-1 0 4 2 0\n"), "head = [7,13,11,10,1], random = [-1,0,4,2,0]");
+  assert.equal(formatOutput(py("clone-linked-list-with-random-pointer"), "7 -1\n13 0\n11 4\n"), "[[7,null],[13,0],[11,4]]");
+  assert.equal(formatOutput(py("clone-linked-list-with-random-pointer"), "INVALID: the copy reuses nodes of the original list\n"), "INVALID: the copy reuses nodes of the original list");
+  assert.equal(formatInput(py("flatten-a-linked-list"), "2\n5 7 8\n10 20\n"), "head = [[5,7,8],[10,20]]");
+  assert.equal(formatOutput(py("flatten-a-linked-list"), "5 7 8 10 20\n"), "[5,7,8,10,20]");
+});

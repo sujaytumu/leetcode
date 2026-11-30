@@ -1,0 +1,120 @@
+=== clone-linked-list-with-random-pointer
+--- py
+def solve(head):
+    if head is None:
+        return None
+    cur = head
+    while cur:
+        copy = Node(cur.val)
+        copy.next = cur.next
+        cur.next = copy
+        cur = copy.next
+    cur = head
+    while cur:
+        if cur.random:
+            cur.next.random = cur.random.next
+        cur = cur.next.next
+    copy_head = head.next
+    cur = head
+    while cur:
+        copy = cur.next
+        cur.next = copy.next
+        cur = cur.next
+        copy.next = cur.next if cur else None
+    return copy_head
+--- js
+function solve(head) {
+  if (!head) return null;
+  for (let cur = head; cur; cur = cur.next.next) {
+    const copy = new Node(cur.val);
+    copy.next = cur.next;
+    cur.next = copy;
+  }
+  for (let cur = head; cur; cur = cur.next.next) if (cur.random) cur.next.random = cur.random.next;
+  const copyHead = head.next;
+  for (let cur = head; cur;) {
+    const copy = cur.next;
+    cur.next = copy.next;
+    cur = cur.next;
+    copy.next = cur ? cur.next : null;
+  }
+  return copyHead;
+}
+--- java
+    static Node solve(Node head) {
+        if (head == null) return null;
+        for (Node cur = head; cur != null; cur = cur.next.next) {
+            Node copy = new Node(cur.val);
+            copy.next = cur.next;
+            cur.next = copy;
+        }
+        for (Node cur = head; cur != null; cur = cur.next.next) if (cur.random != null) cur.next.random = cur.random.next;
+        Node copyHead = head.next;
+        for (Node cur = head; cur != null;) {
+            Node copy = cur.next;
+            cur.next = copy.next;
+            cur = cur.next;
+            copy.next = cur != null ? cur.next : null;
+        }
+        return copyHead;
+    }
+=== flatten-a-linked-list
+--- py
+def solve(head):
+    heads = []
+    cur = head
+    while cur:
+        heads.append(cur)
+        cur = cur.next
+    for h in heads:
+        h.next = None
+    result = None
+    for h in heads:
+        dummy = Node(0)
+        tail, a, b = dummy, result, h
+        while a and b:
+            if a.val <= b.val:
+                tail.bottom, a = a, a.bottom
+            else:
+                tail.bottom, b = b, b.bottom
+            tail = tail.bottom
+        tail.bottom = a if a else b
+        result = dummy.bottom
+    return result
+--- js
+function solve(head) {
+  const heads = [];
+  for (let cur = head; cur; cur = cur.next) heads.push(cur);
+  for (const h of heads) h.next = null;
+  let result = null;
+  for (const h of heads) {
+    const dummy = new Node(0);
+    let tail = dummy, a = result, b = h;
+    while (a && b) {
+      if (a.val <= b.val) { tail.bottom = a; a = a.bottom; }
+      else { tail.bottom = b; b = b.bottom; }
+      tail = tail.bottom;
+    }
+    tail.bottom = a ? a : b;
+    result = dummy.bottom;
+  }
+  return result;
+}
+--- java
+    static Node solve(Node head) {
+        List<Node> heads = new ArrayList<>();
+        for (Node cur = head; cur != null; cur = cur.next) heads.add(cur);
+        for (Node h : heads) h.next = null;
+        Node result = null;
+        for (Node h : heads) {
+            Node dummy = new Node(0), tail = dummy, a = result, b = h;
+            while (a != null && b != null) {
+                if (a.val <= b.val) { tail.bottom = a; a = a.bottom; }
+                else { tail.bottom = b; b = b.bottom; }
+                tail = tail.bottom;
+            }
+            tail.bottom = a != null ? a : b;
+            result = dummy.bottom;
+        }
+        return result;
+    }
