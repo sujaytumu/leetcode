@@ -227,15 +227,6 @@ vector<string> solve(int n) {
     binaryGo(n, cur, out);
     return out;
 }
-=== count-subsequences-with-sum-k
---- cpp
-int solve(vector<int> nums, int k) {
-    vector<long long> ways(k + 1, 0);              // ways[s] = subsequences seen so far that sum to s
-    ways[0] = 1;
-    for (int x : nums)
-        for (int s = k; s >= x; s--) ways[s] += ways[s - x];
-    return (int)ways[k];
-}
 === subsequences-with-sum-k
 --- cpp
 void subseqGo(const vector<int> &nums, int i, int left, vector<int> &cur, vector<vector<int>> &out) {

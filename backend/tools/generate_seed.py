@@ -6912,13 +6912,27 @@ STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_17}
 STRIVER_SDE |= set(['count-inversions', 'reverse-pairs', 'majority-element-ii', 'largest-subarray-with-0-sum', 'count-subarrays-with-given-xor', 'find-the-repeating-and-missing-number', 'search-a-2d-matrix-ii', 'nth-root-of-an-integer', 'single-element-in-a-sorted-array', 'kth-element-of-two-sorted-arrays', 'aggressive-cows', 'median-in-a-row-wise-sorted-matrix', 'split-array-largest-sum', 'subset-sums', 'subsets-ii', 'combination-sum-ii', 'combination-sum-count', 'palindrome-partitioning-count', 'permutation-sequence', 'permutations', 'n-queens-count', 'm-coloring-problem', 'next-greater-element-ii', 'reverse-words-in-a-string', 'string-to-integer-atoi', 'longest-common-prefix', 'count-and-say', 'longest-palindromic-substring-length', 'binary-tree-right-side-view', 'count-complete-tree-nodes'])
 
 
+# The same problem must never be on the app twice: these older or alternate copies were removed in favour of the kept slug
+# (the real LeetCode slug where there is one). Sheet membership moves to the kept problem.
+DUPLICATES = {
+    "three-sum": "3sum", "3sum-count": "3sum", "four-sum": "4sum", "4sum-count": "4sum", "combination-sum-count": "combination-sum",
+    "0-1-knapsack": "zero-one-knapsack", "minimum-sum-partition": "minimum-subset-sum-difference",
+    "count-subsequences-with-sum-k": "count-subsets-with-sum", "minimum-window-substring-length": "minimum-window-substring",
+}
+for _dup, _keep in DUPLICATES.items():
+    for _sheet in (STRIVER_SDE, STRIVER_A2Z):
+        if _dup in _sheet:
+            _sheet.discard(_dup)
+            _sheet.add(_keep)
+PROBLEMS[:] = [p for p in PROBLEMS if p["slug"] not in DUPLICATES]
+
 # Magic 50: the 50 questions that cover the most interview ground (hand-picked, one pass over every core pattern).
 MAGIC_50 = set([
     # arrays, hashing, two pointers
     "two-sum", "best-time-to-buy-and-sell-stock", "maximum-subarray", "product-of-array-except-self", "merge-intervals",
     "subarray-sum-equals-k", "longest-consecutive-sequence", "3sum", "container-with-most-water", "trapping-rain-water",
     # sliding window, stack, binary search
-    "longest-substring-without-repeating-characters", "minimum-window-substring-length", "valid-parentheses",
+    "longest-substring-without-repeating-characters", "minimum-window-substring", "valid-parentheses",
     "daily-temperatures", "largest-rectangle-in-histogram", "sliding-window-maximum", "search-in-rotated-sorted-array",
     "koko-eating-bananas", "median-of-two-sorted-arrays",
     # linked list and design

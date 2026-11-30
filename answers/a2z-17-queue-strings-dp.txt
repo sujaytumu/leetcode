@@ -95,18 +95,6 @@ int solve(string s) {
     }
     return (int)(result + last);
 }
-=== minimum-sum-partition
---- cpp
-int solve(vector<int> nums) {
-    int total = accumulate(nums.begin(), nums.end(), 0);
-    bitset<2501> reachable;
-    reachable[0] = 1;
-    for (int x : nums) reachable |= reachable << x;           // every subset sum that can be formed
-    int best = total;
-    for (int s = 0; s <= total / 2; s++)
-        if (reachable[s]) best = min(best, total - 2 * s);
-    return best;
-}
 === ones-and-zeroes
 --- cpp
 int solve(vector<string> strs, int m, int n) {

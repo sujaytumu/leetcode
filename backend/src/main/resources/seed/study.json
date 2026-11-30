@@ -418,16 +418,6 @@
     "time": "O(n)",
     "space": "O(1)"
   },
-  "3sum-count": {
-    "hints": [
-      "Brute force over triplets is O(n³); can fixing one number reduce the rest to a two-sum problem?",
-      "Sort the array so equal values are adjacent and two pointers can work.",
-      "Skip repeated values for the fixed element and for both pointers so each distinct triplet is counted once."
-    ],
-    "approach": "Sort. For each index i (skipping values equal to the previous i), run two pointers lo = i + 1, hi = n - 1. If the sum is below zero move lo up, above zero move hi down, and on a hit count it and advance both pointers past duplicates. The sort gives the O(n log n) base and the double loop O(n²) overall.",
-    "time": "O(n²)",
-    "space": "O(1) beyond the sort"
-  },
   "minimum-size-subarray-sum": {
     "hints": [
       "All numbers are positive, so extending a window only increases its sum.",
@@ -1404,15 +1394,6 @@
     "time": "O(n^2)",
     "space": "O(n)"
   },
-  "combination-sum-count": {
-    "hints": [
-      "Unordered combinations: loop over coins in the outer loop.",
-      "ways[t] counts combinations summing to t."
-    ],
-    "approach": "Unbounded knapsack count: ways[0] = 1; for each coin c and for t from c to target, ways[t] += ways[t - c]. Putting the coin loop outside prevents counting reorderings.",
-    "time": "O(n * target)",
-    "space": "O(target)"
-  },
   "distinct-subsequences": {
     "hints": [
       "dp[j] is the number of ways to build the first j characters of t.",
@@ -1836,15 +1817,6 @@
     "time": "O(n), or O(log^2 n) using completeness",
     "space": "O(h)"
   },
-  "minimum-window-substring-length": {
-    "hints": [
-      "Keep a window that grows on the right and shrinks on the left.",
-      "Track how many required characters are still missing."
-    ],
-    "approach": "Count the needed characters. Expand the right end decreasing `missing` when a needed character arrives; once nothing is missing, move the left end forward while the window stays valid, recording its length.",
-    "time": "O(|s| + |t|)",
-    "space": "O(alphabet)"
-  },
   "valid-palindrome-ii": {
     "hints": [
       "Compare from both ends.",
@@ -1898,15 +1870,6 @@
     "approach": "Keep score[x]: trusting someone subtracts 1, being trusted adds 1. The judge is the person whose score is n - 1.",
     "time": "O(n + m)",
     "space": "O(n)"
-  },
-  "4sum-count": {
-    "hints": [
-      "Sort, fix two numbers, then two pointers.",
-      "Use a set (or skip duplicates) so equal quadruplets count once."
-    ],
-    "approach": "Sort the array. For each pair (i, j) move two pointers l and r inward; on a match record the sorted tuple in a set and step both pointers. The answer is the set's size.",
-    "time": "O(n^3)",
-    "space": "O(n^2) for the result set"
   },
   "kth-smallest-element-in-a-sorted-matrix": {
     "hints": [
@@ -2339,15 +2302,6 @@
     "approach": "Build the string character by character. Always allow a 0; allow a 1 only when the string is empty or ends in 0. Every string of length n produced this way has no two adjacent ones.",
     "time": "O(n * F(n)) (Fibonacci many strings)",
     "space": "O(n)"
-  },
-  "count-subsequences-with-sum-k": {
-    "hints": [
-      "Each element is taken or not.",
-      "ways[s] counts the subsequences so far with sum s."
-    ],
-    "approach": "Dynamic programming over sums: ways[0] = 1; for each element x update ways[s] += ways[s - x] for s from k down to x (backwards so x is used at most once). The answer is ways[k].",
-    "time": "O(n * k)",
-    "space": "O(k)"
   },
   "subsequences-with-sum-k": {
     "hints": [
@@ -2789,26 +2743,6 @@
     "approach": "Use two pointers. Parse the next dot-separated number from each version (0 when a version has ended) and compare. Return at the first difference, otherwise 0.",
     "time": "O(n + m)",
     "space": "O(1)"
-  },
-  "three-sum": {
-    "hints": [
-      "Sort the array first, then fix one value at a time.",
-      "For the fixed value, move two pointers inward from both ends of the rest.",
-      "Skip repeated values so no triplet is listed twice."
-    ],
-    "approach": "Sort the array. For each index i (skipping repeats) use two pointers l and r on the suffix: move l up when the sum is too small, r down when it is too big, and record a triplet when it is zero, then skip duplicates on both sides.",
-    "time": "O(n^2)",
-    "space": "O(1) extra"
-  },
-  "four-sum": {
-    "hints": [
-      "It is 3Sum with one more fixed value.",
-      "Sort, fix two values with two loops, and use two pointers for the other two.",
-      "Use long long for the sum and skip repeated values at every level."
-    ],
-    "approach": "Sort the array and fix the first two values with nested loops, skipping repeats. A two-pointer scan over the remaining suffix finds the other two values, with duplicates skipped.",
-    "time": "O(n^3)",
-    "space": "O(1) extra"
   },
   "detect-cycle-in-an-undirected-graph": {
     "hints": [
@@ -3425,15 +3359,6 @@
     "approach": "The answer lies between the biggest book and the total pages. Binary search a limit and greedily count students needed; shrink the limit when m students suffice.",
     "time": "O(n log S)",
     "space": "O(1)"
-  },
-  "0-1-knapsack": {
-    "hints": [
-      "Each item is either taken or not.",
-      "A 1D table works if capacity loops downwards."
-    ],
-    "approach": "best[w] is the top value for weight w. For each item iterate w from capacity down to its weight and take max(best[w], best[w - weight] + value).",
-    "time": "O(n x W)",
-    "space": "O(W)"
   },
   "unbounded-knapsack": {
     "hints": [
@@ -4284,15 +4209,6 @@
     "approach": "Scan once keeping the previous operator and a pending term: + and - flush it, * and / change it. Add the pending term at the end.",
     "time": "O(n)",
     "space": "O(1)"
-  },
-  "minimum-sum-partition": {
-    "hints": [
-      "The difference is total - 2 x (one subset's sum).",
-      "Which subset sums are reachable?"
-    ],
-    "approach": "Mark every reachable subset sum (a bitset shifted by each number) and pick the one nearest to half of the total.",
-    "time": "O(n x S)",
-    "space": "O(S)"
   },
   "ones-and-zeroes": {
     "hints": [

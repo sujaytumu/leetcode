@@ -4655,67 +4655,6 @@
     "order": 57
   },
   {
-    "slug": "3sum-count",
-    "title": "3Sum",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "array",
-      "two-pointers",
-      "sorting",
-      "striver-a2z"
-    ],
-    "description": "Return all the **unique** triplets `[nums[i], nums[j], nums[k]]` such that `i`, `j` and `k` are different indices and `nums[i] + nums[j] + nums[k] == 0`. The answer must not contain duplicate triplets; you may return the triplets, and the numbers inside each, in any order.\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nOne triplet per line, numbers separated by spaces; nothing if there is none. The starter code sorts what you return before printing, so the order never matters.\n\n### Constraints\n- `3 <= n <= 500`\n- `-10^5 <= nums[i] <= 10^5`\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n-1 0 1 2 -1 -4\n\nOutput:\n-1 -1 2\n-1 0 1\n```\n\n**Example 2**\n```text\nInput:\n3\n0 1 1\n\nOutput:\n\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[][] solve(int[] nums) {\n        // Write your solution here\n        return new int[0][];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int[][] result = solve(nums);\n        int[][] sorted = new int[result.length][];\n        for (int i = 0; i < result.length; i++) {\n            sorted[i] = result[i].clone();\n            Arrays.sort(sorted[i]);\n        }\n        Arrays.sort(sorted, Arrays::compare);\n        for (int[] row : sorted) {\n            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n        }\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    rows = sorted(sorted(r) for r in result)\n    for row in rows:\n        print(\" \".join(map(str, row)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nfunction compareRows(a, b) {\n  for (let i = 0; i < Math.min(a.length, b.length); i++) {\n    if (a[i] !== b[i]) return a[i] - b[i];\n  }\n  return a.length - b.length;\n}\n\nconst result = solve(nums);\nconst rows = result.map((r) => [...r].sort((a, b) => a - b));\nrows.sort(compareRows);\nconsole.log(rows.map((r) => r.join(\" \")).join(\"\\n\"));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solve(vector<int> nums) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    vector<vector<int>> result = solve(nums);\n    for (auto &row : result) sort(row.begin(), row.end());\n    sort(result.begin(), result.end());\n    for (auto &row : result) {\n        for (size_t j = 0; j < row.size(); j++) {\n            if (j) cout << \" \";\n            cout << row[j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "6\n-1 0 1 2 -1 -4\n",
-        "expectedOutput": "-1 -1 2\n-1 0 1\n",
-        "sample": true
-      },
-      {
-        "input": "3\n0 1 1\n",
-        "expectedOutput": "\n",
-        "sample": true
-      },
-      {
-        "input": "3\n0 0 0\n",
-        "expectedOutput": "0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "4\n0 0 0 0\n",
-        "expectedOutput": "0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "12\n-7 2 4 -2 6 -10 2 7 6 10 -4 -8\n",
-        "expectedOutput": "-10 4 6\n-8 -2 10\n-8 2 6\n-4 -2 6\n-4 2 2\n",
-        "sample": false
-      },
-      {
-        "input": "60\n0 9 13 -19 18 4 -24 0 -20 27 27 13 17 -9 21 -2 -5 -8 -30 22 -7 3 26 8 16 23 19 -27 -14 6 -28 -9 -6 -23 -13 -2 14 -17 -28 23 -24 13 16 30 1 25 -9 -24 9 18 21 16 -12 -17 22 17 8 23 26 21\n",
-        "expectedOutput": "-30 0 30\n-30 3 27\n-30 4 26\n-30 8 22\n-30 9 21\n-30 13 17\n-30 14 16\n-28 -2 30\n-28 1 27\n-28 3 25\n-28 6 22\n-28 9 19\n-27 0 27\n-27 1 26\n-27 4 23\n-27 6 21\n-27 8 19\n-27 9 18\n-27 13 14\n-24 -6 30\n-24 -2 26\n-24 1 23\n-24 3 21\n-24 6 18\n-24 8 16\n-23 -7 30\n-23 -2 25\n-23 0 23\n-23 1 22\n-23 4 19\n-23 6 17\n-23 9 14\n-20 -7 27\n-20 -6 26\n-20 -5 25\n-20 -2 22\n-20 1 19\n-20 3 17\n-20 4 16\n-20 6 14\n-19 -8 27\n-19 -7 26\n-19 -6 25\n-19 -2 21\n-19 0 19\n-19 1 18\n-19 3 16\n-19 6 13\n-17 -13 30\n-17 -9 26\n-17 -8 25\n-17 -6 23\n-17 -5 22\n-17 -2 19\n-17 0 17\n-17 1 16\n-17 3 14\n-17 4 13\n-17 8 9\n-14 -13 27\n-14 -12 26\n-14 -9 23\n-14 -8 22\n-14 -7 21\n-14 -5 19\n-14 -2 16\n-14 0 14\n-14 1 13\n-14 6 8\n-13 -12 25\n-13 -9 22\n-13 -8 21\n-13 -6 19\n-13 -5 18\n-13 0 13\n-13 4 9\n-12 -9 21\n-12 -7 19\n-12 -6 18\n-12 -5 17\n-12 -2 14\n-12 3 9\n-12 4 8\n-9 -9 18\n-9 -8 17\n-9 -7 16\n-9 -5 14\n-9 0 9\n-9 1 8\n-9 3 6\n-8 -6 14\n-8 -5 13\n-8 0 8\n-7 -6 13\n-7 -2 9\n-7 1 6\n-7 3 4\n-6 -2 8\n-6 0 6\n-5 1 4\n-2 -2 4\n",
-        "sample": false
-      },
-      {
-        "input": "200\n26 -37 -41 3 -19 9 4 -11 48 33 -42 42 -40 35 -41 -50 41 22 20 -40 -14 -41 19 -41 1 -20 -19 45 42 25 11 -4 48 32 -38 -4 -31 -1 39 -20 46 47 47 33 -4 40 -50 -9 32 -31 18 -38 -38 32 15 -41 -15 -40 -3 18 23 -44 47 17 -15 14 45 22 -44 3 30 48 -3 -50 -22 11 -24 31 8 -3 -22 14 30 -34 -8 31 45 28 0 1 -34 -17 42 38 30 -7 0 -23 43 10 -25 -45 -29 -8 -12 -23 -23 -26 16 -49 4 40 30 42 -47 -21 -21 -26 -29 -23 -47 -15 16 5 14 -26 12 -8 2 -10 -43 43 48 22 48 0 -30 33 8 29 30 16 31 20 19 -28 -43 10 -33 17 -11 2 -44 6 -29 -41 5 50 20 50 42 -41 -23 -10 20 41 -15 -49 -3 29 -27 10 44 -13 -4 -8 -46 -25 0 -1 -24 6 36 -18 3 -3 27 35 13 -50 14 -34 26 -4 12 -27 -2 -36 -48 -45\n",
-        "expectedOutput": "-50 0 50\n-50 2 48\n-50 3 47\n-50 4 46\n-50 5 45\n-50 6 44\n-50 8 42\n-50 9 41\n-50 10 40\n-50 11 39\n-50 12 38\n-50 14 36\n-50 15 35\n-50 17 33\n-50 18 32\n-50 19 31\n-50 20 30\n-50 22 28\n-50 23 27\n-49 -1 50\n-49 1 48\n-49 2 47\n-49 3 46\n-49 4 45\n-49 5 44\n-49 6 43\n-49 8 41\n-49 9 40\n-49 10 39\n-49 11 38\n-49 13 36\n-49 14 35\n-49 16 33\n-49 17 32\n-49 18 31\n-49 19 30\n-49 20 29\n-49 22 27\n-49 23 26\n-48 -2 50\n-48 0 48\n-48 1 47\n-48 2 46\n-48 3 45\n-48 4 44\n-48 5 43\n-48 6 42\n-48 8 40\n-48 9 39\n-48 10 38\n-48 12 36\n-48 13 35\n-48 15 33\n-48 16 32\n-48 17 31\n-48 18 30\n-48 19 29\n-48 20 28\n-48 22 26\n-48 23 25\n-47 -3 50\n-47 -1 48\n-47 0 47\n-47 1 46\n-47 2 45\n-47 3 44\n-47 4 43\n-47 5 42\n-47 6 41\n-47 8 39\n-47 9 38\n-47 11 36\n-47 12 35\n-47 14 33\n-47 15 32\n-47 16 31\n-47 17 30\n-47 18 29\n-47 19 28\n-47 20 27\n-47 22 25\n-46 -4 50\n-46 -2 48\n-46 -1 47\n-46 0 46\n-46 1 45\n-46 2 44\n-46 3 43\n-46 4 42\n-46 5 41\n-46 6 40\n-46 8 38\n-46 10 36\n-46 11 35\n-46 13 33\n-46 14 32\n-46 15 31\n-46 16 30\n-46 17 29\n-46 18 28\n-46 19 27\n-46 20 26\n-45 -3 48\n-45 -2 47\n-45 -1 46\n-45 0 45\n-45 1 44\n-45 2 43\n-45 3 42\n-45 4 41\n-45 5 40\n-45 6 39\n-45 9 36\n-45 10 35\n-45 12 33\n-45 13 32\n-45 14 31\n-45 15 30\n-45 16 29\n-45 17 28\n-45 18 27\n-45 19 26\n-45 20 25\n-45 22 23\n-44 -4 48\n-44 -3 47\n-44 -2 46\n-44 -1 45\n-44 0 44\n-44 1 43\n-44 2 42\n-44 3 41\n-44 4 40\n-44 5 39\n-44 6 38\n-44 8 36\n-44 9 35\n-44 11 33\n-44 12 32\n-44 13 31\n-44 14 30\n-44 15 29\n-44 16 28\n-44 17 27\n-44 18 26\n-44 19 25\n-44 22 22\n-43 -7 50\n-43 -4 47\n-43 -3 46\n-43 -2 45\n-43 -1 44\n-43 0 43\n-43 1 42\n-43 2 41\n-43 3 40\n-43 4 39\n-43 5 38\n-43 8 35\n-43 10 33\n-43 11 32\n-43 12 31\n-43 13 30\n-43 14 29\n-43 15 28\n-43 16 27\n-43 17 26\n-43 18 25\n-43 20 23\n-42 -8 50\n-42 -4 46\n-42 -3 45\n-42 -2 44\n-42 -1 43\n-42 0 42\n-42 1 41\n-42 2 40\n-42 3 39\n-42 4 38\n-42 6 36\n-42 9 33\n-42 10 32\n-42 11 31\n-42 12 30\n-42 13 29\n-42 14 28\n-42 15 27\n-42 16 26\n-42 17 25\n-42 19 23\n-42 20 22\n-41 -9 50\n-41 -7 48\n-41 -4 45\n-41 -3 44\n-41 -2 43\n-41 -1 42\n-41 0 41\n-41 1 40\n-41 2 39\n-41 3 38\n-41 5 36\n-41 6 35\n-41 8 33\n-41 9 32\n-41 10 31\n-41 11 30\n-41 12 29\n-41 13 28\n-41 14 27\n-41 15 26\n-41 16 25\n-41 18 23\n-41 19 22\n-40 -10 50\n-40 -8 48\n-40 -7 47\n-40 -4 44\n-40 -3 43\n-40 -2 42\n-40 -1 41\n-40 0 40\n-40 1 39\n-40 2 38\n-40 4 36\n-40 5 35\n-40 8 32\n-40 9 31\n-40 10 30\n-40 11 29\n-40 12 28\n-40 13 27\n-40 14 26\n-40 15 25\n-40 17 23\n-40 18 22\n-40 20 20\n-38 -12 50\n-38 -10 48\n-38 -9 47\n-38 -8 46\n-38 -7 45\n-38 -4 42\n-38 -3 41\n-38 -2 40\n-38 -1 39\n-38 0 38\n-38 2 36\n-38 3 35\n-38 5 33\n-38 6 32\n-38 8 30\n-38 9 29\n-38 10 28\n-38 11 27\n-38 12 26\n-38 13 25\n-38 15 23\n-38 16 22\n-38 18 20\n-38 19 19\n-37 -13 50\n-37 -11 48\n-37 -10 47\n-37 -9 46\n-37 -8 45\n-37 -7 44\n-37 -4 41\n-37 -3 40\n-37 -2 39\n-37 -1 38\n-37 1 36\n-37 2 35\n-37 4 33\n-37 5 32\n-37 6 31\n-37 8 29\n-37 9 28\n-37 10 27\n-37 11 26\n-37 12 25\n-37 14 23\n-37 15 22\n-37 17 20\n-37 18 19\n-36 -14 50\n-36 -12 48\n-36 -11 47\n-36 -10 46\n-36 -9 45\n-36 -8 44\n-36 -7 43\n-36 -4 40\n-36 -3 39\n-36 -2 38\n-36 0 36\n-36 1 35\n-36 3 33\n-36 4 32\n-36 5 31\n-36 6 30\n-36 8 28\n-36 9 27\n-36 10 26\n-36 11 25\n-36 13 23\n-36 14 22\n-36 16 20\n-36 17 19\n-36 18 18\n-34 -14 48\n-34 -13 47\n-34 -12 46\n-34 -11 45\n-34 -10 44\n-34 -9 43\n-34 -8 42\n-34 -7 41\n-34 -4 38\n-34 -2 36\n-34 -1 35\n-34 1 33\n-34 2 32\n-34 3 31\n-34 4 30\n-34 5 29\n-34 6 28\n-34 8 26\n-34 9 25\n-34 11 23\n-34 12 22\n-34 14 20\n-34 15 19\n-34 16 18\n-34 17 17\n-33 -17 50\n-33 -15 48\n-33 -14 47\n-33 -13 46\n-33 -12 45\n-33 -11 44\n-33 -10 43\n-33 -9 42\n-33 -8 41\n-33 -7 40\n-33 -3 36\n-33 -2 35\n-33 0 33\n-33 1 32\n-33 2 31\n-33 3 30\n-33 4 29\n-33 5 28\n-33 6 27\n-33 8 25\n-33 10 23\n-33 11 22\n-33 13 20\n-33 14 19\n-33 15 18\n-33 16 17\n-31 -19 50\n-31 -17 48\n-31 -15 46\n-31 -14 45\n-31 -13 44\n-31 -12 43\n-31 -11 42\n-31 -10 41\n-31 -9 40\n-31 -8 39\n-31 -7 38\n-31 -4 35\n-31 -2 33\n-31 -1 32\n-31 0 31\n-31 1 30\n-31 2 29\n-31 3 28\n-31 4 27\n-31 5 26\n-31 6 25\n-31 8 23\n-31 9 22\n-31 11 20\n-31 12 19\n-31 13 18\n-31 14 17\n-31 15 16\n-30 -20 50\n-30 -18 48\n-30 -17 47\n-30 -15 45\n-30 -14 44\n-30 -13 43\n-30 -12 42\n-30 -11 41\n-30 -10 40\n-30 -9 39\n-30 -8 38\n-30 -3 33\n-30 -2 32\n-30 -1 31\n-30 0 30\n-30 1 29\n-30 2 28\n-30 3 27\n-30 4 26\n-30 5 25\n-30 8 22\n-30 10 20\n-30 11 19\n-30 12 18\n-30 13 17\n-30 14 16\n-29 -21 50\n-29 -19 48\n-29 -18 47\n-29 -17 46\n-29 -15 44\n-29 -14 43\n-29 -13 42\n-29 -12 41\n-29 -11 40\n-29 -10 39\n-29 -9 38\n-29 -7 36\n-29 -4 33\n-29 -3 32\n-29 -2 31\n-29 -1 30\n-29 0 29\n-29 1 28\n-29 2 27\n-29 3 26\n-29 4 25\n-29 6 23\n-29 9 20\n-29 10 19\n-29 11 18\n-29 12 17\n-29 13 16\n-29 14 15\n-28 -22 50\n-28 -20 48\n-28 -19 47\n-28 -18 46\n-28 -17 45\n-28 -15 43\n-28 -14 42\n-28 -13 41\n-28 -12 40\n-28 -11 39\n-28 -10 38\n-28 -8 36\n-28 -7 35\n-28 -4 32\n-28 -3 31\n-28 -2 30\n-28 -1 29\n-28 0 28\n-28 1 27\n-28 2 26\n-28 3 25\n-28 5 23\n-28 6 22\n-28 8 20\n-28 9 19\n-28 10 18\n-28 11 17\n-28 12 16\n-28 13 15\n-28 14 14\n-27 -23 50\n-27 -21 48\n-27 -20 47\n-27 -19 46\n-27 -18 45\n-27 -17 44\n-27 -15 42\n-27 -14 41\n-27 -13 40\n-27 -12 39\n-27 -11 38\n-27 -9 36\n-27 -8 35\n-27 -4 31\n-27 -3 30\n-27 -2 29\n-27 -1 28\n-27 0 27\n-27 1 26\n-27 2 25\n-27 4 23\n-27 5 22\n-27 8 19\n-27 9 18\n-27 10 17\n-27 11 16\n-27 12 15\n-27 13 14\n-26 -24 50\n-26 -22 48\n-26 -21 47\n-26 -20 46\n-26 -19 45\n-26 -18 44\n-26 -17 43\n-26 -15 41\n-26 -14 40\n-26 -13 39\n-26 -12 38\n-26 -10 36\n-26 -9 35\n-26 -7 33\n-26 -4 30\n-26 -3 29\n-26 -2 28\n-26 -1 27\n-26 0 26\n-26 1 25\n-26 3 23\n-26 4 22\n-26 6 20\n-26 8 18\n-26 9 17\n-26 10 16\n-26 11 15\n-26 12 14\n-25 -25 50\n-25 -23 48\n-25 -22 47\n-25 -21 46\n-25 -20 45\n-25 -19 44\n-25 -18 43\n-25 -17 42\n-25 -15 40\n-25 -14 39\n-25 -13 38\n-25 -11 36\n-25 -10 35\n-25 -8 33\n-25 -7 32\n-25 -4 29\n-25 -3 28\n-25 -2 27\n-25 -1 26\n-25 0 25\n-25 2 23\n-25 3 22\n-25 5 20\n-25 6 19\n-25 8 17\n-25 9 16\n-25 10 15\n-25 11 14\n-25 12 13\n-24 -24 48\n-24 -23 47\n-24 -22 46\n-24 -21 45\n-24 -20 44\n-24 -19 43\n-24 -18 42\n-24 -17 41\n-24 -15 39\n-24 -14 38\n-24 -12 36\n-24 -11 35\n-24 -9 33\n-24 -8 32\n-24 -7 31\n-24 -4 28\n-24 -3 27\n-24 -2 26\n-24 -1 25\n-24 1 23\n-24 2 22\n-24 4 20\n-24 5 19\n-24 6 18\n-24 8 16\n-24 9 15\n-24 10 14\n-24 11 13\n-24 12 12\n-23 -23 46\n-23 -22 45\n-23 -21 44\n-23 -20 43\n-23 -19 42\n-23 -18 41\n-23 -17 40\n-23 -15 38\n-23 -13 36\n-23 -12 35\n-23 -10 33\n-23 -9 32\n-23 -8 31\n-23 -7 30\n-23 -4 27\n-23 -3 26\n-23 -2 25\n-23 0 23\n-23 1 22\n-23 3 20\n-23 4 19\n-23 5 18\n-23 6 17\n-23 8 15\n-23 9 14\n-23 10 13\n-23 11 12\n-22 -22 44\n-22 -21 43\n-22 -20 42\n-22 -19 41\n-22 -18 40\n-22 -17 39\n-22 -14 36\n-22 -13 35\n-22 -11 33\n-22 -10 32\n-22 -9 31\n-22 -8 30\n-22 -7 29\n-22 -4 26\n-22 -3 25\n-22 -1 23\n-22 0 22\n-22 2 20\n-22 3 19\n-22 4 18\n-22 5 17\n-22 6 16\n-22 8 14\n-22 9 13\n-22 10 12\n-22 11 11\n-21 -21 42\n-21 -20 41\n-21 -19 40\n-21 -18 39\n-21 -17 38\n-21 -15 36\n-21 -14 35\n-21 -12 33\n-21 -11 32\n-21 -10 31\n-21 -9 30\n-21 -8 29\n-21 -7 28\n-21 -4 25\n-21 -2 23\n-21 -1 22\n-21 1 20\n-21 2 19\n-21 3 18\n-21 4 17\n-21 5 16\n-21 6 15\n-21 8 13\n-21 9 12\n-21 10 11\n-20 -20 40\n-20 -19 39\n-20 -18 38\n-20 -15 35\n-20 -13 33\n-20 -12 32\n-20 -11 31\n-20 -10 30\n-20 -9 29\n-20 -8 28\n-20 -7 27\n-20 -3 23\n-20 -2 22\n-20 0 20\n-20 1 19\n-20 2 18\n-20 3 17\n-20 4 16\n-20 5 15\n-20 6 14\n-20 8 12\n-20 9 11\n-20 10 10\n-19 -19 38\n-19 -17 36\n-19 -14 33\n-19 -13 32\n-19 -12 31\n-19 -11 30\n-19 -10 29\n-19 -9 28\n-19 -8 27\n-19 -7 26\n-19 -4 23\n-19 -3 22\n-19 -1 20\n-19 0 19\n-19 1 18\n-19 2 17\n-19 3 16\n-19 4 15\n-19 5 14\n-19 6 13\n-19 8 11\n-19 9 10\n-18 -17 35\n-18 -15 33\n-18 -14 32\n-18 -13 31\n-18 -12 30\n-18 -11 29\n-18 -10 28\n-18 -9 27\n-18 -8 26\n-18 -7 25\n-18 -4 22\n-18 -2 20\n-18 -1 19\n-18 0 18\n-18 1 17\n-18 2 16\n-18 3 15\n-18 4 14\n-18 5 13\n-18 6 12\n-18 8 10\n-17 -15 32\n-17 -14 31\n-17 -13 30\n-17 -12 29\n-17 -11 28\n-17 -10 27\n-17 -9 26\n-17 -8 25\n-17 -3 20\n-17 -2 19\n-17 -1 18\n-17 0 17\n-17 1 16\n-17 2 15\n-17 3 14\n-17 4 13\n-17 5 12\n-17 6 11\n-17 8 9\n-15 -15 30\n-15 -14 29\n-15 -13 28\n-15 -12 27\n-15 -11 26\n-15 -10 25\n-15 -8 23\n-15 -7 22\n-15 -4 19\n-15 -3 18\n-15 -2 17\n-15 -1 16\n-15 0 15\n-15 1 14\n-15 2 13\n-15 3 12\n-15 4 11\n-15 5 10\n-15 6 9\n-14 -13 27\n-14 -12 26\n-14 -11 25\n-14 -9 23\n-14 -8 22\n-14 -4 18\n-14 -3 17\n-14 -2 16\n-14 -1 15\n-14 0 14\n-14 1 13\n-14 2 12\n-14 3 11\n-14 4 10\n-14 5 9\n-14 6 8\n-13 -12 25\n-13 -10 23\n-13 -9 22\n-13 -7 20\n-13 -4 17\n-13 -3 16\n-13 -2 15\n-13 -1 14\n-13 0 13\n-13 1 12\n-13 2 11\n-13 3 10\n-13 4 9\n-13 5 8\n-12 -11 23\n-12 -10 22\n-12 -8 20\n-12 -7 19\n-12 -4 16\n-12 -3 15\n-12 -2 14\n-12 -1 13\n-12 0 12\n-12 1 11\n-12 2 10\n-12 3 9\n-12 4 8\n-12 6 6\n-11 -11 22\n-11 -9 20\n-11 -8 19\n-11 -7 18\n-11 -4 15\n-11 -3 14\n-11 -2 13\n-11 -1 12\n-11 0 11\n-11 1 10\n-11 2 9\n-11 3 8\n-11 5 6\n-10 -10 20\n-10 -9 19\n-10 -8 18\n-10 -7 17\n-10 -4 14\n-10 -3 13\n-10 -2 12\n-10 -1 11\n-10 0 10\n-10 1 9\n-10 2 8\n-10 4 6\n-10 5 5\n-9 -8 17\n-9 -7 16\n-9 -4 13\n-9 -3 12\n-9 -2 11\n-9 -1 10\n-9 0 9\n-9 1 8\n-9 3 6\n-9 4 5\n-8 -8 16\n-8 -7 15\n-8 -4 12\n-8 -3 11\n-8 -2 10\n-8 -1 9\n-8 0 8\n-8 2 6\n-8 3 5\n-8 4 4\n-7 -4 11\n-7 -3 10\n-7 -2 9\n-7 -1 8\n-7 1 6\n-7 2 5\n-7 3 4\n-4 -4 8\n-4 -2 6\n-4 -1 5\n-4 0 4\n-4 1 3\n-4 2 2\n-3 -3 6\n-3 -2 5\n-3 -1 4\n-3 0 3\n-3 1 2\n-2 -1 3\n-2 0 2\n-2 1 1\n-1 -1 2\n-1 0 1\n0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "3\n0 -4 4\n",
-        "expectedOutput": "-4 0 4\n",
-        "sample": false
-      }
-    ],
-    "order": 58
-  },
-  {
     "slug": "rotate-array",
     "title": "Rotate Array",
     "difficulty": "MEDIUM",
@@ -4819,7 +4758,7 @@
         "sample": false
       }
     ],
-    "order": 59
+    "order": 58
   },
   {
     "slug": "sort-colors",
@@ -4921,7 +4860,7 @@
         "sample": false
       }
     ],
-    "order": 60
+    "order": 59
   },
   {
     "slug": "next-permutation",
@@ -5037,7 +4976,7 @@
         "sample": false
       }
     ],
-    "order": 61
+    "order": 60
   },
   {
     "slug": "3sum-closest",
@@ -5137,73 +5076,7 @@
         "sample": false
       }
     ],
-    "order": 62
-  },
-  {
-    "slug": "4sum-count",
-    "title": "4Sum",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "array",
-      "two-pointers",
-      "sorting",
-      "striver-a2z"
-    ],
-    "description": "Return all the **unique** quadruplets `[nums[a], nums[b], nums[c], nums[d]]` with four different indices whose sum is `target`, in any order. The answer must not contain duplicate quadruplets.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\nLine 3: `target`.\n\n### Output\nOne quadruplet per line, numbers separated by spaces. The starter code sorts the lines before printing, so the order never matters.\n\n### Constraints\n- `4 <= n <= 80`\n- `-10 <= nums[i], target <= 10`\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n1 0 -1 0 -2 2\n0\n\nOutput:\n-2 -1 1 2\n-2 0 0 2\n-1 0 0 1\n```\n\n**Example 2**\n```text\nInput:\n5\n2 2 2 2 2\n8\n\nOutput:\n2 2 2 2\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[][] solve(int[] nums, int target) {\n        // Write your solution here\n        return new int[0][];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int target = Integer.parseInt(lines.get(pos++).trim());\n        int[][] result = solve(nums, target);\n        int[][] sorted = new int[result.length][];\n        for (int i = 0; i < result.length; i++) {\n            sorted[i] = result[i].clone();\n            Arrays.sort(sorted[i]);\n        }\n        Arrays.sort(sorted, Arrays::compare);\n        for (int[] row : sorted) {\n            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n        }\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(nums, target):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    target = int(lines[pos]); pos += 1\n    result = solve(nums, target)\n    rows = sorted(sorted(r) for r in result)\n    for row in rows:\n        print(\" \".join(map(str, row)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums, target) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst target = parseInt(lines[pos++], 10);\nfunction compareRows(a, b) {\n  for (let i = 0; i < Math.min(a.length, b.length); i++) {\n    if (a[i] !== b[i]) return a[i] - b[i];\n  }\n  return a.length - b.length;\n}\n\nconst result = solve(nums, target);\nconst rows = result.map((r) => [...r].sort((a, b) => a - b));\nrows.sort(compareRows);\nconsole.log(rows.map((r) => r.join(\" \")).join(\"\\n\"));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solve(vector<int> nums, int target) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int target = stoi(lines[pos++]);\n    vector<vector<int>> result = solve(nums, target);\n    for (auto &row : result) sort(row.begin(), row.end());\n    sort(result.begin(), result.end());\n    for (auto &row : result) {\n        for (size_t j = 0; j < row.size(); j++) {\n            if (j) cout << \" \";\n            cout << row[j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "6\n1 0 -1 0 -2 2\n0\n",
-        "expectedOutput": "-2 -1 1 2\n-2 0 0 2\n-1 0 0 1\n",
-        "sample": true
-      },
-      {
-        "input": "5\n2 2 2 2 2\n8\n",
-        "expectedOutput": "2 2 2 2\n",
-        "sample": true
-      },
-      {
-        "input": "4\n0 0 0 0\n0\n",
-        "expectedOutput": "0 0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "4\n1 2 3 4\n100\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "6\n2 -5 -10 0 4 0\n9\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "10\n-6 -3 5 0 8 4 -10 6 -3 7\n2\n",
-        "expectedOutput": "-10 -3 7 8\n-10 0 4 8\n-10 0 5 7\n-6 -3 4 7\n-6 -3 5 6\n-3 -3 0 8\n",
-        "sample": false
-      },
-      {
-        "input": "20\n5 4 -10 -5 3 2 6 -9 1 -6 -3 -10 -1 7 10 -8 -5 9 -3 10\n1\n",
-        "expectedOutput": "-10 -9 10 10\n-10 -8 9 10\n-10 -6 7 10\n-10 -5 6 10\n-10 -5 7 9\n-10 -3 4 10\n-10 -3 5 9\n-10 -1 2 10\n-10 -1 3 9\n-10 -1 5 7\n-10 1 3 7\n-10 1 4 6\n-10 2 3 6\n-10 2 4 5\n-9 -6 6 10\n-9 -6 7 9\n-9 -5 5 10\n-9 -5 6 9\n-9 -3 3 10\n-9 -3 4 9\n-9 -3 6 7\n-9 -1 1 10\n-9 -1 2 9\n-9 -1 4 7\n-9 -1 5 6\n-9 1 2 7\n-9 1 3 6\n-9 1 4 5\n-9 2 3 5\n-8 -6 5 10\n-8 -6 6 9\n-8 -5 4 10\n-8 -5 5 9\n-8 -3 2 10\n-8 -3 3 9\n-8 -3 5 7\n-8 -1 1 9\n-8 -1 3 7\n-8 -1 4 6\n-8 1 2 6\n-8 1 3 5\n-8 2 3 4\n-6 -5 2 10\n-6 -5 3 9\n-6 -5 5 7\n-6 -3 1 9\n-6 -3 3 7\n-6 -3 4 6\n-6 -1 1 7\n-6 -1 2 6\n-6 -1 3 5\n-6 1 2 4\n-5 -5 1 10\n-5 -5 2 9\n-5 -5 4 7\n-5 -5 5 6\n-5 -3 -1 10\n-5 -3 2 7\n-5 -3 3 6\n-5 -3 4 5\n-5 -1 1 6\n-5 -1 2 5\n-5 -1 3 4\n-5 1 2 3\n-3 -3 1 6\n-3 -3 2 5\n-3 -3 3 4\n-3 -1 1 4\n-3 -1 2 3\n",
-        "sample": false
-      },
-      {
-        "input": "40\n7 -4 -1 -5 -8 8 -10 6 3 7 -6 -9 6 -4 5 9 -2 -7 -10 10 6 3 1 10 -9 -7 -9 5 -8 -7 7 -3 9 -2 2 5 -4 -2 2 -4\n8\n",
-        "expectedOutput": "-10 -2 10 10\n-10 -1 9 10\n-10 1 7 10\n-10 1 8 9\n-10 2 6 10\n-10 2 7 9\n-10 3 5 10\n-10 3 6 9\n-10 3 7 8\n-10 5 5 8\n-10 5 6 7\n-10 6 6 6\n-9 -3 10 10\n-9 -2 9 10\n-9 -1 8 10\n-9 -1 9 9\n-9 1 6 10\n-9 1 7 9\n-9 2 5 10\n-9 2 6 9\n-9 2 7 8\n-9 3 5 9\n-9 3 6 8\n-9 3 7 7\n-9 5 5 7\n-9 5 6 6\n-8 -4 10 10\n-8 -3 9 10\n-8 -2 8 10\n-8 -2 9 9\n-8 -1 7 10\n-8 -1 8 9\n-8 1 5 10\n-8 1 6 9\n-8 1 7 8\n-8 2 5 9\n-8 2 6 8\n-8 2 7 7\n-8 3 3 10\n-8 3 5 8\n-8 3 6 7\n-8 5 5 6\n-7 -5 10 10\n-7 -4 9 10\n-7 -3 8 10\n-7 -3 9 9\n-7 -2 7 10\n-7 -2 8 9\n-7 -1 6 10\n-7 -1 7 9\n-7 1 5 9\n-7 1 6 8\n-7 1 7 7\n-7 2 3 10\n-7 2 5 8\n-7 2 6 7\n-7 3 3 9\n-7 3 5 7\n-7 3 6 6\n-7 5 5 5\n-6 -5 9 10\n-6 -4 8 10\n-6 -4 9 9\n-6 -3 7 10\n-6 -3 8 9\n-6 -2 6 10\n-6 -2 7 9\n-6 -1 5 10\n-6 -1 6 9\n-6 -1 7 8\n-6 1 3 10\n-6 1 5 8\n-6 1 6 7\n-6 2 2 10\n-6 2 3 9\n-6 2 5 7\n-6 2 6 6\n-6 3 3 8\n-6 3 5 6\n-5 -4 7 10\n-5 -4 8 9\n-5 -3 6 10\n-5 -3 7 9\n-5 -2 5 10\n-5 -2 6 9\n-5 -2 7 8\n-5 -1 5 9\n-5 -1 6 8\n-5 -1 7 7\n-5 1 2 10\n-5 1 3 9\n-5 1 5 7\n-5 1 6 6\n-5 2 2 9\n-5 2 3 8\n-5 2 5 6\n-5 3 3 7\n-5 3 5 5\n-4 -4 6 10\n-4 -4 7 9\n-4 -3 5 10\n-4 -3 6 9\n-4 -3 7 8\n-4 -2 5 9\n-4 -2 6 8\n-4 -2 7 7\n-4 -1 3 10\n-4 -1 5 8\n-4 -1 6 7\n-4 1 2 9\n-4 1 3 8\n-4 1 5 6\n-4 2 2 8\n-4 2 3 7\n-4 2 5 5\n-4 3 3 6\n-3 -2 3 10\n-3 -2 5 8\n-3 -2 6 7\n-3 -1 2 10\n-3 -1 3 9\n-3 -1 5 7\n-3 -1 6 6\n-3 1 2 8\n-3 1 3 7\n-3 1 5 5\n-3 2 2 7\n-3 2 3 6\n-3 3 3 5\n-2 -2 2 10\n-2 -2 3 9\n-2 -2 5 7\n-2 -2 6 6\n-2 -1 1 10\n-2 -1 2 9\n-2 -1 3 8\n-2 -1 5 6\n-2 1 2 7\n-2 1 3 6\n-2 2 2 6\n-2 2 3 5\n-1 1 2 6\n-1 1 3 5\n-1 2 2 5\n1 2 2 3\n",
-        "sample": false
-      },
-      {
-        "input": "80\n-8 7 -5 -8 -5 8 7 -8 -9 4 4 10 -10 -7 -7 -7 -4 8 1 -5 6 1 -6 4 8 4 -5 -3 -10 -9 5 7 -7 -5 5 -3 8 -4 7 8 -9 7 -4 10 1 9 7 -1 2 -10 -5 8 6 3 -2 2 9 5 -1 2 -4 1 -8 -6 2 -9 -9 5 8 2 7 9 4 6 -2 -7 -5 3 -10 -4\n-5\n",
-        "expectedOutput": "-10 -10 5 10\n-10 -10 6 9\n-10 -10 7 8\n-10 -9 4 10\n-10 -9 5 9\n-10 -9 6 8\n-10 -9 7 7\n-10 -8 3 10\n-10 -8 4 9\n-10 -8 5 8\n-10 -8 6 7\n-10 -7 2 10\n-10 -7 3 9\n-10 -7 4 8\n-10 -7 5 7\n-10 -7 6 6\n-10 -6 1 10\n-10 -6 2 9\n-10 -6 3 8\n-10 -6 4 7\n-10 -6 5 6\n-10 -5 1 9\n-10 -5 2 8\n-10 -5 3 7\n-10 -5 4 6\n-10 -5 5 5\n-10 -4 -1 10\n-10 -4 1 8\n-10 -4 2 7\n-10 -4 3 6\n-10 -4 4 5\n-10 -3 -2 10\n-10 -3 -1 9\n-10 -3 1 7\n-10 -3 2 6\n-10 -3 3 5\n-10 -3 4 4\n-10 -2 -2 9\n-10 -2 -1 8\n-10 -2 1 6\n-10 -2 2 5\n-10 -2 3 4\n-10 -1 -1 7\n-10 -1 1 5\n-10 -1 2 4\n-10 -1 3 3\n-10 1 1 3\n-10 1 2 2\n-9 -9 3 10\n-9 -9 4 9\n-9 -9 5 8\n-9 -9 6 7\n-9 -8 2 10\n-9 -8 3 9\n-9 -8 4 8\n-9 -8 5 7\n-9 -8 6 6\n-9 -7 1 10\n-9 -7 2 9\n-9 -7 3 8\n-9 -7 4 7\n-9 -7 5 6\n-9 -6 1 9\n-9 -6 2 8\n-9 -6 3 7\n-9 -6 4 6\n-9 -6 5 5\n-9 -5 -1 10\n-9 -5 1 8\n-9 -5 2 7\n-9 -5 3 6\n-9 -5 4 5\n-9 -4 -2 10\n-9 -4 -1 9\n-9 -4 1 7\n-9 -4 2 6\n-9 -4 3 5\n-9 -4 4 4\n-9 -3 -3 10\n-9 -3 -2 9\n-9 -3 -1 8\n-9 -3 1 6\n-9 -3 2 5\n-9 -3 3 4\n-9 -2 -2 8\n-9 -2 -1 7\n-9 -2 1 5\n-9 -2 2 4\n-9 -2 3 3\n-9 -1 -1 6\n-9 -1 1 4\n-9 -1 2 3\n-9 1 1 2\n-8 -8 1 10\n-8 -8 2 9\n-8 -8 3 8\n-8 -8 4 7\n-8 -8 5 6\n-8 -7 1 9\n-8 -7 2 8\n-8 -7 3 7\n-8 -7 4 6\n-8 -7 5 5\n-8 -6 -1 10\n-8 -6 1 8\n-8 -6 2 7\n-8 -6 3 6\n-8 -6 4 5\n-8 -5 -2 10\n-8 -5 -1 9\n-8 -5 1 7\n-8 -5 2 6\n-8 -5 3 5\n-8 -5 4 4\n-8 -4 -3 10\n-8 -4 -2 9\n-8 -4 -1 8\n-8 -4 1 6\n-8 -4 2 5\n-8 -4 3 4\n-8 -3 -3 9\n-8 -3 -2 8\n-8 -3 -1 7\n-8 -3 1 5\n-8 -3 2 4\n-8 -3 3 3\n-8 -2 -2 7\n-8 -2 -1 6\n-8 -2 1 4\n-8 -2 2 3\n-8 -1 -1 5\n-8 -1 1 3\n-8 -1 2 2\n-8 1 1 1\n-7 -7 -1 10\n-7 -7 1 8\n-7 -7 2 7\n-7 -7 3 6\n-7 -7 4 5\n-7 -6 -2 10\n-7 -6 -1 9\n-7 -6 1 7\n-7 -6 2 6\n-7 -6 3 5\n-7 -6 4 4\n-7 -5 -3 10\n-7 -5 -2 9\n-7 -5 -1 8\n-7 -5 1 6\n-7 -5 2 5\n-7 -5 3 4\n-7 -4 -4 10\n-7 -4 -3 9\n-7 -4 -2 8\n-7 -4 -1 7\n-7 -4 1 5\n-7 -4 2 4\n-7 -4 3 3\n-7 -3 -3 8\n-7 -3 -2 7\n-7 -3 -1 6\n-7 -3 1 4\n-7 -3 2 3\n-7 -2 -2 6\n-7 -2 -1 5\n-7 -2 1 3\n-7 -2 2 2\n-7 -1 -1 4\n-7 -1 1 2\n-6 -6 -3 10\n-6 -6 -2 9\n-6 -6 -1 8\n-6 -6 1 6\n-6 -6 2 5\n-6 -6 3 4\n-6 -5 -4 10\n-6 -5 -3 9\n-6 -5 -2 8\n-6 -5 -1 7\n-6 -5 1 5\n-6 -5 2 4\n-6 -5 3 3\n-6 -4 -4 9\n-6 -4 -3 8\n-6 -4 -2 7\n-6 -4 -1 6\n-6 -4 1 4\n-6 -4 2 3\n-6 -3 -3 7\n-6 -3 -2 6\n-6 -3 -1 5\n-6 -3 1 3\n-6 -3 2 2\n-6 -2 -2 5\n-6 -2 -1 4\n-6 -2 1 2\n-6 -1 -1 3\n-6 -1 1 1\n-5 -5 -5 10\n-5 -5 -4 9\n-5 -5 -3 8\n-5 -5 -2 7\n-5 -5 -1 6\n-5 -5 1 4\n-5 -5 2 3\n-5 -4 -4 8\n-5 -4 -3 7\n-5 -4 -2 6\n-5 -4 -1 5\n-5 -4 1 3\n-5 -4 2 2\n-5 -3 -3 6\n-5 -3 -2 5\n-5 -3 -1 4\n-5 -3 1 2\n-5 -2 -2 4\n-5 -2 -1 3\n-5 -2 1 1\n-5 -1 -1 2\n-4 -4 -4 7\n-4 -4 -3 6\n-4 -4 -2 5\n-4 -4 -1 4\n-4 -4 1 2\n-4 -3 -3 5\n-4 -3 -2 4\n-4 -3 -1 3\n-4 -3 1 1\n-4 -2 -2 3\n-4 -2 -1 2\n-4 -1 -1 1\n-3 -3 -2 3\n-3 -3 -1 2\n-3 -2 -2 2\n-3 -2 -1 1\n",
-        "sample": false
-      }
-    ],
-    "order": 63
+    "order": 61
   },
   {
     "slug": "rearrange-array-elements-by-sign",
@@ -5258,7 +5131,7 @@
         "sample": false
       }
     ],
-    "order": 64
+    "order": 62
   },
   {
     "slug": "reverse-words-in-a-string",
@@ -5324,7 +5197,7 @@
         "sample": false
       }
     ],
-    "order": 65
+    "order": 63
   },
   {
     "slug": "compare-version-numbers",
@@ -5414,191 +5287,7 @@
         "sample": false
       }
     ],
-    "order": 66
-  },
-  {
-    "slug": "three-sum",
-    "title": "3Sum",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "array",
-      "two-pointers",
-      "sorting",
-      "striver-sde",
-      "striver-a2z"
-    ],
-    "description": "Return every unique triplet `[a, b, c]` of values from `nums` (taken from three different positions) with `a + b + c = 0`. Write each triplet in ascending order and list the triplets in ascending order too (compared value by value). The answer must not contain duplicate triplets.\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nOne triplet per line, as three space-separated integers (a blank line when there is none).\n\n### Constraints\n- `3 <= n <= 100`\n- `-300 <= nums[i] <= 300`\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n-1 0 1 2 -1 -4\n\nOutput:\n-1 -1 2\n-1 0 1\n```\n\n**Example 2**\n```text\nInput:\n3\n0 0 0\n\nOutput:\n0 0 0\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[][] solve(int[] nums) {\n        // Write your solution here\n        return new int[0][];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int[][] result = solve(nums);\n        for (int[] row : result) {\n            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n        }\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    for row in result:\n        print(\" \".join(map(str, row)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(nums);\nconsole.log(result.map((r) => r.join(\" \")).join(\"\\n\"));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solve(vector<int> nums) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    vector<vector<int>> result = solve(nums);\n    for (auto &row : result) {\n        for (size_t j = 0; j < row.size(); j++) {\n            if (j) cout << \" \";\n            cout << row[j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "6\n-1 0 1 2 -1 -4\n",
-        "expectedOutput": "-1 -1 2\n-1 0 1\n",
-        "sample": true
-      },
-      {
-        "input": "3\n0 0 0\n",
-        "expectedOutput": "0 0 0\n",
-        "sample": true
-      },
-      {
-        "input": "3\n0 1 1\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "4\n0 0 0 0\n",
-        "expectedOutput": "0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "5\n-2 0 1 1 2\n",
-        "expectedOutput": "-2 0 2\n-2 1 1\n",
-        "sample": false
-      },
-      {
-        "input": "3\n6 -4 5\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "4\n-7 -3 5 0\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "6\n-4 1 -8 1 -1 -7\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "9\n8 -6 1 -8 -7 0 5 8 -3\n",
-        "expectedOutput": "-8 0 8\n-6 1 5\n",
-        "sample": false
-      },
-      {
-        "input": "14\n7 -2 1 5 1 -2 -7 2 1 8 -8 8 -7 3\n",
-        "expectedOutput": "-8 1 7\n-8 3 5\n-7 2 5\n-2 1 1\n",
-        "sample": false
-      },
-      {
-        "input": "25\n2 -1 7 -8 -8 -7 1 0 6 -5 5 -6 -8 -4 8 7 4 0 6 2 -3 6 -6 -3 -7\n",
-        "expectedOutput": "-8 0 8\n-8 1 7\n-8 2 6\n-7 -1 8\n-7 0 7\n-7 1 6\n-7 2 5\n-6 -1 7\n-6 0 6\n-6 1 5\n-6 2 4\n-5 -3 8\n-5 -1 6\n-5 0 5\n-5 1 4\n-4 -3 7\n-4 -1 5\n-4 0 4\n-4 2 2\n-3 -3 6\n-3 -1 4\n-3 1 2\n-1 0 1\n",
-        "sample": false
-      },
-      {
-        "input": "50\n7 -8 -6 8 -5 -6 -1 -7 -6 0 3 -4 -4 -3 1 6 -3 2 -2 -4 -7 2 4 -8 -5 2 5 3 -5 0 7 3 2 2 -2 -7 6 -8 -7 8 8 1 -3 1 0 2 -6 8 -8 0\n",
-        "expectedOutput": "-8 0 8\n-8 1 7\n-8 2 6\n-8 3 5\n-7 -1 8\n-7 0 7\n-7 1 6\n-7 2 5\n-7 3 4\n-6 -2 8\n-6 -1 7\n-6 0 6\n-6 1 5\n-6 2 4\n-6 3 3\n-5 -3 8\n-5 -2 7\n-5 -1 6\n-5 0 5\n-5 1 4\n-5 2 3\n-4 -4 8\n-4 -3 7\n-4 -2 6\n-4 -1 5\n-4 0 4\n-4 1 3\n-4 2 2\n-3 -3 6\n-3 -2 5\n-3 -1 4\n-3 0 3\n-3 1 2\n-2 -2 4\n-2 -1 3\n-2 0 2\n-2 1 1\n-1 0 1\n0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "100\n7 1 6 3 -8 -6 -1 -8 -7 2 3 3 6 -6 -8 -1 0 1 -2 1 -5 -2 0 3 -8 1 -3 -6 4 8 4 3 1 -3 1 -3 -6 -4 -7 -2 6 3 4 -4 6 4 -6 0 5 1 2 -4 1 6 4 -4 -8 8 3 -3 -4 8 1 7 7 -5 -8 0 -8 -3 -8 -3 -2 7 5 8 -7 2 -8 -3 -8 -4 -7 -2 -4 -7 -2 2 5 0 4 4 6 5 -7 -2 -5 8 1 4\n",
-        "expectedOutput": "-8 0 8\n-8 1 7\n-8 2 6\n-8 3 5\n-8 4 4\n-7 -1 8\n-7 0 7\n-7 1 6\n-7 2 5\n-7 3 4\n-6 -2 8\n-6 -1 7\n-6 0 6\n-6 1 5\n-6 2 4\n-6 3 3\n-5 -3 8\n-5 -2 7\n-5 -1 6\n-5 0 5\n-5 1 4\n-5 2 3\n-4 -4 8\n-4 -3 7\n-4 -2 6\n-4 -1 5\n-4 0 4\n-4 1 3\n-4 2 2\n-3 -3 6\n-3 -2 5\n-3 -1 4\n-3 0 3\n-3 1 2\n-2 -2 4\n-2 -1 3\n-2 0 2\n-2 1 1\n-1 -1 2\n-1 0 1\n0 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "10\n259 53 195 -21 201 -176 274 -165 -8 6\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "40\n-162 17 -81 -126 296 283 -239 176 237 122 37 1 250 -96 35 257 -300 -133 70 -219 -159 44 -28 103 5 228 -279 -199 -244 0 -72 -131 -107 -116 -106 -24 262 -232 -268 -292\n",
-        "expectedOutput": "-300 17 283\n-292 35 257\n-279 17 262\n-279 103 176\n-268 -28 296\n-159 37 122\n-131 -126 257\n-131 -106 237\n-107 37 70\n-81 37 44\n-72 35 37\n",
-        "sample": false
-      },
-      {
-        "input": "100\n132 157 -231 -141 -239 -193 268 195 84 155 -62 -153 -39 -276 45 51 -132 -91 19 25 -160 -41 -2 -297 -296 193 245 -106 221 -112 -164 -159 71 -90 -140 202 180 290 133 175 246 15 -26 -63 297 -201 269 51 -65 -257 -226 -169 228 -72 23 -83 -50 78 130 -196 194 207 100 -87 -87 128 240 -237 69 26 -205 1 84 -237 -152 120 203 -239 32 229 57 31 -84 -281 -87 190 283 -31 193 67 171 54 167 -128 3 -89 -95 -93 -119 59\n",
-        "expectedOutput": "-297 51 246\n-297 57 240\n-297 69 228\n-297 130 167\n-296 51 245\n-296 67 229\n-281 -2 283\n-281 78 203\n-276 31 245\n-276 69 207\n-257 -26 283\n-257 54 203\n-257 67 190\n-257 100 157\n-239 32 207\n-239 45 194\n-239 59 180\n-239 84 155\n-237 -31 268\n-237 57 180\n-231 3 228\n-231 51 180\n-226 -2 228\n-226 19 207\n-226 23 203\n-226 31 195\n-226 32 194\n-226 51 175\n-226 59 167\n-226 69 157\n-226 71 155\n-205 -63 268\n-205 -41 246\n-205 -2 207\n-205 3 202\n-205 15 190\n-205 25 180\n-201 -89 290\n-201 -39 240\n-201 -2 203\n-201 26 175\n-201 69 132\n-201 71 130\n-196 -87 283\n-196 -72 268\n-196 -50 246\n-196 1 195\n-196 3 193\n-196 25 171\n-193 -90 283\n-193 -2 195\n-193 3 190\n-193 26 167\n-169 -128 297\n-169 -26 195\n-169 -2 171\n-169 69 100\n-164 -119 283\n-164 -65 229\n-164 -39 203\n-164 -31 195\n-164 -26 190\n-164 31 133\n-164 32 132\n-160 3 157\n-160 32 128\n-159 -87 246\n-159 -62 221\n-159 -31 190\n-159 26 133\n-159 31 128\n-159 59 100\n-153 -93 246\n-153 -87 240\n-153 -50 203\n-153 -41 194\n-153 -2 155\n-153 23 130\n-153 25 128\n-153 69 84\n-152 -93 245\n-152 -50 202\n-152 -41 193\n-152 19 133\n-152 32 120\n-141 -128 269\n-141 -87 228\n-141 -62 203\n-141 -39 180\n-141 -26 167\n-141 57 84\n-140 -128 268\n-140 -106 246\n-140 -89 229\n-140 -63 203\n-140 -62 202\n-140 -50 190\n-140 -31 171\n-140 69 71\n-132 -89 221\n-132 -63 195\n-132 -62 194\n-132 -39 171\n-132 32 100\n-132 54 78\n-128 -112 240\n-128 -93 221\n-128 -65 193\n-128 -62 190\n-128 -39 167\n-128 -2 130\n-128 57 71\n-128 59 69\n-119 -84 203\n-119 -83 202\n-119 19 100\n-112 -95 207\n-112 -91 203\n-112 -90 202\n-112 -83 195\n-112 -63 175\n-112 45 67\n-106 -89 195\n-106 -87 193\n-106 -84 190\n-106 -65 171\n-106 -26 132\n-95 -72 167\n-95 -62 157\n-95 26 69\n-93 -87 180\n-93 -62 155\n-93 -39 132\n-93 15 78\n-93 26 67\n-91 -89 180\n-91 -84 175\n-91 -41 132\n-91 -39 130\n-91 32 59\n-90 -65 155\n-90 19 71\n-90 23 67\n-90 31 59\n-89 -41 130\n-89 -39 128\n-89 -31 120\n-89 32 57\n-87 -84 171\n-87 -41 128\n-87 3 84\n-84 -83 167\n-84 15 69\n-84 25 59\n-83 -72 155\n-83 -50 133\n-83 26 57\n-83 32 51\n-72 1 71\n-72 3 69\n-72 15 57\n-65 -63 128\n-65 -2 67\n-63 31 32\n-62 3 59\n-50 19 31\n-41 -26 67\n-41 15 26\n-31 -26 57\n-26 1 25\n-26 3 23\n",
-        "sample": false
-      }
-    ],
-    "order": 67
-  },
-  {
-    "slug": "four-sum",
-    "title": "4Sum",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "array",
-      "two-pointers",
-      "sorting",
-      "striver-sde",
-      "striver-a2z"
-    ],
-    "description": "Return every unique quadruplet `[a, b, c, d]` of values from `nums` (taken from four different positions) with `a + b + c + d = target`. Write each quadruplet in ascending order and list the quadruplets in ascending order too (compared value by value). The answer must not contain duplicates.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\nLine 3: `target`.\n\n### Output\nOne quadruplet per line (a blank line when there is none).\n\n### Constraints\n- `4 <= n <= 40`\n- `-60 <= nums[i] <= 60`\n- `-100 <= target <= 100`\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n1 0 -1 0 -2 2\n0\n\nOutput:\n-2 -1 1 2\n-2 0 0 2\n-1 0 0 1\n```\n\n**Example 2**\n```text\nInput:\n5\n2 2 2 2 2\n8\n\nOutput:\n2 2 2 2\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[][] solve(int[] nums, int target) {\n        // Write your solution here\n        return new int[0][];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int target = Integer.parseInt(lines.get(pos++).trim());\n        int[][] result = solve(nums, target);\n        for (int[] row : result) {\n            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n        }\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(nums, target):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    target = int(lines[pos]); pos += 1\n    result = solve(nums, target)\n    for row in result:\n        print(\" \".join(map(str, row)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums, target) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst target = parseInt(lines[pos++], 10);\nconst result = solve(nums, target);\nconsole.log(result.map((r) => r.join(\" \")).join(\"\\n\"));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solve(vector<int> nums, int target) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int target = stoi(lines[pos++]);\n    vector<vector<int>> result = solve(nums, target);\n    for (auto &row : result) {\n        for (size_t j = 0; j < row.size(); j++) {\n            if (j) cout << \" \";\n            cout << row[j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "6\n1 0 -1 0 -2 2\n0\n",
-        "expectedOutput": "-2 -1 1 2\n-2 0 0 2\n-1 0 0 1\n",
-        "sample": true
-      },
-      {
-        "input": "5\n2 2 2 2 2\n8\n",
-        "expectedOutput": "2 2 2 2\n",
-        "sample": true
-      },
-      {
-        "input": "4\n1 2 3 4\n100\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "4\n-6 2 5 4\n4\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "5\n-6 -1 -1 -1 -2\n-1\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "7\n-3 2 -2 -4 -6 -4 -6\n0\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "10\n4 -1 -2 6 -5 -3 -1 -4 4 -5\n7\n",
-        "expectedOutput": "-2 -1 4 6\n",
-        "sample": false
-      },
-      {
-        "input": "16\n-1 3 6 5 1 3 -3 -4 -6 -2 -6 2 -4 2 4 5\n0\n",
-        "expectedOutput": "-6 -4 4 6\n-6 -4 5 5\n-6 -3 3 6\n-6 -3 4 5\n-6 -2 2 6\n-6 -2 3 5\n-6 -1 1 6\n-6 -1 2 5\n-6 -1 3 4\n-6 1 2 3\n-4 -4 2 6\n-4 -4 3 5\n-4 -3 1 6\n-4 -3 2 5\n-4 -3 3 4\n-4 -2 1 5\n-4 -2 2 4\n-4 -2 3 3\n-4 -1 1 4\n-4 -1 2 3\n-3 -2 -1 6\n-3 -2 1 4\n-3 -2 2 3\n-3 -1 1 3\n-3 -1 2 2\n-2 -1 1 2\n",
-        "sample": false
-      },
-      {
-        "input": "24\n1 2 -5 -6 -2 -6 -2 -2 4 3 -2 1 -3 5 -1 0 -4 3 -5 4 -2 0 4 -3\n-4\n",
-        "expectedOutput": "-6 -6 3 5\n-6 -6 4 4\n-6 -5 2 5\n-6 -5 3 4\n-6 -4 1 5\n-6 -4 2 4\n-6 -4 3 3\n-6 -3 0 5\n-6 -3 1 4\n-6 -3 2 3\n-6 -2 -1 5\n-6 -2 0 4\n-6 -2 1 3\n-6 -1 0 3\n-6 -1 1 2\n-6 0 0 2\n-6 0 1 1\n-5 -5 1 5\n-5 -5 2 4\n-5 -5 3 3\n-5 -4 0 5\n-5 -4 1 4\n-5 -4 2 3\n-5 -3 -1 5\n-5 -3 0 4\n-5 -3 1 3\n-5 -2 -2 5\n-5 -2 -1 4\n-5 -2 0 3\n-5 -2 1 2\n-5 -1 0 2\n-5 -1 1 1\n-5 0 0 1\n-4 -3 -2 5\n-4 -3 -1 4\n-4 -3 0 3\n-4 -3 1 2\n-4 -2 -2 4\n-4 -2 -1 3\n-4 -2 0 2\n-4 -2 1 1\n-4 -1 0 1\n-3 -3 -2 4\n-3 -3 -1 3\n-3 -3 0 2\n-3 -3 1 1\n-3 -2 -2 3\n-3 -2 -1 2\n-3 -2 0 1\n-3 -1 0 0\n-2 -2 -2 2\n-2 -2 -1 1\n-2 -2 0 0\n",
-        "sample": false
-      },
-      {
-        "input": "40\n1 3 1 -6 0 0 -2 5 3 -6 -5 -2 -2 5 6 -5 6 -6 0 4 3 -2 0 -6 4 -3 -3 -6 -2 0 1 6 5 6 -6 -5 -4 -3 -3 -3\n8\n",
-        "expectedOutput": "-6 3 5 6\n-6 4 4 6\n-6 4 5 5\n-5 1 6 6\n-5 3 4 6\n-5 3 5 5\n-5 4 4 5\n-4 0 6 6\n-4 1 5 6\n-4 3 3 6\n-4 3 4 5\n-3 0 5 6\n-3 1 4 6\n-3 1 5 5\n-3 3 3 5\n-3 3 4 4\n-2 -2 6 6\n-2 0 4 6\n-2 0 5 5\n-2 1 3 6\n-2 1 4 5\n-2 3 3 4\n0 0 3 5\n0 0 4 4\n0 1 1 6\n0 1 3 4\n1 1 1 5\n1 1 3 3\n",
-        "sample": false
-      },
-      {
-        "input": "12\n-32 0 -26 60 0 -16 -7 -32 -31 44 -16 -31\n38\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "30\n55 1 51 30 -8 -51 -37 -52 -1 53 46 -59 -44 -35 -10 17 27 52 -34 2 6 26 50 37 -31 34 31 5 -38 -29\n-88\n",
-        "expectedOutput": "-59 -52 -29 52\n-59 -52 -8 31\n-59 -52 6 17\n-59 -51 -31 53\n-59 -51 -29 51\n-59 -51 -8 30\n-59 -51 5 17\n-59 -44 -38 53\n-59 -44 -37 52\n-59 -44 -35 50\n-59 -44 -31 46\n-59 -38 -37 46\n-59 -38 -8 17\n-59 -37 -29 37\n-59 -37 2 6\n-59 -35 -31 37\n-59 -35 1 5\n-59 -34 -29 34\n-59 -34 -1 6\n-59 -31 -29 31\n-59 -29 -1 1\n-52 -51 -38 53\n-52 -51 -37 52\n-52 -51 -35 50\n-52 -51 -31 46\n-52 -44 -38 46\n-52 -44 -29 37\n-52 -44 2 6\n-52 -38 -35 37\n-52 -38 -29 31\n-52 -37 -29 30\n-52 -37 -1 2\n-52 -35 -31 30\n-52 -34 -29 27\n-52 -34 -8 6\n-52 -31 -10 5\n-52 -29 -8 1\n-51 -44 -10 17\n-51 -44 1 6\n-51 -44 2 5\n-51 -38 -29 30\n-51 -38 -1 2\n-51 -37 -34 34\n-51 -37 -31 31\n-51 -37 -1 1\n-51 -35 -29 27\n-51 -35 -8 6\n-51 -34 -29 26\n-51 -34 -8 5\n-51 -31 -8 2\n-51 -29 -10 2\n-44 -38 -37 31\n-44 -38 -8 2\n-44 -37 -34 27\n-44 -37 -8 1\n-44 -35 -10 1\n-44 -35 -8 -1\n-34 -31 -29 6\n",
-        "sample": false
-      }
-    ],
-    "order": 68
+    "order": 64
   },
   {
     "slug": "3sum",
@@ -5686,7 +5375,7 @@
         "sample": false
       }
     ],
-    "order": 69
+    "order": 65
   },
   {
     "slug": "4sum",
@@ -5763,7 +5452,7 @@
         "sample": false
       }
     ],
-    "order": 70
+    "order": 66
   },
   {
     "slug": "merge-sorted-arrays-without-extra-space",
@@ -5849,7 +5538,7 @@
         "sample": false
       }
     ],
-    "order": 71
+    "order": 67
   },
   {
     "slug": "longest-palindromic-substring",
@@ -5970,7 +5659,7 @@
         "sample": false
       }
     ],
-    "order": 72
+    "order": 68
   },
   {
     "slug": "longest-substring-without-repeating-characters",
@@ -6078,7 +5767,7 @@
         "sample": false
       }
     ],
-    "order": 73
+    "order": 69
   },
   {
     "slug": "minimum-size-subarray-sum",
@@ -6173,7 +5862,7 @@
         "sample": false
       }
     ],
-    "order": 74
+    "order": 70
   },
   {
     "slug": "longest-repeating-character-replacement",
@@ -6269,7 +5958,7 @@
         "sample": false
       }
     ],
-    "order": 75
+    "order": 71
   },
   {
     "slug": "permutation-in-string",
@@ -6359,7 +6048,7 @@
         "sample": false
       }
     ],
-    "order": 76
+    "order": 72
   },
   {
     "slug": "longest-substring-with-at-most-k-distinct-characters",
@@ -6460,7 +6149,7 @@
         "sample": false
       }
     ],
-    "order": 77
+    "order": 73
   },
   {
     "slug": "count-number-of-nice-subarrays",
@@ -6537,7 +6226,7 @@
         "sample": false
       }
     ],
-    "order": 78
+    "order": 74
   },
   {
     "slug": "fruit-into-baskets",
@@ -6624,7 +6313,7 @@
         "sample": false
       }
     ],
-    "order": 79
+    "order": 75
   },
   {
     "slug": "max-consecutive-ones-iii",
@@ -6700,7 +6389,7 @@
         "sample": false
       }
     ],
-    "order": 80
+    "order": 76
   },
   {
     "slug": "maximum-points-you-can-obtain-from-cards",
@@ -6777,7 +6466,7 @@
         "sample": false
       }
     ],
-    "order": 81
+    "order": 77
   },
   {
     "slug": "number-of-substrings-containing-all-three-characters",
@@ -6858,7 +6547,7 @@
         "sample": false
       }
     ],
-    "order": 82
+    "order": 78
   },
   {
     "slug": "binary-subarrays-with-sum",
@@ -6925,64 +6614,7 @@
         "sample": false
       }
     ],
-    "order": 83
-  },
-  {
-    "slug": "minimum-window-substring-length",
-    "title": "Minimum Window Substring",
-    "difficulty": "HARD",
-    "tags": [
-      "string",
-      "sliding-window",
-      "hash-table",
-      "striver-a2z",
-      "magic-50"
-    ],
-    "description": "Return the minimum window **substring** of `s` such that every character in `t` (including duplicates) is included in the window, or the empty string if there is none. The test data always has a unique answer.\n\n### Input\nLine 1: `s`.\nLine 2: `t`.\n\n### Output\nThe window, or an empty line.\n\n### Constraints\n- `1 <= s.length <= 300`\n- `1 <= t.length <= 300`\n- Uppercase and lowercase English letters\n\n### Examples\n**Example 1**\n```text\nInput:\nADOBECODEBANC\nABC\n\nOutput:\nBANC\n```\n\n**Example 2**\n```text\nInput:\na\na\n\nOutput:\na\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static String solve(String s, String t) {\n        // Write your solution here\n        return \"\";\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        String s = lines.get(pos++);\n        String t = lines.get(pos++);\n        String result = solve(s, t);\n        System.out.println(result);\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(s, t):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    s = lines[pos]; pos += 1\n    t = lines[pos]; pos += 1\n    result = solve(s, t)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(s, t) {\n  // Write your solution here\n}\n\nconst s = lines[pos++];\nconst t = lines[pos++];\nconst result = solve(s, t);\nconsole.log(result);\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring solve(string s, string t) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    string s = lines[pos++];\n    string t = lines[pos++];\n    string result = solve(s, t);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "ADOBECODEBANC\nABC\n",
-        "expectedOutput": "BANC\n",
-        "sample": true
-      },
-      {
-        "input": "a\na\n",
-        "expectedOutput": "a\n",
-        "sample": true
-      },
-      {
-        "input": "a\naa\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "abc\nd\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "aab\nab\n",
-        "expectedOutput": "ab\n",
-        "sample": false
-      },
-      {
-        "input": "ABDADEBAAEEFADBBAABB\nEBBE\n",
-        "expectedOutput": "EEFADBB\n",
-        "sample": false
-      },
-      {
-        "input": "ABBCFDFDEEFAAAFCBDCCBEAFEBBAFBDACADAFBCBDBBBCDAECDFDCDFBBFCD\nFEBFD\n",
-        "expectedOutput": "BCFDFDE\n",
-        "sample": false
-      }
-    ],
-    "order": 84
+    "order": 79
   },
   {
     "slug": "subarrays-with-k-different-integers",
@@ -7059,7 +6691,7 @@
         "sample": false
       }
     ],
-    "order": 85
+    "order": 80
   },
   {
     "slug": "minimum-window-substring",
@@ -7070,7 +6702,8 @@
       "sliding-window",
       "hash-table",
       "striver-sde",
-      "striver-a2z"
+      "striver-a2z",
+      "magic-50"
     ],
     "description": "Return the shortest substring of `s` that contains every character of `t`, counting repeated characters (if `t` has two `a`, the window needs two `a`). If several windows have the same shortest length, return the leftmost one.\n\n### Input\nLine 1: `s`.\nLine 2: `t`.\n\n### Output\nThe shortest window.\n\n### Constraints\n- `1 <= t.length <= s.length <= 500`\n- Letters only\n- A valid window always exists\n\n### Examples\n**Example 1**\n```text\nInput:\nADOBECODEBANC\nABC\n\nOutput:\nBANC\n```\n\n**Example 2**\n```text\nInput:\na\na\n\nOutput:\na\n```\n",
     "starterCode": {
@@ -7156,7 +6789,7 @@
         "sample": false
       }
     ],
-    "order": 86
+    "order": 81
   },
   {
     "slug": "valid-parentheses",
@@ -7258,7 +6891,7 @@
         "sample": false
       }
     ],
-    "order": 87
+    "order": 82
   },
   {
     "slug": "remove-outermost-parentheses",
@@ -7318,7 +6951,7 @@
         "sample": false
       }
     ],
-    "order": 88
+    "order": 83
   },
   {
     "slug": "maximum-nesting-depth-of-the-parentheses",
@@ -7378,7 +7011,7 @@
         "sample": false
       }
     ],
-    "order": 89
+    "order": 84
   },
   {
     "slug": "implement-queue-using-stacks",
@@ -7449,7 +7082,7 @@
         "sample": false
       }
     ],
-    "order": 90
+    "order": 85
   },
   {
     "slug": "implement-stack-using-queues",
@@ -7520,7 +7153,7 @@
         "sample": false
       }
     ],
-    "order": 91
+    "order": 86
   },
   {
     "slug": "daily-temperatures",
@@ -7612,7 +7245,7 @@
         "sample": false
       }
     ],
-    "order": 92
+    "order": 87
   },
   {
     "slug": "evaluate-reverse-polish-notation",
@@ -7727,7 +7360,7 @@
         "sample": false
       }
     ],
-    "order": 93
+    "order": 88
   },
   {
     "slug": "next-greater-element-ii",
@@ -7819,7 +7452,7 @@
         "sample": false
       }
     ],
-    "order": 94
+    "order": 89
   },
   {
     "slug": "car-fleet",
@@ -7909,7 +7542,7 @@
         "sample": false
       }
     ],
-    "order": 95
+    "order": 90
   },
   {
     "slug": "sum-of-subarray-minimums",
@@ -8015,7 +7648,7 @@
         "sample": false
       }
     ],
-    "order": 96
+    "order": 91
   },
   {
     "slug": "minimum-add-to-make-parentheses-valid",
@@ -8115,7 +7748,7 @@
         "sample": false
       }
     ],
-    "order": 97
+    "order": 92
   },
   {
     "slug": "next-smaller-element",
@@ -8192,7 +7825,7 @@
         "sample": false
       }
     ],
-    "order": 98
+    "order": 93
   },
   {
     "slug": "stock-span-problem",
@@ -8264,7 +7897,7 @@
         "sample": false
       }
     ],
-    "order": 99
+    "order": 94
   },
   {
     "slug": "celebrity-problem",
@@ -8321,7 +7954,7 @@
         "sample": false
       }
     ],
-    "order": 100
+    "order": 95
   },
   {
     "slug": "next-greater-element",
@@ -8393,7 +8026,7 @@
         "sample": false
       }
     ],
-    "order": 101
+    "order": 96
   },
   {
     "slug": "sort-a-stack",
@@ -8460,7 +8093,7 @@
         "sample": false
       }
     ],
-    "order": 102
+    "order": 97
   },
   {
     "slug": "lru-cache",
@@ -8533,7 +8166,7 @@
         "sample": false
       }
     ],
-    "order": 103
+    "order": 98
   },
   {
     "slug": "min-stack",
@@ -8599,7 +8232,7 @@
         "sample": false
       }
     ],
-    "order": 104
+    "order": 99
   },
   {
     "slug": "remove-k-digits",
@@ -8697,7 +8330,7 @@
         "sample": false
       }
     ],
-    "order": 105
+    "order": 100
   },
   {
     "slug": "asteroid-collision",
@@ -8783,7 +8416,7 @@
         "sample": false
       }
     ],
-    "order": 106
+    "order": 101
   },
   {
     "slug": "sum-of-subarray-ranges",
@@ -8860,7 +8493,7 @@
         "sample": false
       }
     ],
-    "order": 107
+    "order": 102
   },
   {
     "slug": "infix-to-postfix",
@@ -8966,7 +8599,7 @@
         "sample": false
       }
     ],
-    "order": 108
+    "order": 103
   },
   {
     "slug": "postfix-to-infix",
@@ -9062,7 +8695,7 @@
         "sample": false
       }
     ],
-    "order": 109
+    "order": 104
   },
   {
     "slug": "prefix-to-postfix",
@@ -9158,7 +8791,7 @@
         "sample": false
       }
     ],
-    "order": 110
+    "order": 105
   },
   {
     "slug": "postfix-to-prefix",
@@ -9254,7 +8887,7 @@
         "sample": false
       }
     ],
-    "order": 111
+    "order": 106
   },
   {
     "slug": "prefix-to-infix",
@@ -9339,7 +8972,7 @@
         "sample": false
       }
     ],
-    "order": 112
+    "order": 107
   },
   {
     "slug": "infix-to-prefix",
@@ -9444,7 +9077,7 @@
         "sample": false
       }
     ],
-    "order": 113
+    "order": 108
   },
   {
     "slug": "minimum-bracket-reversals",
@@ -9530,7 +9163,7 @@
         "sample": false
       }
     ],
-    "order": 114
+    "order": 109
   },
   {
     "slug": "reverse-a-stack",
@@ -9590,7 +9223,7 @@
         "sample": false
       }
     ],
-    "order": 115
+    "order": 110
   },
   {
     "slug": "decode-string",
@@ -9681,7 +9314,7 @@
         "sample": false
       }
     ],
-    "order": 116
+    "order": 111
   },
   {
     "slug": "basic-calculator-ii",
@@ -9757,7 +9390,7 @@
         "sample": false
       }
     ],
-    "order": 117
+    "order": 112
   },
   {
     "slug": "trapping-rain-water",
@@ -9855,7 +9488,7 @@
         "sample": false
       }
     ],
-    "order": 118
+    "order": 113
   },
   {
     "slug": "largest-rectangle-in-histogram",
@@ -9953,7 +9586,7 @@
         "sample": false
       }
     ],
-    "order": 119
+    "order": 114
   },
   {
     "slug": "maximum-of-minimums-for-every-window-size",
@@ -10025,7 +9658,7 @@
         "sample": false
       }
     ],
-    "order": 120
+    "order": 115
   },
   {
     "slug": "lfu-cache",
@@ -10097,7 +9730,7 @@
         "sample": false
       }
     ],
-    "order": 121
+    "order": 116
   },
   {
     "slug": "binary-search",
@@ -10192,7 +9825,7 @@
         "sample": false
       }
     ],
-    "order": 122
+    "order": 117
   },
   {
     "slug": "search-insert-position",
@@ -10282,7 +9915,7 @@
         "sample": false
       }
     ],
-    "order": 123
+    "order": 118
   },
   {
     "slug": "sqrt-x",
@@ -10392,7 +10025,7 @@
         "sample": false
       }
     ],
-    "order": 124
+    "order": 119
   },
   {
     "slug": "lower-bound",
@@ -10467,7 +10100,7 @@
         "sample": false
       }
     ],
-    "order": 125
+    "order": 120
   },
   {
     "slug": "upper-bound",
@@ -10542,7 +10175,7 @@
         "sample": false
       }
     ],
-    "order": 126
+    "order": 121
   },
   {
     "slug": "floor-and-ceil-in-sorted-array",
@@ -10617,7 +10250,7 @@
         "sample": false
       }
     ],
-    "order": 127
+    "order": 122
   },
   {
     "slug": "count-occurrences-in-sorted-array",
@@ -10692,7 +10325,7 @@
         "sample": false
       }
     ],
-    "order": 128
+    "order": 123
   },
   {
     "slug": "row-with-maximum-ones",
@@ -10752,7 +10385,7 @@
         "sample": false
       }
     ],
-    "order": 129
+    "order": 124
   },
   {
     "slug": "kth-missing-positive-number",
@@ -10812,7 +10445,7 @@
         "sample": false
       }
     ],
-    "order": 130
+    "order": 125
   },
   {
     "slug": "find-minimum-in-rotated-sorted-array",
@@ -10897,7 +10530,7 @@
         "sample": false
       }
     ],
-    "order": 131
+    "order": 126
   },
   {
     "slug": "search-in-rotated-sorted-array",
@@ -11004,7 +10637,7 @@
         "sample": false
       }
     ],
-    "order": 132
+    "order": 127
   },
   {
     "slug": "two-sum-ii-input-array-is-sorted",
@@ -11099,7 +10732,7 @@
         "sample": false
       }
     ],
-    "order": 133
+    "order": 128
   },
   {
     "slug": "koko-eating-bananas",
@@ -11185,7 +10818,7 @@
         "sample": false
       }
     ],
-    "order": 134
+    "order": 129
   },
   {
     "slug": "capacity-to-ship-packages",
@@ -11270,7 +10903,7 @@
         "sample": false
       }
     ],
-    "order": 135
+    "order": 130
   },
   {
     "slug": "find-the-duplicate-number",
@@ -11382,7 +11015,7 @@
         "sample": false
       }
     ],
-    "order": 136
+    "order": 131
   },
   {
     "slug": "find-first-and-last-position-of-element-in-sorted-array",
@@ -11512,7 +11145,7 @@
         "sample": false
       }
     ],
-    "order": 137
+    "order": 132
   },
   {
     "slug": "search-a-2d-matrix",
@@ -11633,7 +11266,7 @@
         "sample": false
       }
     ],
-    "order": 138
+    "order": 133
   },
   {
     "slug": "search-in-rotated-sorted-array-ii",
@@ -11698,7 +11331,7 @@
         "sample": false
       }
     ],
-    "order": 139
+    "order": 134
   },
   {
     "slug": "rotation-count-in-rotated-sorted-array",
@@ -11763,7 +11396,7 @@
         "sample": false
       }
     ],
-    "order": 140
+    "order": 135
   },
   {
     "slug": "single-element-in-a-sorted-array",
@@ -11829,7 +11462,7 @@
         "sample": false
       }
     ],
-    "order": 141
+    "order": 136
   },
   {
     "slug": "find-peak-element",
@@ -11884,7 +11517,7 @@
         "sample": false
       }
     ],
-    "order": 142
+    "order": 137
   },
   {
     "slug": "nth-root-of-an-integer",
@@ -11975,7 +11608,7 @@
         "sample": false
       }
     ],
-    "order": 143
+    "order": 138
   },
   {
     "slug": "minimum-days-to-make-m-bouquets",
@@ -12045,7 +11678,7 @@
         "sample": false
       }
     ],
-    "order": 144
+    "order": 139
   },
   {
     "slug": "smallest-divisor-given-a-threshold",
@@ -12110,7 +11743,7 @@
         "sample": false
       }
     ],
-    "order": 145
+    "order": 140
   },
   {
     "slug": "search-a-2d-matrix-ii",
@@ -12161,7 +11794,7 @@
         "sample": false
       }
     ],
-    "order": 146
+    "order": 141
   },
   {
     "slug": "pow-x-n",
@@ -12322,7 +11955,7 @@
         "sample": false
       }
     ],
-    "order": 147
+    "order": 142
   },
   {
     "slug": "find-minimum-in-rotated-sorted-array-ii",
@@ -12387,7 +12020,7 @@
         "sample": false
       }
     ],
-    "order": 148
+    "order": 143
   },
   {
     "slug": "aggressive-cows",
@@ -12454,7 +12087,7 @@
         "sample": false
       }
     ],
-    "order": 149
+    "order": 144
   },
   {
     "slug": "kth-element-of-two-sorted-arrays",
@@ -12515,7 +12148,7 @@
         "sample": false
       }
     ],
-    "order": 150
+    "order": 145
   },
   {
     "slug": "median-in-a-row-wise-sorted-matrix",
@@ -12571,7 +12204,7 @@
         "sample": false
       }
     ],
-    "order": 151
+    "order": 146
   },
   {
     "slug": "median-of-two-sorted-arrays",
@@ -12649,7 +12282,7 @@
         "sample": false
       }
     ],
-    "order": 152
+    "order": 147
   },
   {
     "slug": "allocate-books",
@@ -12730,7 +12363,7 @@
         "sample": false
       }
     ],
-    "order": 153
+    "order": 148
   },
   {
     "slug": "painters-partition-problem",
@@ -12831,7 +12464,7 @@
         "sample": false
       }
     ],
-    "order": 154
+    "order": 149
   },
   {
     "slug": "reverse-linked-list",
@@ -12932,7 +12565,7 @@
         "sample": false
       }
     ],
-    "order": 155
+    "order": 150
   },
   {
     "slug": "merge-two-sorted-lists",
@@ -13029,7 +12662,7 @@
         "sample": false
       }
     ],
-    "order": 156
+    "order": 151
   },
   {
     "slug": "middle-of-the-linked-list",
@@ -13125,7 +12758,7 @@
         "sample": false
       }
     ],
-    "order": 157
+    "order": 152
   },
   {
     "slug": "palindrome-linked-list",
@@ -13232,7 +12865,7 @@
         "sample": false
       }
     ],
-    "order": 158
+    "order": 153
   },
   {
     "slug": "remove-duplicates-from-sorted-list",
@@ -13316,7 +12949,7 @@
         "sample": false
       }
     ],
-    "order": 159
+    "order": 154
   },
   {
     "slug": "remove-linked-list-elements",
@@ -13399,7 +13032,7 @@
         "sample": false
       }
     ],
-    "order": 160
+    "order": 155
   },
   {
     "slug": "linked-list-cycle",
@@ -13496,7 +13129,7 @@
         "sample": false
       }
     ],
-    "order": 161
+    "order": 156
   },
   {
     "slug": "intersection-of-two-linked-lists",
@@ -13607,7 +13240,7 @@
         "sample": false
       }
     ],
-    "order": 162
+    "order": 157
   },
   {
     "slug": "pairs-with-given-sum-in-sorted-list",
@@ -13672,7 +13305,7 @@
         "sample": false
       }
     ],
-    "order": 163
+    "order": 158
   },
   {
     "slug": "remove-nth-node-from-end-of-list",
@@ -13764,7 +13397,7 @@
         "sample": false
       }
     ],
-    "order": 164
+    "order": 159
   },
   {
     "slug": "add-two-numbers",
@@ -13856,7 +13489,7 @@
         "sample": false
       }
     ],
-    "order": 165
+    "order": 160
   },
   {
     "slug": "swap-nodes-in-pairs",
@@ -13949,7 +13582,7 @@
         "sample": false
       }
     ],
-    "order": 166
+    "order": 161
   },
   {
     "slug": "odd-even-linked-list",
@@ -14038,7 +13671,7 @@
         "sample": false
       }
     ],
-    "order": 167
+    "order": 162
   },
   {
     "slug": "sort-list",
@@ -14129,7 +13762,7 @@
         "sample": false
       }
     ],
-    "order": 168
+    "order": 163
   },
   {
     "slug": "reorder-list",
@@ -14223,7 +13856,7 @@
         "sample": false
       }
     ],
-    "order": 169
+    "order": 164
   },
   {
     "slug": "rotate-list",
@@ -14319,7 +13952,7 @@
         "sample": false
       }
     ],
-    "order": 170
+    "order": 165
   },
   {
     "slug": "partition-list",
@@ -14413,7 +14046,7 @@
         "sample": false
       }
     ],
-    "order": 171
+    "order": 166
   },
   {
     "slug": "remove-duplicates-from-sorted-list-ii",
@@ -14502,7 +14135,7 @@
         "sample": false
       }
     ],
-    "order": 172
+    "order": 167
   },
   {
     "slug": "reverse-linked-list-ii",
@@ -14595,7 +14228,7 @@
         "sample": false
       }
     ],
-    "order": 173
+    "order": 168
   },
   {
     "slug": "maximum-twin-sum-of-a-linked-list",
@@ -14684,7 +14317,7 @@
         "sample": false
       }
     ],
-    "order": 174
+    "order": 169
   },
   {
     "slug": "flatten-binary-tree-to-linked-list",
@@ -14756,7 +14389,7 @@
         "sample": false
       }
     ],
-    "order": 175
+    "order": 170
   },
   {
     "slug": "starting-point-of-loop-in-a-linked-list",
@@ -14857,7 +14490,7 @@
         "sample": false
       }
     ],
-    "order": 176
+    "order": 171
   },
   {
     "slug": "length-of-loop-in-a-linked-list",
@@ -14958,7 +14591,7 @@
         "sample": false
       }
     ],
-    "order": 177
+    "order": 172
   },
   {
     "slug": "plus-one-linked-list",
@@ -15029,7 +14662,7 @@
         "sample": false
       }
     ],
-    "order": 178
+    "order": 173
   },
   {
     "slug": "delete-the-middle-node-of-a-linked-list",
@@ -15095,7 +14728,7 @@
         "sample": false
       }
     ],
-    "order": 179
+    "order": 174
   },
   {
     "slug": "sort-linked-list-of-0s-1s-and-2s",
@@ -15161,7 +14794,7 @@
         "sample": false
       }
     ],
-    "order": 180
+    "order": 175
   },
   {
     "slug": "reverse-nodes-in-k-group",
@@ -15262,7 +14895,7 @@
         "sample": false
       }
     ],
-    "order": 181
+    "order": 176
   },
   {
     "slug": "maximum-depth-of-binary-tree",
@@ -15360,7 +14993,7 @@
         "sample": false
       }
     ],
-    "order": 182
+    "order": 177
   },
   {
     "slug": "invert-binary-tree",
@@ -15447,7 +15080,7 @@
         "sample": false
       }
     ],
-    "order": 183
+    "order": 178
   },
   {
     "slug": "symmetric-tree",
@@ -15544,7 +15177,7 @@
         "sample": false
       }
     ],
-    "order": 184
+    "order": 179
   },
   {
     "slug": "same-tree",
@@ -15650,7 +15283,7 @@
         "sample": false
       }
     ],
-    "order": 185
+    "order": 180
   },
   {
     "slug": "diameter-of-binary-tree",
@@ -15741,7 +15374,7 @@
         "sample": false
       }
     ],
-    "order": 186
+    "order": 181
   },
   {
     "slug": "binary-tree-inorder-traversal",
@@ -15833,7 +15466,7 @@
         "sample": false
       }
     ],
-    "order": 187
+    "order": 182
   },
   {
     "slug": "path-sum",
@@ -15952,7 +15585,7 @@
         "sample": false
       }
     ],
-    "order": 188
+    "order": 183
   },
   {
     "slug": "balanced-binary-tree",
@@ -16043,7 +15676,7 @@
         "sample": false
       }
     ],
-    "order": 189
+    "order": 184
   },
   {
     "slug": "subtree-of-another-tree",
@@ -16157,7 +15790,7 @@
         "sample": false
       }
     ],
-    "order": 190
+    "order": 185
   },
   {
     "slug": "minimum-depth-of-binary-tree",
@@ -16257,7 +15890,7 @@
         "sample": false
       }
     ],
-    "order": 191
+    "order": 186
   },
   {
     "slug": "count-complete-tree-nodes",
@@ -16354,7 +15987,7 @@
         "sample": false
       }
     ],
-    "order": 192
+    "order": 187
   },
   {
     "slug": "binary-tree-preorder-traversal",
@@ -16426,7 +16059,7 @@
         "sample": false
       }
     ],
-    "order": 193
+    "order": 188
   },
   {
     "slug": "binary-tree-postorder-traversal",
@@ -16498,7 +16131,7 @@
         "sample": false
       }
     ],
-    "order": 194
+    "order": 189
   },
   {
     "slug": "two-sum-iv-input-is-a-bst",
@@ -16625,7 +16258,7 @@
         "sample": false
       }
     ],
-    "order": 195
+    "order": 190
   },
   {
     "slug": "search-in-a-binary-search-tree",
@@ -16696,7 +16329,7 @@
         "sample": false
       }
     ],
-    "order": 196
+    "order": 191
   },
   {
     "slug": "convert-sorted-array-to-binary-search-tree",
@@ -16763,7 +16396,7 @@
         "sample": false
       }
     ],
-    "order": 197
+    "order": 192
   },
   {
     "slug": "range-sum-of-bst",
@@ -16825,7 +16458,7 @@
         "sample": false
       }
     ],
-    "order": 198
+    "order": 193
   },
   {
     "slug": "minimum-absolute-difference-in-bst",
@@ -16887,7 +16520,7 @@
         "sample": false
       }
     ],
-    "order": 199
+    "order": 194
   },
   {
     "slug": "requirements-to-construct-unique-binary-tree",
@@ -16951,7 +16584,7 @@
         "sample": false
       }
     ],
-    "order": 200
+    "order": 195
   },
   {
     "slug": "binary-tree-right-side-view",
@@ -17048,7 +16681,7 @@
         "sample": false
       }
     ],
-    "order": 201
+    "order": 196
   },
   {
     "slug": "validate-binary-search-tree",
@@ -17166,7 +16799,7 @@
         "sample": false
       }
     ],
-    "order": 202
+    "order": 197
   },
   {
     "slug": "kth-smallest-element-in-a-bst",
@@ -17258,7 +16891,7 @@
         "sample": false
       }
     ],
-    "order": 203
+    "order": 198
   },
   {
     "slug": "count-good-nodes-in-binary-tree",
@@ -17347,7 +16980,7 @@
         "sample": false
       }
     ],
-    "order": 204
+    "order": 199
   },
   {
     "slug": "lowest-common-ancestor-of-a-binary-search-tree",
@@ -17438,7 +17071,7 @@
         "sample": false
       }
     ],
-    "order": 205
+    "order": 200
   },
   {
     "slug": "lowest-common-ancestor-of-a-binary-tree",
@@ -17525,7 +17158,7 @@
         "sample": false
       }
     ],
-    "order": 206
+    "order": 201
   },
   {
     "slug": "binary-tree-level-order-traversal",
@@ -17627,7 +17260,7 @@
         "sample": false
       }
     ],
-    "order": 207
+    "order": 202
   },
   {
     "slug": "sum-root-to-leaf-numbers",
@@ -17726,7 +17359,7 @@
         "sample": false
       }
     ],
-    "order": 208
+    "order": 203
   },
   {
     "slug": "house-robber-iii",
@@ -17816,7 +17449,7 @@
         "sample": false
       }
     ],
-    "order": 209
+    "order": 204
   },
   {
     "slug": "path-sum-iii",
@@ -17920,7 +17553,7 @@
         "sample": false
       }
     ],
-    "order": 210
+    "order": 205
   },
   {
     "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
@@ -18016,7 +17649,7 @@
         "sample": false
       }
     ],
-    "order": 211
+    "order": 206
   },
   {
     "slug": "binary-tree-zigzag-level-order-traversal",
@@ -18112,7 +17745,7 @@
         "sample": false
       }
     ],
-    "order": 212
+    "order": 207
   },
   {
     "slug": "left-view-of-binary-tree",
@@ -18184,7 +17817,7 @@
         "sample": false
       }
     ],
-    "order": 213
+    "order": 208
   },
   {
     "slug": "top-view-of-binary-tree",
@@ -18256,7 +17889,7 @@
         "sample": false
       }
     ],
-    "order": 214
+    "order": 209
   },
   {
     "slug": "bottom-view-of-binary-tree",
@@ -18328,7 +17961,7 @@
         "sample": false
       }
     ],
-    "order": 215
+    "order": 210
   },
   {
     "slug": "root-to-node-path-in-a-binary-tree",
@@ -18395,7 +18028,7 @@
         "sample": false
       }
     ],
-    "order": 216
+    "order": 211
   },
   {
     "slug": "maximum-width-of-binary-tree",
@@ -18476,7 +18109,7 @@
         "sample": false
       }
     ],
-    "order": 217
+    "order": 212
   },
   {
     "slug": "boundary-traversal-of-binary-tree",
@@ -18562,7 +18195,7 @@
         "sample": false
       }
     ],
-    "order": 218
+    "order": 213
   },
   {
     "slug": "construct-binary-tree-from-inorder-and-postorder-traversal",
@@ -18624,7 +18257,7 @@
         "sample": false
       }
     ],
-    "order": 219
+    "order": 214
   },
   {
     "slug": "children-sum-property",
@@ -18735,7 +18368,7 @@
         "sample": false
       }
     ],
-    "order": 220
+    "order": 215
   },
   {
     "slug": "ceil-in-a-bst",
@@ -18861,7 +18494,7 @@
         "sample": false
       }
     ],
-    "order": 221
+    "order": 216
   },
   {
     "slug": "floor-in-a-bst",
@@ -18987,7 +18620,7 @@
         "sample": false
       }
     ],
-    "order": 222
+    "order": 217
   },
   {
     "slug": "inorder-successor-in-bst",
@@ -19068,7 +18701,7 @@
         "sample": false
       }
     ],
-    "order": 223
+    "order": 218
   },
   {
     "slug": "construct-binary-search-tree-from-preorder-traversal",
@@ -19150,7 +18783,7 @@
         "sample": false
       }
     ],
-    "order": 224
+    "order": 219
   },
   {
     "slug": "recover-binary-search-tree",
@@ -19222,7 +18855,7 @@
         "sample": false
       }
     ],
-    "order": 225
+    "order": 220
   },
   {
     "slug": "amount-of-time-for-binary-tree-to-be-infected",
@@ -19294,7 +18927,7 @@
         "sample": false
       }
     ],
-    "order": 226
+    "order": 221
   },
   {
     "slug": "all-nodes-distance-k-in-binary-tree",
@@ -19366,7 +18999,7 @@
         "sample": false
       }
     ],
-    "order": 227
+    "order": 222
   },
   {
     "slug": "insert-into-a-binary-search-tree",
@@ -19432,7 +19065,7 @@
         "sample": false
       }
     ],
-    "order": 228
+    "order": 223
   },
   {
     "slug": "delete-node-in-a-bst",
@@ -19513,7 +19146,7 @@
         "sample": false
       }
     ],
-    "order": 229
+    "order": 224
   },
   {
     "slug": "merge-two-bsts",
@@ -19573,7 +19206,7 @@
         "sample": false
       }
     ],
-    "order": 230
+    "order": 225
   },
   {
     "slug": "bst-iterator",
@@ -19645,7 +19278,7 @@
         "sample": false
       }
     ],
-    "order": 231
+    "order": 226
   },
   {
     "slug": "binary-tree-maximum-path-sum",
@@ -19743,7 +19376,7 @@
         "sample": false
       }
     ],
-    "order": 232
+    "order": 227
   },
   {
     "slug": "vertical-order-traversal-of-a-binary-tree",
@@ -19821,7 +19454,7 @@
         "sample": false
       }
     ],
-    "order": 233
+    "order": 228
   },
   {
     "slug": "largest-bst-subtree",
@@ -19943,7 +19576,7 @@
         "sample": false
       }
     ],
-    "order": 234
+    "order": 229
   },
   {
     "slug": "last-stone-weight",
@@ -20037,7 +19670,7 @@
         "sample": false
       }
     ],
-    "order": 235
+    "order": 230
   },
   {
     "slug": "check-if-array-is-min-heap",
@@ -20117,7 +19750,7 @@
         "sample": false
       }
     ],
-    "order": 236
+    "order": 231
   },
   {
     "slug": "kth-largest-element-in-a-stream",
@@ -20172,7 +19805,7 @@
         "sample": false
       }
     ],
-    "order": 237
+    "order": 232
   },
   {
     "slug": "kth-largest-element-in-an-array",
@@ -20256,7 +19889,7 @@
         "sample": false
       }
     ],
-    "order": 238
+    "order": 233
   },
   {
     "slug": "top-k-frequent-elements",
@@ -20354,7 +19987,7 @@
         "sample": false
       }
     ],
-    "order": 239
+    "order": 234
   },
   {
     "slug": "meeting-rooms-ii",
@@ -20450,7 +20083,7 @@
         "sample": false
       }
     ],
-    "order": 240
+    "order": 235
   },
   {
     "slug": "task-scheduler",
@@ -20551,7 +20184,7 @@
         "sample": false
       }
     ],
-    "order": 241
+    "order": 236
   },
   {
     "slug": "ugly-number-ii",
@@ -20661,7 +20294,7 @@
         "sample": false
       }
     ],
-    "order": 242
+    "order": 237
   },
   {
     "slug": "kth-smallest-element-in-a-sorted-matrix",
@@ -20751,7 +20384,7 @@
         "sample": false
       }
     ],
-    "order": 243
+    "order": 238
   },
   {
     "slug": "merge-k-sorted-arrays",
@@ -20807,7 +20440,7 @@
         "sample": false
       }
     ],
-    "order": 244
+    "order": 239
   },
   {
     "slug": "implement-min-heap",
@@ -20878,7 +20511,7 @@
         "sample": false
       }
     ],
-    "order": 245
+    "order": 240
   },
   {
     "slug": "minimum-cost-of-ropes",
@@ -20944,7 +20577,7 @@
         "sample": false
       }
     ],
-    "order": 246
+    "order": 241
   },
   {
     "slug": "hand-of-straights",
@@ -21046,7 +20679,7 @@
         "sample": false
       }
     ],
-    "order": 247
+    "order": 242
   },
   {
     "slug": "sliding-window-maximum",
@@ -21145,7 +20778,7 @@
         "sample": false
       }
     ],
-    "order": 248
+    "order": 243
   },
   {
     "slug": "k-maximum-sum-combinations",
@@ -21207,7 +20840,7 @@
         "sample": false
       }
     ],
-    "order": 249
+    "order": 244
   },
   {
     "slug": "find-median-from-data-stream",
@@ -21299,7 +20932,7 @@
         "sample": false
       }
     ],
-    "order": 250
+    "order": 245
   },
   {
     "slug": "minimize-max-distance-to-gas-station",
@@ -21370,7 +21003,7 @@
         "sample": false
       }
     ],
-    "order": 251
+    "order": 246
   },
   {
     "slug": "binary-strings-without-adjacent-ones",
@@ -21430,7 +21063,7 @@
         "sample": false
       }
     ],
-    "order": 252
+    "order": 247
   },
   {
     "slug": "word-search",
@@ -21521,7 +21154,7 @@
         "sample": false
       }
     ],
-    "order": 253
+    "order": 248
   },
   {
     "slug": "count-subsets-with-sum",
@@ -21529,7 +21162,8 @@
     "difficulty": "MEDIUM",
     "tags": [
       "backtracking",
-      "dynamic-programming"
+      "dynamic-programming",
+      "striver-a2z"
     ],
     "description": "Count the subsets (chosen by index, so equal values count separately) of `nums` whose elements add up to exactly `target`.\n\n### Input\nLine 1: `n`.\nLine 2: `n` positive integers.\nLine 3: `target`.\n\n### Output\nThe number of subsets.\n\n### Constraints\n- `1 <= n <= 20`\n- `1 <= nums[i] <= 50`\n- `1 <= target <= 500`\n\n### Examples\n**Example 1**\n```text\nInput:\n5\n1 1 1 1 1\n3\n\nOutput:\n10\n```\n\n**Example 2**\n```text\nInput:\n6\n2 3 5 6 8 10\n10\n\nOutput:\n3\n```\n",
     "starterCode": {
@@ -21615,7 +21249,7 @@
         "sample": false
       }
     ],
-    "order": 254
+    "order": 249
   },
   {
     "slug": "distinct-permutations-count",
@@ -21680,7 +21314,7 @@
         "sample": false
       }
     ],
-    "order": 255
+    "order": 250
   },
   {
     "slug": "generate-parentheses-count",
@@ -21731,7 +21365,7 @@
         "sample": false
       }
     ],
-    "order": 256
+    "order": 251
   },
   {
     "slug": "palindrome-partitioning-count",
@@ -21828,74 +21462,7 @@
         "sample": false
       }
     ],
-    "order": 257
-  },
-  {
-    "slug": "combination-sum-count",
-    "title": "Combination Sum",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "array",
-      "backtracking",
-      "dynamic-programming",
-      "striver-sde",
-      "striver-a2z"
-    ],
-    "description": "Given distinct positive integers `candidates` and a `target`, return all the **unique** combinations of candidates that add up to `target`, in any order. A candidate may be chosen any number of times; two combinations are different if the count of at least one chosen number differs.\n\n### Input\nLine 1: `n`.\nLine 2: `n` distinct integers.\nLine 3: `target`.\n\n### Output\nOne combination per line, numbers separated by spaces. The starter code sorts the lines before printing, so the order never matters.\n\n### Constraints\n- `1 <= n <= 6`\n- `1 <= candidates[i] <= 40`\n- `1 <= target <= 300`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n2 3 6 7\n7\n\nOutput:\n2 2 3\n7\n```\n\n**Example 2**\n```text\nInput:\n3\n2 3 5\n8\n\nOutput:\n2 2 2 2\n2 3 3\n3 5\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[][] solve(int[] candidates, int target) {\n        // Write your solution here\n        return new int[0][];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int candidatesLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] candidates = new int[candidatesLen];\n        if (candidatesLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < candidatesLen; i++) candidates[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int target = Integer.parseInt(lines.get(pos++).trim());\n        int[][] result = solve(candidates, target);\n        int[][] sorted = new int[result.length][];\n        for (int i = 0; i < result.length; i++) {\n            sorted[i] = result[i].clone();\n            Arrays.sort(sorted[i]);\n        }\n        Arrays.sort(sorted, Arrays::compare);\n        for (int[] row : sorted) {\n            System.out.println(Arrays.stream(row).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n        }\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(candidates, target):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    candidates_len = int(lines[pos]); pos += 1\n    candidates = list(map(int, lines[pos].split())) if candidates_len > 0 else []; pos += 1\n    target = int(lines[pos]); pos += 1\n    result = solve(candidates, target)\n    rows = sorted(sorted(r) for r in result)\n    for row in rows:\n        print(\" \".join(map(str, row)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(candidates, target) {\n  // Write your solution here\n}\n\nconst candidatesLen = parseInt(lines[pos++], 10);\nconst candidates = candidatesLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst target = parseInt(lines[pos++], 10);\nfunction compareRows(a, b) {\n  for (let i = 0; i < Math.min(a.length, b.length); i++) {\n    if (a[i] !== b[i]) return a[i] - b[i];\n  }\n  return a.length - b.length;\n}\n\nconst result = solve(candidates, target);\nconst rows = result.map((r) => [...r].sort((a, b) => a - b));\nrows.sort(compareRows);\nconsole.log(rows.map((r) => r.join(\" \")).join(\"\\n\"));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solve(vector<int> candidates, int target) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int candidatesLen = stoi(lines[pos++]);\n    vector<int> candidates(candidatesLen);\n    if (candidatesLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : candidates) iss >> v;\n    }\n    pos++;\n    int target = stoi(lines[pos++]);\n    vector<vector<int>> result = solve(candidates, target);\n    for (auto &row : result) sort(row.begin(), row.end());\n    sort(result.begin(), result.end());\n    for (auto &row : result) {\n        for (size_t j = 0; j < row.size(); j++) {\n            if (j) cout << \" \";\n            cout << row[j];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "4\n2 3 6 7\n7\n",
-        "expectedOutput": "2 2 3\n7\n",
-        "sample": true
-      },
-      {
-        "input": "3\n2 3 5\n8\n",
-        "expectedOutput": "2 2 2 2\n2 3 3\n3 5\n",
-        "sample": true
-      },
-      {
-        "input": "1\n2\n1\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "1\n1\n2\n",
-        "expectedOutput": "1 1\n",
-        "sample": false
-      },
-      {
-        "input": "3\n3 5 7\n4\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "3\n17 16 20\n15\n",
-        "expectedOutput": "\n",
-        "sample": false
-      },
-      {
-        "input": "4\n3 8 39 19\n40\n",
-        "expectedOutput": "3 3 3 3 3 3 3 3 8 8\n3 3 3 3 3 3 3 19\n8 8 8 8 8\n",
-        "sample": false
-      },
-      {
-        "input": "5\n1 7 30 39 20\n100\n",
-        "expectedOutput": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 30 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 30 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 30 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 30 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 30 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 39 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 20 30 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 30 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 30 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 20 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 20 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 39 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 30\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 20 39\n1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 1 7 20 30 30\n1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 39\n1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 20 20 20\n1 1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 30 30\n1 1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 20 20\n1 1 1 1 1 1 1 1 1 1 1 20 30 39\n1 1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 7 20\n1 1 1 1 1 1 1 1 1 1 7 7 7 30 39\n1 1 1 1 1 1 1 1 1 1 20 20 20 30\n1 1 1 1 1 1 1 1 1 1 30 30 30\n1 1 1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 7 7 7 7\n1 1 1 1 1 1 1 1 1 7 7 7 20 20 30\n1 1 1 1 1 1 1 1 7 7 7 7 7 7 20 30\n1 1 1 1 1 1 1 1 7 7 39 39\n1 1 1 1 1 1 1 7 7 7 7 7 7 7 7 7 30\n1 1 1 1 1 1 1 7 7 20 20 39\n1 1 1 1 1 1 7 7 7 7 7 20 39\n1 1 1 1 1 1 7 7 20 20 20 20\n1 1 1 1 1 1 7 7 20 30 30\n1 1 1 1 1 7 7 7 7 7 7 7 7 39\n1 1 1 1 1 7 7 7 7 7 20 20 20\n1 1 1 1 1 7 7 7 7 7 30 30\n1 1 1 1 7 7 7 7 7 7 7 7 20 20\n1 1 1 1 7 20 30 39\n1 1 1 7 7 7 7 7 7 7 7 7 7 7 20\n1 1 1 7 7 7 7 30 39\n1 1 1 7 20 20 20 30\n1 1 1 7 30 30 30\n1 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7\n1 1 7 7 7 7 20 20 30\n1 1 20 39 39\n1 7 7 7 7 7 7 7 20 30\n1 7 7 7 39 39\n1 20 20 20 39\n1 30 30 39\n7 7 7 7 7 7 7 7 7 7 30\n7 7 7 20 20 39\n20 20 20 20 20\n20 20 30 30\n",
-        "sample": false
-      },
-      {
-        "input": "4\n11 15 37 6\n300\n",
-        "expectedOutput": "6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 15 15 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 15 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 15 15 15 15 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 15 15 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 15 37 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 6 37 37 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 37\n6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 37 37\n6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 15 15 15 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 6 11 15 15 15 15 15 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 37 37 37\n6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 15 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 11 11 11 11 11 37 37 37 37 37\n6 6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15\n6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 37\n6 6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 6 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 6 11 11 15 15 15 15 15 15 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 6 15 15 15 15 15 15 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 15 15 15 15 15 15 37 37\n6 6 6 6 6 6 6 6 11 11 11 11 11 11 15 15 15 15 15 37 37 37\n6 6 6 6 6 6 6 6 11 11 11 11 15 15 15 15 37 37 37 37\n6 6 6 6 6 6 6 6 11 11 15 15 15 37 37 37 37 37\n6 6 6 6 6 6 6 6 15 15 37 37 37 37 37 37\n6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15\n6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 37\n6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 37 37\n6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 37 37 37\n6 6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 37 37 37 37\n6 6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 6 11 15 15 15 15 15 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11\n6 6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 6 6 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 6 6 11 11 11 11 11 15 15 15 15 15 15 15 15 15 37 37\n6 6 6 6 6 6 11 11 11 15 15 15 15 15 15 15 15 37 37 37\n6 6 6 6 6 6 11 15 15 15 15 15 15 15 37 37 37 37\n6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15\n6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 37\n6 6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 37 37\n6 6 6 6 6 11 11 11 11 11 11 11 11 11 15 15 15 15 37 37 37\n6 6 6 6 6 11 11 11 11 11 11 11 15 15 15 37 37 37 37\n6 6 6 6 6 11 11 11 11 11 15 15 37 37 37 37 37\n6 6 6 6 6 11 11 11 15 37 37 37 37 37 37\n6 6 6 6 6 11 37 37 37 37 37 37 37\n6 6 6 6 6 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15\n6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 37\n6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 37 37\n6 6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 37 37 37\n6 6 6 6 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 6 6 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 15 37\n6 6 6 6 11 11 15 15 15 15 15 15 15 15 15 15 15 15 37 37\n6 6 6 6 15 15 15 15 15 15 15 15 15 15 15 37 37 37\n6 6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15\n6 6 6 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 37\n6 6 6 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 37 37\n6 6 6 11 11 11 11 11 11 15 15 15 15 15 15 15 37 37 37\n6 6 6 11 11 11 11 15 15 15 15 15 15 37 37 37 37\n6 6 6 11 11 15 15 15 15 15 37 37 37 37 37\n6 6 6 15 15 15 15 37 37 37 37 37 37\n6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15\n6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 37\n6 6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 37 37\n6 6 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 37 37 37\n6 6 11 11 11 11 11 11 11 11 11 11 15 15 37 37 37 37\n6 6 11 11 11 11 11 11 11 11 15 37 37 37 37 37\n6 6 11 11 11 11 11 11 37 37 37 37 37 37\n6 6 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 6 11 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 37\n6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15\n6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 37\n6 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 37 37\n6 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 15\n6 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 15 37\n6 11 11 11 11 11 15 15 15 15 15 15 15 15 15 15 15 37 37\n6 11 11 11 15 15 15 15 15 15 15 15 15 15 37 37 37\n6 11 15 15 15 15 15 15 15 15 15 37 37 37 37\n11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 15\n11 11 11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 15 37\n11 11 11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 15 37 37\n11 11 11 11 11 11 11 11 11 15 15 15 15 15 15 37 37 37\n11 11 11 11 11 11 11 15 15 15 15 15 37 37 37 37\n11 11 11 11 11 15 15 15 15 37 37 37 37 37\n11 11 11 15 15 15 37 37 37 37 37 37\n11 15 15 37 37 37 37 37 37 37\n15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15\n",
-        "sample": false
-      }
-    ],
-    "order": 258
+    "order": 252
   },
   {
     "slug": "subsets",
@@ -21951,7 +21518,7 @@
         "sample": false
       }
     ],
-    "order": 259
+    "order": 253
   },
   {
     "slug": "subsets-ii",
@@ -22002,7 +21569,7 @@
         "sample": false
       }
     ],
-    "order": 260
+    "order": 254
   },
   {
     "slug": "combination-sum-ii",
@@ -22058,7 +21625,7 @@
         "sample": false
       }
     ],
-    "order": 261
+    "order": 255
   },
   {
     "slug": "combination-sum-iii",
@@ -22122,7 +21689,7 @@
         "sample": false
       }
     ],
-    "order": 262
+    "order": 256
   },
   {
     "slug": "permutations",
@@ -22174,7 +21741,7 @@
         "sample": false
       }
     ],
-    "order": 263
+    "order": 257
   },
   {
     "slug": "letter-combinations-of-a-phone-number",
@@ -22234,7 +21801,7 @@
         "sample": false
       }
     ],
-    "order": 264
+    "order": 258
   },
   {
     "slug": "subset-sums",
@@ -22285,7 +21852,7 @@
         "sample": false
       }
     ],
-    "order": 265
+    "order": 259
   },
   {
     "slug": "rat-in-a-maze",
@@ -22340,68 +21907,7 @@
         "sample": false
       }
     ],
-    "order": 266
-  },
-  {
-    "slug": "count-subsequences-with-sum-k",
-    "title": "Count Subsequences with Sum K",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "array",
-      "dynamic-programming",
-      "backtracking",
-      "striver-a2z"
-    ],
-    "description": "Return how many subsequences of `nums` (chosen by index, so equal values at different positions count separately) have a sum equal to `k`.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\nLine 3: `k`.\n\n### Output\nThe number of subsequences.\n\n### Constraints\n- `1 <= n <= 20`\n- `1 <= nums[i] <= 100`\n- `1 <= k <= 1000`\n\n### Examples\n**Example 1**\n```text\nInput:\n3\n9 6 3\n13\n\nOutput:\n0\n```\n\n**Example 2**\n```text\nInput:\n5\n7 6 8 6 4\n3\n\nOutput:\n0\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int k = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(nums, k);\n        System.out.println(result);\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(nums, k):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    k = int(lines[pos]); pos += 1\n    result = solve(nums, k)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums, k) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst k = parseInt(lines[pos++], 10);\nconst result = solve(nums, k);\nconsole.log(String(result));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> nums, int k) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int k = stoi(lines[pos++]);\n    int result = solve(nums, k);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "3\n9 6 3\n13\n",
-        "expectedOutput": "0\n",
-        "sample": true
-      },
-      {
-        "input": "5\n7 6 8 6 4\n3\n",
-        "expectedOutput": "0\n",
-        "sample": true
-      },
-      {
-        "input": "8\n4 9 3 1 5 4 3 3\n19\n",
-        "expectedOutput": "14\n",
-        "sample": false
-      },
-      {
-        "input": "12\n3 4 7 1 5 8 9 2 6 1 2 8\n11\n",
-        "expectedOutput": "38\n",
-        "sample": false
-      },
-      {
-        "input": "16\n3 8 5 6 6 9 7 2 4 2 8 2 7 9 5 7\n3\n",
-        "expectedOutput": "1\n",
-        "sample": false
-      },
-      {
-        "input": "20\n3 8 6 4 6 3 2 5 3 5 2 3 9 4 9 3 1 3 1 3\n22\n",
-        "expectedOutput": "7750\n",
-        "sample": false
-      },
-      {
-        "input": "3\n1 2 3\n3\n",
-        "expectedOutput": "2\n",
-        "sample": false
-      },
-      {
-        "input": "3\n2 2 2\n4\n",
-        "expectedOutput": "3\n",
-        "sample": false
-      }
-    ],
-    "order": 267
+    "order": 260
   },
   {
     "slug": "subsequences-with-sum-k",
@@ -22456,7 +21962,7 @@
         "sample": false
       }
     ],
-    "order": 268
+    "order": 261
   },
   {
     "slug": "rat-in-a-maze-count",
@@ -22537,7 +22043,7 @@
         "sample": false
       }
     ],
-    "order": 269
+    "order": 262
   },
   {
     "slug": "combination-sum",
@@ -22624,7 +22130,7 @@
         "sample": false
       }
     ],
-    "order": 270
+    "order": 263
   },
   {
     "slug": "palindrome-partitioning",
@@ -22720,7 +22226,7 @@
         "sample": false
       }
     ],
-    "order": 271
+    "order": 264
   },
   {
     "slug": "n-queens-count",
@@ -22785,7 +22291,7 @@
         "sample": false
       }
     ],
-    "order": 272
+    "order": 265
   },
   {
     "slug": "sudoku-solver",
@@ -22856,7 +22362,7 @@
         "sample": false
       }
     ],
-    "order": 273
+    "order": 266
   },
   {
     "slug": "word-break-ii",
@@ -22928,7 +22434,7 @@
         "sample": false
       }
     ],
-    "order": 274
+    "order": 267
   },
   {
     "slug": "n-queens",
@@ -22993,7 +22499,7 @@
         "sample": false
       }
     ],
-    "order": 275
+    "order": 268
   },
   {
     "slug": "expression-add-operators",
@@ -23074,7 +22580,7 @@
         "sample": false
       }
     ],
-    "order": 276
+    "order": 269
   },
   {
     "slug": "find-if-path-exists-in-graph",
@@ -23164,7 +22670,7 @@
         "sample": false
       }
     ],
-    "order": 277
+    "order": 270
   },
   {
     "slug": "find-the-town-judge",
@@ -23244,7 +22750,7 @@
         "sample": false
       }
     ],
-    "order": 278
+    "order": 271
   },
   {
     "slug": "bfs-of-graph",
@@ -23350,7 +22856,7 @@
         "sample": false
       }
     ],
-    "order": 279
+    "order": 272
   },
   {
     "slug": "dfs-of-graph",
@@ -23456,7 +22962,7 @@
         "sample": false
       }
     ],
-    "order": 280
+    "order": 273
   },
   {
     "slug": "flood-fill",
@@ -23518,7 +23024,7 @@
         "sample": false
       }
     ],
-    "order": 281
+    "order": 274
   },
   {
     "slug": "number-of-islands",
@@ -23615,7 +23121,7 @@
         "sample": false
       }
     ],
-    "order": 282
+    "order": 275
   },
   {
     "slug": "course-schedule",
@@ -23708,7 +23214,7 @@
         "sample": false
       }
     ],
-    "order": 283
+    "order": 276
   },
   {
     "slug": "number-of-connected-components",
@@ -23804,7 +23310,7 @@
         "sample": false
       }
     ],
-    "order": 284
+    "order": 277
   },
   {
     "slug": "rotting-oranges",
@@ -23902,7 +23408,7 @@
         "sample": false
       }
     ],
-    "order": 285
+    "order": 278
   },
   {
     "slug": "shortest-path-in-binary-matrix",
@@ -23998,7 +23504,7 @@
         "sample": false
       }
     ],
-    "order": 286
+    "order": 279
   },
   {
     "slug": "perfect-squares",
@@ -24073,7 +23579,7 @@
         "sample": false
       }
     ],
-    "order": 287
+    "order": 280
   },
   {
     "slug": "longest-consecutive-sequence",
@@ -24166,7 +23672,7 @@
         "sample": false
       }
     ],
-    "order": 288
+    "order": 281
   },
   {
     "slug": "network-delay-time",
@@ -24263,7 +23769,7 @@
         "sample": false
       }
     ],
-    "order": 289
+    "order": 282
   },
   {
     "slug": "number-of-provinces",
@@ -24349,7 +23855,7 @@
         "sample": false
       }
     ],
-    "order": 290
+    "order": 283
   },
   {
     "slug": "redundant-connection",
@@ -24440,7 +23946,7 @@
         "sample": false
       }
     ],
-    "order": 291
+    "order": 284
   },
   {
     "slug": "min-cost-to-connect-all-points",
@@ -24537,7 +24043,7 @@
         "sample": false
       }
     ],
-    "order": 292
+    "order": 285
   },
   {
     "slug": "surrounded-regions",
@@ -24619,7 +24125,7 @@
         "sample": false
       }
     ],
-    "order": 293
+    "order": 286
   },
   {
     "slug": "01-matrix",
@@ -24715,7 +24221,7 @@
         "sample": false
       }
     ],
-    "order": 294
+    "order": 287
   },
   {
     "slug": "is-graph-bipartite",
@@ -24812,7 +24318,7 @@
         "sample": false
       }
     ],
-    "order": 295
+    "order": 288
   },
   {
     "slug": "cheapest-flights-within-k-stops",
@@ -24898,7 +24404,7 @@
         "sample": false
       }
     ],
-    "order": 296
+    "order": 289
   },
   {
     "slug": "path-with-minimum-effort",
@@ -24995,7 +24501,7 @@
         "sample": false
       }
     ],
-    "order": 297
+    "order": 290
   },
   {
     "slug": "detect-cycle-in-an-undirected-graph",
@@ -25177,7 +24683,7 @@
         "sample": false
       }
     ],
-    "order": 298
+    "order": 291
   },
   {
     "slug": "detect-cycle-in-a-directed-graph",
@@ -25324,7 +24830,7 @@
         "sample": false
       }
     ],
-    "order": 299
+    "order": 292
   },
   {
     "slug": "topological-sort",
@@ -25437,7 +24943,7 @@
         "sample": false
       }
     ],
-    "order": 300
+    "order": 293
   },
   {
     "slug": "shortest-path-in-undirected-graph",
@@ -25503,7 +25009,7 @@
         "sample": false
       }
     ],
-    "order": 301
+    "order": 294
   },
   {
     "slug": "dijkstra-algorithm",
@@ -25570,7 +25076,7 @@
         "sample": false
       }
     ],
-    "order": 302
+    "order": 295
   },
   {
     "slug": "bellman-ford-algorithm",
@@ -25677,7 +25183,7 @@
         "sample": false
       }
     ],
-    "order": 303
+    "order": 296
   },
   {
     "slug": "floyd-warshall",
@@ -25749,7 +25255,7 @@
         "sample": false
       }
     ],
-    "order": 304
+    "order": 297
   },
   {
     "slug": "minimum-spanning-tree",
@@ -25817,7 +25323,7 @@
         "sample": false
       }
     ],
-    "order": 305
+    "order": 298
   },
   {
     "slug": "eventual-safe-states",
@@ -25924,7 +25430,7 @@
         "sample": false
       }
     ],
-    "order": 306
+    "order": 299
   },
   {
     "slug": "number-of-operations-to-make-network-connected",
@@ -26036,7 +25542,7 @@
         "sample": false
       }
     ],
-    "order": 307
+    "order": 300
   },
   {
     "slug": "course-schedule-ii",
@@ -26127,7 +25633,7 @@
         "sample": false
       }
     ],
-    "order": 308
+    "order": 301
   },
   {
     "slug": "number-of-enclaves",
@@ -26200,7 +25706,7 @@
         "sample": false
       }
     ],
-    "order": 309
+    "order": 302
   },
   {
     "slug": "find-the-city-with-the-smallest-number-of-neighbours-at-a-threshold-distance",
@@ -26261,7 +25767,7 @@
         "sample": false
       }
     ],
-    "order": 310
+    "order": 303
   },
   {
     "slug": "most-stones-removed-with-same-row-or-column",
@@ -26327,7 +25833,7 @@
         "sample": false
       }
     ],
-    "order": 311
+    "order": 304
   },
   {
     "slug": "number-of-distinct-islands",
@@ -26405,7 +25911,7 @@
         "sample": false
       }
     ],
-    "order": 312
+    "order": 305
   },
   {
     "slug": "number-of-ways-to-arrive-at-destination",
@@ -26487,7 +25993,7 @@
         "sample": false
       }
     ],
-    "order": 313
+    "order": 306
   },
   {
     "slug": "minimum-multiplications-to-reach-end",
@@ -26578,7 +26084,7 @@
         "sample": false
       }
     ],
-    "order": 314
+    "order": 307
   },
   {
     "slug": "snakes-and-ladders",
@@ -26640,7 +26146,7 @@
         "sample": false
       }
     ],
-    "order": 315
+    "order": 308
   },
   {
     "slug": "shortest-path-in-directed-acyclic-graph",
@@ -26700,7 +26206,7 @@
         "sample": false
       }
     ],
-    "order": 316
+    "order": 309
   },
   {
     "slug": "accounts-merge",
@@ -26776,7 +26282,7 @@
         "sample": false
       }
     ],
-    "order": 317
+    "order": 310
   },
   {
     "slug": "disjoint-set-union",
@@ -26847,7 +26353,7 @@
         "sample": false
       }
     ],
-    "order": 318
+    "order": 311
   },
   {
     "slug": "swim-in-rising-water",
@@ -26944,7 +26450,7 @@
         "sample": false
       }
     ],
-    "order": 319
+    "order": 312
   },
   {
     "slug": "m-coloring-problem",
@@ -27000,7 +26506,7 @@
         "sample": false
       }
     ],
-    "order": 320
+    "order": 313
   },
   {
     "slug": "strongly-connected-components-kosaraju",
@@ -27106,7 +26612,7 @@
         "sample": false
       }
     ],
-    "order": 321
+    "order": 314
   },
   {
     "slug": "critical-connections-in-a-network",
@@ -27217,7 +26723,7 @@
         "sample": false
       }
     ],
-    "order": 322
+    "order": 315
   },
   {
     "slug": "articulation-point-in-graph",
@@ -27328,7 +26834,7 @@
         "sample": false
       }
     ],
-    "order": 323
+    "order": 316
   },
   {
     "slug": "word-ladder",
@@ -27400,7 +26906,7 @@
         "sample": false
       }
     ],
-    "order": 324
+    "order": 317
   },
   {
     "slug": "making-a-large-island",
@@ -27482,7 +26988,7 @@
         "sample": false
       }
     ],
-    "order": 325
+    "order": 318
   },
   {
     "slug": "alien-dictionary",
@@ -27558,7 +27064,7 @@
         "sample": false
       }
     ],
-    "order": 326
+    "order": 319
   },
   {
     "slug": "word-ladder-ii",
@@ -27619,7 +27125,7 @@
         "sample": false
       }
     ],
-    "order": 327
+    "order": 320
   },
   {
     "slug": "number-of-islands-ii",
@@ -27680,7 +27186,7 @@
         "sample": false
       }
     ],
-    "order": 328
+    "order": 321
   },
   {
     "slug": "best-time-to-buy-and-sell-stock",
@@ -27777,7 +27283,7 @@
         "sample": false
       }
     ],
-    "order": 329
+    "order": 322
   },
   {
     "slug": "climbing-stairs",
@@ -27878,7 +27384,7 @@
         "sample": false
       }
     ],
-    "order": 330
+    "order": 323
   },
   {
     "slug": "min-cost-climbing-stairs",
@@ -27967,7 +27473,7 @@
         "sample": false
       }
     ],
-    "order": 331
+    "order": 324
   },
   {
     "slug": "counting-bits",
@@ -28046,7 +27552,7 @@
         "sample": false
       }
     ],
-    "order": 332
+    "order": 325
   },
   {
     "slug": "is-subsequence",
@@ -28141,7 +27647,7 @@
         "sample": false
       }
     ],
-    "order": 333
+    "order": 326
   },
   {
     "slug": "pascals-triangle",
@@ -28237,7 +27743,7 @@
         "sample": false
       }
     ],
-    "order": 334
+    "order": 327
   },
   {
     "slug": "frog-jump",
@@ -28302,7 +27808,7 @@
         "sample": false
       }
     ],
-    "order": 335
+    "order": 328
   },
   {
     "slug": "maximum-subarray",
@@ -28399,7 +27905,7 @@
         "sample": false
       }
     ],
-    "order": 336
+    "order": 329
   },
   {
     "slug": "coin-change",
@@ -28495,7 +28001,7 @@
         "sample": false
       }
     ],
-    "order": 337
+    "order": 330
   },
   {
     "slug": "house-robber",
@@ -28586,7 +28092,7 @@
         "sample": false
       }
     ],
-    "order": 338
+    "order": 331
   },
   {
     "slug": "longest-increasing-subsequence",
@@ -28674,7 +28180,7 @@
         "sample": false
       }
     ],
-    "order": 339
+    "order": 332
   },
   {
     "slug": "jump-game",
@@ -28771,7 +28277,7 @@
         "sample": false
       }
     ],
-    "order": 340
+    "order": 333
   },
   {
     "slug": "unique-paths",
@@ -28872,7 +28378,7 @@
         "sample": false
       }
     ],
-    "order": 341
+    "order": 334
   },
   {
     "slug": "maximum-product-subarray",
@@ -28963,7 +28469,7 @@
         "sample": false
       }
     ],
-    "order": 342
+    "order": 335
   },
   {
     "slug": "longest-palindromic-substring-length",
@@ -29059,7 +28565,7 @@
         "sample": false
       }
     ],
-    "order": 343
+    "order": 336
   },
   {
     "slug": "longest-common-subsequence",
@@ -29151,7 +28657,7 @@
         "sample": false
       }
     ],
-    "order": 344
+    "order": 337
   },
   {
     "slug": "partition-equal-subset-sum",
@@ -29242,7 +28748,7 @@
         "sample": false
       }
     ],
-    "order": 345
+    "order": 338
   },
   {
     "slug": "maximal-square",
@@ -29336,7 +28842,7 @@
         "sample": false
       }
     ],
-    "order": 346
+    "order": 339
   },
   {
     "slug": "decode-ways",
@@ -29435,7 +28941,7 @@
         "sample": false
       }
     ],
-    "order": 347
+    "order": 340
   },
   {
     "slug": "unique-paths-ii",
@@ -29525,7 +29031,7 @@
         "sample": false
       }
     ],
-    "order": 348
+    "order": 341
   },
   {
     "slug": "house-robber-ii",
@@ -29620,7 +29126,7 @@
         "sample": false
       }
     ],
-    "order": 349
+    "order": 342
   },
   {
     "slug": "jump-game-ii",
@@ -29711,7 +29217,7 @@
         "sample": false
       }
     ],
-    "order": 350
+    "order": 343
   },
   {
     "slug": "minimum-path-sum",
@@ -29806,7 +29312,7 @@
         "sample": false
       }
     ],
-    "order": 351
+    "order": 344
   },
   {
     "slug": "word-break",
@@ -29928,7 +29434,7 @@
         "sample": false
       }
     ],
-    "order": 352
+    "order": 345
   },
   {
     "slug": "palindromic-substrings",
@@ -30043,7 +29549,7 @@
         "sample": false
       }
     ],
-    "order": 353
+    "order": 346
   },
   {
     "slug": "target-sum",
@@ -30138,7 +29644,7 @@
         "sample": false
       }
     ],
-    "order": 354
+    "order": 347
   },
   {
     "slug": "delete-and-earn",
@@ -30242,7 +29748,7 @@
         "sample": false
       }
     ],
-    "order": 355
+    "order": 348
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
@@ -30347,7 +29853,7 @@
         "sample": false
       }
     ],
-    "order": 356
+    "order": 349
   },
   {
     "slug": "minimum-falling-path-sum",
@@ -30437,7 +29943,7 @@
         "sample": false
       }
     ],
-    "order": 357
+    "order": 350
   },
   {
     "slug": "integer-break",
@@ -30546,7 +30052,7 @@
         "sample": false
       }
     ],
-    "order": 358
+    "order": 351
   },
   {
     "slug": "coin-change-ii",
@@ -30646,7 +30152,7 @@
         "sample": false
       }
     ],
-    "order": 359
+    "order": 352
   },
   {
     "slug": "maximum-sum-circular-subarray",
@@ -30745,7 +30251,7 @@
         "sample": false
       }
     ],
-    "order": 360
+    "order": 353
   },
   {
     "slug": "zero-one-knapsack",
@@ -30836,7 +30342,7 @@
         "sample": false
       }
     ],
-    "order": 361
+    "order": 354
   },
   {
     "slug": "rod-cutting",
@@ -30917,7 +30423,7 @@
         "sample": false
       }
     ],
-    "order": 362
+    "order": 355
   },
   {
     "slug": "longest-palindromic-subsequence",
@@ -31018,7 +30524,7 @@
         "sample": false
       }
     ],
-    "order": 363
+    "order": 356
   },
   {
     "slug": "subset-sum-equal-to-target",
@@ -31109,7 +30615,7 @@
         "sample": false
       }
     ],
-    "order": 364
+    "order": 357
   },
   {
     "slug": "longest-common-substring",
@@ -31190,7 +30696,7 @@
         "sample": false
       }
     ],
-    "order": 365
+    "order": 358
   },
   {
     "slug": "maximum-sum-increasing-subsequence",
@@ -31281,7 +30787,7 @@
         "sample": false
       }
     ],
-    "order": 366
+    "order": 359
   },
   {
     "slug": "longest-bitonic-subsequence",
@@ -31372,7 +30878,7 @@
         "sample": false
       }
     ],
-    "order": 367
+    "order": 360
   },
   {
     "slug": "number-of-longest-increasing-subsequences",
@@ -31458,77 +30964,7 @@
         "sample": false
       }
     ],
-    "order": 368
-  },
-  {
-    "slug": "0-1-knapsack",
-    "title": "0/1 Knapsack",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "dynamic-programming",
-      "striver-sde",
-      "striver-a2z"
-    ],
-    "description": "Item `i` weighs `weights[i]` and is worth `values[i]`. Each item can be taken at most once and the total weight must not exceed `capacity`. Return the maximum total value.\n\n### Input\nLine 1: `n`.\nLine 2: `n` weights.\nLine 3: `n`.\nLine 4: `n` values.\nLine 5: `capacity`.\n\n### Output\nThe maximum value.\n\n### Constraints\n- `1 <= n <= 100`\n- `1 <= weights[i] <= 100`\n- `1 <= values[i] <= 1000`\n- `1 <= capacity <= 1000`\n\n### Examples\n**Example 1**\n```text\nInput:\n1\n2\n1\n36\n5\n\nOutput:\n36\n```\n\n**Example 2**\n```text\nInput:\n2\n2 2\n2\n73 47\n6\n\nOutput:\n120\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] weights, int[] values, int capacity) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int weightsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] weights = new int[weightsLen];\n        if (weightsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < weightsLen; i++) weights[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int valuesLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] values = new int[valuesLen];\n        if (valuesLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < valuesLen; i++) values[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int capacity = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(weights, values, capacity);\n        System.out.println(result);\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(weights, values, capacity):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    weights_len = int(lines[pos]); pos += 1\n    weights = list(map(int, lines[pos].split())) if weights_len > 0 else []; pos += 1\n    values_len = int(lines[pos]); pos += 1\n    values = list(map(int, lines[pos].split())) if values_len > 0 else []; pos += 1\n    capacity = int(lines[pos]); pos += 1\n    result = solve(weights, values, capacity)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(weights, values, capacity) {\n  // Write your solution here\n}\n\nconst weightsLen = parseInt(lines[pos++], 10);\nconst weights = weightsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst valuesLen = parseInt(lines[pos++], 10);\nconst values = valuesLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst capacity = parseInt(lines[pos++], 10);\nconst result = solve(weights, values, capacity);\nconsole.log(String(result));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> weights, vector<int> values, int capacity) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int weightsLen = stoi(lines[pos++]);\n    vector<int> weights(weightsLen);\n    if (weightsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : weights) iss >> v;\n    }\n    pos++;\n    int valuesLen = stoi(lines[pos++]);\n    vector<int> values(valuesLen);\n    if (valuesLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : values) iss >> v;\n    }\n    pos++;\n    int capacity = stoi(lines[pos++]);\n    int result = solve(weights, values, capacity);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "1\n2\n1\n36\n5\n",
-        "expectedOutput": "36\n",
-        "sample": true
-      },
-      {
-        "input": "2\n2 2\n2\n73 47\n6\n",
-        "expectedOutput": "120\n",
-        "sample": true
-      },
-      {
-        "input": "4\n1 4 4 4\n4\n97 73 95 59\n10\n",
-        "expectedOutput": "265\n",
-        "sample": false
-      },
-      {
-        "input": "6\n3 6 7 1 2 4\n6\n58 68 88 84 50 38\n15\n",
-        "expectedOutput": "280\n",
-        "sample": false
-      },
-      {
-        "input": "10\n1 9 12 2 1 9 1 13 5 3\n10\n100 71 37 1 83 28 10 81 76 38\n30\n",
-        "expectedOutput": "421\n",
-        "sample": false
-      },
-      {
-        "input": "20\n21 18 30 28 30 14 21 20 25 10 20 8 4 23 4 4 8 23 5 2\n20\n16 63 9 19 30 34 8 8 49 47 31 37 68 88 15 32 7 40 39 30\n60\n",
-        "expectedOutput": "356\n",
-        "sample": false
-      },
-      {
-        "input": "30\n25 5 24 39 34 16 35 23 15 43 49 44 29 3 14 22 27 28 1 6 47 28 34 26 32 29 34 43 10 19\n30\n96 31 49 8 15 91 85 27 100 40 94 71 80 26 59 61 57 1 21 98 6 57 27 83 36 96 75 88 74 76\n100\n",
-        "expectedOutput": "613\n",
-        "sample": false
-      },
-      {
-        "input": "4\n1 3 4 5\n4\n1 4 5 7\n7\n",
-        "expectedOutput": "9\n",
-        "sample": false
-      },
-      {
-        "input": "2\n2 3\n2\n10 20\n1\n",
-        "expectedOutput": "0\n",
-        "sample": false
-      },
-      {
-        "input": "1\n5\n1\n50\n5\n",
-        "expectedOutput": "50\n",
-        "sample": false
-      }
-    ],
-    "order": 369
+    "order": 361
   },
   {
     "slug": "unbounded-knapsack",
@@ -31608,7 +31044,7 @@
         "sample": false
       }
     ],
-    "order": 370
+    "order": 362
   },
   {
     "slug": "ninja-training",
@@ -31668,7 +31104,7 @@
         "sample": false
       }
     ],
-    "order": 371
+    "order": 363
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
@@ -31729,7 +31165,7 @@
         "sample": false
       }
     ],
-    "order": 372
+    "order": 364
   },
   {
     "slug": "triangle",
@@ -31794,7 +31230,7 @@
         "sample": false
       }
     ],
-    "order": 373
+    "order": 365
   },
   {
     "slug": "minimum-subset-sum-difference",
@@ -31864,7 +31300,7 @@
         "sample": false
       }
     ],
-    "order": 374
+    "order": 366
   },
   {
     "slug": "count-partitions-with-given-difference",
@@ -31929,7 +31365,7 @@
         "sample": false
       }
     ],
-    "order": 375
+    "order": 367
   },
   {
     "slug": "minimum-number-of-deletions-and-insertions",
@@ -32005,7 +31441,7 @@
         "sample": false
       }
     ],
-    "order": 376
+    "order": 368
   },
   {
     "slug": "longest-string-chain",
@@ -32072,7 +31508,7 @@
         "sample": false
       }
     ],
-    "order": 377
+    "order": 369
   },
   {
     "slug": "largest-divisible-subset",
@@ -32143,7 +31579,7 @@
         "sample": false
       }
     ],
-    "order": 378
+    "order": 370
   },
   {
     "slug": "partition-array-for-maximum-sum",
@@ -32214,7 +31650,7 @@
         "sample": false
       }
     ],
-    "order": 379
+    "order": 371
   },
   {
     "slug": "count-square-submatrices-with-all-ones",
@@ -32285,7 +31721,7 @@
         "sample": false
       }
     ],
-    "order": 380
+    "order": 372
   },
   {
     "slug": "valid-parenthesis-string",
@@ -32407,7 +31843,7 @@
         "sample": false
       }
     ],
-    "order": 381
+    "order": 373
   },
   {
     "slug": "frog-jump-with-k-distance",
@@ -32493,7 +31929,7 @@
         "sample": false
       }
     ],
-    "order": 382
+    "order": 374
   },
   {
     "slug": "minimum-difference-subset-sum",
@@ -32579,71 +32015,7 @@
         "sample": false
       }
     ],
-    "order": 383
-  },
-  {
-    "slug": "minimum-sum-partition",
-    "title": "Minimum Sum Partition",
-    "difficulty": "MEDIUM",
-    "tags": [
-      "dynamic-programming",
-      "striver-a2z"
-    ],
-    "description": "Split `nums` into two subsets so that the absolute difference of their sums is as small as possible. Return that difference.\n\n### Input\nLine 1: `n`.\nLine 2: `n` integers.\n\n### Output\nThe minimum difference.\n\n### Constraints\n- `1 <= n <= 40`\n- `1 <= nums[i] <= 60`\n\n### Examples\n**Example 1**\n```text\nInput:\n4\n1 6 11 5\n\nOutput:\n1\n```\n\n**Example 2**\n```text\nInput:\n4\n3 9 7 3\n\nOutput:\n2\n```\n",
-    "starterCode": {
-      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int[] nums) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int result = solve(nums);\n        System.out.println(result);\n    }\n}\n",
-      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
-      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(nums);\nconsole.log(String(result));\n",
-      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(vector<int> nums) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    int result = solve(nums);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
-    },
-    "testCases": [
-      {
-        "input": "4\n1 6 11 5\n",
-        "expectedOutput": "1\n",
-        "sample": true
-      },
-      {
-        "input": "4\n3 9 7 3\n",
-        "expectedOutput": "2\n",
-        "sample": true
-      },
-      {
-        "input": "1\n5\n",
-        "expectedOutput": "5\n",
-        "sample": false
-      },
-      {
-        "input": "2\n2 2\n",
-        "expectedOutput": "0\n",
-        "sample": false
-      },
-      {
-        "input": "4\n15 10 21 38\n",
-        "expectedOutput": "8\n",
-        "sample": false
-      },
-      {
-        "input": "8\n55 45 9 42 8 7 51 3\n",
-        "expectedOutput": "0\n",
-        "sample": false
-      },
-      {
-        "input": "15\n12 13 42 51 27 52 44 36 50 29 21 46 54 52 2\n",
-        "expectedOutput": "1\n",
-        "sample": false
-      },
-      {
-        "input": "25\n20 16 55 55 51 11 37 44 53 59 22 26 14 43 51 55 60 8 46 1 13 10 4 22 13\n",
-        "expectedOutput": "1\n",
-        "sample": false
-      },
-      {
-        "input": "40\n58 52 53 33 11 36 56 36 3 58 17 4 41 32 3 6 18 28 53 33 19 13 38 59 60 16 6 8 39 49 25 18 27 31 44 6 6 21 22 25\n",
-        "expectedOutput": "1\n",
-        "sample": false
-      }
-    ],
-    "order": 384
+    "order": 375
   },
   {
     "slug": "ones-and-zeroes",
@@ -32703,7 +32075,7 @@
         "sample": false
       }
     ],
-    "order": 385
+    "order": 376
   },
   {
     "slug": "maximum-length-of-repeated-subarray",
@@ -32763,7 +32135,7 @@
         "sample": false
       }
     ],
-    "order": 386
+    "order": 377
   },
   {
     "slug": "edit-distance",
@@ -32860,7 +32232,7 @@
         "sample": false
       }
     ],
-    "order": 387
+    "order": 378
   },
   {
     "slug": "longest-valid-parentheses",
@@ -32965,7 +32337,7 @@
         "sample": false
       }
     ],
-    "order": 388
+    "order": 379
   },
   {
     "slug": "split-array-largest-sum",
@@ -33052,7 +32424,7 @@
         "sample": false
       }
     ],
-    "order": 389
+    "order": 380
   },
   {
     "slug": "distinct-subsequences",
@@ -33162,7 +32534,7 @@
         "sample": false
       }
     ],
-    "order": 390
+    "order": 381
   },
   {
     "slug": "regular-expression-matching",
@@ -33301,7 +32673,7 @@
         "sample": false
       }
     ],
-    "order": 391
+    "order": 382
   },
   {
     "slug": "burst-balloons",
@@ -33401,7 +32773,7 @@
         "sample": false
       }
     ],
-    "order": 392
+    "order": 383
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iii",
@@ -33501,7 +32873,7 @@
         "sample": false
       }
     ],
-    "order": 393
+    "order": 384
   },
   {
     "slug": "interleaving-string",
@@ -33620,7 +32992,7 @@
         "sample": false
       }
     ],
-    "order": 394
+    "order": 385
   },
   {
     "slug": "wildcard-matching",
@@ -33780,7 +33152,7 @@
         "sample": false
       }
     ],
-    "order": 395
+    "order": 386
   },
   {
     "slug": "maximal-rectangle",
@@ -33878,7 +33250,7 @@
         "sample": false
       }
     ],
-    "order": 396
+    "order": 387
   },
   {
     "slug": "matrix-chain-multiplication",
@@ -33964,7 +33336,7 @@
         "sample": false
       }
     ],
-    "order": 397
+    "order": 388
   },
   {
     "slug": "palindrome-partitioning-ii",
@@ -34075,7 +33447,7 @@
         "sample": false
       }
     ],
-    "order": 398
+    "order": 389
   },
   {
     "slug": "egg-dropping-puzzle",
@@ -34197,7 +33569,7 @@
         "sample": false
       }
     ],
-    "order": 399
+    "order": 390
   },
   {
     "slug": "maximum-profit-in-job-scheduling",
@@ -34279,7 +33651,7 @@
         "sample": false
       }
     ],
-    "order": 400
+    "order": 391
   },
   {
     "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
@@ -34370,7 +33742,7 @@
         "sample": false
       }
     ],
-    "order": 401
+    "order": 392
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iv",
@@ -34435,7 +33807,7 @@
         "sample": false
       }
     ],
-    "order": 402
+    "order": 393
   },
   {
     "slug": "minimum-cost-to-cut-a-stick",
@@ -34495,7 +33867,7 @@
         "sample": false
       }
     ],
-    "order": 403
+    "order": 394
   },
   {
     "slug": "cherry-pickup-ii",
@@ -34566,7 +33938,7 @@
         "sample": false
       }
     ],
-    "order": 404
+    "order": 395
   },
   {
     "slug": "shortest-common-supersequence",
@@ -34642,7 +34014,7 @@
         "sample": false
       }
     ],
-    "order": 405
+    "order": 396
   },
   {
     "slug": "boolean-parenthesization",
@@ -34733,7 +34105,7 @@
         "sample": false
       }
     ],
-    "order": 406
+    "order": 397
   },
   {
     "slug": "cherry-pickup",
@@ -34829,7 +34201,7 @@
         "sample": false
       }
     ],
-    "order": 407
+    "order": 398
   },
   {
     "slug": "count-palindromic-subsequences",
@@ -34904,7 +34276,7 @@
         "sample": false
       }
     ],
-    "order": 408
+    "order": 399
   },
   {
     "slug": "assign-cookies",
@@ -35000,7 +34372,7 @@
         "sample": false
       }
     ],
-    "order": 409
+    "order": 400
   },
   {
     "slug": "can-place-flowers",
@@ -35099,7 +34471,7 @@
         "sample": false
       }
     ],
-    "order": 410
+    "order": 401
   },
   {
     "slug": "lemonade-change",
@@ -35224,7 +34596,7 @@
         "sample": false
       }
     ],
-    "order": 411
+    "order": 402
   },
   {
     "slug": "minimum-number-of-coins",
@@ -35325,7 +34697,7 @@
         "sample": false
       }
     ],
-    "order": 412
+    "order": 403
   },
   {
     "slug": "shortest-job-first",
@@ -35390,7 +34762,7 @@
         "sample": false
       }
     ],
-    "order": 413
+    "order": 404
   },
   {
     "slug": "maximum-units-on-a-truck",
@@ -35445,7 +34817,7 @@
         "sample": false
       }
     ],
-    "order": 414
+    "order": 405
   },
   {
     "slug": "container-with-most-water",
@@ -35536,7 +34908,7 @@
         "sample": false
       }
     ],
-    "order": 415
+    "order": 406
   },
   {
     "slug": "gas-station",
@@ -35620,7 +34992,7 @@
         "sample": false
       }
     ],
-    "order": 416
+    "order": 407
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-ii",
@@ -35710,7 +35082,7 @@
         "sample": false
       }
     ],
-    "order": 417
+    "order": 408
   },
   {
     "slug": "partition-labels",
@@ -35805,7 +35177,7 @@
         "sample": false
       }
     ],
-    "order": 418
+    "order": 409
   },
   {
     "slug": "n-meetings-in-one-room",
@@ -35877,7 +35249,7 @@
         "sample": false
       }
     ],
-    "order": 419
+    "order": 410
   },
   {
     "slug": "minimum-platforms",
@@ -35949,7 +35321,7 @@
         "sample": false
       }
     ],
-    "order": 420
+    "order": 411
   },
   {
     "slug": "job-sequencing-problem",
@@ -36021,7 +35393,7 @@
         "sample": false
       }
     ],
-    "order": 421
+    "order": 412
   },
   {
     "slug": "fractional-knapsack",
@@ -36082,7 +35454,7 @@
         "sample": false
       }
     ],
-    "order": 422
+    "order": 413
   },
   {
     "slug": "page-faults-in-lru",
@@ -36148,7 +35520,7 @@
         "sample": false
       }
     ],
-    "order": 423
+    "order": 414
   },
   {
     "slug": "queue-reconstruction-by-height",
@@ -36209,7 +35581,7 @@
         "sample": false
       }
     ],
-    "order": 424
+    "order": 415
   },
   {
     "slug": "boats-to-save-people",
@@ -36275,7 +35647,7 @@
         "sample": false
       }
     ],
-    "order": 425
+    "order": 416
   },
   {
     "slug": "candy",
@@ -36375,7 +35747,7 @@
         "sample": false
       }
     ],
-    "order": 426
+    "order": 417
   },
   {
     "slug": "non-overlapping-intervals",
@@ -36471,7 +35843,7 @@
         "sample": false
       }
     ],
-    "order": 427
+    "order": 418
   },
   {
     "slug": "insert-interval",
@@ -36566,7 +35938,7 @@
         "sample": false
       }
     ],
-    "order": 428
+    "order": 419
   },
   {
     "slug": "minimum-number-of-arrows-to-burst-balloons",
@@ -36661,7 +36033,7 @@
         "sample": false
       }
     ],
-    "order": 429
+    "order": 420
   },
   {
     "slug": "palindrome-number",
@@ -36769,7 +36141,7 @@
         "sample": false
       }
     ],
-    "order": 430
+    "order": 421
   },
   {
     "slug": "single-number",
@@ -36864,7 +36236,7 @@
         "sample": false
       }
     ],
-    "order": 431
+    "order": 422
   },
   {
     "slug": "missing-number",
@@ -36950,7 +36322,7 @@
         "sample": false
       }
     ],
-    "order": 432
+    "order": 423
   },
   {
     "slug": "number-of-1-bits",
@@ -37044,7 +36416,7 @@
         "sample": false
       }
     ],
-    "order": 433
+    "order": 424
   },
   {
     "slug": "power-of-two",
@@ -37149,7 +36521,7 @@
         "sample": false
       }
     ],
-    "order": 434
+    "order": 425
   },
   {
     "slug": "happy-number",
@@ -37223,7 +36595,7 @@
         "sample": false
       }
     ],
-    "order": 435
+    "order": 426
   },
   {
     "slug": "roman-to-integer",
@@ -37329,7 +36701,7 @@
         "sample": false
       }
     ],
-    "order": 436
+    "order": 427
   },
   {
     "slug": "excel-sheet-column-number",
@@ -37423,7 +36795,7 @@
         "sample": false
       }
     ],
-    "order": 437
+    "order": 428
   },
   {
     "slug": "plus-one",
@@ -37517,7 +36889,7 @@
         "sample": false
       }
     ],
-    "order": 438
+    "order": 429
   },
   {
     "slug": "hamming-distance",
@@ -37620,7 +36992,7 @@
         "sample": false
       }
     ],
-    "order": 439
+    "order": 430
   },
   {
     "slug": "sum-of-two-integers",
@@ -37724,7 +37096,7 @@
         "sample": false
       }
     ],
-    "order": 440
+    "order": 431
   },
   {
     "slug": "count-digits",
@@ -37793,7 +37165,7 @@
         "sample": false
       }
     ],
-    "order": 441
+    "order": 432
   },
   {
     "slug": "gcd-of-two-numbers",
@@ -37862,7 +37234,7 @@
         "sample": false
       }
     ],
-    "order": 442
+    "order": 433
   },
   {
     "slug": "armstrong-number",
@@ -37941,7 +37313,7 @@
         "sample": false
       }
     ],
-    "order": 443
+    "order": 434
   },
   {
     "slug": "divisors-of-a-number",
@@ -38015,7 +37387,7 @@
         "sample": false
       }
     ],
-    "order": 444
+    "order": 435
   },
   {
     "slug": "check-prime-number",
@@ -38094,7 +37466,7 @@
         "sample": false
       }
     ],
-    "order": 445
+    "order": 436
   },
   {
     "slug": "largest-odd-number-in-a-string",
@@ -38164,7 +37536,7 @@
         "sample": false
       }
     ],
-    "order": 446
+    "order": 437
   },
   {
     "slug": "minimum-bit-flips-to-convert-number",
@@ -38254,7 +37626,7 @@
         "sample": false
       }
     ],
-    "order": 447
+    "order": 438
   },
   {
     "slug": "xor-of-numbers-in-a-range",
@@ -38344,7 +37716,7 @@
         "sample": false
       }
     ],
-    "order": 448
+    "order": 439
   },
   {
     "slug": "fibonacci-number",
@@ -38419,7 +37791,7 @@
         "sample": false
       }
     ],
-    "order": 449
+    "order": 440
   },
   {
     "slug": "prime-factors",
@@ -38498,7 +37870,7 @@
         "sample": false
       }
     ],
-    "order": 450
+    "order": 441
   },
   {
     "slug": "check-if-ith-bit-is-set",
@@ -38567,7 +37939,7 @@
         "sample": false
       }
     ],
-    "order": 451
+    "order": 442
   },
   {
     "slug": "set-the-rightmost-unset-bit",
@@ -38646,7 +38018,7 @@
         "sample": false
       }
     ],
-    "order": 452
+    "order": 443
   },
   {
     "slug": "count-primes",
@@ -38731,7 +38103,7 @@
         "sample": false
       }
     ],
-    "order": 453
+    "order": 444
   },
   {
     "slug": "fast-power-mod",
@@ -38825,7 +38197,7 @@
         "sample": false
       }
     ],
-    "order": 454
+    "order": 445
   },
   {
     "slug": "reverse-integer",
@@ -38933,7 +38305,7 @@
         "sample": false
       }
     ],
-    "order": 455
+    "order": 446
   },
   {
     "slug": "rotate-image",
@@ -39020,7 +38392,7 @@
         "sample": false
       }
     ],
-    "order": 456
+    "order": 447
   },
   {
     "slug": "bitwise-and-of-numbers-range",
@@ -39124,7 +38496,7 @@
         "sample": false
       }
     ],
-    "order": 457
+    "order": 448
   },
   {
     "slug": "single-number-ii",
@@ -39224,7 +38596,7 @@
         "sample": false
       }
     ],
-    "order": 458
+    "order": 449
   },
   {
     "slug": "find-the-repeating-and-missing-number",
@@ -39281,7 +38653,7 @@
         "sample": false
       }
     ],
-    "order": 459
+    "order": 450
   },
   {
     "slug": "count-subarrays-with-given-xor",
@@ -39343,7 +38715,7 @@
         "sample": false
       }
     ],
-    "order": 460
+    "order": 451
   },
   {
     "slug": "string-to-integer-atoi",
@@ -39434,7 +38806,7 @@
         "sample": false
       }
     ],
-    "order": 461
+    "order": 452
   },
   {
     "slug": "integer-to-roman",
@@ -39530,7 +38902,7 @@
         "sample": false
       }
     ],
-    "order": 462
+    "order": 453
   },
   {
     "slug": "maximum-xor-of-two-numbers-in-an-array",
@@ -39617,7 +38989,7 @@
         "sample": false
       }
     ],
-    "order": 463
+    "order": 454
   },
   {
     "slug": "divide-two-integers",
@@ -39793,7 +39165,7 @@
         "sample": false
       }
     ],
-    "order": 464
+    "order": 455
   },
   {
     "slug": "single-number-iii",
@@ -39859,7 +39231,7 @@
         "sample": false
       }
     ],
-    "order": 465
+    "order": 456
   },
   {
     "slug": "count-total-set-bits",
@@ -39989,7 +39361,7 @@
         "sample": false
       }
     ],
-    "order": 466
+    "order": 457
   },
   {
     "slug": "count-good-numbers",
@@ -40069,7 +39441,7 @@
         "sample": false
       }
     ],
-    "order": 467
+    "order": 458
   },
   {
     "slug": "count-primes-in-ranges",
@@ -40129,7 +39501,7 @@
         "sample": false
       }
     ],
-    "order": 468
+    "order": 459
   },
   {
     "slug": "gray-code",
@@ -40199,7 +39571,7 @@
         "sample": false
       }
     ],
-    "order": 469
+    "order": 460
   },
   {
     "slug": "permutation-sequence",
@@ -40265,7 +39637,7 @@
         "sample": false
       }
     ],
-    "order": 470
+    "order": 461
   },
   {
     "slug": "maximum-xor-with-an-element-from-array",
@@ -40327,7 +39699,7 @@
         "sample": false
       }
     ],
-    "order": 471
+    "order": 462
   },
   {
     "slug": "island-perimeter",
@@ -40416,7 +39788,7 @@
         "sample": false
       }
     ],
-    "order": 472
+    "order": 463
   },
   {
     "slug": "max-area-of-island",
@@ -40505,7 +39877,7 @@
         "sample": false
       }
     ],
-    "order": 473
+    "order": 464
   },
   {
     "slug": "spiral-matrix",
@@ -40615,7 +39987,7 @@
         "sample": false
       }
     ],
-    "order": 474
+    "order": 465
   },
   {
     "slug": "set-matrix-zeroes",
@@ -40702,7 +40074,7 @@
         "sample": false
       }
     ],
-    "order": 475
+    "order": 466
   },
   {
     "slug": "valid-sudoku",
@@ -40806,7 +40178,7 @@
         "sample": false
       }
     ],
-    "order": 476
+    "order": 467
   },
   {
     "slug": "game-of-life",
@@ -40900,6 +40272,6 @@
         "sample": false
       }
     ],
-    "order": 477
+    "order": 468
   }
 ]

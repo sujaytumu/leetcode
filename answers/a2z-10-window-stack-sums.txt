@@ -223,15 +223,6 @@ int solve(vector<int> pages, int m) {
     }
     return (int)lo;
 }
-=== 0-1-knapsack
---- cpp
-int solve(vector<int> weights, vector<int> values, int capacity) {
-    vector<int> best(capacity + 1, 0);
-    for (size_t i = 0; i < weights.size(); i++)
-        for (int w = capacity; w >= weights[i]; w--)          // downwards so each item is used once
-            best[w] = max(best[w], best[w - weights[i]] + values[i]);
-    return best[capacity];
-}
 === unbounded-knapsack
 --- cpp
 int solve(vector<int> weights, vector<int> values, int capacity) {
