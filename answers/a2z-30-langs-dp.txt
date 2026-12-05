@@ -1,0 +1,516 @@
+=== rod-cutting
+--- py
+def solve(prices):
+    n = len(prices)
+    best = [0] * (n + 1)
+    for j in range(1, n + 1):
+        for i in range(1, j + 1):
+            best[j] = max(best[j], prices[i - 1] + best[j - i])
+    return best[n]
+--- js
+function solve(prices) {
+  const n = prices.length;
+  const best = new Array(n + 1).fill(0);
+  for (let j = 1; j <= n; j++)
+    for (let i = 1; i <= j; i++) best[j] = Math.max(best[j], prices[i - 1] + best[j - i]);
+  return best[n];
+}
+--- java
+    static int solve(int[] prices) {
+        int n = prices.length;
+        int[] best = new int[n + 1];
+        for (int j = 1; j <= n; j++)
+            for (int i = 1; i <= j; i++) best[j] = Math.max(best[j], prices[i - 1] + best[j - i]);
+        return best[n];
+    }
+=== matrix-chain-multiplication
+--- py
+def solve(dims):
+    m = len(dims) - 1
+    cost = [[0] * m for _ in range(m)]
+    for length in range(2, m + 1):
+        for i in range(m - length + 1):
+            j = i + length - 1
+            cost[i][j] = min(cost[i][k] + cost[k + 1][j] + dims[i] * dims[k + 1] * dims[j + 1] for k in range(i, j))
+    return cost[0][m - 1]
+--- js
+function solve(dims) {
+  const m = dims.length - 1;
+  const cost = Array.from({ length: m }, () => new Array(m).fill(0));
+  for (let len = 2; len <= m; len++)
+    for (let i = 0; i + len - 1 < m; i++) {
+      const j = i + len - 1;
+      cost[i][j] = Infinity;
+      for (let k = i; k < j; k++) cost[i][j] = Math.min(cost[i][j], cost[i][k] + cost[k + 1][j] + dims[i] * dims[k + 1] * dims[j + 1]);
+    }
+  return cost[0][m - 1];
+}
+--- java
+    static int solve(int[] dims) {
+        int m = dims.length - 1;
+        int[][] cost = new int[m][m];
+        for (int len = 2; len <= m; len++)
+            for (int i = 0; i + len - 1 < m; i++) {
+                int j = i + len - 1;
+                cost[i][j] = Integer.MAX_VALUE;
+                for (int k = i; k < j; k++)
+                    cost[i][j] = Math.min(cost[i][j], cost[i][k] + cost[k + 1][j] + dims[i] * dims[k + 1] * dims[j + 1]);
+            }
+        return cost[0][m - 1];
+    }
+=== palindrome-partitioning-ii
+--- py
+def solve(s):
+    n = len(s)
+    pal = [[False] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):
+        for j in range(i, n):
+            pal[i][j] = s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])
+    cuts = [0] * n
+    for j in range(n):
+        if pal[0][j]:
+            cuts[j] = 0
+        else:
+            cuts[j] = min(cuts[i - 1] + 1 for i in range(1, j + 1) if pal[i][j])
+    return cuts[n - 1]
+--- js
+function solve(s) {
+  const n = s.length;
+  const pal = Array.from({ length: n }, () => new Array(n).fill(false));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = i; j < n; j++) pal[i][j] = s[i] === s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+  const cuts = new Array(n).fill(0);
+  for (let j = 0; j < n; j++) {
+    if (pal[0][j]) { cuts[j] = 0; continue; }
+    cuts[j] = Infinity;
+    for (let i = 1; i <= j; i++) if (pal[i][j]) cuts[j] = Math.min(cuts[j], cuts[i - 1] + 1);
+  }
+  return cuts[n - 1];
+}
+--- java
+    static int solve(String s) {
+        int n = s.length();
+        boolean[][] pal = new boolean[n][n];
+        for (int i = n - 1; i >= 0; i--)
+            for (int j = i; j < n; j++) pal[i][j] = s.charAt(i) == s.charAt(j) && (j - i < 2 || pal[i + 1][j - 1]);
+        int[] cuts = new int[n];
+        for (int j = 0; j < n; j++) {
+            if (pal[0][j]) { cuts[j] = 0; continue; }
+            cuts[j] = Integer.MAX_VALUE;
+            for (int i = 1; i <= j; i++) if (pal[i][j]) cuts[j] = Math.min(cuts[j], cuts[i - 1] + 1);
+        }
+        return cuts[n - 1];
+    }
+=== longest-palindromic-subsequence
+--- py
+def solve(s):
+    n = len(s)
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):
+        dp[i][i] = 1
+        for j in range(i + 1, n):
+            dp[i][j] = dp[i + 1][j - 1] + 2 if s[i] == s[j] else max(dp[i + 1][j], dp[i][j - 1])
+    return dp[0][n - 1]
+--- js
+function solve(s) {
+  const n = s.length;
+  const dp = Array.from({ length: n }, () => new Array(n).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    dp[i][i] = 1;
+    for (let j = i + 1; j < n; j++) dp[i][j] = s[i] === s[j] ? dp[i + 1][j - 1] + 2 : Math.max(dp[i + 1][j], dp[i][j - 1]);
+  }
+  return dp[0][n - 1];
+}
+--- java
+    static int solve(String s) {
+        int n = s.length();
+        int[][] dp = new int[n][n];
+        for (int i = n - 1; i >= 0; i--) {
+            dp[i][i] = 1;
+            for (int j = i + 1; j < n; j++)
+                dp[i][j] = s.charAt(i) == s.charAt(j) ? dp[i + 1][j - 1] + 2 : Math.max(dp[i + 1][j], dp[i][j - 1]);
+        }
+        return dp[0][n - 1];
+    }
+=== egg-dropping-puzzle
+--- py
+def solve(eggs, floors):
+    reach = [0] * (eggs + 1)
+    moves = 0
+    while reach[eggs] < floors:
+        moves += 1
+        for e in range(eggs, 0, -1):
+            reach[e] = reach[e] + reach[e - 1] + 1
+    return moves
+--- js
+function solve(eggs, floors) {
+  const reach = new Array(eggs + 1).fill(0);
+  let moves = 0;
+  while (reach[eggs] < floors) {
+    moves++;
+    for (let e = eggs; e >= 1; e--) reach[e] = reach[e] + reach[e - 1] + 1;
+  }
+  return moves;
+}
+--- java
+    static int solve(int eggs, int floors) {
+        long[] reach = new long[eggs + 1];
+        int moves = 0;
+        while (reach[eggs] < floors) {
+            moves++;
+            for (int e = eggs; e >= 1; e--) reach[e] = reach[e] + reach[e - 1] + 1;
+        }
+        return moves;
+    }
+=== maximum-profit-in-job-scheduling
+--- py
+def solve(startTime, endTime, profit):
+    from bisect import bisect_right
+    jobs = sorted(zip(endTime, startTime, profit))
+    ends = [j[0] for j in jobs]
+    best = [0] * (len(jobs) + 1)
+    for i, (e, s, p) in enumerate(jobs):
+        k = bisect_right(ends, s, 0, i)
+        best[i + 1] = max(best[i], best[k] + p)
+    return best[-1]
+--- js
+function solve(startTime, endTime, profit) {
+  const idx = startTime.map((_, i) => i).sort((a, b) => endTime[a] - endTime[b]);
+  const ends = idx.map((i) => endTime[i]);
+  const best = new Array(idx.length + 1).fill(0);
+  for (let i = 0; i < idx.length; i++) {
+    const j = idx[i];
+    let lo = 0, hi = i;                       // first position in ends[0..i) that is greater than the start time
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (ends[mid] <= startTime[j]) lo = mid + 1; else hi = mid;
+    }
+    best[i + 1] = Math.max(best[i], best[lo] + profit[j]);
+  }
+  return best[idx.length];
+}
+--- java
+    static int solve(int[] startTime, int[] endTime, int[] profit) {
+        int n = startTime.length;
+        Integer[] idx = new Integer[n];
+        for (int i = 0; i < n; i++) idx[i] = i;
+        Arrays.sort(idx, (a, b) -> endTime[a] - endTime[b]);
+        int[] ends = new int[n];
+        for (int i = 0; i < n; i++) ends[i] = endTime[idx[i]];
+        int[] best = new int[n + 1];
+        for (int i = 0; i < n; i++) {
+            int j = idx[i], lo = 0, hi = i;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (ends[mid] <= startTime[j]) lo = mid + 1; else hi = mid;
+            }
+            best[i + 1] = Math.max(best[i], best[lo] + profit[j]);
+        }
+        return best[n];
+    }
+=== subset-sum-equal-to-target
+--- py
+def solve(nums, target):
+    reach = 1
+    for x in nums:
+        reach |= reach << x
+    return bool((reach >> target) & 1)
+--- js
+function solve(nums, target) {
+  const dp = new Array(target + 1).fill(false);
+  dp[0] = true;
+  for (const x of nums)
+    for (let t = target; t >= x; t--) if (dp[t - x]) dp[t] = true;
+  return dp[target];
+}
+--- java
+    static boolean solve(int[] nums, int target) {
+        boolean[] dp = new boolean[target + 1];
+        dp[0] = true;
+        for (int x : nums)
+            for (int t = target; t >= x; t--) if (dp[t - x]) dp[t] = true;
+        return dp[target];
+    }
+=== longest-common-substring
+--- py
+def solve(s1, s2):
+    best, prev = 0, [0] * (len(s2) + 1)
+    for i in range(1, len(s1) + 1):
+        cur = [0] * (len(s2) + 1)
+        for j in range(1, len(s2) + 1):
+            if s1[i - 1] == s2[j - 1]:
+                cur[j] = prev[j - 1] + 1
+                best = max(best, cur[j])
+        prev = cur
+    return best
+--- js
+function solve(s1, s2) {
+  let best = 0, prev = new Array(s2.length + 1).fill(0);
+  for (let i = 1; i <= s1.length; i++) {
+    const cur = new Array(s2.length + 1).fill(0);
+    for (let j = 1; j <= s2.length; j++)
+      if (s1[i - 1] === s2[j - 1]) { cur[j] = prev[j - 1] + 1; best = Math.max(best, cur[j]); }
+    prev = cur;
+  }
+  return best;
+}
+--- java
+    static int solve(String s1, String s2) {
+        int best = 0;
+        int[] prev = new int[s2.length() + 1];
+        for (int i = 1; i <= s1.length(); i++) {
+            int[] cur = new int[s2.length() + 1];
+            for (int j = 1; j <= s2.length(); j++)
+                if (s1.charAt(i - 1) == s2.charAt(j - 1)) { cur[j] = prev[j - 1] + 1; best = Math.max(best, cur[j]); }
+            prev = cur;
+        }
+        return best;
+    }
+=== maximum-sum-increasing-subsequence
+--- py
+def solve(nums):
+    best = list(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] < nums[i]:
+                best[i] = max(best[i], best[j] + nums[i])
+    return max(best)
+--- js
+function solve(nums) {
+  const best = nums.slice();
+  for (let i = 0; i < nums.length; i++)
+    for (let j = 0; j < i; j++) if (nums[j] < nums[i]) best[i] = Math.max(best[i], best[j] + nums[i]);
+  return Math.max(...best);
+}
+--- java
+    static int solve(int[] nums) {
+        int[] best = nums.clone();
+        int top = 0;
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = 0; j < i; j++) if (nums[j] < nums[i]) best[i] = Math.max(best[i], best[j] + nums[i]);
+            top = Math.max(top, best[i]);
+        }
+        return top;
+    }
+=== zero-one-knapsack
+--- py
+def solve(weights, values, capacity):
+    best = [0] * (capacity + 1)
+    for w, v in zip(weights, values):
+        for c in range(capacity, w - 1, -1):
+            best[c] = max(best[c], best[c - w] + v)
+    return best[capacity]
+--- js
+function solve(weights, values, capacity) {
+  const best = new Array(capacity + 1).fill(0);
+  for (let i = 0; i < weights.length; i++)
+    for (let c = capacity; c >= weights[i]; c--) best[c] = Math.max(best[c], best[c - weights[i]] + values[i]);
+  return best[capacity];
+}
+--- java
+    static int solve(int[] weights, int[] values, int capacity) {
+        int[] best = new int[capacity + 1];
+        for (int i = 0; i < weights.length; i++)
+            for (int c = capacity; c >= weights[i]; c--) best[c] = Math.max(best[c], best[c - weights[i]] + values[i]);
+        return best[capacity];
+    }
+=== frog-jump-with-k-distance
+--- py
+def solve(heights, k):
+    n = len(heights)
+    best = [0] + [10**18] * (n - 1)
+    for i in range(1, n):
+        for j in range(max(0, i - k), i):
+            best[i] = min(best[i], best[j] + abs(heights[i] - heights[j]))
+    return best[-1]
+--- js
+function solve(heights, k) {
+  const n = heights.length;
+  const best = new Array(n).fill(Infinity);
+  best[0] = 0;
+  for (let i = 1; i < n; i++)
+    for (let j = Math.max(0, i - k); j < i; j++) best[i] = Math.min(best[i], best[j] + Math.abs(heights[i] - heights[j]));
+  return best[n - 1];
+}
+--- java
+    static int solve(int[] heights, int k) {
+        int n = heights.length;
+        int[] best = new int[n];
+        Arrays.fill(best, Integer.MAX_VALUE);
+        best[0] = 0;
+        for (int i = 1; i < n; i++)
+            for (int j = Math.max(0, i - k); j < i; j++) best[i] = Math.min(best[i], best[j] + Math.abs(heights[i] - heights[j]));
+        return best[n - 1];
+    }
+=== cherry-pickup
+--- py
+def solve(grid):
+    n = len(grid)
+    NEG = -10**9
+    dp = [[NEG] * n for _ in range(n)]
+    dp[0][0] = grid[0][0]
+    for t in range(1, 2 * n - 1):
+        nd = [[NEG] * n for _ in range(n)]
+        for r1 in range(max(0, t - n + 1), min(n - 1, t) + 1):
+            for r2 in range(max(0, t - n + 1), min(n - 1, t) + 1):
+                c1, c2 = t - r1, t - r2
+                if grid[r1][c1] == -1 or grid[r2][c2] == -1:
+                    continue
+                best = dp[r1][r2]
+                if r1:
+                    best = max(best, dp[r1 - 1][r2])
+                if r2:
+                    best = max(best, dp[r1][r2 - 1])
+                if r1 and r2:
+                    best = max(best, dp[r1 - 1][r2 - 1])
+                if best < 0:
+                    continue
+                nd[r1][r2] = best + grid[r1][c1] + (grid[r2][c2] if r1 != r2 else 0)
+        dp = nd
+    return max(0, dp[n - 1][n - 1])
+--- js
+function solve(grid) {
+  const n = grid.length, NEG = -1e9;
+  let dp = Array.from({ length: n }, () => new Array(n).fill(NEG));
+  dp[0][0] = grid[0][0];
+  for (let t = 1; t <= 2 * n - 2; t++) {
+    const nd = Array.from({ length: n }, () => new Array(n).fill(NEG));
+    for (let r1 = Math.max(0, t - n + 1); r1 <= Math.min(n - 1, t); r1++)
+      for (let r2 = Math.max(0, t - n + 1); r2 <= Math.min(n - 1, t); r2++) {
+        const c1 = t - r1, c2 = t - r2;
+        if (grid[r1][c1] === -1 || grid[r2][c2] === -1) continue;
+        let best = dp[r1][r2];
+        if (r1) best = Math.max(best, dp[r1 - 1][r2]);
+        if (r2) best = Math.max(best, dp[r1][r2 - 1]);
+        if (r1 && r2) best = Math.max(best, dp[r1 - 1][r2 - 1]);
+        if (best < 0) continue;
+        nd[r1][r2] = best + grid[r1][c1] + (r1 !== r2 ? grid[r2][c2] : 0);
+      }
+    dp = nd;
+  }
+  return Math.max(0, dp[n - 1][n - 1]);
+}
+--- java
+    static int solve(int[][] grid) {
+        int n = grid.length, NEG = -1_000_000_000;
+        int[][] dp = new int[n][n];
+        for (int[] row : dp) Arrays.fill(row, NEG);
+        dp[0][0] = grid[0][0];
+        for (int t = 1; t <= 2 * n - 2; t++) {
+            int[][] nd = new int[n][n];
+            for (int[] row : nd) Arrays.fill(row, NEG);
+            for (int r1 = Math.max(0, t - n + 1); r1 <= Math.min(n - 1, t); r1++)
+                for (int r2 = Math.max(0, t - n + 1); r2 <= Math.min(n - 1, t); r2++) {
+                    int c1 = t - r1, c2 = t - r2;
+                    if (grid[r1][c1] == -1 || grid[r2][c2] == -1) continue;
+                    int best = dp[r1][r2];
+                    if (r1 > 0) best = Math.max(best, dp[r1 - 1][r2]);
+                    if (r2 > 0) best = Math.max(best, dp[r1][r2 - 1]);
+                    if (r1 > 0 && r2 > 0) best = Math.max(best, dp[r1 - 1][r2 - 1]);
+                    if (best < 0) continue;
+                    nd[r1][r2] = best + grid[r1][c1] + (r1 != r2 ? grid[r2][c2] : 0);
+                }
+            dp = nd;
+        }
+        return Math.max(0, dp[n - 1][n - 1]);
+    }
+=== painters-partition-problem
+--- py
+def solve(boards, k):
+    lo, hi = max(boards), sum(boards)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        used, load = 1, 0
+        for b in boards:
+            if load + b > mid:
+                used, load = used + 1, b
+            else:
+                load += b
+        if used <= k:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+--- js
+function solve(boards, k) {
+  let lo = Math.max(...boards), hi = boards.reduce((a, b) => a + b, 0);
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    let used = 1, load = 0;
+    for (const b of boards) {
+      if (load + b > mid) { used++; load = b; } else load += b;
+    }
+    if (used <= k) hi = mid; else lo = mid + 1;
+  }
+  return lo;
+}
+--- java
+    static int solve(int[] boards, int k) {
+        int lo = 0, hi = 0;
+        for (int b : boards) { lo = Math.max(lo, b); hi += b; }
+        while (lo < hi) {
+            int mid = (lo + hi) >>> 1, used = 1, load = 0;
+            for (int b : boards) {
+                if (load + b > mid) { used++; load = b; } else load += b;
+            }
+            if (used <= k) hi = mid; else lo = mid + 1;
+        }
+        return lo;
+    }
+=== count-total-set-bits
+--- py
+def solve(n):
+    total, count, i = 0, n + 1, 0
+    while (1 << i) <= n:
+        block = 1 << (i + 1)
+        total += count // block * (1 << i) + max(0, count % block - (1 << i))
+        i += 1
+    return total
+--- js
+function solve(n) {
+  let total = 0;
+  const count = n + 1;
+  for (let i = 0; 2 ** i <= n; i++) {
+    const block = 2 ** (i + 1), half = 2 ** i;
+    total += Math.floor(count / block) * half + Math.max(0, (count % block) - half);
+  }
+  return total;
+}
+--- java
+    static int solve(int n) {
+        long total = 0, count = (long) n + 1;
+        for (int i = 0; (1L << i) <= n; i++) {
+            long block = 1L << (i + 1), half = 1L << i;
+            total += count / block * half + Math.max(0L, count % block - half);
+        }
+        return (int) total;
+    }
+=== minimum-difference-subset-sum
+--- py
+def solve(nums):
+    total = sum(nums)
+    reach = 1
+    for x in nums:
+        reach |= reach << x
+    return min(total - 2 * s for s in range(total // 2 + 1) if reach >> s & 1)
+--- js
+function solve(nums) {
+  const total = nums.reduce((a, b) => a + b, 0);
+  const dp = new Array(total + 1).fill(false);
+  dp[0] = true;
+  for (const x of nums) for (let s = total; s >= x; s--) if (dp[s - x]) dp[s] = true;
+  let best = total;
+  for (let s = 0; s <= total / 2; s++) if (dp[s]) best = Math.min(best, total - 2 * s);
+  return best;
+}
+--- java
+    static int solve(int[] nums) {
+        int total = 0;
+        for (int x : nums) total += x;
+        boolean[] dp = new boolean[total + 1];
+        dp[0] = true;
+        for (int x : nums) for (int s = total; s >= x; s--) if (dp[s - x]) dp[s] = true;
+        int best = total;
+        for (int s = 0; s <= total / 2; s++) if (dp[s]) best = Math.min(best, total - 2 * s);
+        return best;
+    }

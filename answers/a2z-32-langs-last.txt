@@ -1,0 +1,553 @@
+=== n-queens
+--- py
+def solve(n):
+    out, cur = [], []
+    cols, d1, d2 = set(), set(), set()
+
+    def go(r):
+        if r == n:
+            out.append([c + 1 for c in cur])
+            return
+        for c in range(n):
+            if c in cols or r - c in d1 or r + c in d2:
+                continue
+            cols.add(c)
+            d1.add(r - c)
+            d2.add(r + c)
+            cur.append(c)
+            go(r + 1)
+            cols.discard(c)
+            d1.discard(r - c)
+            d2.discard(r + c)
+            cur.pop()
+    go(0)
+    return out
+--- js
+function solve(n) {
+  const out = [], cur = [], cols = new Set(), d1 = new Set(), d2 = new Set();
+  function go(r) {
+    if (r === n) { out.push(cur.map((c) => c + 1)); return; }
+    for (let c = 0; c < n; c++) {
+      if (cols.has(c) || d1.has(r - c) || d2.has(r + c)) continue;
+      cols.add(c); d1.add(r - c); d2.add(r + c); cur.push(c);
+      go(r + 1);
+      cols.delete(c); d1.delete(r - c); d2.delete(r + c); cur.pop();
+    }
+  }
+  go(0);
+  return out;
+}
+--- java
+    static int[][] solve(int n) {
+        List<int[]> out = new ArrayList<>();
+        boolean[] col = new boolean[n], diag1 = new boolean[2 * n], diag2 = new boolean[2 * n];
+        int[] cur = new int[n];
+        class Search {
+            void go(int r) {
+                if (r == n) { int[] row = new int[n]; for (int i = 0; i < n; i++) row[i] = cur[i] + 1; out.add(row); return; }
+                for (int c = 0; c < n; c++) {
+                    if (col[c] || diag1[r - c + n] || diag2[r + c]) continue;
+                    col[c] = diag1[r - c + n] = diag2[r + c] = true;
+                    cur[r] = c;
+                    go(r + 1);
+                    col[c] = diag1[r - c + n] = diag2[r + c] = false;
+                }
+            }
+        }
+        new Search().go(0);
+        return out.toArray(new int[0][]);
+    }
+=== palindrome-partitioning
+--- py
+def solve(s):
+    n = len(s)
+    pal = [[False] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):
+        for j in range(i, n):
+            pal[i][j] = s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])
+    out, cur = [], []
+
+    def go(start):
+        if start == n:
+            out.append(" ".join(cur))
+            return
+        for end in range(start, n):
+            if pal[start][end]:
+                cur.append(s[start:end + 1])
+                go(end + 1)
+                cur.pop()
+    go(0)
+    return out
+--- js
+function solve(s) {
+  const n = s.length;
+  const pal = Array.from({ length: n }, () => new Array(n).fill(false));
+  for (let i = n - 1; i >= 0; i--) for (let j = i; j < n; j++) pal[i][j] = s[i] === s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+  const out = [], cur = [];
+  function go(start) {
+    if (start === n) { out.push(cur.join(" ")); return; }
+    for (let end = start; end < n; end++)
+      if (pal[start][end]) { cur.push(s.slice(start, end + 1)); go(end + 1); cur.pop(); }
+  }
+  go(0);
+  return out;
+}
+--- java
+    static String[] solve(String s) {
+        int n = s.length();
+        boolean[][] pal = new boolean[n][n];
+        for (int i = n - 1; i >= 0; i--)
+            for (int j = i; j < n; j++) pal[i][j] = s.charAt(i) == s.charAt(j) && (j - i < 2 || pal[i + 1][j - 1]);
+        List<String> out = new ArrayList<>();
+        List<String> cur = new ArrayList<>();
+        class Search {
+            void go(int start) {
+                if (start == n) { out.add(String.join(" ", cur)); return; }
+                for (int end = start; end < n; end++)
+                    if (pal[start][end]) { cur.add(s.substring(start, end + 1)); go(end + 1); cur.remove(cur.size() - 1); }
+            }
+        }
+        new Search().go(0);
+        return out.toArray(new String[0]);
+    }
+=== merge-sorted-arrays-without-extra-space
+--- py
+def solve(a, b):
+    a, b = a[:], b[:]
+    n, m = len(a), len(b)
+    gap = (n + m + 1) // 2
+    while gap > 0:
+        for i in range(n + m - gap):
+            j = i + gap
+            vi = a[i] if i < n else b[i - n]
+            vj = a[j] if j < n else b[j - n]
+            if vi > vj:
+                if i < n:
+                    a[i] = vj
+                else:
+                    b[i - n] = vj
+                if j < n:
+                    a[j] = vi
+                else:
+                    b[j - n] = vi
+        gap = 0 if gap == 1 else (gap + 1) // 2
+    return [a, b]
+--- js
+function solve(a, b) {
+  a = a.slice(); b = b.slice();
+  const n = a.length, m = b.length;
+  for (let gap = Math.ceil((n + m) / 2); gap > 0; gap = gap === 1 ? 0 : Math.ceil(gap / 2))
+    for (let i = 0; i + gap < n + m; i++) {
+      const j = i + gap;
+      const vi = i < n ? a[i] : b[i - n], vj = j < n ? a[j] : b[j - n];
+      if (vi > vj) {
+        if (i < n) a[i] = vj; else b[i - n] = vj;
+        if (j < n) a[j] = vi; else b[j - n] = vi;
+      }
+    }
+  return [a, b];
+}
+--- java
+    static int[][] solve(int[] a, int[] b) {
+        int[] x = a.clone(), y = b.clone();
+        int n = x.length, m = y.length;
+        for (int gap = (n + m + 1) / 2; gap > 0; gap = gap == 1 ? 0 : (gap + 1) / 2)
+            for (int i = 0; i + gap < n + m; i++) {
+                int j = i + gap;
+                int vi = i < n ? x[i] : y[i - n], vj = j < n ? x[j] : y[j - n];
+                if (vi > vj) {
+                    if (i < n) x[i] = vj; else y[i - n] = vj;
+                    if (j < n) x[j] = vi; else y[j - n] = vi;
+                }
+            }
+        return new int[][]{x, y};
+    }
+=== minimum-window-substring
+--- py
+def solve(s, t):
+    need = {}
+    for ch in t:
+        need[ch] = need.get(ch, 0) + 1
+    missing, best_len, best_start, left = len(t), float("inf"), 0, 0
+    for right, ch in enumerate(s):
+        if need.get(ch, 0) > 0:
+            missing -= 1
+        need[ch] = need.get(ch, 0) - 1
+        while missing == 0:
+            if right - left + 1 < best_len:
+                best_len, best_start = right - left + 1, left
+            need[s[left]] += 1
+            if need[s[left]] > 0:
+                missing += 1
+            left += 1
+    return "" if best_len == float("inf") else s[best_start:best_start + best_len]
+--- js
+function solve(s, t) {
+  const need = new Map();
+  for (const ch of t) need.set(ch, (need.get(ch) || 0) + 1);
+  let missing = t.length, bestLen = Infinity, bestStart = 0, left = 0;
+  for (let right = 0; right < s.length; right++) {
+    const ch = s[right];
+    if ((need.get(ch) || 0) > 0) missing--;
+    need.set(ch, (need.get(ch) || 0) - 1);
+    while (missing === 0) {
+      if (right - left + 1 < bestLen) { bestLen = right - left + 1; bestStart = left; }
+      need.set(s[left], need.get(s[left]) + 1);
+      if (need.get(s[left]) > 0) missing++;
+      left++;
+    }
+  }
+  return bestLen === Infinity ? "" : s.slice(bestStart, bestStart + bestLen);
+}
+--- java
+    static String solve(String s, String t) {
+        int[] need = new int[128];
+        for (char c : t.toCharArray()) need[c]++;
+        int missing = t.length(), bestLen = Integer.MAX_VALUE, bestStart = 0, left = 0;
+        for (int right = 0; right < s.length(); right++) {
+            if (need[s.charAt(right)]-- > 0) missing--;
+            while (missing == 0) {
+                if (right - left + 1 < bestLen) { bestLen = right - left + 1; bestStart = left; }
+                if (++need[s.charAt(left++)] > 0) missing++;
+            }
+        }
+        return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
+    }
+=== group-anagrams
+--- py
+def solve(words):
+    groups = {}
+    for w in words:
+        groups.setdefault("".join(sorted(w)), []).append(w)
+    return [" ".join(sorted(g)) for g in groups.values()]
+--- js
+function solve(words) {
+  const groups = new Map();
+  for (const w of words) {
+    const key = w.split("").sort().join("");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(w);
+  }
+  return [...groups.values()].map((g) => g.sort().join(" "));
+}
+--- java
+    static String[] solve(String[] words) {
+        Map<String, List<String>> groups = new TreeMap<>();
+        for (String w : words) {
+            char[] letters = w.toCharArray();
+            Arrays.sort(letters);
+            groups.computeIfAbsent(new String(letters), k -> new ArrayList<>()).add(w);
+        }
+        List<String> out = new ArrayList<>();
+        for (List<String> g : groups.values()) {
+            Collections.sort(g);
+            out.add(String.join(" ", g));
+        }
+        return out.toArray(new String[0]);
+    }
+=== accounts-merge
+--- py
+def solve(accounts):
+    parent, name = {}, {}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for line in accounts:
+        owner, *emails = line.split()
+        for e in emails:
+            parent.setdefault(e, e)
+            name[e] = owner
+        for e in emails[1:]:
+            parent[find(e)] = find(emails[0])
+    groups = {}
+    for e in parent:
+        groups.setdefault(find(e), []).append(e)
+    return [name[es[0]] + " " + " ".join(sorted(es)) for es in groups.values()]
+--- js
+function solve(accounts) {
+  const parent = new Map(), name = new Map();
+  const find = (x) => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
+  for (const line of accounts) {
+    const [owner, ...emails] = line.split(" ");
+    for (const e of emails) { if (!parent.has(e)) parent.set(e, e); name.set(e, owner); }
+    for (let i = 1; i < emails.length; i++) parent.set(find(emails[i]), find(emails[0]));
+  }
+  const groups = new Map();
+  for (const e of parent.keys()) {
+    const root = find(e);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(e);
+  }
+  return [...groups.values()].map((es) => name.get(es[0]) + " " + es.sort().join(" "));
+}
+--- java
+    static String[] solve(String[] accounts) {
+        Map<String, Integer> id = new HashMap<>();
+        List<String> email = new ArrayList<>(), name = new ArrayList<>();
+        List<Integer> parent = new ArrayList<>();
+        java.util.function.IntUnaryOperator find = new java.util.function.IntUnaryOperator() {
+            public int applyAsInt(int x) {
+                while (parent.get(x) != x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); }
+                return x;
+            }
+        };
+        for (String line : accounts) {
+            String[] parts = line.split(" ");
+            int first = -1;
+            for (int i = 1; i < parts.length; i++) {
+                String e = parts[i];
+                if (!id.containsKey(e)) { id.put(e, email.size()); email.add(e); name.add(parts[0]); parent.add(parent.size()); }
+                int cur = id.get(e);
+                if (first == -1) first = cur;
+                else parent.set(find.applyAsInt(cur), find.applyAsInt(first));
+            }
+        }
+        Map<Integer, TreeSet<String>> groups = new TreeMap<>();
+        for (int i = 0; i < email.size(); i++) groups.computeIfAbsent(find.applyAsInt(i), k -> new TreeSet<>()).add(email.get(i));
+        List<String> out = new ArrayList<>();
+        for (Map.Entry<Integer, TreeSet<String>> g : groups.entrySet())
+            out.add(name.get(g.getKey()) + " " + String.join(" ", g.getValue()));
+        return out.toArray(new String[0]);
+    }
+=== disjoint-set-union
+--- py
+def solve(n, ops):
+    parent, size, out = list(range(n)), [1] * n, []
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for line in ops:
+        parts = line.split()
+        a = int(parts[1])
+        if parts[0] == "union":
+            ra, rb = find(a), find(int(parts[2]))
+            if ra != rb:
+                if size[ra] < size[rb]:
+                    ra, rb = rb, ra
+                parent[rb] = ra
+                size[ra] += size[rb]
+        elif parts[0] == "connected":
+            out.append(1 if find(a) == find(int(parts[2])) else 0)
+        else:
+            out.append(size[find(a)])
+    return out
+--- js
+function solve(n, ops) {
+  const parent = Array.from({ length: n }, (_, i) => i), size = new Array(n).fill(1), out = [];
+  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  for (const line of ops) {
+    const p = line.split(" ");
+    const a = Number(p[1]);
+    if (p[0] === "union") {
+      let ra = find(a), rb = find(Number(p[2]));
+      if (ra !== rb) {
+        if (size[ra] < size[rb]) [ra, rb] = [rb, ra];
+        parent[rb] = ra;
+        size[ra] += size[rb];
+      }
+    } else if (p[0] === "connected") out.push(find(a) === find(Number(p[2])) ? 1 : 0);
+    else out.push(size[find(a)]);
+  }
+  return out;
+}
+--- java
+    static int[] solve(int n, String[] ops) {
+        int[] parent = new int[n], size = new int[n];
+        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }
+        java.util.function.IntUnaryOperator find = new java.util.function.IntUnaryOperator() {
+            public int applyAsInt(int x) {
+                while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+                return x;
+            }
+        };
+        List<Integer> out = new ArrayList<>();
+        for (String line : ops) {
+            String[] p = line.split(" ");
+            int a = Integer.parseInt(p[1]);
+            if (p[0].equals("union")) {
+                int ra = find.applyAsInt(a), rb = find.applyAsInt(Integer.parseInt(p[2]));
+                if (ra != rb) {
+                    if (size[ra] < size[rb]) { int t = ra; ra = rb; rb = t; }
+                    parent[rb] = ra;
+                    size[ra] += size[rb];
+                }
+            } else if (p[0].equals("connected")) out.add(find.applyAsInt(a) == find.applyAsInt(Integer.parseInt(p[2])) ? 1 : 0);
+            else out.add(size[find.applyAsInt(a)]);
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== bst-iterator
+--- py
+def solve(root, ops):
+    stack, out = [], []
+
+    def push_left(node):
+        while node:
+            stack.append(node)
+            node = node.left
+    push_left(root)
+    for op in ops:
+        if op == "next":
+            node = stack.pop()
+            out.append(node.val)
+            push_left(node.right)
+        else:
+            out.append(1 if stack else 0)
+    return out
+--- js
+function solve(root, ops) {
+  const stack = [], out = [];
+  const pushLeft = (node) => { for (; node; node = node.left) stack.push(node); };
+  pushLeft(root);
+  for (const op of ops) {
+    if (op === "next") { const node = stack.pop(); out.push(node.val); pushLeft(node.right); }
+    else out.push(stack.length ? 1 : 0);
+  }
+  return out;
+}
+--- java
+    static int[] solve(TreeNode root, String[] ops) {
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        for (TreeNode n = root; n != null; n = n.left) stack.push(n);
+        List<Integer> out = new ArrayList<>();
+        for (String op : ops) {
+            if (op.equals("next")) {
+                TreeNode node = stack.pop();
+                out.add(node.val);
+                for (TreeNode n = node.right; n != null; n = n.left) stack.push(n);
+            } else out.add(stack.isEmpty() ? 0 : 1);
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== longest-palindromic-substring
+--- py
+def solve(s):
+    n, best_start, best_len = len(s), 0, 1
+    for centre in range(2 * n - 1):
+        l = centre // 2
+        r = l + centre % 2
+        while l >= 0 and r < n and s[l] == s[r]:
+            l -= 1
+            r += 1
+        if r - l - 1 > best_len:
+            best_len, best_start = r - l - 1, l + 1
+    return s[best_start:best_start + best_len]
+--- js
+function solve(s) {
+  const n = s.length;
+  let bestStart = 0, bestLen = 1;
+  for (let centre = 0; centre < 2 * n - 1; centre++) {
+    let l = Math.floor(centre / 2), r = l + (centre % 2);
+    while (l >= 0 && r < n && s[l] === s[r]) { l--; r++; }
+    if (r - l - 1 > bestLen) { bestLen = r - l - 1; bestStart = l + 1; }
+  }
+  return s.slice(bestStart, bestStart + bestLen);
+}
+--- java
+    static String solve(String s) {
+        int n = s.length(), bestStart = 0, bestLen = 1;
+        for (int centre = 0; centre < 2 * n - 1; centre++) {
+            int l = centre / 2, r = l + centre % 2;
+            while (l >= 0 && r < n && s.charAt(l) == s.charAt(r)) { l--; r++; }
+            if (r - l - 1 > bestLen) { bestLen = r - l - 1; bestStart = l + 1; }
+        }
+        return s.substring(bestStart, bestStart + bestLen);
+    }
+=== morris-inorder-traversal
+--- py
+def solve(root):
+    out, cur = [], root
+    while cur:
+        if not cur.left:
+            out.append(cur.val)
+            cur = cur.right
+            continue
+        pred = cur.left
+        while pred.right and pred.right is not cur:
+            pred = pred.right
+        if not pred.right:
+            pred.right = cur
+            cur = cur.left
+        else:
+            pred.right = None
+            out.append(cur.val)
+            cur = cur.right
+    return out
+--- js
+function solve(root) {
+  const out = [];
+  let cur = root;
+  while (cur) {
+    if (!cur.left) { out.push(cur.val); cur = cur.right; continue; }
+    let pred = cur.left;
+    while (pred.right && pred.right !== cur) pred = pred.right;
+    if (!pred.right) { pred.right = cur; cur = cur.left; }
+    else { pred.right = null; out.push(cur.val); cur = cur.right; }
+  }
+  return out;
+}
+--- java
+    static int[] solve(TreeNode root) {
+        List<Integer> out = new ArrayList<>();
+        TreeNode cur = root;
+        while (cur != null) {
+            if (cur.left == null) { out.add(cur.val); cur = cur.right; continue; }
+            TreeNode pred = cur.left;
+            while (pred.right != null && pred.right != cur) pred = pred.right;
+            if (pred.right == null) { pred.right = cur; cur = cur.left; }
+            else { pred.right = null; out.add(cur.val); cur = cur.right; }
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== morris-preorder-traversal
+--- py
+def solve(root):
+    out, cur = [], root
+    while cur:
+        if not cur.left:
+            out.append(cur.val)
+            cur = cur.right
+            continue
+        pred = cur.left
+        while pred.right and pred.right is not cur:
+            pred = pred.right
+        if not pred.right:
+            out.append(cur.val)
+            pred.right = cur
+            cur = cur.left
+        else:
+            pred.right = None
+            cur = cur.right
+    return out
+--- js
+function solve(root) {
+  const out = [];
+  let cur = root;
+  while (cur) {
+    if (!cur.left) { out.push(cur.val); cur = cur.right; continue; }
+    let pred = cur.left;
+    while (pred.right && pred.right !== cur) pred = pred.right;
+    if (!pred.right) { out.push(cur.val); pred.right = cur; cur = cur.left; }
+    else { pred.right = null; cur = cur.right; }
+  }
+  return out;
+}
+--- java
+    static int[] solve(TreeNode root) {
+        List<Integer> out = new ArrayList<>();
+        TreeNode cur = root;
+        while (cur != null) {
+            if (cur.left == null) { out.add(cur.val); cur = cur.right; continue; }
+            TreeNode pred = cur.left;
+            while (pred.right != null && pred.right != cur) pred = pred.right;
+            if (pred.right == null) { out.add(cur.val); pred.right = cur; cur = cur.left; }
+            else { pred.right = null; cur = cur.right; }
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
