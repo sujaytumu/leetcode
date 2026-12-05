@@ -112,7 +112,7 @@ interviews; weekly contests (Sundays 02:30 UTC, 90 minutes, 3/4/5/6 points, 5 mi
 playground; profile with heatmap, streaks, badges, global rank and a device sync code; command palette (Ctrl/⌘+K);
 light and dark themes; offline-first catalogue and PWA manifest.
 
-Also: email + password accounts with an account settings page (change password, log out); a daily goal ring on the profile; a
+Also: custom testcases show the expected output (from the C++ reference solution) with a match/different line; compile errors are underlined in the editor and listed as clickable "Line N" rows; email + password accounts with an account settings page (change password, log out); a daily goal ring on the profile; a
 `/stats` page (verdicts, languages, weekday and hour charts, first-try rate, problems that took the most attempts); line diff between
 any two submissions of a problem; a spaced-repetition review queue (`/review`, intervals 1/3/7/14/30/60 days) and custom practice sessions
 (`/practice`); solve times and personal bests from the workspace timer; a "continue where you left off" banner; a device backup of

@@ -31,8 +31,10 @@ import { composeProgram, extractUser, type Parts, shiftErrorLines, splitTemplate
 import { currentTheme, type ThemeName } from "@/components/ThemeToggle";
 import { rememberProblem } from "@/components/ContinueCard";
 import { lineDiff } from "@/lib/lineDiff";
+import { compareOutput, referenceProgram } from "@/lib/expected";
+import { parseCompileErrors } from "@/lib/compileErrors";
 
-import type { EditorProps } from "@monaco-editor/react";
+import type { EditorProps, OnMount } from "@monaco-editor/react";
 
 // Loaded on demand: they are only needed once their tab or modal opens, which keeps the first paint fast.
 const Solutions = dynamic(() => import("@/components/Solutions"), { ssr: false });
@@ -129,6 +131,13 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
   const [answer, setAnswer] = useState<AnswerState>({ status: "idle" });
   const [answerLang, setAnswerLang] = useState("");
   const [runParts, setRunParts] = useState<Parts | null>(null);
+  const [runCode, setRunCode] = useState(""); // the editor text that was judged
+  // Expected output of a custom testcase, from the reference solution. "" = not asked for.
+  const [expected, setExpected] = useState<{ state: "" | "loading" | "ready" | "none"; output?: string }>({ state: "" });
+  const runSeq = useRef(0);
+  const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
+  const monacoRef = useRef<Parameters<OnMount>[1] | null>(null);
+  const [editorReady, setEditorReady] = useState(false);
   // Phones show one pane at a time (Problem / Code / Result); laptops ignore this and show everything.
   const [pane, setPane] = useState<"problem" | "code" | "result">("problem");
   useBackClose(pane !== "problem", () => setPane("problem")); // phone Back goes Result/Code -> Problem before leaving the page
@@ -266,11 +275,15 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
     setConsoleTab("result");
     setPane("result");
     setRunParts(parts);
+    setRunCode(code);
+    setExpected({ state: "" });
+    const seq = ++runSeq.current;
     try {
       const source = parts ? composeProgram(parts, code) : code;
       const r = await api<RunResponse>(`/api/problems/${slug}/${kind}`,
         { method: "POST", body: JSON.stringify({ language: lang, code: source, ...(custom ? { customInput } : {}) }) }, 120000);
       setResult(r);
+      if (custom && problem && r.verdict !== "COMPILE_ERROR") void loadExpected(problem, customInput, seq);
       if (kind === "submit" && r.verdict === "ACCEPTED") setBurst((b) => b + 1);
       const firstFail = r.cases.findIndex((c) => !c.passed);
       setCaseTab(firstFail >= 0 ? firstFail : 0);
@@ -292,6 +305,47 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
       checkExec();
     } finally { setBusy(""); }
   }, [busy, slug, lang, code, parts, problem, customInput, loadHistory, checkExec]);
+
+  /** Runs the C++ reference solution on the same custom input. Never blocks or fails the user's own run. */
+  async function loadExpected(p: ProblemDetail, input: string, seq: number) {
+    const current = () => seq === runSeq.current && slugRef.current === p.slug;
+    setExpected({ state: "loading" });
+    try {
+      const a = await api<Answer | undefined>(`/api/problems/${p.slug}/solution`, {}, 30000);
+      const program = referenceProgram(p.slug, p.starterCode, a?.solutions);
+      if (!program || !current()) { if (current()) setExpected({ state: "none" }); return; }
+      const r = await api<RunResponse>(`/api/problems/${p.slug}/run`,
+        { method: "POST", body: JSON.stringify({ language: "cpp", code: program, customInput: input }) }, 120000);
+      if (!current()) return;
+      setExpected(r.verdict === "ACCEPTED" ? { state: "ready", output: r.cases[0]?.actual ?? "" } : { state: "none" });
+    } catch {
+      if (current()) setExpected({ state: "none" });
+    }
+  }
+
+  // Red underlines on the lines the compiler complained about; they clear as soon as the code is edited.
+  const compileErrors = useMemo(() => {
+    const raw = result?.verdict === "COMPILE_ERROR" ? result.cases.find((c) => c.error)?.error : null;
+    return raw && runParts && runParts.lang === lang ? parseCompileErrors(raw, runParts.lang, runParts.prefix, runCode) : [];
+  }, [result, runParts, runCode, lang]);
+  useEffect(() => {
+    const monaco = monacoRef.current, model = editorRef.current?.getModel();
+    if (!monaco || !model) return;
+    monaco.editor.setModelMarkers(model, "judge", code !== runCode ? [] : compileErrors.map((e) => ({
+      startLineNumber: e.line, startColumn: e.column, endLineNumber: e.line, endColumn: model.getLineMaxColumn(Math.min(e.line, model.getLineCount())),
+      message: e.message, severity: monaco.MarkerSeverity.Error,
+    })));
+  }, [compileErrors, code, runCode, editorReady]);
+
+  function goToLine(line: number, column: number) {
+    setPane("code");
+    // Phones show one pane at a time, so wait for the editor to become visible before focusing it.
+    setTimeout(() => {
+      editorRef.current?.revealLineInCenter(line);
+      editorRef.current?.setPosition({ lineNumber: line, column });
+      editorRef.current?.focus();
+    }, 50);
+  }
 
   const allRef = useRef(all); allRef.current = all;
   const runRef = useRef(run);
@@ -709,7 +763,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
               </button>
             </div>
             <div className="codebody">
-              <Editor height="100%" beforeMount={registerThemes} onMount={(ed) => { ed.onDidChangeCursorPosition((e) => setCursor({ ln: e.position.lineNumber, col: e.position.column })); }} theme={monacoTheme(ed.editorTheme, theme)}
+              <Editor height="100%" beforeMount={registerThemes} onMount={(ed, monaco) => { editorRef.current = ed; monacoRef.current = monaco; setEditorReady((v) => !v); ed.onDidChangeCursorPosition((e) => setCursor({ ln: e.position.lineNumber, col: e.position.column })); }} theme={monacoTheme(ed.editorTheme, theme)}
               language={languages.find((l) => l.key === lang)?.editorMode ?? "plaintext"}
               value={code} onChange={onChange}
               options={{
@@ -754,7 +808,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                   </div>
                   <CaseEditor python={problem.starterCode.python ?? ""} value={customInput} onChange={setCustomInput} />
                   <div className="hint-line">
-                    Run checks the sample cases. Edit the input to run your own test: custom runs print your output without a pass/fail check.
+                    Run checks the sample cases. Edit the input to run your own test: custom runs compare your output with the reference solution's.
                   </div>
                 </>
               ) : (
@@ -784,6 +838,17 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                           {solveTime.improved ? " · new personal best" : ` · best ${fmtSecs(solveTime.rec.best)}`} ({solveTime.rec.runs} timed solve{solveTime.rec.runs === 1 ? "" : "s"})</div>
                       )}
                       {result.message && <div className={result.verdict === "ACCEPTED" ? "" : "err"}>{fix(result.message)}</div>}
+                      {compileErrors.length > 0 && (
+                        <ul className="compile-errors">
+                          {compileErrors.map((e) => (
+                            <li key={`${e.line}:${e.column}:${e.message}`}>
+                              <button type="button" onClick={() => goToLine(e.line, e.column)} title="Show this line in the editor">
+                                <b>Line {e.line}{runParts?.lang === "cpp" ? `, Char ${e.column}` : ""}</b> {e.message}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       {result.cases.length > 1 && (
                         <div className="casechips" style={{ marginTop: 8 }}>
                           {result.cases.map((c, i) => (
@@ -808,6 +873,18 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                                 {cur.stdout ? <><div className="iosec">Stdout</div><div className="iobox"><pre>{cur.stdout}</pre></div></> : null}
                                 <div className="iosec">Output</div><div className="iobox"><pre>{cur.actual ? show(cur.actual) : "(empty)"}</pre></div>
                                 {cur.expected != null && <><div className="iosec">Expected</div><div className="iobox"><pre>{show(cur.expected)}</pre></div></>}
+                                {customRun && expected.state === "loading" && <div className="mute" role="status">Getting the expected output…</div>}
+                                {customRun && expected.state === "none" && <div className="mute">Expected output is not available for this input.</div>}
+                                {customRun && expected.state === "ready" && (() => {
+                                  const verdict = result.verdict === "ACCEPTED" ? compareOutput(cur.actual ?? "", expected.output ?? "") : "unknown";
+                                  return (
+                                    <>
+                                      <div className="iosec">Expected</div><div className="iobox"><pre>{expected.output ? show(expected.output) : "(empty)"}</pre></div>
+                                      {verdict === "match" && <div className="verdict ACCEPTED cmpline" role="status">✓ Your output matches</div>}
+                                      {verdict === "differ" && <div className="verdict WRONG_ANSWER cmpline" role="status">✕ Your output is different</div>}
+                                    </>
+                                  );
+                                })()}
                               </>
                             );
                           })()}
