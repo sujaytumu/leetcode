@@ -664,7 +664,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                     </span>
                   </div>
                   {openSub.verdict === "ACCEPTED" && <SubmissionStatsPanel id={openSub.id} />}
-                  <div className="subcodehead"><b>Code</b><span className="langchip">{languages.find((l) => l.key === openSub.language)?.label ?? LANG_LABEL[openSub.language] ?? openSub.language}</span></div>
+                  <div className="subcodehead"><b>Code</b><span className="langchip">{languages.find((l) => l.key === openSub.language)?.label ?? LANG_LABEL[openSub.language] ?? openSub.language}</span><button type="button" className="iconbtn" style={{ marginLeft: "auto" }} onClick={() => copyAnswer(shown(openSub))} title="Copy this submission's code" aria-label="Copy this submission's code">{copied ? "✔ Copied" : "⧉ Copy"}</button></div>
                   <div className="bar" style={{ marginBottom: 6 }}>
                     <select aria-label="Compare with another submission" value={diffWith}
                       onChange={(e) => { setDiffWith(e.target.value ? Number(e.target.value) : ""); setShowDiff(false); }}>
