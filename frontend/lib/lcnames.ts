@@ -471,6 +471,12 @@ export const LC_METHODS: Record<string, string> = {
   "flatten-a-linked-list": "flatten",
   "morris-inorder-traversal": "morrisInorder",
   "morris-preorder-traversal": "morrisPreorder",
+  "implement-trie-ii": "trieII",
+  "implement-stack-using-array": "stackUsingArray",
+  "implement-queue-using-array": "queueUsingArray",
+  "serialize-binary-tree": "serialize",
+  "deserialize-binary-tree": "deserialize",
+  "rabin-karp-pattern-search": "rabinKarp",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

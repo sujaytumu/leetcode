@@ -4433,5 +4433,65 @@
     "approach": "Morris traversal with the visit moved to the moment the thread is created (or when there is no left child).",
     "time": "O(n)",
     "space": "O(1)"
+  },
+  "implement-trie-ii": {
+    "hints": [
+      "Store, at every node, how many words pass through it and how many end there.",
+      "Insert adds 1 along the path; erase subtracts 1 along the same path.",
+      "countWordsStartingWith reads the pass-through counter; countWordsEqualTo reads the end counter."
+    ],
+    "approach": "Trie with two counters per node: through (words passing) and ends (words ending). insert/erase walk the word updating both; queries walk the string and read the matching counter.",
+    "time": "O(length) per command",
+    "space": "O(total letters * 26)"
+  },
+  "implement-stack-using-array": {
+    "hints": [
+      "Keep an array and the number of stored values.",
+      "The top is at index size - 1.",
+      "Check for a full array on push and an empty one on pop and top."
+    ],
+    "approach": "A fixed array plus a `top` counter: push writes at data[top++], pop returns data[--top], top reads data[top - 1].",
+    "time": "O(1) per command",
+    "space": "O(capacity)"
+  },
+  "implement-queue-using-array": {
+    "hints": [
+      "Moving every element after a pop is wasteful.",
+      "Keep a head index and a count; the next free slot is (head + count) % capacity.",
+      "Popping only advances head and shrinks count, so freed slots are reused."
+    ],
+    "approach": "Circular buffer: head, count and modulo arithmetic give O(1) push and pop on a fixed array.",
+    "time": "O(1) per command",
+    "space": "O(capacity)"
+  },
+  "serialize-binary-tree": {
+    "hints": [
+      "Level order visits nodes level by level, so use a queue.",
+      "Push the children of every node, including missing ones, and record `null` for them.",
+      "Remove the trailing nulls at the end."
+    ],
+    "approach": "BFS from the root that also enqueues null children; join the tokens with commas and trim the trailing nulls.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "deserialize-binary-tree": {
+    "hints": [
+      "The tokens are in level order, so use a queue of nodes waiting for children.",
+      "Each dequeued node takes the next two tokens as its left and right child.",
+      "A `null` token means no child and nothing is queued."
+    ],
+    "approach": "Split on commas; create the root; for each queued node attach the next two tokens as children (skipping nulls) and queue the created children.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "rabin-karp-pattern-search": {
+    "hints": [
+      "Compare numbers instead of strings: hash the pattern.",
+      "A rolling hash updates the window hash in O(1) by removing the left character and adding the right one.",
+      "Equal hashes can collide, so confirm with a character comparison."
+    ],
+    "approach": "Polynomial rolling hash modulo a large prime: hash the pattern and the first window, slide the window updating the hash, and verify the characters only when the hashes match.",
+    "time": "O(n + m) expected",
+    "space": "O(1)"
   }
 }

@@ -1,0 +1,477 @@
+=== implement-trie-ii
+--- cpp
+vector<int> solve(vector<string> ops) {
+    vector<array<int, 26>> next(1);
+    next[0].fill(-1);
+    vector<int> through(1, 0), ends(1, 0);                 // words passing through a node / words ending exactly there
+    vector<int> out;
+    for (auto &line : ops) {
+        istringstream in(line);
+        string kind, w;
+        in >> kind >> w;
+        if (kind == "insert" || kind == "erase") {
+            int delta = kind == "insert" ? 1 : -1, node = 0;
+            for (char ch : w) {
+                int c = ch - 'a';
+                if (next[node][c] == -1) {
+                    next[node][c] = next.size();
+                    next.emplace_back(); next.back().fill(-1);
+                    through.push_back(0); ends.push_back(0);
+                }
+                node = next[node][c];
+                through[node] += delta;
+            }
+            ends[node] += delta;
+        } else {
+            int node = 0;
+            for (char ch : w) {
+                node = next[node][ch - 'a'];
+                if (node == -1) break;
+            }
+            out.push_back(node == -1 ? 0 : (kind == "countWordsEqualTo" ? ends[node] : through[node]));
+        }
+    }
+    return out;
+}
+--- py
+def solve(ops):
+    root = [{}, 0, 0]                                      # [children, words through, words ending here]
+    out = []
+    for line in ops:
+        kind, w = line.split()
+        if kind in ("insert", "erase"):
+            delta = 1 if kind == "insert" else -1
+            node = root
+            for ch in w:
+                node = node[0].setdefault(ch, [{}, 0, 0])
+                node[1] += delta
+            node[2] += delta
+        else:
+            node = root
+            for ch in w:
+                node = node[0].get(ch)
+                if node is None:
+                    break
+            out.append(0 if node is None else (node[2] if kind == "countWordsEqualTo" else node[1]))
+    return out
+--- js
+function solve(ops) {
+  const root = { next: new Map(), through: 0, ends: 0 };
+  const out = [];
+  for (const line of ops) {
+    const [kind, w] = line.split(" ");
+    if (kind === "insert" || kind === "erase") {
+      const delta = kind === "insert" ? 1 : -1;
+      let node = root;
+      for (const ch of w) {
+        if (!node.next.has(ch)) node.next.set(ch, { next: new Map(), through: 0, ends: 0 });
+        node = node.next.get(ch);
+        node.through += delta;
+      }
+      node.ends += delta;
+    } else {
+      let node = root;
+      for (const ch of w) {
+        node = node.next.get(ch);
+        if (!node) break;
+      }
+      out.push(!node ? 0 : kind === "countWordsEqualTo" ? node.ends : node.through);
+    }
+  }
+  return out;
+}
+--- java
+    static int[] solve(String[] ops) {
+        int total = 1;
+        for (String line : ops) total += line.length();
+        int[][] next = new int[total][26];
+        int[] through = new int[total], ends = new int[total];
+        for (int[] row : next) Arrays.fill(row, -1);
+        int nodes = 1;
+        List<Integer> out = new ArrayList<>();
+        for (String line : ops) {
+            String[] p = line.split(" ");
+            String kind = p[0], w = p[1];
+            if (kind.equals("insert") || kind.equals("erase")) {
+                int delta = kind.equals("insert") ? 1 : -1, node = 0;
+                for (char ch : w.toCharArray()) {
+                    int c = ch - 'a';
+                    if (next[node][c] == -1) next[node][c] = nodes++;
+                    node = next[node][c];
+                    through[node] += delta;
+                }
+                ends[node] += delta;
+            } else {
+                int node = 0;
+                for (char ch : w.toCharArray()) {
+                    node = next[node][ch - 'a'];
+                    if (node == -1) break;
+                }
+                out.add(node == -1 ? 0 : (kind.equals("countWordsEqualTo") ? ends[node] : through[node]));
+            }
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== implement-stack-using-array
+--- cpp
+vector<int> solve(int capacity, vector<string> ops) {
+    vector<int> data(capacity);
+    int top = 0;                                           // number of stored values
+    vector<int> out;
+    for (auto &line : ops) {
+        istringstream in(line);
+        string cmd; in >> cmd;
+        if (cmd == "push") {
+            int x; in >> x;
+            if (top < capacity) { data[top++] = x; out.push_back(1); } else out.push_back(0);
+        } else if (cmd == "pop") out.push_back(top ? data[--top] : -1);
+        else if (cmd == "top") out.push_back(top ? data[top - 1] : -1);
+        else if (cmd == "size") out.push_back(top);
+        else out.push_back(top ? 0 : 1);
+    }
+    return out;
+}
+--- py
+def solve(capacity, ops):
+    data, top, out = [0] * capacity, 0, []
+    for line in ops:
+        parts = line.split()
+        if parts[0] == "push":
+            if top < capacity:
+                data[top] = int(parts[1])
+                top += 1
+                out.append(1)
+            else:
+                out.append(0)
+        elif parts[0] == "pop":
+            if top:
+                top -= 1
+                out.append(data[top])
+            else:
+                out.append(-1)
+        elif parts[0] == "top":
+            out.append(data[top - 1] if top else -1)
+        elif parts[0] == "size":
+            out.append(top)
+        else:
+            out.append(0 if top else 1)
+    return out
+--- js
+function solve(capacity, ops) {
+  const data = new Array(capacity).fill(0), out = [];
+  let top = 0;
+  for (const line of ops) {
+    const [cmd, x] = line.split(" ");
+    if (cmd === "push") {
+      if (top < capacity) { data[top++] = Number(x); out.push(1); } else out.push(0);
+    } else if (cmd === "pop") out.push(top ? data[--top] : -1);
+    else if (cmd === "top") out.push(top ? data[top - 1] : -1);
+    else if (cmd === "size") out.push(top);
+    else out.push(top ? 0 : 1);
+  }
+  return out;
+}
+--- java
+    static int[] solve(int capacity, String[] ops) {
+        int[] data = new int[capacity];
+        int top = 0;
+        List<Integer> out = new ArrayList<>();
+        for (String line : ops) {
+            String[] p = line.split(" ");
+            if (p[0].equals("push")) {
+                if (top < capacity) { data[top++] = Integer.parseInt(p[1]); out.add(1); } else out.add(0);
+            } else if (p[0].equals("pop")) out.add(top > 0 ? data[--top] : -1);
+            else if (p[0].equals("top")) out.add(top > 0 ? data[top - 1] : -1);
+            else if (p[0].equals("size")) out.add(top);
+            else out.add(top > 0 ? 0 : 1);
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== implement-queue-using-array
+--- cpp
+vector<int> solve(int capacity, vector<string> ops) {
+    vector<int> data(capacity);
+    int head = 0, count = 0;                               // circular buffer: freed slots are reused
+    vector<int> out;
+    for (auto &line : ops) {
+        istringstream in(line);
+        string cmd; in >> cmd;
+        if (cmd == "push") {
+            int x; in >> x;
+            if (count < capacity) { data[(head + count) % capacity] = x; count++; out.push_back(1); } else out.push_back(0);
+        } else if (cmd == "pop") {
+            if (count) { out.push_back(data[head]); head = (head + 1) % capacity; count--; } else out.push_back(-1);
+        } else if (cmd == "front") out.push_back(count ? data[head] : -1);
+        else if (cmd == "size") out.push_back(count);
+        else out.push_back(count ? 0 : 1);
+    }
+    return out;
+}
+--- py
+def solve(capacity, ops):
+    data, head, count, out = [0] * capacity, 0, 0, []
+    for line in ops:
+        parts = line.split()
+        if parts[0] == "push":
+            if count < capacity:
+                data[(head + count) % capacity] = int(parts[1])
+                count += 1
+                out.append(1)
+            else:
+                out.append(0)
+        elif parts[0] == "pop":
+            if count:
+                out.append(data[head])
+                head = (head + 1) % capacity
+                count -= 1
+            else:
+                out.append(-1)
+        elif parts[0] == "front":
+            out.append(data[head] if count else -1)
+        elif parts[0] == "size":
+            out.append(count)
+        else:
+            out.append(0 if count else 1)
+    return out
+--- js
+function solve(capacity, ops) {
+  const data = new Array(capacity).fill(0), out = [];
+  let head = 0, count = 0;
+  for (const line of ops) {
+    const [cmd, x] = line.split(" ");
+    if (cmd === "push") {
+      if (count < capacity) { data[(head + count) % capacity] = Number(x); count++; out.push(1); } else out.push(0);
+    } else if (cmd === "pop") {
+      if (count) { out.push(data[head]); head = (head + 1) % capacity; count--; } else out.push(-1);
+    } else if (cmd === "front") out.push(count ? data[head] : -1);
+    else if (cmd === "size") out.push(count);
+    else out.push(count ? 0 : 1);
+  }
+  return out;
+}
+--- java
+    static int[] solve(int capacity, String[] ops) {
+        int[] data = new int[capacity];
+        int head = 0, count = 0;
+        List<Integer> out = new ArrayList<>();
+        for (String line : ops) {
+            String[] p = line.split(" ");
+            if (p[0].equals("push")) {
+                if (count < capacity) { data[(head + count) % capacity] = Integer.parseInt(p[1]); count++; out.add(1); } else out.add(0);
+            } else if (p[0].equals("pop")) {
+                if (count > 0) { out.add(data[head]); head = (head + 1) % capacity; count--; } else out.add(-1);
+            } else if (p[0].equals("front")) out.add(count > 0 ? data[head] : -1);
+            else if (p[0].equals("size")) out.add(count);
+            else out.add(count > 0 ? 0 : 1);
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== serialize-binary-tree
+--- cpp
+string solve(TreeNode *root) {
+    vector<string> tokens;
+    queue<TreeNode *> q;
+    q.push(root);
+    while (!q.empty()) {                                   // level order, including the missing children
+        TreeNode *node = q.front(); q.pop();
+        if (!node) { tokens.push_back("null"); continue; }
+        tokens.push_back(to_string(node->val));
+        q.push(node->left);
+        q.push(node->right);
+    }
+    while (!tokens.empty() && tokens.back() == "null") tokens.pop_back();
+    string out;
+    for (size_t i = 0; i < tokens.size(); i++) out += (i ? "," : "") + tokens[i];
+    return out;
+}
+--- py
+def solve(root):
+    out, queue, i = [], [root], 0
+    while i < len(queue):
+        node = queue[i]
+        i += 1
+        if node is None:
+            out.append("null")
+        else:
+            out.append(str(node.val))
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] == "null":
+        out.pop()
+    return ",".join(out)
+--- js
+function solve(root) {
+  const out = [], queue = [root];
+  for (let i = 0; i < queue.length; i++) {
+    const node = queue[i];
+    if (!node) { out.push("null"); continue; }
+    out.push(String(node.val));
+    queue.push(node.left, node.right);
+  }
+  while (out.length && out[out.length - 1] === "null") out.pop();
+  return out.join(",");
+}
+--- java
+    static String solve(TreeNode root) {
+        List<String> out = new ArrayList<>();
+        List<TreeNode> queue = new ArrayList<>();
+        queue.add(root);
+        for (int i = 0; i < queue.size(); i++) {
+            TreeNode node = queue.get(i);
+            if (node == null) { out.add("null"); continue; }
+            out.add(String.valueOf(node.val));
+            queue.add(node.left);
+            queue.add(node.right);
+        }
+        while (!out.isEmpty() && out.get(out.size() - 1).equals("null")) out.remove(out.size() - 1);
+        return String.join(",", out);
+    }
+=== deserialize-binary-tree
+--- cpp
+TreeNode *solve(string data) {
+    vector<string> tokens;
+    stringstream ss(data);
+    string token;
+    while (getline(ss, token, ',')) tokens.push_back(token);
+    if (tokens.empty() || tokens[0] == "null") return nullptr;
+    TreeNode *root = new TreeNode(stoi(tokens[0]));
+    queue<TreeNode *> q;
+    q.push(root);
+    size_t i = 1;
+    while (!q.empty() && i < tokens.size()) {              // the next two tokens are the children of the front node
+        TreeNode *node = q.front(); q.pop();
+        if (i < tokens.size() && tokens[i] != "null") { node->left = new TreeNode(stoi(tokens[i])); q.push(node->left); }
+        i++;
+        if (i < tokens.size() && tokens[i] != "null") { node->right = new TreeNode(stoi(tokens[i])); q.push(node->right); }
+        i++;
+    }
+    return root;
+}
+--- py
+def solve(data):
+    tokens = data.split(",")
+    if not tokens or tokens[0] == "null":
+        return None
+    root = TreeNode(int(tokens[0]))
+    queue, qi, i = [root], 0, 1
+    while qi < len(queue) and i < len(tokens):
+        node = queue[qi]
+        qi += 1
+        if i < len(tokens) and tokens[i] != "null":
+            node.left = TreeNode(int(tokens[i]))
+            queue.append(node.left)
+        i += 1
+        if i < len(tokens) and tokens[i] != "null":
+            node.right = TreeNode(int(tokens[i]))
+            queue.append(node.right)
+        i += 1
+    return root
+--- js
+function solve(data) {
+  const tokens = data.split(",");
+  if (!tokens.length || tokens[0] === "null") return null;
+  const root = new TreeNode(Number(tokens[0]));
+  const queue = [root];
+  let qi = 0, i = 1;
+  while (qi < queue.length && i < tokens.length) {
+    const node = queue[qi++];
+    if (i < tokens.length && tokens[i] !== "null") { node.left = new TreeNode(Number(tokens[i])); queue.push(node.left); }
+    i++;
+    if (i < tokens.length && tokens[i] !== "null") { node.right = new TreeNode(Number(tokens[i])); queue.push(node.right); }
+    i++;
+  }
+  return root;
+}
+--- java
+    static TreeNode solve(String data) {
+        String[] tokens = data.split(",");
+        if (tokens.length == 0 || tokens[0].equals("null")) return null;
+        TreeNode root = new TreeNode(Integer.parseInt(tokens[0]));
+        List<TreeNode> queue = new ArrayList<>();
+        queue.add(root);
+        int qi = 0, i = 1;
+        while (qi < queue.size() && i < tokens.length) {
+            TreeNode node = queue.get(qi++);
+            if (i < tokens.length && !tokens[i].equals("null")) { node.left = new TreeNode(Integer.parseInt(tokens[i])); queue.add(node.left); }
+            i++;
+            if (i < tokens.length && !tokens[i].equals("null")) { node.right = new TreeNode(Integer.parseInt(tokens[i])); queue.add(node.right); }
+            i++;
+        }
+        return root;
+    }
+=== rabin-karp-pattern-search
+--- cpp
+vector<int> solve(string text, string pattern) {
+    int n = text.size(), m = pattern.size();
+    vector<int> out;
+    if (m > n) return out;
+    const long long BASE = 131, MOD = 1000000007;
+    long long high = 1, hp = 0, ht = 0;                    // high = BASE^(m-1), hashes of the pattern and of the current window
+    for (int i = 0; i < m - 1; i++) high = high * BASE % MOD;
+    for (int i = 0; i < m; i++) {
+        hp = (hp * BASE + pattern[i]) % MOD;
+        ht = (ht * BASE + text[i]) % MOD;
+    }
+    for (int i = 0; i + m <= n; i++) {
+        if (hp == ht && text.compare(i, m, pattern) == 0) out.push_back(i);   // equal hashes: confirm with the characters
+        if (i + m < n) ht = ((ht - text[i] * high % MOD + MOD) * BASE + text[i + m]) % MOD;   // roll the window
+    }
+    return out;
+}
+--- py
+def solve(text, pattern):
+    n, m = len(text), len(pattern)
+    if m > n:
+        return []
+    base, mod = 131, 1_000_000_007
+    high = pow(base, m - 1, mod)
+    hp = ht = 0
+    for i in range(m):
+        hp = (hp * base + ord(pattern[i])) % mod
+        ht = (ht * base + ord(text[i])) % mod
+    out = []
+    for i in range(n - m + 1):
+        if hp == ht and text[i:i + m] == pattern:
+            out.append(i)
+        if i + m < n:
+            ht = ((ht - ord(text[i]) * high) * base + ord(text[i + m])) % mod
+    return out
+--- js
+function solve(text, pattern) {
+  const n = text.length, m = pattern.length;
+  if (m > n) return [];
+  const BASE = 131, MOD = 1000000007;
+  let high = 1, hp = 0, ht = 0;
+  for (let i = 0; i < m - 1; i++) high = (high * BASE) % MOD;
+  for (let i = 0; i < m; i++) {
+    hp = (hp * BASE + pattern.charCodeAt(i)) % MOD;
+    ht = (ht * BASE + text.charCodeAt(i)) % MOD;
+  }
+  const out = [];
+  for (let i = 0; i + m <= n; i++) {
+    if (hp === ht && text.startsWith(pattern, i)) out.push(i);
+    if (i + m < n) {
+      const without = (((ht - ((text.charCodeAt(i) * high) % MOD)) % MOD) + MOD) % MOD;
+      ht = (without * BASE + text.charCodeAt(i + m)) % MOD;
+    }
+  }
+  return out;
+}
+--- java
+    static int[] solve(String text, String pattern) {
+        int n = text.length(), m = pattern.length();
+        if (m > n) return new int[0];
+        final long BASE = 131, MOD = 1_000_000_007L;
+        long high = 1, hp = 0, ht = 0;
+        for (int i = 0; i < m - 1; i++) high = high * BASE % MOD;
+        for (int i = 0; i < m; i++) {
+            hp = (hp * BASE + pattern.charAt(i)) % MOD;
+            ht = (ht * BASE + text.charAt(i)) % MOD;
+        }
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i + m <= n; i++) {
+            if (hp == ht && text.startsWith(pattern, i)) out.add(i);
+            if (i + m < n) ht = ((ht - text.charAt(i) * high % MOD + MOD) * BASE + text.charAt(i + m)) % MOD;
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
