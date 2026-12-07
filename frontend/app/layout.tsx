@@ -6,6 +6,7 @@ import "./striver.css";
 import "./verdicts.css";
 import "./buttons.css";
 import "./readability.css";
+import "./motion.css";
 import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import ThemeToggle from "@/components/ThemeToggle";

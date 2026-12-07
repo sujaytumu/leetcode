@@ -1,0 +1,49 @@
+/* Motion layer: purely additive, so every rule here can be removed without breaking layout.
+   Everything is switched off for people who ask for reduced motion (see the last block). */
+@keyframes mrow { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes mslide { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:none; } }
+@keyframes mglow { 0%,100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--accent, #ffb21f) 55%, transparent); } 50% { box-shadow:0 0 0 6px transparent; } }
+@keyframes mshake { 0%,100% { transform:none; } 20% { transform:translateX(-5px); } 40% { transform:translateX(5px); } 60% { transform:translateX(-3px); } 80% { transform:translateX(3px); } }
+@keyframes mtick { from { transform:scale(0) rotate(-40deg); opacity:0; } to { transform:none; opacity:1; } }
+
+/* Problem list and submission rows rise in one after another; hover slides an accent bar in. */
+.lcset tbody tr, .subtable tbody tr { animation:mrow .32s ease-out both; }
+.lcset tbody tr:nth-child(2), .subtable tbody tr:nth-child(2) { animation-delay:.03s; }
+.lcset tbody tr:nth-child(3), .subtable tbody tr:nth-child(3) { animation-delay:.06s; }
+.lcset tbody tr:nth-child(4), .subtable tbody tr:nth-child(4) { animation-delay:.09s; }
+.lcset tbody tr:nth-child(5), .subtable tbody tr:nth-child(5) { animation-delay:.12s; }
+.lcset tbody tr:nth-child(6), .subtable tbody tr:nth-child(6) { animation-delay:.15s; }
+.lcset tbody tr:nth-child(7), .subtable tbody tr:nth-child(7) { animation-delay:.18s; }
+.lcset tbody tr:nth-child(8), .subtable tbody tr:nth-child(8) { animation-delay:.21s; }
+.lcset tbody tr:nth-child(n+9), .subtable tbody tr:nth-child(n+9) { animation-delay:.24s; }
+.lcset tbody tr, .subtable tbody tr { transition:background .15s, box-shadow .2s; }
+.lcset tbody tr:hover, .subtable tr.subrow:hover { box-shadow:inset 3px 0 0 var(--accent, #ffb21f); }
+
+/* Chips and tabs respond to the pointer. */
+.chips button, .casechips button, .lctabs button { transition:background .15s, color .15s, transform .12s, box-shadow .15s; }
+.chips button:hover:not(.on), .casechips button:hover:not(.on) { transform:translateY(-1px); }
+.casechips button.on { animation:lcpop .2s ease-out; }
+.lctabs button.on { animation:lcpop .22s ease-out; }
+
+/* Run feedback: a pulsing Run/Submit while judging, a pop on each case result, a shake on a wrong verdict. */
+.runbar button:disabled { animation:mglow 1.2s ease-in-out infinite; }
+.casechips .caseicon { display:inline-block; animation:mtick .3s cubic-bezier(.2,1.4,.4,1) both; }
+.resulthead .verdict.WRONG_ANSWER, .resulthead .verdict.RUNTIME_ERROR, .resulthead .verdict.COMPILE_ERROR,
+.resulthead .verdict.TIME_LIMIT_EXCEEDED { animation:mshake .4s ease-out; }
+.result-pane .iobox, .result-pane .vstats, .cmpline { animation:mslide .25s ease-out both; }
+.compile-errors li { animation:mslide .25s ease-out both; }
+.compile-errors li:nth-child(2) { animation-delay:.04s; }
+.compile-errors li:nth-child(3) { animation-delay:.08s; }
+.compile-errors li:nth-child(n+4) { animation-delay:.12s; }
+
+/* Cards lift slightly on hover (only on devices that really hover, so phones do not stick in the hover state). */
+@media (hover:hover) {
+  .card, .plist-item, .striverbar { transition:transform .18s ease, box-shadow .18s ease; }
+  .striverbar:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.25); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .lcset tbody tr, .subtable tbody tr, .casechips button.on, .lctabs button.on, .runbar button:disabled, .casechips .caseicon,
+  .resulthead .verdict, .result-pane .iobox, .result-pane .vstats, .cmpline, .compile-errors li { animation:none !important; }
+  .chips button:hover:not(.on), .casechips button:hover:not(.on), .striverbar:hover { transform:none; }
+}
