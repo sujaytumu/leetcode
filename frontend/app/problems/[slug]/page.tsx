@@ -101,6 +101,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
   const [showSettings, setShowSettings] = useState(false);
   const [history, setHistory] = useState<Submission[]>([]);
   const [openSub, setOpenSub] = useState<Submission | null>(null);
+  const [onlyAccepted, setOnlyAccepted] = useState(false);
   const [codeExpanded, setCodeExpanded] = useState(false);
   const [diffWith, setDiffWith] = useState<number | "">("");
   const [exec, setExec] = useState<ExecutionStatus | null>(null);
@@ -703,10 +704,16 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                     onChange={(v) => { setNotes(v); localStorage.setItem(`lc-notes:${slug}`, v); cloud.saveNotes(v); }} />
                 </div>
               ) : (
+              <>
+              {history.some((h) => h.verdict === "ACCEPTED") && history.some((h) => h.verdict !== "ACCEPTED") && (
+                <label className="mute" style={{ display: "flex", gap: 6, alignItems: "center", margin: "0 0 8px", fontSize: 13 }}>
+                  <input type="checkbox" checked={onlyAccepted} onChange={(e) => setOnlyAccepted(e.target.checked)} /> Accepted only
+                </label>
+              )}
               <table className="subtable">
                 <thead><tr><th>Status</th><th>Language</th><th>Runtime</th><th>Memory</th></tr></thead>
                 <tbody>
-                  {history.map((s) => (
+                  {history.filter((s) => !onlyAccepted || s.verdict === "ACCEPTED").map((s) => (
                     <tr key={s.id} className="subrow" onClick={() => setOpenSub(s)} title="Open details">
                       <td>
                         <span className={`vbadge ${s.verdict}`}><i aria-hidden="true">{VERDICT_ICON[s.verdict] ?? "!"}</i>{title(s.verdict)}</span>
@@ -722,6 +729,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                   {history.length === 0 && <tr><td colSpan={4} className="mute">No submissions yet. Submit your code to see how it compares.</td></tr>}
                 </tbody>
               </table>
+              </>
               )
             )}
           </div>
