@@ -136,6 +136,9 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
   // Expected output of a custom testcase, from the reference solution. "" = not asked for.
   const [expected, setExpected] = useState<{ state: "" | "loading" | "ready" | "none"; output?: string }>({ state: "" });
   const runSeq = useRef(0);
+  // "Run all my cases": one mark per saved case, in order. "wait" = not run yet, "skip" = no reference to compare with.
+  type Mark = "wait" | "match" | "differ" | "skip" | "error";
+  const [batch, setBatch] = useState<{ running: boolean; marks: Mark[]; note: string }>({ running: false, marks: [], note: "" });
   const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
   const monacoRef = useRef<Parameters<OnMount>[1] | null>(null);
   const [editorReady, setEditorReady] = useState(false);
@@ -323,6 +326,39 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
       if (current()) setExpected({ state: "none" });
     }
   }
+
+  /** Runs every saved case against the user's code and the C++ reference, one after another. Stops at the first request failure. */
+  async function runAllCases() {
+    if (!problem || busy || batch.running || savedCases.length === 0) return;
+    const blocked = runBlocker(lang, parts ? composeProgram(parts, code) : code);
+    if (blocked) { setError(blocked); setPane("result"); setConsoleTab("result"); return; }
+    const cases = [...savedCases], p = problem, at = p.slug;
+    const marks: Mark[] = cases.map(() => "wait");
+    const still = () => slugRef.current === at;
+    setBatch({ running: true, marks, note: "" });
+    const push = (note = "", running = true) => still() && setBatch({ running, marks: [...marks], note });
+    try {
+      const source = parts ? composeProgram(parts, code) : code;
+      const a = await api<Answer | undefined>(`/api/problems/${at}/solution`, {}, 30000).catch(() => undefined);
+      const reference = referenceProgram(at, p.starterCode, a?.solutions);
+      for (let i = 0; i < cases.length && still(); i++) {
+        const mine = await api<RunResponse>(`/api/problems/${at}/run`,
+          { method: "POST", body: JSON.stringify({ language: lang, code: source, customInput: cases[i] }) }, 120000);
+        if (mine.verdict === "COMPILE_ERROR") { marks.fill("error", i); push("Your code does not compile. Run it once to see the errors."); setBatch((b) => ({ ...b, running: false })); return; }
+        if (mine.verdict !== "ACCEPTED") { marks[i] = "error"; push(); continue; }
+        if (!reference) { marks[i] = "skip"; push(); continue; }
+        const ref = await api<RunResponse>(`/api/problems/${at}/run`,
+          { method: "POST", body: JSON.stringify({ language: "cpp", code: reference, customInput: cases[i] }) }, 120000);
+        const cmp = ref.verdict === "ACCEPTED" ? compareOutput(mine.cases[0]?.actual ?? "", ref.cases[0]?.actual ?? "") : "unknown";
+        marks[i] = cmp === "match" ? "match" : cmp === "differ" ? "differ" : "skip";
+        push();
+      }
+      push("", false);
+    } catch (e) {
+      push(`Stopped: ${(e as Error).message}`, false);
+    }
+  }
+  useEffect(() => setBatch({ running: false, marks: [], note: "" }), [slug, lang]);
 
   // Red underlines on the lines the compiler complained about; they clear as soon as the code is edited.
   const compileErrors = useMemo(() => {
@@ -800,7 +836,12 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                     ))}
                     {savedCases.map((c, i) => (
                       <span key={i} className="savedcase">
-                        <button className={norm(c) === norm(customInput) ? "on" : ""} onClick={() => setCustomInput(c)} title={c}>My case {i + 1}</button>
+                        <button className={norm(c) === norm(customInput) ? "on" : ""} onClick={() => setCustomInput(c)} title={c}>
+                          {batch.marks[i] === "match" && <span className="mk ok" aria-label="matches">✓ </span>}
+                          {batch.marks[i] === "differ" && <span className="mk bad" aria-label="differs">✕ </span>}
+                          {batch.marks[i] === "error" && <span className="mk bad" aria-label="failed to run">! </span>}
+                          My case {i + 1}
+                        </button>
                         <button className="linklike" aria-label={`Delete my case ${i + 1}`} title="Delete this saved case"
                           onClick={() => persistCases(savedCases.filter((_, j) => j !== i))}>×</button>
                       </span>
@@ -809,11 +850,23 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
                       <button className="addcase" aria-label="Add a test case" title="Add a case (starts from the current input)"
                         onClick={() => { const base = customInput || problem.samples[0]?.input || ""; persistCases([...savedCases, base]); setCustomInput(base); }}>+</button>
                     )}
+                    {savedCases.length > 1 && (
+                      <button type="button" disabled={!!busy || batch.running} onClick={() => void runAllCases()} title="Run your code on every saved case and compare with the reference solution">
+                        {batch.running ? `Running ${batch.marks.filter((m) => m !== "wait").length + 1}/${savedCases.length}…` : "▶ Run all my cases"}
+                      </button>
+                    )}
                     {custom && <span className="pill MEDIUM">Custom input</span>}
                     {custom && !savedCases.some((c) => norm(c) === norm(customInput)) && savedCases.length < 20 && (
                       <button onClick={() => persistCases([...savedCases, customInput])} title="Keep this input for next time">＋ Save case</button>
                     )}
                   </div>
+                  {!batch.running && batch.marks.length > 0 && (
+                    <div className="hint-line" role="status">
+                      {batch.note || (batch.marks.includes("differ") || batch.marks.includes("error")
+                        ? `${batch.marks.filter((m) => m === "match").length}/${batch.marks.length} saved cases match the reference. Click a ✕ case to look at it.`
+                        : `All ${batch.marks.filter((m) => m === "match").length} comparable saved cases match the reference.`)}
+                    </div>
+                  )}
                   <CaseEditor python={problem.starterCode.python ?? ""} value={customInput} onChange={setCustomInput} />
                   <div className="hint-line">
                     Run checks the sample cases. Edit the input to run your own test: custom runs compare your output with the reference solution's.
