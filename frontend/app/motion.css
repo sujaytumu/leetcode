@@ -42,8 +42,26 @@
   .striverbar:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.25); }
 }
 
+/* Profile and stats: rings draw in, heatmap cells ripple in month by month, boxes rise in. */
+@keyframes mdraw { from { stroke-dashoffset:1000; } }
+@keyframes mring { from { opacity:0; transform:rotate(-70deg) scale(.9); } to { opacity:1; transform:none; } }
+@keyframes mcell { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:none; } }
+.weekly svg circle:nth-of-type(2) { animation:mdraw .9s cubic-bezier(.3,.7,.2,1) both; }
+.ring svg { animation:mring .8s cubic-bezier(.2,.9,.3,1) both; }
+.diffbox { animation:mrow .4s ease-out both; }
+.diffbox:nth-child(2) { animation-delay:.08s; }
+.diffbox:nth-child(3) { animation-delay:.16s; }
+.hm-month .cell { animation:mcell .35s ease-out both; }
+.hm-month:nth-child(2) .cell { animation-delay:.04s; } .hm-month:nth-child(3) .cell { animation-delay:.08s; }
+.hm-month:nth-child(4) .cell { animation-delay:.12s; } .hm-month:nth-child(5) .cell { animation-delay:.16s; }
+.hm-month:nth-child(6) .cell { animation-delay:.2s; }  .hm-month:nth-child(7) .cell { animation-delay:.24s; }
+.hm-month:nth-child(8) .cell { animation-delay:.28s; } .hm-month:nth-child(9) .cell { animation-delay:.32s; }
+.hm-month:nth-child(10) .cell { animation-delay:.36s; } .hm-month:nth-child(11) .cell { animation-delay:.4s; }
+.hm-month:nth-child(12) .cell { animation-delay:.44s; }
+@media (hover:hover) { .hm .cell:not(.lf):hover { transform:scale(1.5); position:relative; z-index:1; transition:transform .12s; } }
+
 @media (prefers-reduced-motion:reduce) {
   .lcset tbody tr, .subtable tbody tr, .casechips button.on, .lctabs button.on, .runbar button:disabled, .casechips .caseicon,
-  .resulthead .verdict, .result-pane .iobox, .result-pane .vstats, .cmpline, .compile-errors li { animation:none !important; }
-  .chips button:hover:not(.on), .casechips button:hover:not(.on), .striverbar:hover { transform:none; }
+  .weekly svg circle, .ring svg, .diffbox, .hm-month .cell, .resulthead .verdict, .result-pane .iobox, .result-pane .vstats, .cmpline, .compile-errors li { animation:none !important; }
+  .chips button:hover:not(.on), .casechips button:hover:not(.on), .striverbar:hover, .hm .cell:hover { transform:none; }
 }
