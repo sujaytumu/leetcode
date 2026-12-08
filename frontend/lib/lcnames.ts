@@ -477,6 +477,8 @@ export const LC_METHODS: Record<string, string> = {
   "serialize-binary-tree": "serialize",
   "deserialize-binary-tree": "deserialize",
   "rabin-karp-pattern-search": "rabinKarp",
+  "clone-graph": "cloneGraph",
+  "populating-next-right-pointers-in-each-node": "connect",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

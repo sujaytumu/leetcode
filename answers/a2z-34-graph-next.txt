@@ -1,0 +1,118 @@
+=== clone-graph
+--- cpp
+Node *solve(Node *node) {
+    if (!node) return nullptr;
+    unordered_map<Node *, Node *> copy;                    // original -> its copy
+    function<Node *(Node *)> dfs = [&](Node *cur) -> Node * {
+        auto it = copy.find(cur);
+        if (it != copy.end()) return it->second;           // already copied: reuse the copy (this also stops cycles)
+        Node *clone = new Node(cur->val);
+        copy[cur] = clone;
+        for (Node *nb : cur->neighbors) clone->neighbors.push_back(dfs(nb));
+        return clone;
+    };
+    return dfs(node);
+}
+--- py
+def solve(node):
+    if node is None:
+        return None
+    copy = {node: Node(node.val)}
+    queue, qi = [node], 0
+    while qi < len(queue):
+        cur = queue[qi]
+        qi += 1
+        for nb in cur.neighbors:
+            if nb not in copy:
+                copy[nb] = Node(nb.val)
+                queue.append(nb)
+            copy[cur].neighbors.append(copy[nb])
+    return copy[node]
+--- js
+function solve(node) {
+  if (!node) return null;
+  const copy = new Map([[node, new Node(node.val)]]);
+  const queue = [node];
+  for (let qi = 0; qi < queue.length; qi++) {
+    const cur = queue[qi];
+    for (const nb of cur.neighbors) {
+      if (!copy.has(nb)) { copy.set(nb, new Node(nb.val)); queue.push(nb); }
+      copy.get(cur).neighbors.push(copy.get(nb));
+    }
+  }
+  return copy.get(node);
+}
+--- java
+    static Node solve(Node node) {
+        if (node == null) return null;
+        Map<Node, Node> copy = new HashMap<>();
+        Deque<Node> queue = new ArrayDeque<>();
+        copy.put(node, new Node(node.val));
+        queue.add(node);
+        while (!queue.isEmpty()) {
+            Node cur = queue.poll();
+            for (Node nb : cur.neighbors) {
+                if (!copy.containsKey(nb)) { copy.put(nb, new Node(nb.val)); queue.add(nb); }
+                copy.get(cur).neighbors.add(copy.get(nb));
+            }
+        }
+        return copy.get(node);
+    }
+=== populating-next-right-pointers-in-each-node
+--- cpp
+Node *solve(Node *root) {
+    Node *levelStart = root;
+    while (levelStart) {                                   // walk the level above through its next pointers and link the level below
+        Node dummy(0);
+        Node *tail = &dummy;
+        for (Node *cur = levelStart; cur; cur = cur->next) {
+            if (cur->left) { tail->next = cur->left; tail = tail->next; }
+            if (cur->right) { tail->next = cur->right; tail = tail->next; }
+        }
+        levelStart = dummy.next;
+    }
+    return root;
+}
+--- py
+def solve(root):
+    level_start = root
+    while level_start:
+        dummy = Node(0)
+        tail, cur = dummy, level_start
+        while cur:
+            if cur.left:
+                tail.next = cur.left
+                tail = tail.next
+            if cur.right:
+                tail.next = cur.right
+                tail = tail.next
+            cur = cur.next
+        level_start = dummy.next
+    return root
+--- js
+function solve(root) {
+  let levelStart = root;
+  while (levelStart) {
+    const dummy = new Node(0);
+    let tail = dummy;
+    for (let cur = levelStart; cur; cur = cur.next) {
+      if (cur.left) { tail.next = cur.left; tail = tail.next; }
+      if (cur.right) { tail.next = cur.right; tail = tail.next; }
+    }
+    levelStart = dummy.next;
+  }
+  return root;
+}
+--- java
+    static Node solve(Node root) {
+        Node levelStart = root;
+        while (levelStart != null) {
+            Node dummy = new Node(0), tail = dummy;
+            for (Node cur = levelStart; cur != null; cur = cur.next) {
+                if (cur.left != null) { tail.next = cur.left; tail = tail.next; }
+                if (cur.right != null) { tail.next = cur.right; tail = tail.next; }
+            }
+            levelStart = dummy.next;
+        }
+        return root;
+    }

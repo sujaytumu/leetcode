@@ -4493,5 +4493,25 @@
     "approach": "Polynomial rolling hash modulo a large prime: hash the pattern and the first window, slide the window updating the hash, and verify the characters only when the hashes match.",
     "time": "O(n + m) expected",
     "space": "O(1)"
+  },
+  "clone-graph": {
+    "hints": [
+      "A graph can contain cycles, so remember which nodes you already copied.",
+      "Keep a map original -> copy.",
+      "Copy a node, then for each neighbour reuse its copy if it exists or create it first."
+    ],
+    "approach": "DFS or BFS with a hash map from original node to its copy: create the copy when first seen, then link the copies of all neighbours.",
+    "time": "O(V + E)",
+    "space": "O(V)"
+  },
+  "populating-next-right-pointers-in-each-node": {
+    "hints": [
+      "A level-order queue works but uses O(n) memory.",
+      "Once a level is linked through next, you can walk it without a queue.",
+      "While walking one level, link the nodes of the level below with a dummy head and a tail pointer."
+    ],
+    "approach": "Walk each level through its next pointers and build the next level's chain with a dummy node: append each left and right child to the tail, then move to the next level.",
+    "time": "O(n)",
+    "space": "O(1)"
   }
 }

@@ -79,3 +79,13 @@ test("random-pointer and multi-level lists show as LeetCode-style arguments", ()
   assert.equal(formatInput(py("flatten-a-linked-list"), "2\n5 7 8\n10 20\n"), "head = [[5,7,8],[10,20]]");
   assert.equal(formatOutput(py("flatten-a-linked-list"), "5 7 8 10 20\n"), "[5,7,8,10,20]");
 });
+
+test("graphs and next-pointer trees show as LeetCode-style arguments", () => {
+  const seed = JSON.parse(readFileSync(new URL("../../backend/src/main/resources/seed/problems.json", import.meta.url), "utf8")) as { slug: string; starterCode: Record<string, string> }[];
+  const py = (slug: string) => seed.find((p) => p.slug === slug)!.starterCode.python;
+  assert.equal(formatInput(py("clone-graph"), "4\n2 4\n1 3\n2 4\n1 3\n"), "node = [[2,4],[1,3],[2,4],[1,3]]");
+  assert.equal(formatOutput(py("clone-graph"), "1: 2 4\n2: 1 3\n3: 2 4\n4: 1 3\n"), "[[2,4],[1,3],[2,4],[1,3]]");
+  assert.equal(formatOutput(py("clone-graph"), "INVALID: the copy reuses nodes of the original graph\n"), "INVALID: the copy reuses nodes of the original graph");
+  assert.equal(formatInput(py("populating-next-right-pointers-in-each-node"), "7\n1 2 3 4 5 6 7\n"), "root = [1,2,3,4,5,6,7]");
+  assert.equal(formatOutput(py("populating-next-right-pointers-in-each-node"), "1 # 2 3 # 4 5 6 7 #\n"), "[1,#,2,3,#,4,5,6,7,#]");
+});

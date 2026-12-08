@@ -32,13 +32,13 @@ export function parseInputSpec(python: string): Stmt[] | null {
     if ((m = /^(\w+) = lines\[pos\]; pos \+= 1$/.exec(l))) { out.push({ kind: "str", name: m[1] }); continue; }
     if ((m = /^(\w+) = lines\[pos:pos \+ \1_rows\]; pos \+= \1_rows$/.exec(l))) { out.push({ kind: "strs", name: m[1] }); continue; }
     if ((m = /^(\w+) = \[list\(map\(int, lines\[pos \+ i\]\.split\(\)\)\) for i in range\(\1_len\)\]; pos \+= \1_len$/.exec(l))) { out.push({ kind: "matrix", name: m[1] }); continue; }
-    if ((m = /^(\w+) = build_tree\(lines\[pos\]\.split\(\) if \1_len > 0 else \[\]\); pos \+= 1$/.exec(l))) { out.push({ kind: "tree", name: m[1] }); continue; }
+    if ((m = /^(\w+) = build_n?tree\(lines\[pos\]\.split\(\) if \1_len > 0 else \[\]\); pos \+= 1$/.exec(l))) { out.push({ kind: "tree", name: m[1] }); continue; }
     if ((m = /^(\w+) = build_list\(list\(map\(int, lines\[pos\]\.split\(\)\)\) if \1_len > 0 else \[\]\); pos \+= 1$/.exec(l))) { out.push({ kind: "list", name: m[1] }); continue; }
     // Linked-list kinds: a list given as values plus a loop position, or two lists that share a tail.
     if ((m = /^(\w+)_vals = list\(map\(int, lines\[pos\]\.split\(\)\)\) if \1_len > 0 else \[\]; pos \+= 1$/.exec(l))) { out.push({ kind: "ints", name: m[1] }); continue; }
     if ((m = /^(\w+)_rands = list\(map\(int, lines\[pos\]\.split\(\)\)\) if \1_len > 0 else \[\]; pos \+= 1$/.exec(l))) { out.push({ kind: "ints", name: "random" }); continue; } // random index per node
     if (/^\w+ = (build_cycle_list\(\w+_vals, \w+_loop\)|build_shared\(\w+_vals, \w+_vals, \w+_shared\)|build_random_list\(\w+_vals, \w+_rands\)|_SECOND\[0\])$/.test(l)) continue; // builds nodes, reads no input
-    if (/^(\w+) = build_flat_list\(\1\)$/.test(l)) continue; // the chains were read as a matrix; this links them
+    if (/^(\w+) = build_(?:flat_list|graph)\(\1\)$/.test(l)) continue; // read as a matrix first; this links the nodes
     // A decimal number such as x = 2.00000
     if ((m = /^(\w+) = float\(lines\[pos\]\); pos \+= 1$/.exec(l))) { out.push({ kind: "dbl", name: m[1] }); continue; }
     return null; // a statement this formatter does not know
@@ -107,6 +107,11 @@ export function formatOutput(python: string, expected: string): string | null {
   if (tail.includes('"true" if result else "false"')) return lines.join("").trim();
   if (/^print\((node_index\(result\)|f"\{result:\.5f\}")\)$/.test(tail.trim())) return lines.join("").trim(); // a node's position, or a 5-decimal number
   if (/^print_flat_list\(result\)$/.test(tail.trim())) return arr(words(lines.join(" ")).map(literal)); // flattened values
+  if (/^print_ntree\(result\)$/.test(tail.trim())) return "[" + words(lines.join(" ")).join(",") + "]"; // 1 # 2 3 # -> [1,#,2,3,#]
+  if (/^print_graph\(result\)$/.test(tail.trim())) { // "v: neighbours" per node, shown like LeetCode: [[2,4],[1,3]]
+    if (lines.some((l) => !/^\d+:( \d+)*$/.test(l.trim()))) return lines.join(" ").trim(); // INVALID: ... message
+    return arr(lines.map((l) => arr(words(l.trim().split(":")[1] ?? "").map(literal))));
+  }
   if (/^print_random_list\(result\)$/.test(tail.trim())) { // "value randomIndex" per node, shown like LeetCode: [[7,null],[13,0]]
     if (lines.some((l) => !/^-?\d+ -?\d+$/.test(l.trim()))) return lines.join(" ").trim(); // INVALID: ... message
     return arr(lines.map((l) => { const [v, r] = l.trim().split(" "); return `[${v},${r === "-1" ? "null" : r}]`; }));

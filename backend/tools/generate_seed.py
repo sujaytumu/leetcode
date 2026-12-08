@@ -54,6 +54,12 @@ def fmt_input(params, args):
             lines += [str(len(a)), " ".join(map(str, a)), str(len(b)), " ".join(map(str, b)), str(k)]
         elif typ == "xlistB":                         # built together with xlistA: no input lines of its own
             pass
+        elif typ == "ntree":                          # same tokens as a tree; the nodes also carry a `next` pointer
+            lines.append(str(len(val)))
+            lines.append(" ".join("null" if v is None else str(v) for v in val))
+        elif typ == "gnode":                          # adjacency list of an undirected graph: row i = neighbours of node i + 1 (1-based)
+            lines.append(str(len(val)))
+            lines += [" ".join(map(str, row)) for row in val]
         elif typ == "randlist":                       # (values, random index per node or -1)
             vals, rands = val
             lines += [str(len(vals)), " ".join(map(str, vals)), " ".join(map(str, rands))]
@@ -70,6 +76,10 @@ def fmt_output(ret, val):
         return f"{val}\n"
     if ret == "double":
         return f"{val:.5f}\n"
+    if ret == "ntree":                                # levels (lists of values): each level followed by "#"
+        return " ".join(" ".join(map(str, level)) + " #" for level in val) + "\n"
+    if ret == "gnode":                                # adjacency list of the copy: "v: sorted neighbours" per node
+        return "\n".join(f"{i + 1}:" + "".join(f" {x}" for x in sorted(row)) for i, row in enumerate(val)) + "\n"
     if ret == "randlist":                             # list of (value, random index or -1), one per line
         return "\n".join(f"{v} {i}" for v, i in val) + "\n"
     if ret == "flatlist":                             # values along the `bottom` chain
@@ -586,13 +596,344 @@ void printFlatList(Node *head) {
 """.strip("\n").split("\n") + [""]
 
 
+PY_NTREE = """
+class Node:
+    def __init__(self, val=0, left=None, right=None, next=None):
+        self.val = val
+        self.left = left
+        self.right = right
+        self.next = next
+
+
+def build_ntree(tokens):
+    if not tokens or tokens[0] == "null":
+        return None
+    root = Node(int(tokens[0]))
+    queue, i, qi = [root], 1, 0
+    while qi < len(queue) and i < len(tokens):
+        node = queue[qi]
+        qi += 1
+        if i < len(tokens) and tokens[i] != "null":
+            node.left = Node(int(tokens[i]))
+            queue.append(node.left)
+        i += 1
+        if i < len(tokens) and tokens[i] != "null":
+            node.right = Node(int(tokens[i]))
+            queue.append(node.right)
+        i += 1
+    return root
+
+
+def print_ntree(root):
+    if root is None:
+        print("")
+        return
+    levels, frontier = [], [root]
+    while frontier:
+        levels.append(frontier)
+        frontier = [c for n in frontier for c in (n.left, n.right) if c is not None]
+    total = sum(len(level) for level in levels)
+    parts = []
+    for level in levels:
+        node, steps = level[0], 0
+        while node is not None and steps <= total:
+            parts.append(str(node.val))
+            node = node.next
+            steps += 1
+        parts.append("#")
+    print(" ".join(parts))
+""".strip("\n").split("\n") + ["", ""]
+PY_GNODE = """
+class Node:
+    def __init__(self, val=0, neighbors=None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+
+
+_ORIGINAL_GRAPH = []
+
+
+def build_graph(adj):
+    nodes = [Node(i + 1) for i in range(len(adj))]
+    for i, row in enumerate(adj):
+        nodes[i].neighbors = [nodes[j - 1] for j in row]
+    _ORIGINAL_GRAPH.extend(nodes)
+    return nodes[0] if nodes else None
+
+
+def print_graph(node):
+    if node is None:
+        print("")
+        return
+    seen, order, stack = {id(node)}, [node], [node]
+    while stack:
+        cur = stack.pop()
+        for nb in cur.neighbors:
+            if id(nb) not in seen:
+                seen.add(id(nb))
+                order.append(nb)
+                stack.append(nb)
+    original = {id(n) for n in _ORIGINAL_GRAPH}
+    if any(id(n) in original for n in order):
+        print("INVALID: the copy reuses nodes of the original graph")
+        return
+    for n in sorted(order, key=lambda n: n.val):
+        print(str(n.val) + ":" + "".join(" " + str(v) for v in sorted(x.val for x in n.neighbors)))
+""".strip("\n").split("\n") + ["", ""]
+JAVA_NTREE = """
+    static class Node {
+        int val;
+        Node left, right, next;
+        Node(int val) { this.val = val; }
+    }
+
+    static Node buildNTree(String[] t) {
+        if (t.length == 0 || t[0].equals("null")) return null;
+        Node root = new Node(Integer.parseInt(t[0]));
+        List<Node> queue = new ArrayList<>();
+        queue.add(root);
+        int i = 1, qi = 0;
+        while (qi < queue.size() && i < t.length) {
+            Node node = queue.get(qi++);
+            if (i < t.length && !t[i].equals("null")) { node.left = new Node(Integer.parseInt(t[i])); queue.add(node.left); }
+            i++;
+            if (i < t.length && !t[i].equals("null")) { node.right = new Node(Integer.parseInt(t[i])); queue.add(node.right); }
+            i++;
+        }
+        return root;
+    }
+
+    static void printNTree(Node root) {
+        if (root == null) { System.out.println(); return; }
+        List<List<Node>> levels = new ArrayList<>();
+        List<Node> frontier = new ArrayList<>();
+        frontier.add(root);
+        int total = 0;
+        while (!frontier.isEmpty()) {
+            levels.add(frontier);
+            total += frontier.size();
+            List<Node> nextLevel = new ArrayList<>();
+            for (Node n : frontier) { if (n.left != null) nextLevel.add(n.left); if (n.right != null) nextLevel.add(n.right); }
+            frontier = nextLevel;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (List<Node> level : levels) {
+            Node node = level.get(0);
+            for (int steps = 0; node != null && steps <= total; steps++, node = node.next) sb.append(node.val).append(' ');
+            sb.append("# ");
+        }
+        System.out.println(sb.toString().trim());
+    }
+""".strip("\n").split("\n") + [""]
+JAVA_GNODE = """
+    static class Node {
+        int val;
+        List<Node> neighbors = new ArrayList<>();
+        Node(int val) { this.val = val; }
+    }
+
+    static ArrayList<Node> ORIGINAL_GRAPH = new ArrayList<>();
+
+    static Node buildGraph(int[][] adj) {
+        Node[] nodes = new Node[adj.length];
+        for (int i = 0; i < adj.length; i++) nodes[i] = new Node(i + 1);
+        for (int i = 0; i < adj.length; i++) {
+            for (int j : adj[i]) nodes[i].neighbors.add(nodes[j - 1]);
+            ORIGINAL_GRAPH.add(nodes[i]);
+        }
+        return adj.length > 0 ? nodes[0] : null;
+    }
+
+    static void printGraph(Node node) {
+        if (node == null) { System.out.println(); return; }
+        IdentityHashMap<Node, Boolean> seen = new IdentityHashMap<>();
+        List<Node> order = new ArrayList<>();
+        Deque<Node> stack = new ArrayDeque<>();
+        seen.put(node, true); order.add(node); stack.push(node);
+        while (!stack.isEmpty()) {
+            Node cur = stack.pop();
+            for (Node nb : cur.neighbors) if (!seen.containsKey(nb)) { seen.put(nb, true); order.add(nb); stack.push(nb); }
+        }
+        IdentityHashMap<Node, Boolean> original = new IdentityHashMap<>();
+        for (Node n : ORIGINAL_GRAPH) original.put(n, true);
+        for (Node n : order) if (original.containsKey(n)) { System.out.println("INVALID: the copy reuses nodes of the original graph"); return; }
+        order.sort((a, b) -> a.val - b.val);
+        for (Node n : order) {
+            List<Integer> vals = new ArrayList<>();
+            for (Node nb : n.neighbors) vals.add(nb.val);
+            Collections.sort(vals);
+            StringBuilder sb = new StringBuilder().append(n.val).append(':');
+            for (int v : vals) sb.append(' ').append(v);
+            System.out.println(sb);
+        }
+    }
+""".strip("\n").split("\n") + [""]
+JS_NTREE = """
+class Node {
+  constructor(val = 0, left = null, right = null, next = null) {
+    this.val = val;
+    this.left = left;
+    this.right = right;
+    this.next = next;
+  }
+}
+
+function buildNTree(tokens) {
+  if (!tokens.length || tokens[0] === "null") return null;
+  const root = new Node(Number(tokens[0]));
+  const queue = [root];
+  let qi = 0, i = 1;
+  while (qi < queue.length && i < tokens.length) {
+    const node = queue[qi++];
+    if (i < tokens.length && tokens[i] !== "null") { node.left = new Node(Number(tokens[i])); queue.push(node.left); }
+    i++;
+    if (i < tokens.length && tokens[i] !== "null") { node.right = new Node(Number(tokens[i])); queue.push(node.right); }
+    i++;
+  }
+  return root;
+}
+
+function printNTree(root) {
+  if (!root) { console.log(""); return; }
+  const levels = [];
+  let frontier = [root], total = 0;
+  while (frontier.length) {
+    levels.push(frontier);
+    total += frontier.length;
+    frontier = frontier.flatMap((n) => [n.left, n.right].filter(Boolean));
+  }
+  const parts = [];
+  for (const level of levels) {
+    let node = level[0], steps = 0;
+    while (node && steps <= total) { parts.push(String(node.val)); node = node.next; steps++; }
+    parts.push("#");
+  }
+  console.log(parts.join(" "));
+}
+""".strip("\n").split("\n") + [""]
+JS_GNODE = """
+class Node {
+  constructor(val = 0, neighbors = []) {
+    this.val = val;
+    this.neighbors = neighbors;
+  }
+}
+
+const ORIGINAL_GRAPH = new Set();
+
+function buildGraph(adj) {
+  const nodes = adj.map((_, i) => new Node(i + 1));
+  adj.forEach((row, i) => { nodes[i].neighbors = row.map((j) => nodes[j - 1]); ORIGINAL_GRAPH.add(nodes[i]); });
+  return nodes.length ? nodes[0] : null;
+}
+
+function printGraph(node) {
+  if (!node) { console.log(""); return; }
+  const seen = new Set([node]), order = [node], stack = [node];
+  while (stack.length) {
+    const cur = stack.pop();
+    for (const nb of cur.neighbors) if (!seen.has(nb)) { seen.add(nb); order.push(nb); stack.push(nb); }
+  }
+  if (order.some((n) => ORIGINAL_GRAPH.has(n))) { console.log("INVALID: the copy reuses nodes of the original graph"); return; }
+  order.sort((a, b) => a.val - b.val);
+  for (const n of order) console.log(n.val + ":" + n.neighbors.map((x) => x.val).sort((a, b) => a - b).map((v) => " " + v).join(""));
+}
+""".strip("\n").split("\n") + [""]
+CPP_NTREE = """
+struct Node {
+    int val;
+    Node *left;
+    Node *right;
+    Node *next;
+    Node(int v) : val(v), left(nullptr), right(nullptr), next(nullptr) {}
+};
+
+Node *buildNTree(const vector<string> &t) {
+    if (t.empty() || t[0] == "null") return nullptr;
+    Node *root = new Node(stoi(t[0]));
+    queue<Node *> q;
+    q.push(root);
+    size_t i = 1;
+    while (!q.empty() && i < t.size()) {
+        Node *node = q.front(); q.pop();
+        if (i < t.size() && t[i] != "null") { node->left = new Node(stoi(t[i])); q.push(node->left); }
+        i++;
+        if (i < t.size() && t[i] != "null") { node->right = new Node(stoi(t[i])); q.push(node->right); }
+        i++;
+    }
+    return root;
+}
+
+void printNTree(Node *root) {
+    if (!root) { cout << "\\n"; return; }
+    vector<vector<Node *>> levels;
+    vector<Node *> frontier = {root};
+    size_t total = 0;
+    while (!frontier.empty()) {
+        levels.push_back(frontier);
+        total += frontier.size();
+        vector<Node *> nextLevel;
+        for (Node *n : frontier) { if (n->left) nextLevel.push_back(n->left); if (n->right) nextLevel.push_back(n->right); }
+        frontier = nextLevel;
+    }
+    string out;
+    for (auto &level : levels) {
+        Node *node = level[0];
+        for (size_t steps = 0; node && steps <= total; steps++, node = node->next) out += to_string(node->val) + " ";
+        out += "# ";
+    }
+    while (!out.empty() && out.back() == ' ') out.pop_back();
+    cout << out << "\\n";
+}
+""".strip("\n").split("\n") + [""]
+CPP_GNODE = """
+struct Node {
+    int val;
+    vector<Node *> neighbors;
+    Node(int v) : val(v) {}
+};
+
+unordered_set<Node *> ORIGINAL_GRAPH;
+
+Node *buildGraph(const vector<vector<int>> &adj) {
+    vector<Node *> nodes;
+    for (size_t i = 0; i < adj.size(); i++) nodes.push_back(new Node(i + 1));
+    for (size_t i = 0; i < adj.size(); i++) {
+        for (int j : adj[i]) nodes[i]->neighbors.push_back(nodes[j - 1]);
+        ORIGINAL_GRAPH.insert(nodes[i]);
+    }
+    return nodes.empty() ? nullptr : nodes[0];
+}
+
+void printGraph(Node *node) {
+    if (!node) { cout << "\\n"; return; }
+    unordered_set<Node *> seen = {node};
+    vector<Node *> order = {node}, stack = {node};
+    while (!stack.empty()) {
+        Node *cur = stack.back(); stack.pop_back();
+        for (Node *nb : cur->neighbors) if (seen.insert(nb).second) { order.push_back(nb); stack.push_back(nb); }
+    }
+    for (Node *n : order) if (ORIGINAL_GRAPH.count(n)) { cout << "INVALID: the copy reuses nodes of the original graph\\n"; return; }
+    sort(order.begin(), order.end(), [](Node *a, Node *b) { return a->val < b->val; });
+    for (Node *n : order) {
+        vector<int> vals;
+        for (Node *nb : n->neighbors) vals.push_back(nb->val);
+        sort(vals.begin(), vals.end());
+        cout << n->val << ":";
+        for (int v : vals) cout << " " << v;
+        cout << "\\n";
+    }
+}
+""".strip("\n").split("\n") + [""]
+
+
 def cap(name):
     return name[0].upper() + name[1:]
 
 
 def starter_python(params, ret):
     names = ", ".join(n for n, _ in params)
-    prelude = (PY_LIST if uses_list(params, ret) else []) + (PY_NODES if uses_nodes(params, ret) else []) + (PY_RAND if uses(params, ret, "randlist") else []) + (PY_FLAT if uses(params, ret, "flatlist") else []) + (PY_TREE if uses(params, ret, "tree") else [])
+    prelude = (PY_LIST if uses_list(params, ret) else []) + (PY_NODES if uses_nodes(params, ret) else []) + (PY_RAND if uses(params, ret, "randlist") else []) + (PY_FLAT if uses(params, ret, "flatlist") else []) + (PY_NTREE if uses(params, ret, "ntree") else []) + (PY_GNODE if uses(params, ret, "gnode") else []) + (PY_TREE if uses(params, ret, "tree") else [])
     body = ["import sys"] + ([""] if not prelude or prelude[0].startswith("from") else []) + [""]
     body += prelude
     body += [f"def solve({names}):", "    # Write your solution here", "    pass", "", "", "def main():",
@@ -640,6 +981,13 @@ def starter_python(params, ret):
             body += [f"    {n}_len = int(lines[pos]); pos += 1",
                      f"    {n} = [list(map(int, lines[pos + i].split())) for i in range({n}_len)]; pos += {n}_len",
                      f"    {n} = build_flat_list({n})"]
+        elif t == "ntree":
+            body += [f"    {n}_len = int(lines[pos]); pos += 1",
+                     f"    {n} = build_ntree(lines[pos].split() if {n}_len > 0 else []); pos += 1"]
+        elif t == "gnode":
+            body += [f"    {n}_len = int(lines[pos]); pos += 1",
+                     f"    {n} = [list(map(int, lines[pos + i].split())) for i in range({n}_len)]; pos += {n}_len",
+                     f"    {n} = build_graph({n})"]
         elif t == "tree":
             body += [f"    {n}_len = int(lines[pos]); pos += 1",
                      f"    {n} = build_tree(lines[pos].split() if {n}_len > 0 else []); pos += 1"]
@@ -657,6 +1005,8 @@ def starter_python(params, ret):
         "str": ["    print(result)"],
         "node": ["    print(node_index(result))"],
         "randlist": ["    print_random_list(result)"],
+        "ntree": ["    print_ntree(result)"],
+        "gnode": ["    print_graph(result)"],
         "flatlist": ["    print_flat_list(result)"],
         "double": ['    print(f"{result:.5f}")'],
     }[ret]
@@ -665,18 +1015,18 @@ def starter_python(params, ret):
 
 
 JAVA_T = {"int": "int", "str": "String", "int[]": "int[]", "int[][]": "int[][]", "grid": "String[]", "strs": "String[]", "list": "ListNode", "tree": "TreeNode",
-          "double": "double", "cyclelist": "ListNode", "xlistA": "ListNode", "xlistB": "ListNode", "randlist": "Node", "flatlist": "Node"}
+          "double": "double", "cyclelist": "ListNode", "xlistA": "ListNode", "xlistB": "ListNode", "randlist": "Node", "flatlist": "Node", "ntree": "Node", "gnode": "Node"}
 JAVA_RET = {"int": "int", "bool": "boolean", "int[]": "int[]", "int[][]": "int[][]", "list": "ListNode", "tree": "TreeNode",
             "sets": "int[][]", "rows": "int[][]", "strs": "String[]", "str": "String",
-            "double": "double", "node": "ListNode", "randlist": "Node", "flatlist": "Node"}
+            "double": "double", "node": "ListNode", "randlist": "Node", "flatlist": "Node", "ntree": "Node", "gnode": "Node"}
 JAVA_DEFAULT = {"int": "0", "bool": "false", "int[]": "new int[0]", "int[][]": "new int[0][]", "list": "null", "tree": "null",
-                "sets": "new int[0][]", "rows": "new int[0][]", "strs": "new String[0]", "str": '""', "double": "0.0", "node": "null", "randlist": "null", "flatlist": "null"}
+                "sets": "new int[0][]", "rows": "new int[0][]", "strs": "new String[0]", "str": '""', "double": "0.0", "node": "null", "randlist": "null", "flatlist": "null", "ntree": "null", "gnode": "null"}
 
 
 def starter_java(params, ret):
     sig = ", ".join(f"{JAVA_T[t]} {n}" for n, t in params)
     names = ", ".join(n for n, _ in params)
-    prelude = (JAVA_LIST if uses_list(params, ret) else []) + (JAVA_NODES if uses_nodes(params, ret) else []) + (JAVA_RAND if uses(params, ret, "randlist") else []) + (JAVA_FLAT if uses(params, ret, "flatlist") else []) + (JAVA_TREE if uses(params, ret, "tree") else [])
+    prelude = (JAVA_LIST if uses_list(params, ret) else []) + (JAVA_NODES if uses_nodes(params, ret) else []) + (JAVA_RAND if uses(params, ret, "randlist") else []) + (JAVA_FLAT if uses(params, ret, "flatlist") else []) + (JAVA_NTREE if uses(params, ret, "ntree") else []) + (JAVA_GNODE if uses(params, ret, "gnode") else []) + (JAVA_TREE if uses(params, ret, "tree") else [])
     out = ["import java.io.*;", "import java.util.*;", "import java.util.stream.*;", "", "public class Main {"] + prelude
     out += [f"    static {JAVA_RET[ret]} solve({sig}) {{", "        // Write your solution here",
            f"        return {JAVA_DEFAULT[ret]};", "    }", "",
@@ -765,6 +1115,19 @@ def starter_java(params, ret):
                     f"            for (int j = 0; j < {n}Rows[i].length; j++) {n}Rows[i][j] = Integer.parseInt(st.nextToken());",
                     "        }",
                     f"        Node {n} = buildFlatList({n}Rows);"]
+        elif t == "ntree":
+            out += [f"        int {n}Len = Integer.parseInt(lines.get(pos++).trim());",
+                    f"        String[] {n}Tok = {n}Len > 0 ? lines.get(pos).trim().split(\"\\\\s+\") : new String[0];",
+                    "        pos++;", f"        Node {n} = buildNTree({n}Tok);"]
+        elif t == "gnode":
+            out += [f"        int {n}Len = Integer.parseInt(lines.get(pos++).trim());",
+                    f"        int[][] {n}Rows = new int[{n}Len][];",
+                    f"        for (int i = 0; i < {n}Len; i++) {{",
+                    "            StringTokenizer st = new StringTokenizer(lines.get(pos++));",
+                    f"            {n}Rows[i] = new int[st.countTokens()];",
+                    f"            for (int j = 0; j < {n}Rows[i].length; j++) {n}Rows[i][j] = Integer.parseInt(st.nextToken());",
+                    "        }",
+                    f"        Node {n} = buildGraph({n}Rows);"]
         elif t == "tree":
             out += [f"        int {n}Len = Integer.parseInt(lines.get(pos++).trim());",
                     f"        String[] {n}Tok = {n}Len > 0 ? lines.get(pos).trim().split(\"\\\\s+\") : new String[0];",
@@ -791,6 +1154,8 @@ def starter_java(params, ret):
         "str": ["        System.out.println(result);"],
         "node": ["        System.out.println(nodeIndex(result));"],
         "randlist": ["        printRandomList(result);"],
+        "ntree": ["        printNTree(result);"],
+        "gnode": ["        printGraph(result);"],
         "flatlist": ["        printFlatList(result);"],
         "double": ['        System.out.println(String.format(Locale.ROOT, "%.5f", result));'],
     }[ret]
@@ -800,7 +1165,7 @@ def starter_java(params, ret):
 
 def starter_js(params, ret):
     names = ", ".join(n for n, _ in params)
-    prelude = (JS_LIST if uses_list(params, ret) else []) + (JS_NODES if uses_nodes(params, ret) else []) + (JS_RAND if uses(params, ret, "randlist") else []) + (JS_FLAT if uses(params, ret, "flatlist") else []) + (JS_TREE if uses(params, ret, "tree") else [])
+    prelude = (JS_LIST if uses_list(params, ret) else []) + (JS_NODES if uses_nodes(params, ret) else []) + (JS_RAND if uses(params, ret, "randlist") else []) + (JS_FLAT if uses(params, ret, "flatlist") else []) + (JS_NTREE if uses(params, ret, "ntree") else []) + (JS_GNODE if uses(params, ret, "gnode") else []) + (JS_TREE if uses(params, ret, "tree") else [])
     out = ['const lines = require("fs").readFileSync(0, "utf8").split("\\n").map((l) => l.replace(/\\r$/, ""));',
            "let pos = 0;", ""] + prelude
     out += [f"function solve({names}) {{", "  // Write your solution here", "}", ""]
@@ -846,6 +1211,13 @@ def starter_js(params, ret):
             out += [f"const {n}Len = parseInt(lines[pos++], 10);", f"const {n}Rows = [];",
                     f"for (let i = 0; i < {n}Len; i++) {n}Rows.push(lines[pos++].trim().split(\" \").map(Number));",
                     f"const {n} = buildFlatList({n}Rows);"]
+        elif t == "ntree":
+            out += [f"const {n}Len = parseInt(lines[pos++], 10);",
+                    f"const {n} = buildNTree({n}Len > 0 ? lines[pos].trim().split(/\\s+/) : []);", "pos++;"]
+        elif t == "gnode":
+            out += [f"const {n}Len = parseInt(lines[pos++], 10);", f"const {n}Rows = [];",
+                    f"for (let i = 0; i < {n}Len; i++) {{ const row = lines[pos++].trim(); {n}Rows.push(row ? row.split(\" \").map(Number) : []); }}",
+                    f"const {n} = buildGraph({n}Rows);"]
         elif t == "tree":
             out += [f"const {n}Len = parseInt(lines[pos++], 10);",
                     f"const {n} = buildTree({n}Len > 0 ? lines[pos].trim().split(/\\s+/) : []);", "pos++;"]
@@ -868,6 +1240,8 @@ def starter_js(params, ret):
         "str": ["console.log(result);"],
         "node": ["console.log(String(nodeIndex(result)));"],
         "randlist": ["printRandomList(result);"],
+        "ntree": ["printNTree(result);"],
+        "gnode": ["printGraph(result);"],
         "flatlist": ["printFlatList(result);"],
         "double": ["console.log(result.toFixed(5));"],
     }[ret]
@@ -877,17 +1251,17 @@ def starter_js(params, ret):
 
 CPP_T = {"int": "int", "str": "string", "int[]": "vector<int>", "int[][]": "vector<vector<int>>", "grid": "vector<string>", "strs": "vector<string>",
          "list": "ListNode *", "tree": "TreeNode *",
-         "double": "double", "cyclelist": "ListNode *", "xlistA": "ListNode *", "xlistB": "ListNode *", "randlist": "Node *", "flatlist": "Node *"}
+         "double": "double", "cyclelist": "ListNode *", "xlistA": "ListNode *", "xlistB": "ListNode *", "randlist": "Node *", "flatlist": "Node *", "ntree": "Node *", "gnode": "Node *"}
 CPP_RET = {"int": "int", "bool": "bool", "int[]": "vector<int>", "int[][]": "vector<vector<int>>", "list": "ListNode *", "tree": "TreeNode *",
-           "sets": "vector<vector<int>>", "rows": "vector<vector<int>>", "strs": "vector<string>", "str": "string", "double": "double", "node": "ListNode *", "randlist": "Node *", "flatlist": "Node *"}
+           "sets": "vector<vector<int>>", "rows": "vector<vector<int>>", "strs": "vector<string>", "str": "string", "double": "double", "node": "ListNode *", "randlist": "Node *", "flatlist": "Node *", "ntree": "Node *", "gnode": "Node *"}
 CPP_DEFAULT = {"int": "0", "bool": "false", "int[]": "{}", "int[][]": "{}", "list": "nullptr", "tree": "nullptr",
-               "sets": "{}", "rows": "{}", "strs": "{}", "str": "{}", "double": "0.0", "node": "nullptr", "randlist": "nullptr", "flatlist": "nullptr"}
+               "sets": "{}", "rows": "{}", "strs": "{}", "str": "{}", "double": "0.0", "node": "nullptr", "randlist": "nullptr", "flatlist": "nullptr", "ntree": "nullptr", "gnode": "nullptr"}
 
 
 def starter_cpp(params, ret):
     sig = ", ".join(f"{CPP_T[t]} {n}" for n, t in params)
     names = ", ".join(n for n, _ in params)
-    prelude = (CPP_LIST if uses_list(params, ret) else []) + (CPP_NODES if uses_nodes(params, ret) else []) + (CPP_RAND if uses(params, ret, "randlist") else []) + (CPP_FLAT if uses(params, ret, "flatlist") else []) + (CPP_TREE if uses(params, ret, "tree") else [])
+    prelude = (CPP_LIST if uses_list(params, ret) else []) + (CPP_NODES if uses_nodes(params, ret) else []) + (CPP_RAND if uses(params, ret, "randlist") else []) + (CPP_FLAT if uses(params, ret, "flatlist") else []) + (CPP_NTREE if uses(params, ret, "ntree") else []) + (CPP_GNODE if uses(params, ret, "gnode") else []) + (CPP_TREE if uses(params, ret, "tree") else [])
     out = ["#include <bits/stdc++.h>", "using namespace std;", ""] + prelude
     out += [f"{CPP_RET[ret]} solve({sig}) {{", "    // Write your solution here", f"    return {CPP_DEFAULT[ret]};", "}", "",
            "int main() {", "    ios::sync_with_stdio(false);", "    cin.tie(nullptr);",
@@ -949,6 +1323,16 @@ def starter_cpp(params, ret):
                     f"    for (int i = 0; i < {n}Len; i++) {{", "        istringstream iss(lines[pos++]);",
                     f"        int v;", f"        while (iss >> v) {n}Rows[i].push_back(v);", "    }",
                     f"    Node *{n} = buildFlatList({n}Rows);"]
+        elif t == "ntree":
+            out += [f"    int {n}Len = stoi(lines[pos++]);", f"    vector<string> {n}Tok;",
+                    f"    if ({n}Len > 0) {{", "        istringstream iss(lines[pos]);", "        string tok;",
+                    f"        while (iss >> tok) {n}Tok.push_back(tok);", "    }", "    pos++;",
+                    f"    Node *{n} = buildNTree({n}Tok);"]
+        elif t == "gnode":
+            out += [f"    int {n}Len = stoi(lines[pos++]);", f"    vector<vector<int>> {n}Rows({n}Len);",
+                    f"    for (int i = 0; i < {n}Len; i++) {{", "        istringstream iss(lines[pos++]);",
+                    f"        int v;", f"        while (iss >> v) {n}Rows[i].push_back(v);", "    }",
+                    f"    Node *{n} = buildGraph({n}Rows);"]
         elif t == "tree":
             out += [f"    int {n}Len = stoi(lines[pos++]);", f"    vector<string> {n}Tok;",
                     f"    if ({n}Len > 0) {{", "        istringstream iss(lines[pos]);", "        string tok;",
@@ -974,6 +1358,8 @@ def starter_cpp(params, ret):
         "str": ['    cout << result << "\\n";'],
         "node": ['    cout << nodeIndex(result) << "\\n";'],
         "randlist": ['    printRandomList(result);'],
+        "ntree": ['    printNTree(result);'],
+        "gnode": ['    printGraph(result);'],
         "flatlist": ['    printFlatList(result);'],
         "double": ['    cout << fixed << setprecision(5) << result << "\\n";'],
     }[ret]
@@ -7214,6 +7600,11 @@ _have19 = {p["slug"] for p in PROBLEMS}
 SDE_BATCH_19 = [p for p in make_batch_19(mk, a2z_rng) if p["slug"] not in _have19]
 PROBLEMS += SDE_BATCH_19
 
+from sde_batch20 import make_batch as make_batch_20  # noqa: E402  (clone graph, populating next right pointers)
+_have20 = {p["slug"] for p in PROBLEMS}
+SDE_BATCH_20 = [p for p in make_batch_20(mk, a2z_rng) if p["slug"] not in _have20]
+PROBLEMS += SDE_BATCH_20
+
 
 # Curated sheets: the slugs that belong to each study plan. The tags are added on top of each problem's own tags, so
 # regenerating the seed keeps the plans intact (plans.json lists the tag).
@@ -7251,6 +7642,8 @@ STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_18}
 STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_18}
 STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_19}
 STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_19}
+STRIVER_SDE |= {p["slug"] for p in SDE_BATCH_20}
+STRIVER_A2Z |= {p["slug"] for p in SDE_BATCH_20}
 # Already-seeded problems that are also on the real Striver SDE sheet (tag only; their tests and answers exist).
 STRIVER_SDE |= set(['count-inversions', 'reverse-pairs', 'majority-element-ii', 'largest-subarray-with-0-sum', 'count-subarrays-with-given-xor', 'find-the-repeating-and-missing-number', 'search-a-2d-matrix-ii', 'nth-root-of-an-integer', 'single-element-in-a-sorted-array', 'kth-element-of-two-sorted-arrays', 'aggressive-cows', 'median-in-a-row-wise-sorted-matrix', 'split-array-largest-sum', 'subset-sums', 'subsets-ii', 'combination-sum-ii', 'combination-sum-count', 'palindrome-partitioning-count', 'permutation-sequence', 'permutations', 'n-queens-count', 'm-coloring-problem', 'next-greater-element-ii', 'reverse-words-in-a-string', 'string-to-integer-atoi', 'longest-common-prefix', 'count-and-say', 'longest-palindromic-substring-length', 'binary-tree-right-side-view', 'count-complete-tree-nodes'])
 
