@@ -1,0 +1,299 @@
+=== selection-sort
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int n = nums.size();
+    for (int i = 0; i + 1 < n; i++) {
+        int smallest = i;                                  // index of the smallest element of the unsorted part nums[i..]
+        for (int j = i + 1; j < n; j++)
+            if (nums[j] < nums[smallest]) smallest = j;
+        swap(nums[i], nums[smallest]);
+    }
+    return nums;
+}
+--- py
+def solve(nums):
+    n = len(nums)
+    for i in range(n - 1):
+        smallest = i
+        for j in range(i + 1, n):
+            if nums[j] < nums[smallest]:
+                smallest = j
+        nums[i], nums[smallest] = nums[smallest], nums[i]
+    return nums
+--- js
+function solve(nums) {
+  const n = nums.length;
+  for (let i = 0; i < n - 1; i++) {
+    let smallest = i;
+    for (let j = i + 1; j < n; j++) if (nums[j] < nums[smallest]) smallest = j;
+    [nums[i], nums[smallest]] = [nums[smallest], nums[i]];
+  }
+  return nums;
+}
+--- java
+    static int[] solve(int[] nums) {
+        int n = nums.length;
+        for (int i = 0; i + 1 < n; i++) {
+            int smallest = i;
+            for (int j = i + 1; j < n; j++) if (nums[j] < nums[smallest]) smallest = j;
+            int tmp = nums[i]; nums[i] = nums[smallest]; nums[smallest] = tmp;
+        }
+        return nums;
+    }
+=== bubble-sort
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int n = nums.size();
+    for (int end = n - 1; end > 0; end--) {
+        bool swapped = false;
+        for (int j = 0; j < end; j++) {
+            if (nums[j] > nums[j + 1]) {                   // the larger element moves right, toward its final place
+                swap(nums[j], nums[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) break;                               // a pass without swaps means the array is sorted
+    }
+    return nums;
+}
+--- py
+def solve(nums):
+    for end in range(len(nums) - 1, 0, -1):
+        swapped = False
+        for j in range(end):
+            if nums[j] > nums[j + 1]:
+                nums[j], nums[j + 1] = nums[j + 1], nums[j]
+                swapped = True
+        if not swapped:
+            break
+    return nums
+--- js
+function solve(nums) {
+  for (let end = nums.length - 1; end > 0; end--) {
+    let swapped = false;
+    for (let j = 0; j < end; j++) {
+      if (nums[j] > nums[j + 1]) { [nums[j], nums[j + 1]] = [nums[j + 1], nums[j]]; swapped = true; }
+    }
+    if (!swapped) break;
+  }
+  return nums;
+}
+--- java
+    static int[] solve(int[] nums) {
+        for (int end = nums.length - 1; end > 0; end--) {
+            boolean swapped = false;
+            for (int j = 0; j < end; j++) {
+                if (nums[j] > nums[j + 1]) { int tmp = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = tmp; swapped = true; }
+            }
+            if (!swapped) break;
+        }
+        return nums;
+    }
+=== insertion-sort
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int n = nums.size();
+    for (int i = 1; i < n; i++) {
+        int value = nums[i], j = i - 1;
+        while (j >= 0 && nums[j] > value) {                // shift larger elements of the sorted prefix one step right
+            nums[j + 1] = nums[j];
+            j--;
+        }
+        nums[j + 1] = value;
+    }
+    return nums;
+}
+--- py
+def solve(nums):
+    for i in range(1, len(nums)):
+        value, j = nums[i], i - 1
+        while j >= 0 and nums[j] > value:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = value
+    return nums
+--- js
+function solve(nums) {
+  for (let i = 1; i < nums.length; i++) {
+    const value = nums[i];
+    let j = i - 1;
+    while (j >= 0 && nums[j] > value) { nums[j + 1] = nums[j]; j--; }
+    nums[j + 1] = value;
+  }
+  return nums;
+}
+--- java
+    static int[] solve(int[] nums) {
+        for (int i = 1; i < nums.length; i++) {
+            int value = nums[i], j = i - 1;
+            while (j >= 0 && nums[j] > value) { nums[j + 1] = nums[j]; j--; }
+            nums[j + 1] = value;
+        }
+        return nums;
+    }
+=== quick-sort
+--- cpp
+vector<int> solve(vector<int> nums) {
+    vector<pair<int, int>> pending = {{0, (int)nums.size() - 1}};     // ranges still to sort, so no deep recursion
+    while (!pending.empty()) {
+        auto [lo, hi] = pending.back(); pending.pop_back();
+        if (lo >= hi) continue;
+        int pivot = nums[lo + (hi - lo) / 2];
+        int lt = lo, i = lo, gt = hi;                      // 3-way partition: < pivot | == pivot | > pivot
+        while (i <= gt) {
+            if (nums[i] < pivot) swap(nums[lt++], nums[i++]);
+            else if (nums[i] > pivot) swap(nums[i], nums[gt--]);
+            else i++;
+        }
+        pending.push_back({lo, lt - 1});                   // the equal block is already in place
+        pending.push_back({gt + 1, hi});
+    }
+    return nums;
+}
+--- py
+def solve(nums):
+    pending = [(0, len(nums) - 1)]
+    while pending:
+        lo, hi = pending.pop()
+        if lo >= hi:
+            continue
+        pivot = nums[lo + (hi - lo) // 2]
+        lt, i, gt = lo, lo, hi
+        while i <= gt:
+            if nums[i] < pivot:
+                nums[lt], nums[i] = nums[i], nums[lt]
+                lt += 1
+                i += 1
+            elif nums[i] > pivot:
+                nums[i], nums[gt] = nums[gt], nums[i]
+                gt -= 1
+            else:
+                i += 1
+        pending.append((lo, lt - 1))
+        pending.append((gt + 1, hi))
+    return nums
+--- js
+function solve(nums) {
+  const pending = [[0, nums.length - 1]];
+  while (pending.length) {
+    const [lo, hi] = pending.pop();
+    if (lo >= hi) continue;
+    const pivot = nums[lo + Math.floor((hi - lo) / 2)];
+    let lt = lo, i = lo, gt = hi;
+    while (i <= gt) {
+      if (nums[i] < pivot) { [nums[lt], nums[i]] = [nums[i], nums[lt]]; lt++; i++; }
+      else if (nums[i] > pivot) { [nums[i], nums[gt]] = [nums[gt], nums[i]]; gt--; }
+      else i++;
+    }
+    pending.push([lo, lt - 1]);
+    pending.push([gt + 1, hi]);
+  }
+  return nums;
+}
+--- java
+    static int[] solve(int[] nums) {
+        Deque<int[]> pending = new ArrayDeque<>();
+        pending.push(new int[]{0, nums.length - 1});
+        while (!pending.isEmpty()) {
+            int[] range = pending.pop();
+            int lo = range[0], hi = range[1];
+            if (lo >= hi) continue;
+            int pivot = nums[lo + (hi - lo) / 2];
+            int lt = lo, i = lo, gt = hi;
+            while (i <= gt) {
+                if (nums[i] < pivot) { int t = nums[lt]; nums[lt++] = nums[i]; nums[i++] = t; }
+                else if (nums[i] > pivot) { int t = nums[i]; nums[i] = nums[gt]; nums[gt--] = t; }
+                else i++;
+            }
+            pending.push(new int[]{lo, lt - 1});
+            pending.push(new int[]{gt + 1, hi});
+        }
+        return nums;
+    }
+=== previous-smaller-element
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int n = nums.size();
+    vector<int> out(n), st;                                // st holds an increasing run of candidates (values)
+    for (int i = 0; i < n; i++) {
+        while (!st.empty() && st.back() >= nums[i]) st.pop_back();   // anything not smaller can never be the answer again
+        out[i] = st.empty() ? -1 : st.back();
+        st.push_back(nums[i]);
+    }
+    return out;
+}
+--- py
+def solve(nums):
+    out, stack = [], []
+    for x in nums:
+        while stack and stack[-1] >= x:
+            stack.pop()
+        out.append(stack[-1] if stack else -1)
+        stack.append(x)
+    return out
+--- js
+function solve(nums) {
+  const out = [], stack = [];
+  for (const x of nums) {
+    while (stack.length && stack[stack.length - 1] >= x) stack.pop();
+    out.push(stack.length ? stack[stack.length - 1] : -1);
+    stack.push(x);
+  }
+  return out;
+}
+--- java
+    static int[] solve(int[] nums) {
+        int n = nums.length, top = 0;
+        int[] out = new int[n], stack = new int[n];
+        for (int i = 0; i < n; i++) {
+            while (top > 0 && stack[top - 1] >= nums[i]) top--;
+            out[i] = top == 0 ? -1 : stack[top - 1];
+            stack[top++] = nums[i];
+        }
+        return out;
+    }
+=== print-subarray-with-maximum-sum
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int n = nums.size();
+    long long cur = 0, best = LLONG_MIN;
+    int start = 0, bestStart = 0, bestEnd = 0;
+    for (int i = 0; i < n; i++) {
+        if (cur < 0) { cur = 0; start = i; }               // a negative running sum only hurts: begin a new subarray here
+        cur += nums[i];
+        if (cur > best) { best = cur; bestStart = start; bestEnd = i; }   // strictly greater keeps the earliest and shortest
+    }
+    return vector<int>(nums.begin() + bestStart, nums.begin() + bestEnd + 1);
+}
+--- py
+def solve(nums):
+    cur, best = 0, None
+    start = best_start = best_end = 0
+    for i, x in enumerate(nums):
+        if cur < 0:
+            cur, start = 0, i
+        cur += x
+        if best is None or cur > best:
+            best, best_start, best_end = cur, start, i
+    return nums[best_start:best_end + 1]
+--- js
+function solve(nums) {
+  let cur = 0, best = null, start = 0, bestStart = 0, bestEnd = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (cur < 0) { cur = 0; start = i; }
+    cur += nums[i];
+    if (best === null || cur > best) { best = cur; bestStart = start; bestEnd = i; }
+  }
+  return nums.slice(bestStart, bestEnd + 1);
+}
+--- java
+    static int[] solve(int[] nums) {
+        long cur = 0, best = Long.MIN_VALUE;
+        int start = 0, bestStart = 0, bestEnd = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (cur < 0) { cur = 0; start = i; }
+            cur += nums[i];
+            if (cur > best) { best = cur; bestStart = start; bestEnd = i; }
+        }
+        return Arrays.copyOfRange(nums, bestStart, bestEnd + 1);
+    }

@@ -481,6 +481,12 @@ export const LC_METHODS: Record<string, string> = {
   "populating-next-right-pointers-in-each-node": "connect",
   "steps-by-knight": "minStepToReachTarget",
   "print-longest-increasing-subsequence": "printLIS",
+  "selection-sort": "selectionSort",
+  "bubble-sort": "bubbleSort",
+  "insertion-sort": "insertionSort",
+  "quick-sort": "quickSort",
+  "previous-smaller-element": "prevSmaller",
+  "print-subarray-with-maximum-sum": "maxSumSubarray",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

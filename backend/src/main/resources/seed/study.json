@@ -4533,5 +4533,65 @@
     "approach": "DP from the right gives starts[i]; then rebuild: for need = L down to 1 choose the smallest value among later positions with starts[j] == need that is greater than the last chosen value (earliest index on ties).",
     "time": "O(n^2)",
     "space": "O(n)"
+  },
+  "selection-sort": {
+    "hints": [
+      "After i passes, the first i positions already hold the i smallest values in order.",
+      "Each pass scans the unsorted part for its minimum.",
+      "Swap that minimum into the first unsorted position."
+    ],
+    "approach": "For each position i, find the index of the smallest element in nums[i..] and swap it into place. It makes at most n-1 swaps, but always does about n^2/2 comparisons.",
+    "time": "O(n^2)",
+    "space": "O(1)"
+  },
+  "bubble-sort": {
+    "hints": [
+      "Compare each pair of neighbours and swap when they are out of order.",
+      "After one full pass the largest element is at the end, so the next pass can stop one earlier.",
+      "If a pass makes no swap, nothing is left to fix."
+    ],
+    "approach": "Repeatedly sweep the unsorted prefix, swapping adjacent out-of-order pairs so the largest value bubbles to the end of that prefix; stop early after a pass with no swaps (best case O(n) on sorted input).",
+    "time": "O(n^2)",
+    "space": "O(1)"
+  },
+  "insertion-sort": {
+    "hints": [
+      "Keep the prefix before i sorted.",
+      "Take nums[i] and find where it belongs inside that prefix.",
+      "Shift the larger elements one step right to open the slot."
+    ],
+    "approach": "For each i, hold nums[i] and shift every larger element of the sorted prefix one place right, then drop the value into the gap. Stable, and close to O(n) when the input is nearly sorted.",
+    "time": "O(n^2)",
+    "space": "O(1)"
+  },
+  "quick-sort": {
+    "hints": [
+      "Pick a pivot and put smaller values on its left and larger ones on its right.",
+      "Then sort the two sides on their own.",
+      "With many duplicates, group the values equal to the pivot in the middle so they are never revisited."
+    ],
+    "approach": "3-way (Dutch flag) partition around a middle pivot into < pivot, == pivot and > pivot, then sort the left and right blocks; an explicit range stack avoids deep recursion. Expected O(n log n), and duplicates cost only one pass.",
+    "time": "O(n log n) expected",
+    "space": "O(log n) expected"
+  },
+  "previous-smaller-element": {
+    "hints": [
+      "Scanning left to right, which earlier values can still become an answer?",
+      "If an earlier value is not smaller than the current one, the current one is at least as good for everything to its right.",
+      "Keep a stack of candidates and pop the ones that are not smaller."
+    ],
+    "approach": "Monotonic stack: for each x, pop values >= x (they can never be the nearest smaller value for later elements), the top then is the answer (or -1 if empty); push x. Every value is pushed and popped once.",
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "print-subarray-with-maximum-sum": {
+    "hints": [
+      "Start from Kadane's algorithm for the best sum.",
+      "Remember where the current run started.",
+      "Reset the start whenever the running sum goes negative, and update the best only when strictly greater."
+    ],
+    "approach": "Kadane with indices: keep the running sum and its start; when the sum turns negative restart at the current index; whenever the sum beats the best strictly, record (start, end). Strict comparison keeps the earliest-starting, then shortest, subarray.",
+    "time": "O(n)",
+    "space": "O(1)"
   }
 }
