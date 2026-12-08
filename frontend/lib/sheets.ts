@@ -21,8 +21,8 @@ export const sheetsOf = (tags: readonly string[]): Sheet[] => SHEETS.filter((s) 
 
 /** Topics in the order the sheet shows them (roughly Striver's own order). */
 export const TOPIC_ORDER: readonly string[] = [
-  "array", "matrix", "string", "linked-list", "stack", "backtracking", "binary-search", "greedy", "heap", "trie",
-  "tree", "graph", "dynamic-programming", "math", "bit-manipulation",
+  "array", "string", "linked-list", "math", "bit-manipulation", "matrix", "stack", "backtracking", "binary-search", "greedy",
+  "heap", "trie", "tree", "graph", "dynamic-programming",
 ];
 /** Most specific first: a problem tagged array + backtracking belongs under Backtracking, not Array. */
 const SPECIFICITY: readonly string[] = [

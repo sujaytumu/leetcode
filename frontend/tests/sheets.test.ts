@@ -30,3 +30,8 @@ test("Magic 50 stays exactly 50 problems (nothing gets added to it by new batche
   const snapshot = JSON.parse(readFileSync(new URL("../public/problems-snapshot.json", import.meta.url), "utf8")) as { tags: string[] }[];
   assert.equal(snapshot.filter((p) => p.tags.includes("magic-50")).length, 50);
 });
+
+test("Math and Bit Manipulation are steps 4 and 5, right after Array, String and Linked List", () => {
+  const sorted = ["stack", "bit-manipulation", "matrix", "math", "linked-list", "string", "array", "tree"].sort(compareTopics);
+  assert.deepEqual(sorted, ["array", "string", "linked-list", "math", "bit-manipulation", "matrix", "stack", "tree"]);
+});
