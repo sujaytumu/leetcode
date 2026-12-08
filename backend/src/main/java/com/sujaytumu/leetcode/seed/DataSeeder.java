@@ -10,6 +10,7 @@ import com.sujaytumu.leetcode.problem.TestCase;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +48,8 @@ public class DataSeeder implements ApplicationRunner {
             Map<String, String> starterCode,
             List<SeedTestCase> testCases,
             Integer order) {}
+
+    private static final Set<String> SHEET_TAGS = Set.of("striver-sde", "striver-a2z", "magic-50");
 
     private final ProblemRepository problems;
     private final ObjectMapper objectMapper;
@@ -111,6 +114,18 @@ public class DataSeeder implements ApplicationRunner {
             }
             problems.save(problem);
             inserted++;
+        }
+        // Problems that were dropped from the seed (merged duplicates) stay in an existing database, so they would keep
+        // inflating the sheet counts. Take them off the sheets; nothing is deleted.
+        Set<String> seededSlugs = new HashSet<>();
+        for (SeedProblem item : seed) seededSlugs.add(item.slug());
+        for (String slug : storedOrder.keySet()) {
+            if (seededSlugs.contains(slug)) continue;
+            Set<String> stored = storedTags.getOrDefault(slug, Set.of());
+            if (stored.stream().noneMatch(SHEET_TAGS::contains)) continue;
+            Set<String> kept = new LinkedHashSet<>(stored);
+            kept.removeAll(SHEET_TAGS);
+            problems.findLightBySlug(slug).ifPresent(existing -> existing.setTags(kept));
         }
         log.info("Seeded {} new problem(s); {} total", inserted, problems.count());
     }

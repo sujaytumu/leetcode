@@ -24,3 +24,9 @@ test("Magic 50 is a third sheet with its own pill and links", () => {
   assert.deepEqual(sheetsOf(["array", "striver-a2z", "magic-50"]).map((s) => s.short), ["A2Z", "M50"]);
   assert.equal(topicOf({ tags: ["array", "dynamic-programming", "magic-50"] }), "dynamic-programming");
 });
+
+test("Magic 50 stays exactly 50 problems (nothing gets added to it by new batches)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const snapshot = JSON.parse(readFileSync(new URL("../public/problems-snapshot.json", import.meta.url), "utf8")) as { tags: string[] }[];
+  assert.equal(snapshot.filter((p) => p.tags.includes("magic-50")).length, 50);
+});
