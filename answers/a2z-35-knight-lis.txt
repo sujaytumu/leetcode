@@ -1,0 +1,154 @@
+=== steps-by-knight
+--- cpp
+int solve(int n, int kx, int ky, int tx, int ty) {
+    vector<vector<int>> dist(n + 1, vector<int>(n + 1, -1));
+    queue<pair<int, int>> q;
+    dist[kx][ky] = 0;
+    q.push({kx, ky});
+    const int dx[8] = {1, 2, -1, -2, 1, 2, -1, -2}, dy[8] = {2, 1, 2, 1, -2, -1, -2, -1};
+    while (!q.empty()) {                                   // BFS: every move costs 1, so the first arrival is the shortest
+        auto [x, y] = q.front(); q.pop();
+        if (x == tx && y == ty) return dist[x][y];
+        for (int d = 0; d < 8; d++) {
+            int nx = x + dx[d], ny = y + dy[d];
+            if (nx >= 1 && nx <= n && ny >= 1 && ny <= n && dist[nx][ny] == -1) {
+                dist[nx][ny] = dist[x][y] + 1;
+                q.push({nx, ny});
+            }
+        }
+    }
+    return -1;
+}
+--- py
+def solve(n, kx, ky, tx, ty):
+    from collections import deque
+    dist = {(kx, ky): 0}
+    queue = deque([(kx, ky)])
+    moves = ((1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1))
+    while queue:
+        x, y = queue.popleft()
+        if (x, y) == (tx, ty):
+            return dist[(x, y)]
+        for dx, dy in moves:
+            nx, ny = x + dx, y + dy
+            if 1 <= nx <= n and 1 <= ny <= n and (nx, ny) not in dist:
+                dist[(nx, ny)] = dist[(x, y)] + 1
+                queue.append((nx, ny))
+    return -1
+--- js
+function solve(n, kx, ky, tx, ty) {
+  const dist = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(-1));
+  const queue = [[kx, ky]];
+  dist[kx][ky] = 0;
+  const dx = [1, 2, -1, -2, 1, 2, -1, -2], dy = [2, 1, 2, 1, -2, -1, -2, -1];
+  for (let qi = 0; qi < queue.length; qi++) {
+    const [x, y] = queue[qi];
+    if (x === tx && y === ty) return dist[x][y];
+    for (let d = 0; d < 8; d++) {
+      const nx = x + dx[d], ny = y + dy[d];
+      if (nx >= 1 && nx <= n && ny >= 1 && ny <= n && dist[nx][ny] === -1) { dist[nx][ny] = dist[x][y] + 1; queue.push([nx, ny]); }
+    }
+  }
+  return -1;
+}
+--- java
+    static int solve(int n, int kx, int ky, int tx, int ty) {
+        int[][] dist = new int[n + 1][n + 1];
+        for (int[] row : dist) Arrays.fill(row, -1);
+        Deque<int[]> queue = new ArrayDeque<>();
+        dist[kx][ky] = 0;
+        queue.add(new int[]{kx, ky});
+        int[] dx = {1, 2, -1, -2, 1, 2, -1, -2}, dy = {2, 1, 2, 1, -2, -1, -2, -1};
+        while (!queue.isEmpty()) {
+            int[] cur = queue.poll();
+            int x = cur[0], y = cur[1];
+            if (x == tx && y == ty) return dist[x][y];
+            for (int d = 0; d < 8; d++) {
+                int nx = x + dx[d], ny = y + dy[d];
+                if (nx >= 1 && nx <= n && ny >= 1 && ny <= n && dist[nx][ny] == -1) { dist[nx][ny] = dist[x][y] + 1; queue.add(new int[]{nx, ny}); }
+            }
+        }
+        return -1;
+    }
+=== print-longest-increasing-subsequence
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int n = nums.size(), best = 0;
+    vector<int> starts(n, 1);                              // starts[i] = longest increasing subsequence that begins at i
+    for (int i = n - 1; i >= 0; i--) {
+        for (int j = i + 1; j < n; j++)
+            if (nums[j] > nums[i]) starts[i] = max(starts[i], starts[j] + 1);
+        best = max(best, starts[i]);
+    }
+    vector<int> out;
+    int lastIndex = -1;
+    for (int need = best; need >= 1; need--) {             // take the smallest value that still leaves room for `need` elements
+        int choice = -1;
+        for (int j = lastIndex + 1; j < n; j++) {
+            if (starts[j] != need || (!out.empty() && nums[j] <= out.back())) continue;
+            if (choice == -1 || nums[j] < nums[choice]) choice = j;
+        }
+        out.push_back(nums[choice]);
+        lastIndex = choice;
+    }
+    return out;
+}
+--- py
+def solve(nums):
+    n = len(nums)
+    starts = [1] * n
+    for i in range(n - 1, -1, -1):
+        for j in range(i + 1, n):
+            if nums[j] > nums[i]:
+                starts[i] = max(starts[i], starts[j] + 1)
+    out, last_index = [], -1
+    for need in range(max(starts), 0, -1):
+        choice = -1
+        for j in range(last_index + 1, n):
+            if starts[j] != need or (out and nums[j] <= out[-1]):
+                continue
+            if choice == -1 or nums[j] < nums[choice]:
+                choice = j
+        out.append(nums[choice])
+        last_index = choice
+    return out
+--- js
+function solve(nums) {
+  const n = nums.length, starts = new Array(n).fill(1);
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = i + 1; j < n; j++) if (nums[j] > nums[i]) starts[i] = Math.max(starts[i], starts[j] + 1);
+  const out = [];
+  let lastIndex = -1;
+  for (let need = Math.max(...starts); need >= 1; need--) {
+    let choice = -1;
+    for (let j = lastIndex + 1; j < n; j++) {
+      if (starts[j] !== need || (out.length && nums[j] <= out[out.length - 1])) continue;
+      if (choice === -1 || nums[j] < nums[choice]) choice = j;
+    }
+    out.push(nums[choice]);
+    lastIndex = choice;
+  }
+  return out;
+}
+--- java
+    static int[] solve(int[] nums) {
+        int n = nums.length, best = 0;
+        int[] starts = new int[n];
+        Arrays.fill(starts, 1);
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = i + 1; j < n; j++) if (nums[j] > nums[i]) starts[i] = Math.max(starts[i], starts[j] + 1);
+            best = Math.max(best, starts[i]);
+        }
+        int[] out = new int[best];
+        int count = 0, lastIndex = -1;
+        for (int need = best; need >= 1; need--) {
+            int choice = -1;
+            for (int j = lastIndex + 1; j < n; j++) {
+                if (starts[j] != need || (count > 0 && nums[j] <= out[count - 1])) continue;
+                if (choice == -1 || nums[j] < nums[choice]) choice = j;
+            }
+            out[count++] = nums[choice];
+            lastIndex = choice;
+        }
+        return out;
+    }

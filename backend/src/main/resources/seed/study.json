@@ -4513,5 +4513,25 @@
     "approach": "Walk each level through its next pointers and build the next level's chain with a dummy node: append each left and right child to the tail, then move to the next level.",
     "time": "O(n)",
     "space": "O(1)"
+  },
+  "steps-by-knight": {
+    "hints": [
+      "Every move costs one step, so this is a shortest path with equal weights.",
+      "Treat each square as a node and the eight knight jumps as edges.",
+      "BFS from the start reaches every square in the fewest moves."
+    ],
+    "approach": "Breadth-first search over board squares with the eight knight moves, tracking the distance; stop when the target is dequeued, or return -1 if the queue empties.",
+    "time": "O(n^2)",
+    "space": "O(n^2)"
+  },
+  "print-longest-increasing-subsequence": {
+    "hints": [
+      "Compute, for every index, the longest increasing subsequence that starts there.",
+      "The overall best length L tells how many elements to pick.",
+      "To get the lexicographically smallest one, pick at each step the smallest value that still leaves enough elements after it."
+    ],
+    "approach": "DP from the right gives starts[i]; then rebuild: for need = L down to 1 choose the smallest value among later positions with starts[j] == need that is greater than the last chosen value (earliest index on ties).",
+    "time": "O(n^2)",
+    "space": "O(n)"
   }
 }

@@ -27341,6 +27341,117 @@
     "order": 323
   },
   {
+    "slug": "steps-by-knight",
+    "title": "Steps by Knight",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "graph",
+      "matrix",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "A knight stands on square `(kx, ky)` of an `n x n` chessboard (rows and columns are numbered from 1). A knight moves two squares in one direction and one square sideways (eight possible moves) and must stay on the board. Return the minimum number of moves to reach `(tx, ty)`, or `-1` if it cannot.\n\n### Input\nLine 1: `n`.\nLine 2: `kx`.\nLine 3: `ky`.\nLine 4: `tx`.\nLine 5: `ty`.\n\n### Output\nThe minimum number of moves, or `-1`.\n\n### Constraints\n- `1 <= n <= 50`\n- `1 <= kx, ky, tx, ty <= n`\n\n### Examples\n**Example 1**\n```text\nInput:\n6\n4\n5\n1\n1\n\nOutput:\n3\n```\n\n**Example 2**\n```text\nInput:\n8\n1\n1\n8\n8\n\nOutput:\n6\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int solve(int n, int kx, int ky, int tx, int ty) {\n        // Write your solution here\n        return 0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int n = Integer.parseInt(lines.get(pos++).trim());\n        int kx = Integer.parseInt(lines.get(pos++).trim());\n        int ky = Integer.parseInt(lines.get(pos++).trim());\n        int tx = Integer.parseInt(lines.get(pos++).trim());\n        int ty = Integer.parseInt(lines.get(pos++).trim());\n        int result = solve(n, kx, ky, tx, ty);\n        System.out.println(result);\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(n, kx, ky, tx, ty):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    n = int(lines[pos]); pos += 1\n    kx = int(lines[pos]); pos += 1\n    ky = int(lines[pos]); pos += 1\n    tx = int(lines[pos]); pos += 1\n    ty = int(lines[pos]); pos += 1\n    result = solve(n, kx, ky, tx, ty)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(n, kx, ky, tx, ty) {\n  // Write your solution here\n}\n\nconst n = parseInt(lines[pos++], 10);\nconst kx = parseInt(lines[pos++], 10);\nconst ky = parseInt(lines[pos++], 10);\nconst tx = parseInt(lines[pos++], 10);\nconst ty = parseInt(lines[pos++], 10);\nconst result = solve(n, kx, ky, tx, ty);\nconsole.log(String(result));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint solve(int n, int kx, int ky, int tx, int ty) {\n    // Write your solution here\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int n = stoi(lines[pos++]);\n    int kx = stoi(lines[pos++]);\n    int ky = stoi(lines[pos++]);\n    int tx = stoi(lines[pos++]);\n    int ty = stoi(lines[pos++]);\n    int result = solve(n, kx, ky, tx, ty);\n    cout << result << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "6\n4\n5\n1\n1\n",
+        "expectedOutput": "3\n",
+        "sample": true
+      },
+      {
+        "input": "8\n1\n1\n8\n8\n",
+        "expectedOutput": "6\n",
+        "sample": true
+      },
+      {
+        "input": "1\n1\n1\n1\n1\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "2\n1\n1\n2\n2\n",
+        "expectedOutput": "-1\n",
+        "sample": false
+      },
+      {
+        "input": "3\n2\n2\n1\n1\n",
+        "expectedOutput": "-1\n",
+        "sample": false
+      },
+      {
+        "input": "3\n1\n1\n3\n3\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "4\n1\n1\n4\n4\n",
+        "expectedOutput": "2\n",
+        "sample": false
+      },
+      {
+        "input": "5\n3\n3\n3\n3\n",
+        "expectedOutput": "0\n",
+        "sample": false
+      },
+      {
+        "input": "8\n4\n4\n5\n6\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1\n1\n2\n3\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "6\n2\n4\n6\n3\n",
+        "expectedOutput": "3\n",
+        "sample": false
+      },
+      {
+        "input": "10\n7\n1\n7\n9\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      },
+      {
+        "input": "15\n11\n3\n4\n13\n",
+        "expectedOutput": "7\n",
+        "sample": false
+      },
+      {
+        "input": "25\n14\n10\n3\n3\n",
+        "expectedOutput": "6\n",
+        "sample": false
+      },
+      {
+        "input": "40\n40\n20\n13\n37\n",
+        "expectedOutput": "16\n",
+        "sample": false
+      },
+      {
+        "input": "50\n26\n25\n9\n19\n",
+        "expectedOutput": "9\n",
+        "sample": false
+      },
+      {
+        "input": "50\n15\n19\n5\n43\n",
+        "expectedOutput": "12\n",
+        "sample": false
+      },
+      {
+        "input": "30\n28\n8\n24\n12\n",
+        "expectedOutput": "4\n",
+        "sample": false
+      }
+    ],
+    "order": 324
+  },
+  {
     "slug": "swim-in-rising-water",
     "title": "Swim in Rising Water",
     "difficulty": "HARD",
@@ -27435,7 +27546,7 @@
         "sample": false
       }
     ],
-    "order": 324
+    "order": 325
   },
   {
     "slug": "m-coloring-problem",
@@ -27491,7 +27602,7 @@
         "sample": false
       }
     ],
-    "order": 325
+    "order": 326
   },
   {
     "slug": "strongly-connected-components-kosaraju",
@@ -27597,7 +27708,7 @@
         "sample": false
       }
     ],
-    "order": 326
+    "order": 327
   },
   {
     "slug": "critical-connections-in-a-network",
@@ -27708,7 +27819,7 @@
         "sample": false
       }
     ],
-    "order": 327
+    "order": 328
   },
   {
     "slug": "articulation-point-in-graph",
@@ -27819,7 +27930,7 @@
         "sample": false
       }
     ],
-    "order": 328
+    "order": 329
   },
   {
     "slug": "word-ladder",
@@ -27891,7 +28002,7 @@
         "sample": false
       }
     ],
-    "order": 329
+    "order": 330
   },
   {
     "slug": "making-a-large-island",
@@ -27973,7 +28084,7 @@
         "sample": false
       }
     ],
-    "order": 330
+    "order": 331
   },
   {
     "slug": "alien-dictionary",
@@ -28049,7 +28160,7 @@
         "sample": false
       }
     ],
-    "order": 331
+    "order": 332
   },
   {
     "slug": "word-ladder-ii",
@@ -28110,7 +28221,7 @@
         "sample": false
       }
     ],
-    "order": 332
+    "order": 333
   },
   {
     "slug": "number-of-islands-ii",
@@ -28171,7 +28282,7 @@
         "sample": false
       }
     ],
-    "order": 333
+    "order": 334
   },
   {
     "slug": "best-time-to-buy-and-sell-stock",
@@ -28268,7 +28379,7 @@
         "sample": false
       }
     ],
-    "order": 334
+    "order": 335
   },
   {
     "slug": "climbing-stairs",
@@ -28369,7 +28480,7 @@
         "sample": false
       }
     ],
-    "order": 335
+    "order": 336
   },
   {
     "slug": "min-cost-climbing-stairs",
@@ -28458,7 +28569,7 @@
         "sample": false
       }
     ],
-    "order": 336
+    "order": 337
   },
   {
     "slug": "counting-bits",
@@ -28537,7 +28648,7 @@
         "sample": false
       }
     ],
-    "order": 337
+    "order": 338
   },
   {
     "slug": "is-subsequence",
@@ -28632,7 +28743,7 @@
         "sample": false
       }
     ],
-    "order": 338
+    "order": 339
   },
   {
     "slug": "pascals-triangle",
@@ -28728,7 +28839,7 @@
         "sample": false
       }
     ],
-    "order": 339
+    "order": 340
   },
   {
     "slug": "frog-jump",
@@ -28793,7 +28904,7 @@
         "sample": false
       }
     ],
-    "order": 340
+    "order": 341
   },
   {
     "slug": "maximum-subarray",
@@ -28890,7 +29001,7 @@
         "sample": false
       }
     ],
-    "order": 341
+    "order": 342
   },
   {
     "slug": "coin-change",
@@ -28986,7 +29097,7 @@
         "sample": false
       }
     ],
-    "order": 342
+    "order": 343
   },
   {
     "slug": "house-robber",
@@ -29077,7 +29188,7 @@
         "sample": false
       }
     ],
-    "order": 343
+    "order": 344
   },
   {
     "slug": "longest-increasing-subsequence",
@@ -29165,7 +29276,7 @@
         "sample": false
       }
     ],
-    "order": 344
+    "order": 345
   },
   {
     "slug": "jump-game",
@@ -29262,7 +29373,7 @@
         "sample": false
       }
     ],
-    "order": 345
+    "order": 346
   },
   {
     "slug": "unique-paths",
@@ -29363,7 +29474,7 @@
         "sample": false
       }
     ],
-    "order": 346
+    "order": 347
   },
   {
     "slug": "maximum-product-subarray",
@@ -29454,7 +29565,7 @@
         "sample": false
       }
     ],
-    "order": 347
+    "order": 348
   },
   {
     "slug": "longest-palindromic-substring-length",
@@ -29550,7 +29661,7 @@
         "sample": false
       }
     ],
-    "order": 348
+    "order": 349
   },
   {
     "slug": "longest-common-subsequence",
@@ -29642,7 +29753,7 @@
         "sample": false
       }
     ],
-    "order": 349
+    "order": 350
   },
   {
     "slug": "partition-equal-subset-sum",
@@ -29733,7 +29844,7 @@
         "sample": false
       }
     ],
-    "order": 350
+    "order": 351
   },
   {
     "slug": "maximal-square",
@@ -29827,7 +29938,7 @@
         "sample": false
       }
     ],
-    "order": 351
+    "order": 352
   },
   {
     "slug": "decode-ways",
@@ -29926,7 +30037,7 @@
         "sample": false
       }
     ],
-    "order": 352
+    "order": 353
   },
   {
     "slug": "unique-paths-ii",
@@ -30016,7 +30127,7 @@
         "sample": false
       }
     ],
-    "order": 353
+    "order": 354
   },
   {
     "slug": "house-robber-ii",
@@ -30111,7 +30222,7 @@
         "sample": false
       }
     ],
-    "order": 354
+    "order": 355
   },
   {
     "slug": "jump-game-ii",
@@ -30202,7 +30313,7 @@
         "sample": false
       }
     ],
-    "order": 355
+    "order": 356
   },
   {
     "slug": "minimum-path-sum",
@@ -30297,7 +30408,7 @@
         "sample": false
       }
     ],
-    "order": 356
+    "order": 357
   },
   {
     "slug": "word-break",
@@ -30419,7 +30530,7 @@
         "sample": false
       }
     ],
-    "order": 357
+    "order": 358
   },
   {
     "slug": "palindromic-substrings",
@@ -30534,7 +30645,7 @@
         "sample": false
       }
     ],
-    "order": 358
+    "order": 359
   },
   {
     "slug": "target-sum",
@@ -30629,7 +30740,7 @@
         "sample": false
       }
     ],
-    "order": 359
+    "order": 360
   },
   {
     "slug": "delete-and-earn",
@@ -30733,7 +30844,7 @@
         "sample": false
       }
     ],
-    "order": 360
+    "order": 361
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
@@ -30838,7 +30949,7 @@
         "sample": false
       }
     ],
-    "order": 361
+    "order": 362
   },
   {
     "slug": "minimum-falling-path-sum",
@@ -30928,7 +31039,7 @@
         "sample": false
       }
     ],
-    "order": 362
+    "order": 363
   },
   {
     "slug": "integer-break",
@@ -31037,7 +31148,7 @@
         "sample": false
       }
     ],
-    "order": 363
+    "order": 364
   },
   {
     "slug": "coin-change-ii",
@@ -31137,7 +31248,7 @@
         "sample": false
       }
     ],
-    "order": 364
+    "order": 365
   },
   {
     "slug": "maximum-sum-circular-subarray",
@@ -31236,7 +31347,7 @@
         "sample": false
       }
     ],
-    "order": 365
+    "order": 366
   },
   {
     "slug": "zero-one-knapsack",
@@ -31327,7 +31438,7 @@
         "sample": false
       }
     ],
-    "order": 366
+    "order": 367
   },
   {
     "slug": "rod-cutting",
@@ -31408,7 +31519,7 @@
         "sample": false
       }
     ],
-    "order": 367
+    "order": 368
   },
   {
     "slug": "longest-palindromic-subsequence",
@@ -31509,7 +31620,7 @@
         "sample": false
       }
     ],
-    "order": 368
+    "order": 369
   },
   {
     "slug": "subset-sum-equal-to-target",
@@ -31600,7 +31711,7 @@
         "sample": false
       }
     ],
-    "order": 369
+    "order": 370
   },
   {
     "slug": "longest-common-substring",
@@ -31681,7 +31792,7 @@
         "sample": false
       }
     ],
-    "order": 370
+    "order": 371
   },
   {
     "slug": "maximum-sum-increasing-subsequence",
@@ -31772,7 +31883,7 @@
         "sample": false
       }
     ],
-    "order": 371
+    "order": 372
   },
   {
     "slug": "longest-bitonic-subsequence",
@@ -31863,7 +31974,7 @@
         "sample": false
       }
     ],
-    "order": 372
+    "order": 373
   },
   {
     "slug": "number-of-longest-increasing-subsequences",
@@ -31949,7 +32060,7 @@
         "sample": false
       }
     ],
-    "order": 373
+    "order": 374
   },
   {
     "slug": "unbounded-knapsack",
@@ -32029,7 +32140,7 @@
         "sample": false
       }
     ],
-    "order": 374
+    "order": 375
   },
   {
     "slug": "ninja-training",
@@ -32089,7 +32200,7 @@
         "sample": false
       }
     ],
-    "order": 375
+    "order": 376
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
@@ -32150,7 +32261,7 @@
         "sample": false
       }
     ],
-    "order": 376
+    "order": 377
   },
   {
     "slug": "triangle",
@@ -32215,7 +32326,7 @@
         "sample": false
       }
     ],
-    "order": 377
+    "order": 378
   },
   {
     "slug": "minimum-subset-sum-difference",
@@ -32285,7 +32396,7 @@
         "sample": false
       }
     ],
-    "order": 378
+    "order": 379
   },
   {
     "slug": "count-partitions-with-given-difference",
@@ -32350,7 +32461,7 @@
         "sample": false
       }
     ],
-    "order": 379
+    "order": 380
   },
   {
     "slug": "minimum-number-of-deletions-and-insertions",
@@ -32426,7 +32537,7 @@
         "sample": false
       }
     ],
-    "order": 380
+    "order": 381
   },
   {
     "slug": "longest-string-chain",
@@ -32493,7 +32604,7 @@
         "sample": false
       }
     ],
-    "order": 381
+    "order": 382
   },
   {
     "slug": "largest-divisible-subset",
@@ -32564,7 +32675,7 @@
         "sample": false
       }
     ],
-    "order": 382
+    "order": 383
   },
   {
     "slug": "partition-array-for-maximum-sum",
@@ -32635,7 +32746,7 @@
         "sample": false
       }
     ],
-    "order": 383
+    "order": 384
   },
   {
     "slug": "count-square-submatrices-with-all-ones",
@@ -32706,7 +32817,7 @@
         "sample": false
       }
     ],
-    "order": 384
+    "order": 385
   },
   {
     "slug": "valid-parenthesis-string",
@@ -32828,7 +32939,7 @@
         "sample": false
       }
     ],
-    "order": 385
+    "order": 386
   },
   {
     "slug": "frog-jump-with-k-distance",
@@ -32914,7 +33025,7 @@
         "sample": false
       }
     ],
-    "order": 386
+    "order": 387
   },
   {
     "slug": "minimum-difference-subset-sum",
@@ -33000,7 +33111,7 @@
         "sample": false
       }
     ],
-    "order": 387
+    "order": 388
   },
   {
     "slug": "ones-and-zeroes",
@@ -33060,7 +33171,7 @@
         "sample": false
       }
     ],
-    "order": 388
+    "order": 389
   },
   {
     "slug": "maximum-length-of-repeated-subarray",
@@ -33120,7 +33231,113 @@
         "sample": false
       }
     ],
-    "order": 389
+    "order": 390
+  },
+  {
+    "slug": "print-longest-increasing-subsequence",
+    "title": "Print the Longest Increasing Subsequence",
+    "difficulty": "MEDIUM",
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "striver-sde",
+      "striver-a2z"
+    ],
+    "description": "Return an actual longest strictly increasing subsequence of `nums` (not just its length). Several can exist, so return the **lexicographically smallest** one: compare them value by value, and the first difference decides.\n\n### Input\nLine 1: `n`.\nLine 2: `n` space-separated integers.\n\n### Output\nThe subsequence, space separated.\n\n### Constraints\n- `1 <= n <= 1000`\n- `1 <= nums[i] <= 1000`\n\n### Examples\n**Example 1**\n```text\nInput:\n8\n10 9 2 5 3 7 101 18\n\nOutput:\n2 3 7 18\n```\n\n**Example 2**\n```text\nInput:\n6\n0 1 0 3 2 3\n\nOutput:\n0 1 2 3\n```\n",
+    "starterCode": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    static int[] solve(int[] nums) {\n        // Write your solution here\n        return new int[0];\n    }\n\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        List<String> lines = new ArrayList<>();\n        String line;\n        while ((line = br.readLine()) != null) lines.add(line);\n        int pos = 0;\n        int numsLen = Integer.parseInt(lines.get(pos++).trim());\n        int[] nums = new int[numsLen];\n        if (numsLen > 0) {\n            StringTokenizer st = new StringTokenizer(lines.get(pos));\n            for (int i = 0; i < numsLen; i++) nums[i] = Integer.parseInt(st.nextToken());\n        }\n        pos++;\n        int[] result = solve(nums);\n        System.out.println(Arrays.stream(result).mapToObj(String::valueOf).collect(Collectors.joining(\" \")));\n    }\n}\n",
+      "python": "import sys\n\n\ndef solve(nums):\n    # Write your solution here\n    pass\n\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    pos = 0\n    nums_len = int(lines[pos]); pos += 1\n    nums = list(map(int, lines[pos].split())) if nums_len > 0 else []; pos += 1\n    result = solve(nums)\n    print(\" \".join(map(str, result)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "javascript": "const lines = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\").map((l) => l.replace(/\\r$/, \"\"));\nlet pos = 0;\n\nfunction solve(nums) {\n  // Write your solution here\n}\n\nconst numsLen = parseInt(lines[pos++], 10);\nconst nums = numsLen > 0 ? lines[pos].trim().split(/\\s+/).map(Number) : [];\npos++;\nconst result = solve(nums);\nconsole.log(result.join(\" \"));\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> solve(vector<int> nums) {\n    // Write your solution here\n    return {};\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    vector<string> lines;\n    string line;\n    while (getline(cin, line)) {\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        lines.push_back(line);\n    }\n    size_t pos = 0;\n    int numsLen = stoi(lines[pos++]);\n    vector<int> nums(numsLen);\n    if (numsLen > 0) {\n        istringstream iss(lines[pos]);\n        for (auto &v : nums) iss >> v;\n    }\n    pos++;\n    vector<int> result = solve(nums);\n    for (size_t i = 0; i < result.size(); i++) {\n        if (i) cout << \" \";\n        cout << result[i];\n    }\n    cout << \"\\n\";\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "input": "8\n10 9 2 5 3 7 101 18\n",
+        "expectedOutput": "2 3 7 18\n",
+        "sample": true
+      },
+      {
+        "input": "6\n0 1 0 3 2 3\n",
+        "expectedOutput": "0 1 2 3\n",
+        "sample": true
+      },
+      {
+        "input": "4\n7 7 7 7\n",
+        "expectedOutput": "7\n",
+        "sample": false
+      },
+      {
+        "input": "1\n1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n5 4 3 2 1\n",
+        "expectedOutput": "1\n",
+        "sample": false
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "expectedOutput": "1 2 3 4 5\n",
+        "sample": false
+      },
+      {
+        "input": "3\n3 1 2\n",
+        "expectedOutput": "1 2\n",
+        "sample": false
+      },
+      {
+        "input": "7\n2 1 3 2 4 3 5\n",
+        "expectedOutput": "1 2 3 5\n",
+        "sample": false
+      },
+      {
+        "input": "6\n4 10 4 3 8 9\n",
+        "expectedOutput": "3 8 9\n",
+        "sample": false
+      },
+      {
+        "input": "10\n13 5 20 6 7 12 4 6 7 11\n",
+        "expectedOutput": "4 6 7 11\n",
+        "sample": false
+      },
+      {
+        "input": "20\n8 2 3 16 19 19 13 8 11 23 19 16 23 13 29 21 1 28 15 17\n",
+        "expectedOutput": "2 3 8 11 13 15 17\n",
+        "sample": false
+      },
+      {
+        "input": "40\n8 15 41 43 33 42 24 33 41 34 33 22 25 27 29 7 40 21 25 28 12 29 2 1 5 47 41 21 3 29 27 10 13 9 29 25 23 19 12 9\n",
+        "expectedOutput": "8 15 22 25 27 28 29 41\n",
+        "sample": false
+      },
+      {
+        "input": "80\n19 11 87 60 65 70 87 41 100 53 32 95 26 73 49 35 36 5 89 28 57 19 48 15 59 14 24 73 74 18 50 90 72 45 88 79 48 91 38 59 22 11 3 62 24 64 72 37 73 87 32 10 84 8 31 79 68 35 33 95 35 47 24 85 90 31 54 62 74 17 49 12 46 21 57 4 39 51 5 34\n",
+        "expectedOutput": "11 26 35 36 45 48 59 62 64 72 73 79 85 90\n",
+        "sample": false
+      },
+      {
+        "input": "200\n166 177 11 268 157 219 209 90 276 269 214 78 178 203 140 256 10 137 126 237 288 66 263 217 209 182 236 112 59 83 253 271 95 170 231 115 60 294 148 192 38 145 159 63 207 77 96 217 16 3 45 291 214 135 16 30 10 18 49 184 234 13 62 295 163 298 151 159 129 88 268 178 136 258 184 106 276 18 118 273 289 76 171 65 215 114 295 265 293 237 275 52 293 176 158 103 100 121 69 80 153 122 71 165 60 251 111 289 81 65 45 96 251 238 251 44 201 126 278 51 142 85 104 112 204 36 259 270 148 124 56 199 180 71 57 104 76 209 69 1 32 186 101 51 208 240 179 26 178 207 224 270 15 120 232 248 79 274 259 168 179 14 119 289 77 171 248 32 5 274 87 143 216 27 19 172 253 114 22 231 69 198 180 168 299 80 30 41 117 242 142 100 78 114 96 187 116 11 291 172\n",
+        "expectedOutput": "3 10 18 49 62 65 69 71 81 85 104 112 124 180 186 207 224 232 248 259 274 291\n",
+        "sample": false
+      },
+      {
+        "input": "500\n387 707 394 412 657 801 257 50 524 429 314 781 662 370 61 412 603 619 964 312 232 277 301 242 362 502 594 921 403 388 497 136 4 93 523 401 21 326 449 900 684 176 653 919 853 592 34 812 287 975 351 236 404 447 145 749 938 169 796 615 408 294 16 635 105 732 480 101 211 531 929 288 483 347 807 87 18 283 953 805 359 943 24 3 17 480 242 63 609 320 66 755 869 847 783 718 803 249 797 918 595 201 55 686 215 120 160 639 565 761 224 570 566 367 928 191 677 58 363 149 551 183 488 86 840 105 532 406 115 904 587 213 120 142 30 482 182 912 491 919 577 843 590 717 887 531 44 831 62 304 872 148 987 717 559 206 716 292 61 692 55 971 240 347 169 507 282 714 501 350 985 738 175 678 436 355 120 470 177 842 221 889 442 878 410 679 756 248 331 51 931 243 137 64 482 542 250 791 267 580 105 276 800 653 793 328 923 450 457 288 328 888 277 20 919 86 341 585 173 525 115 584 356 930 293 462 264 370 194 457 18 238 207 350 511 240 666 124 399 885 589 265 232 865 744 224 808 7 131 601 951 769 524 238 10 21 98 338 770 595 903 268 386 595 591 188 179 297 82 308 860 286 274 596 856 438 721 543 683 828 669 351 518 123 222 974 157 234 937 222 965 62 35 220 950 96 239 981 209 761 262 457 730 555 631 864 794 163 321 233 256 732 702 902 746 294 105 923 354 942 561 413 918 601 210 410 33 230 390 153 37 19 20 913 982 644 856 991 620 51 240 529 199 388 145 434 949 323 332 645 583 539 273 620 993 486 300 22 122 974 434 755 549 216 946 227 381 517 276 360 930 371 82 875 508 59 349 601 652 109 627 232 146 584 912 438 827 392 27 818 375 709 427 260 516 518 723 302 689 404 601 605 347 249 803 591 174 867 14 94 915 574 400 260 759 622 853 853 536 190 674 568 780 117 966 403 405 786 896 107 75 954 18 834 589 704 2 151 166 684 139 908 731 230 83 578 186 34 116 480 308 497 635 635 132 423 951 100 364 246 570 734 534 336 938 753 224 776 957 595 625 673 243 524 266 963 725 695 204 372 207 644 136 174 28 210 104 106 793 240 899 296 480 287 701 949 775 925 784 241\n",
+        "expectedOutput": "4 16 18 24 55 58 86 105 115 120 142 148 169 175 177 221 243 250 267 276 277 293 297 308 321 323 332 360 371 375 427 516 518 601 605 622 674 684 731 734 753 776 793 899 925\n",
+        "sample": false
+      },
+      {
+        "input": "1000\n322 201 756 594 591 550 541 361 827 223 44 49 650 130 982 468 565 375 271 23 143 5 615 798 90 274 292 275 110 503 809 166 698 378 419 658 161 924 921 130 966 463 603 910 445 934 518 927 931 239 766 681 5 867 469 171 367 25 800 44 159 339 324 786 538 994 763 214 346 760 693 974 847 541 817 744 938 437 867 542 404 876 637 518 215 659 327 369 648 979 551 281 86 392 234 784 879 814 576 757 991 554 144 747 530 629 594 132 158 775 386 461 660 77 367 56 248 786 485 612 524 894 600 285 111 468 909 745 347 781 789 23 436 290 936 926 884 354 369 79 25 42 546 411 289 558 692 784 19 389 399 237 866 207 981 195 39 402 459 280 890 752 626 770 400 60 706 709 796 824 883 537 696 868 438 551 317 21 525 614 812 261 757 622 129 118 384 464 347 931 363 489 213 283 473 392 300 233 46 800 159 837 533 925 73 103 555 27 521 765 944 253 863 241 946 914 68 256 677 779 907 365 879 70 811 244 190 862 668 724 617 296 852 814 813 627 180 115 921 197 202 303 447 941 799 248 710 527 190 670 929 455 110 112 691 949 830 604 60 8 134 300 472 532 207 153 440 411 51 77 233 36 911 450 652 612 912 507 446 344 129 53 102 242 851 893 402 461 361 542 200 253 93 37 826 675 711 501 441 398 834 78 277 45 488 224 16 107 533 466 480 228 795 329 881 837 628 659 617 346 319 32 79 514 224 794 857 816 35 697 759 947 559 114 982 894 17 11 255 527 114 14 969 289 137 969 253 945 47 462 109 766 790 985 533 156 356 28 974 115 438 991 688 87 98 925 418 803 541 810 697 849 960 417 306 158 371 245 590 450 390 921 973 19 934 390 442 774 544 970 492 256 762 563 963 386 62 805 108 187 623 919 536 91 415 111 740 573 943 920 314 879 612 159 337 971 796 290 456 822 258 625 181 937 592 834 296 929 590 127 338 92 981 676 538 659 835 145 900 561 12 175 707 410 299 354 932 606 699 698 880 210 444 341 375 337 703 722 239 659 743 225 970 565 254 808 545 228 41 99 346 162 293 788 472 831 123 55 188 675 260 936 458 723 403 239 320 696 283 125 118 8 628 538 690 56 604 65 801 614 735 127 245 10 99 619 438 697 26 649 876 334 514 665 626 302 396 85 259 857 575 808 438 548 274 740 978 858 447 232 802 746 77 526 631 611 664 991 895 466 564 292 271 991 785 513 722 882 972 106 415 403 263 830 676 818 543 990 924 14 127 883 294 258 108 67 751 380 395 231 608 103 612 623 135 649 840 840 243 694 317 641 156 902 488 967 343 993 410 958 842 653 264 818 339 392 342 102 899 387 590 666 924 957 458 546 242 339 320 958 728 892 833 654 726 127 620 4 750 759 123 581 732 93 993 851 640 399 421 986 812 482 389 864 743 54 404 185 607 2 958 113 955 195 893 728 859 410 848 503 995 289 308 120 593 67 506 914 431 213 934 195 258 182 17 85 652 788 558 630 181 14 312 418 722 813 532 991 74 931 10 684 619 293 743 261 515 318 191 228 34 106 434 971 346 974 958 943 840 297 740 742 874 220 876 757 709 772 725 936 887 456 342 850 40 946 988 612 795 458 177 228 937 831 906 196 852 384 289 668 735 325 325 149 301 909 773 325 319 361 714 52 785 181 867 532 666 145 609 420 990 11 204 645 517 784 826 748 420 617 335 655 322 425 558 669 617 894 887 161 497 780 638 445 681 426 420 839 32 22 419 726 591 428 121 909 803 415 845 314 347 177 611 149 48 757 754 543 558 407 42 389 960 384 570 704 832 997 653 983 364 613 685 531 418 392 878 699 338 1000 944 774 984 98 427 225 493 900 471 723 794 824 367 499 390 912 643 110 972 494 782 831 886 960 537 742 208 707 424 815 641 77 153 277 36 207 627 877 358 329 233 278 867 989 473 268 228 472 169 502 1000 423 623 187 386 727 376 751 653 360 830 240 751 999 336 7 490 252 269 555 19 96 351 328 800 16 744 663 835 778 574 400 404 621 583 229 820 537 759 71 153 989 250 684 74 601 988 33 701 936 380 837 471 473 528 139 737 210 874 789 999 345 465 794 312 367 603 175 239 329 533 421 298 367 191 942 140 355 198 554 881 534 578 325 776 677 69 323 662 74 135 435 142 309 882 803 692 721 494 902 935 682 221 880 417 136 719 383 794 336 710 89 671 897 511 556 901 974 811 449 584 913 22 376 808 112 210 990 680 907\n",
+        "expectedOutput": "44 49 90 110 130 159 214 215 234 248 285 290 354 369 389 399 400 438 440 446 461 466 480 514 527 533 541 544 563 573 590 604 614 619 626 631 641 653 654 726 728 740 742 757 772 773 774 782 815 830 835 837 874 881 882 897 901 913 990\n",
+        "sample": false
+      },
+      {
+        "input": "1000\n3 28 7 29 19 25 2 36 34 13 25 34 19 30 22 22 34 6 22 15 34 22 33 18 35 24 39 26 6 26 28 30 1 23 40 17 16 35 19 13 24 6 6 33 2 39 5 3 33 14 13 25 37 26 31 32 22 12 24 16 9 4 32 36 29 4 11 31 7 8 13 5 29 16 8 21 28 38 24 35 30 10 33 10 25 5 5 27 19 26 22 10 33 34 21 13 36 3 21 6 24 10 38 6 29 20 3 26 11 31 22 3 1 37 23 16 40 14 15 27 29 36 38 7 3 31 10 2 12 18 21 35 16 15 34 14 39 30 11 27 8 11 40 32 38 2 17 15 35 14 15 6 38 21 29 7 25 19 18 15 1 14 35 38 38 40 3 7 7 36 10 15 12 7 13 15 40 39 26 38 4 21 8 24 29 11 14 35 29 40 32 39 12 36 24 33 2 31 8 24 17 38 19 11 1 2 6 21 4 5 4 8 9 9 39 15 28 35 28 34 29 23 18 10 29 35 14 7 34 34 10 16 31 35 4 20 8 10 7 40 25 35 6 19 21 29 1 17 31 16 38 5 8 27 33 23 21 7 17 4 31 11 21 14 34 3 12 1 19 30 10 3 33 4 36 4 26 27 21 23 25 25 38 11 4 25 31 6 36 17 35 25 8 1 19 7 9 11 16 13 30 9 6 32 4 7 21 39 3 33 19 39 20 12 35 14 4 5 10 6 27 28 4 35 5 2 36 33 17 33 28 28 33 38 11 37 20 25 29 1 16 34 33 17 12 39 11 2 17 32 21 24 7 14 5 14 18 30 15 11 23 35 32 2 23 23 33 12 3 1 16 32 39 1 26 4 4 15 24 20 30 23 40 1 14 35 9 22 2 5 1 32 6 34 22 10 32 32 17 9 32 2 37 29 8 33 10 33 5 23 18 3 22 18 12 2 1 17 39 40 30 20 32 25 35 8 34 10 14 7 14 13 21 6 7 34 24 15 5 18 30 10 40 21 19 30 4 30 16 34 26 21 28 22 35 13 24 9 19 25 32 29 31 25 29 16 2 24 23 20 12 24 19 20 3 18 7 22 7 14 34 18 24 14 4 2 3 31 26 35 27 16 40 38 20 18 21 8 19 29 6 11 30 8 8 3 39 31 7 23 20 15 36 1 22 4 38 6 8 34 31 3 4 18 3 2 18 28 33 18 13 35 20 7 14 39 13 40 18 39 32 5 13 7 39 21 7 13 1 4 7 7 28 39 13 19 15 15 5 34 13 33 30 29 17 36 21 14 39 4 15 32 4 13 23 34 34 14 23 28 35 24 15 8 25 39 34 7 23 16 13 16 32 32 22 2 24 11 22 39 9 17 6 34 24 33 15 7 25 17 4 25 22 14 16 36 23 15 33 18 15 3 24 35 26 8 19 33 5 16 39 22 13 29 4 38 23 33 21 25 16 35 28 2 31 15 30 37 7 2 10 5 10 13 35 21 25 35 21 8 9 33 4 20 34 12 12 18 19 7 6 37 33 29 13 34 20 17 11 33 32 4 19 9 14 31 37 16 37 38 5 11 22 39 36 20 30 23 7 30 29 21 26 15 2 13 29 19 28 21 1 5 21 28 30 9 9 11 19 27 9 9 26 26 38 37 25 31 10 31 39 12 28 24 26 36 6 33 39 19 34 10 40 10 9 6 33 35 7 25 11 40 3 11 29 23 14 34 5 5 30 23 11 40 18 11 8 30 21 15 4 1 36 2 27 20 23 33 22 18 4 11 16 14 15 21 13 34 6 5 22 36 10 34 35 3 33 9 19 26 23 40 35 4 24 24 31 15 17 36 21 26 24 1 31 8 12 1 36 2 26 26 4 30 20 14 2 19 18 40 22 10 26 8 26 38 27 37 29 13 21 19 40 21 22 19 36 28 23 27 22 7 35 7 18 31 33 34 6 6 14 29 5 17 21 5 23 40 13 39 11 3 30 11 8 34 30 33 34 39 6 7 8 25 37 6 36 10 10 8 32 37 31 36 5 39 28 13 15 15 26 4 14 25 16 11 5 39 11 30 6 14 7 32 31 24 5 18 32 34 33 20 35 32 25 29 32 17 16 20 1 13 23 29 35 32 24 35 26 6 25 32 30 25 35 2 5 32 24 22 12 24 2 4 35 9 16 13 27 21 25 30 5 5 19 30 13 11 23 7 17 29 15 40 29 8 14 30 23 2 35 28 9 12 15 24 33 9 20 30 21 31 29 37 17 14 21 7 9 12\n",
+        "expectedOutput": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 33 34 36 37 39 40\n",
+        "sample": false
+      }
+    ],
+    "order": 391
   },
   {
     "slug": "edit-distance",
@@ -33217,7 +33434,7 @@
         "sample": false
       }
     ],
-    "order": 390
+    "order": 392
   },
   {
     "slug": "longest-valid-parentheses",
@@ -33322,7 +33539,7 @@
         "sample": false
       }
     ],
-    "order": 391
+    "order": 393
   },
   {
     "slug": "split-array-largest-sum",
@@ -33409,7 +33626,7 @@
         "sample": false
       }
     ],
-    "order": 392
+    "order": 394
   },
   {
     "slug": "distinct-subsequences",
@@ -33519,7 +33736,7 @@
         "sample": false
       }
     ],
-    "order": 393
+    "order": 395
   },
   {
     "slug": "regular-expression-matching",
@@ -33658,7 +33875,7 @@
         "sample": false
       }
     ],
-    "order": 394
+    "order": 396
   },
   {
     "slug": "burst-balloons",
@@ -33758,7 +33975,7 @@
         "sample": false
       }
     ],
-    "order": 395
+    "order": 397
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iii",
@@ -33858,7 +34075,7 @@
         "sample": false
       }
     ],
-    "order": 396
+    "order": 398
   },
   {
     "slug": "interleaving-string",
@@ -33977,7 +34194,7 @@
         "sample": false
       }
     ],
-    "order": 397
+    "order": 399
   },
   {
     "slug": "wildcard-matching",
@@ -34137,7 +34354,7 @@
         "sample": false
       }
     ],
-    "order": 398
+    "order": 400
   },
   {
     "slug": "maximal-rectangle",
@@ -34235,7 +34452,7 @@
         "sample": false
       }
     ],
-    "order": 399
+    "order": 401
   },
   {
     "slug": "matrix-chain-multiplication",
@@ -34321,7 +34538,7 @@
         "sample": false
       }
     ],
-    "order": 400
+    "order": 402
   },
   {
     "slug": "palindrome-partitioning-ii",
@@ -34432,7 +34649,7 @@
         "sample": false
       }
     ],
-    "order": 401
+    "order": 403
   },
   {
     "slug": "egg-dropping-puzzle",
@@ -34554,7 +34771,7 @@
         "sample": false
       }
     ],
-    "order": 402
+    "order": 404
   },
   {
     "slug": "maximum-profit-in-job-scheduling",
@@ -34636,7 +34853,7 @@
         "sample": false
       }
     ],
-    "order": 403
+    "order": 405
   },
   {
     "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
@@ -34727,7 +34944,7 @@
         "sample": false
       }
     ],
-    "order": 404
+    "order": 406
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-iv",
@@ -34792,7 +35009,7 @@
         "sample": false
       }
     ],
-    "order": 405
+    "order": 407
   },
   {
     "slug": "minimum-cost-to-cut-a-stick",
@@ -34852,7 +35069,7 @@
         "sample": false
       }
     ],
-    "order": 406
+    "order": 408
   },
   {
     "slug": "cherry-pickup-ii",
@@ -34923,7 +35140,7 @@
         "sample": false
       }
     ],
-    "order": 407
+    "order": 409
   },
   {
     "slug": "shortest-common-supersequence",
@@ -34999,7 +35216,7 @@
         "sample": false
       }
     ],
-    "order": 408
+    "order": 410
   },
   {
     "slug": "boolean-parenthesization",
@@ -35090,7 +35307,7 @@
         "sample": false
       }
     ],
-    "order": 409
+    "order": 411
   },
   {
     "slug": "cherry-pickup",
@@ -35186,7 +35403,7 @@
         "sample": false
       }
     ],
-    "order": 410
+    "order": 412
   },
   {
     "slug": "count-palindromic-subsequences",
@@ -35261,7 +35478,7 @@
         "sample": false
       }
     ],
-    "order": 411
+    "order": 413
   },
   {
     "slug": "assign-cookies",
@@ -35357,7 +35574,7 @@
         "sample": false
       }
     ],
-    "order": 412
+    "order": 414
   },
   {
     "slug": "can-place-flowers",
@@ -35456,7 +35673,7 @@
         "sample": false
       }
     ],
-    "order": 413
+    "order": 415
   },
   {
     "slug": "lemonade-change",
@@ -35581,7 +35798,7 @@
         "sample": false
       }
     ],
-    "order": 414
+    "order": 416
   },
   {
     "slug": "minimum-number-of-coins",
@@ -35682,7 +35899,7 @@
         "sample": false
       }
     ],
-    "order": 415
+    "order": 417
   },
   {
     "slug": "shortest-job-first",
@@ -35747,7 +35964,7 @@
         "sample": false
       }
     ],
-    "order": 416
+    "order": 418
   },
   {
     "slug": "maximum-units-on-a-truck",
@@ -35802,7 +36019,7 @@
         "sample": false
       }
     ],
-    "order": 417
+    "order": 419
   },
   {
     "slug": "container-with-most-water",
@@ -35893,7 +36110,7 @@
         "sample": false
       }
     ],
-    "order": 418
+    "order": 420
   },
   {
     "slug": "gas-station",
@@ -35977,7 +36194,7 @@
         "sample": false
       }
     ],
-    "order": 419
+    "order": 421
   },
   {
     "slug": "best-time-to-buy-and-sell-stock-ii",
@@ -36067,7 +36284,7 @@
         "sample": false
       }
     ],
-    "order": 420
+    "order": 422
   },
   {
     "slug": "partition-labels",
@@ -36162,7 +36379,7 @@
         "sample": false
       }
     ],
-    "order": 421
+    "order": 423
   },
   {
     "slug": "n-meetings-in-one-room",
@@ -36234,7 +36451,7 @@
         "sample": false
       }
     ],
-    "order": 422
+    "order": 424
   },
   {
     "slug": "minimum-platforms",
@@ -36306,7 +36523,7 @@
         "sample": false
       }
     ],
-    "order": 423
+    "order": 425
   },
   {
     "slug": "job-sequencing-problem",
@@ -36378,7 +36595,7 @@
         "sample": false
       }
     ],
-    "order": 424
+    "order": 426
   },
   {
     "slug": "fractional-knapsack",
@@ -36439,7 +36656,7 @@
         "sample": false
       }
     ],
-    "order": 425
+    "order": 427
   },
   {
     "slug": "page-faults-in-lru",
@@ -36505,7 +36722,7 @@
         "sample": false
       }
     ],
-    "order": 426
+    "order": 428
   },
   {
     "slug": "queue-reconstruction-by-height",
@@ -36566,7 +36783,7 @@
         "sample": false
       }
     ],
-    "order": 427
+    "order": 429
   },
   {
     "slug": "boats-to-save-people",
@@ -36632,7 +36849,7 @@
         "sample": false
       }
     ],
-    "order": 428
+    "order": 430
   },
   {
     "slug": "candy",
@@ -36732,7 +36949,7 @@
         "sample": false
       }
     ],
-    "order": 429
+    "order": 431
   },
   {
     "slug": "non-overlapping-intervals",
@@ -36828,7 +37045,7 @@
         "sample": false
       }
     ],
-    "order": 430
+    "order": 432
   },
   {
     "slug": "insert-interval",
@@ -36923,7 +37140,7 @@
         "sample": false
       }
     ],
-    "order": 431
+    "order": 433
   },
   {
     "slug": "minimum-number-of-arrows-to-burst-balloons",
@@ -37018,7 +37235,7 @@
         "sample": false
       }
     ],
-    "order": 432
+    "order": 434
   },
   {
     "slug": "palindrome-number",
@@ -37126,7 +37343,7 @@
         "sample": false
       }
     ],
-    "order": 433
+    "order": 435
   },
   {
     "slug": "single-number",
@@ -37221,7 +37438,7 @@
         "sample": false
       }
     ],
-    "order": 434
+    "order": 436
   },
   {
     "slug": "missing-number",
@@ -37307,7 +37524,7 @@
         "sample": false
       }
     ],
-    "order": 435
+    "order": 437
   },
   {
     "slug": "number-of-1-bits",
@@ -37401,7 +37618,7 @@
         "sample": false
       }
     ],
-    "order": 436
+    "order": 438
   },
   {
     "slug": "power-of-two",
@@ -37506,7 +37723,7 @@
         "sample": false
       }
     ],
-    "order": 437
+    "order": 439
   },
   {
     "slug": "happy-number",
@@ -37580,7 +37797,7 @@
         "sample": false
       }
     ],
-    "order": 438
+    "order": 440
   },
   {
     "slug": "roman-to-integer",
@@ -37686,7 +37903,7 @@
         "sample": false
       }
     ],
-    "order": 439
+    "order": 441
   },
   {
     "slug": "excel-sheet-column-number",
@@ -37780,7 +37997,7 @@
         "sample": false
       }
     ],
-    "order": 440
+    "order": 442
   },
   {
     "slug": "plus-one",
@@ -37874,7 +38091,7 @@
         "sample": false
       }
     ],
-    "order": 441
+    "order": 443
   },
   {
     "slug": "hamming-distance",
@@ -37977,7 +38194,7 @@
         "sample": false
       }
     ],
-    "order": 442
+    "order": 444
   },
   {
     "slug": "sum-of-two-integers",
@@ -38081,7 +38298,7 @@
         "sample": false
       }
     ],
-    "order": 443
+    "order": 445
   },
   {
     "slug": "count-digits",
@@ -38150,7 +38367,7 @@
         "sample": false
       }
     ],
-    "order": 444
+    "order": 446
   },
   {
     "slug": "gcd-of-two-numbers",
@@ -38219,7 +38436,7 @@
         "sample": false
       }
     ],
-    "order": 445
+    "order": 447
   },
   {
     "slug": "armstrong-number",
@@ -38298,7 +38515,7 @@
         "sample": false
       }
     ],
-    "order": 446
+    "order": 448
   },
   {
     "slug": "divisors-of-a-number",
@@ -38372,7 +38589,7 @@
         "sample": false
       }
     ],
-    "order": 447
+    "order": 449
   },
   {
     "slug": "check-prime-number",
@@ -38451,7 +38668,7 @@
         "sample": false
       }
     ],
-    "order": 448
+    "order": 450
   },
   {
     "slug": "largest-odd-number-in-a-string",
@@ -38521,7 +38738,7 @@
         "sample": false
       }
     ],
-    "order": 449
+    "order": 451
   },
   {
     "slug": "minimum-bit-flips-to-convert-number",
@@ -38611,7 +38828,7 @@
         "sample": false
       }
     ],
-    "order": 450
+    "order": 452
   },
   {
     "slug": "xor-of-numbers-in-a-range",
@@ -38701,7 +38918,7 @@
         "sample": false
       }
     ],
-    "order": 451
+    "order": 453
   },
   {
     "slug": "fibonacci-number",
@@ -38776,7 +38993,7 @@
         "sample": false
       }
     ],
-    "order": 452
+    "order": 454
   },
   {
     "slug": "prime-factors",
@@ -38855,7 +39072,7 @@
         "sample": false
       }
     ],
-    "order": 453
+    "order": 455
   },
   {
     "slug": "check-if-ith-bit-is-set",
@@ -38924,7 +39141,7 @@
         "sample": false
       }
     ],
-    "order": 454
+    "order": 456
   },
   {
     "slug": "set-the-rightmost-unset-bit",
@@ -39003,7 +39220,7 @@
         "sample": false
       }
     ],
-    "order": 455
+    "order": 457
   },
   {
     "slug": "count-primes",
@@ -39088,7 +39305,7 @@
         "sample": false
       }
     ],
-    "order": 456
+    "order": 458
   },
   {
     "slug": "fast-power-mod",
@@ -39182,7 +39399,7 @@
         "sample": false
       }
     ],
-    "order": 457
+    "order": 459
   },
   {
     "slug": "reverse-integer",
@@ -39290,7 +39507,7 @@
         "sample": false
       }
     ],
-    "order": 458
+    "order": 460
   },
   {
     "slug": "rotate-image",
@@ -39377,7 +39594,7 @@
         "sample": false
       }
     ],
-    "order": 459
+    "order": 461
   },
   {
     "slug": "bitwise-and-of-numbers-range",
@@ -39481,7 +39698,7 @@
         "sample": false
       }
     ],
-    "order": 460
+    "order": 462
   },
   {
     "slug": "single-number-ii",
@@ -39581,7 +39798,7 @@
         "sample": false
       }
     ],
-    "order": 461
+    "order": 463
   },
   {
     "slug": "find-the-repeating-and-missing-number",
@@ -39638,7 +39855,7 @@
         "sample": false
       }
     ],
-    "order": 462
+    "order": 464
   },
   {
     "slug": "count-subarrays-with-given-xor",
@@ -39700,7 +39917,7 @@
         "sample": false
       }
     ],
-    "order": 463
+    "order": 465
   },
   {
     "slug": "string-to-integer-atoi",
@@ -39791,7 +40008,7 @@
         "sample": false
       }
     ],
-    "order": 464
+    "order": 466
   },
   {
     "slug": "integer-to-roman",
@@ -39887,7 +40104,7 @@
         "sample": false
       }
     ],
-    "order": 465
+    "order": 467
   },
   {
     "slug": "maximum-xor-of-two-numbers-in-an-array",
@@ -39974,7 +40191,7 @@
         "sample": false
       }
     ],
-    "order": 466
+    "order": 468
   },
   {
     "slug": "divide-two-integers",
@@ -40150,7 +40367,7 @@
         "sample": false
       }
     ],
-    "order": 467
+    "order": 469
   },
   {
     "slug": "single-number-iii",
@@ -40216,7 +40433,7 @@
         "sample": false
       }
     ],
-    "order": 468
+    "order": 470
   },
   {
     "slug": "count-total-set-bits",
@@ -40346,7 +40563,7 @@
         "sample": false
       }
     ],
-    "order": 469
+    "order": 471
   },
   {
     "slug": "count-good-numbers",
@@ -40426,7 +40643,7 @@
         "sample": false
       }
     ],
-    "order": 470
+    "order": 472
   },
   {
     "slug": "count-primes-in-ranges",
@@ -40486,7 +40703,7 @@
         "sample": false
       }
     ],
-    "order": 471
+    "order": 473
   },
   {
     "slug": "gray-code",
@@ -40556,7 +40773,7 @@
         "sample": false
       }
     ],
-    "order": 472
+    "order": 474
   },
   {
     "slug": "permutation-sequence",
@@ -40622,7 +40839,7 @@
         "sample": false
       }
     ],
-    "order": 473
+    "order": 475
   },
   {
     "slug": "maximum-xor-with-an-element-from-array",
@@ -40684,7 +40901,7 @@
         "sample": false
       }
     ],
-    "order": 474
+    "order": 476
   },
   {
     "slug": "island-perimeter",
@@ -40773,7 +40990,7 @@
         "sample": false
       }
     ],
-    "order": 475
+    "order": 477
   },
   {
     "slug": "max-area-of-island",
@@ -40862,7 +41079,7 @@
         "sample": false
       }
     ],
-    "order": 476
+    "order": 478
   },
   {
     "slug": "spiral-matrix",
@@ -40972,7 +41189,7 @@
         "sample": false
       }
     ],
-    "order": 477
+    "order": 479
   },
   {
     "slug": "set-matrix-zeroes",
@@ -41059,7 +41276,7 @@
         "sample": false
       }
     ],
-    "order": 478
+    "order": 480
   },
   {
     "slug": "valid-sudoku",
@@ -41163,7 +41380,7 @@
         "sample": false
       }
     ],
-    "order": 479
+    "order": 481
   },
   {
     "slug": "game-of-life",
@@ -41257,6 +41474,6 @@
         "sample": false
       }
     ],
-    "order": 480
+    "order": 482
   }
 ]

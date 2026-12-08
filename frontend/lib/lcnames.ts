@@ -479,6 +479,8 @@ export const LC_METHODS: Record<string, string> = {
   "rabin-karp-pattern-search": "rabinKarp",
   "clone-graph": "cloneGraph",
   "populating-next-right-pointers-in-each-node": "connect",
+  "steps-by-knight": "minStepToReachTarget",
+  "print-longest-increasing-subsequence": "printLIS",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */
