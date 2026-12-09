@@ -1,0 +1,948 @@
+=== longest-common-prefix
+--- py
+def solve(strs):
+    a, b = min(strs), max(strs)
+    i = 0
+    while i < len(a) and i < len(b) and a[i] == b[i]:
+        i += 1
+    return a[:i]
+--- js
+function solve(strs) {
+  const sorted = strs.slice().sort();
+  const a = sorted[0], b = sorted[sorted.length - 1];
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return a.slice(0, i);
+}
+--- java
+    static String solve(String[] strs) {
+        String[] sorted = strs.clone();
+        Arrays.sort(sorted);
+        String a = sorted[0], b = sorted[sorted.length - 1];
+        int i = 0;
+        while (i < a.length() && i < b.length() && a.charAt(i) == b.charAt(i)) i++;
+        return a.substring(0, i);
+    }
+=== rotate-string
+--- py
+def solve(s, goal):
+    return len(s) == len(goal) and goal in s + s
+--- js
+function solve(s, goal) {
+  return s.length === goal.length && (s + s).includes(goal);
+}
+--- java
+    static boolean solve(String s, String goal) {
+        return s.length() == goal.length() && (s + s).contains(goal);
+    }
+=== count-and-say
+--- py
+def solve(n):
+    s = "1"
+    for _ in range(1, n):
+        out, i = [], 0
+        while i < len(s):
+            j = i
+            while j < len(s) and s[j] == s[i]:
+                j += 1
+            out.append(str(j - i) + s[i])
+            i = j
+        s = "".join(out)
+    return s
+--- js
+function solve(n) {
+  let s = "1";
+  for (let step = 1; step < n; step++) {
+    let next = "";
+    for (let i = 0; i < s.length;) {
+      let j = i;
+      while (j < s.length && s[j] === s[i]) j++;
+      next += String(j - i) + s[i];
+      i = j;
+    }
+    s = next;
+  }
+  return s;
+}
+--- java
+    static String solve(int n) {
+        String s = "1";
+        for (int step = 1; step < n; step++) {
+            StringBuilder next = new StringBuilder();
+            for (int i = 0; i < s.length();) {
+                int j = i;
+                while (j < s.length() && s.charAt(j) == s.charAt(i)) j++;
+                next.append(j - i).append(s.charAt(i));
+                i = j;
+            }
+            s = next.toString();
+        }
+        return s;
+    }
+=== sum-of-beauty-of-all-substrings
+--- py
+def solve(s):
+    n, total = len(s), 0
+    for i in range(n):
+        freq = [0] * 26
+        for j in range(i, n):
+            freq[ord(s[j]) - 97] += 1
+            present = [f for f in freq if f]
+            total += max(present) - min(present)
+    return total
+--- js
+function solve(s) {
+  const n = s.length;
+  let total = 0;
+  for (let i = 0; i < n; i++) {
+    const freq = new Array(26).fill(0);
+    for (let j = i; j < n; j++) {
+      freq[s.charCodeAt(j) - 97]++;
+      let hi = 0, lo = Infinity;
+      for (const f of freq) { if (f === 0) continue; hi = Math.max(hi, f); lo = Math.min(lo, f); }
+      total += hi - lo;
+    }
+  }
+  return total;
+}
+--- java
+    static int solve(String s) {
+        int n = s.length(), total = 0;
+        for (int i = 0; i < n; i++) {
+            int[] freq = new int[26];
+            for (int j = i; j < n; j++) {
+                freq[s.charAt(j) - 'a']++;
+                int hi = 0, lo = Integer.MAX_VALUE;
+                for (int f : freq) { if (f == 0) continue; hi = Math.max(hi, f); lo = Math.min(lo, f); }
+                total += hi - lo;
+            }
+        }
+        return total;
+    }
+=== kmp-pattern-search
+--- py
+def solve(text, pattern):
+    n, m = len(text), len(pattern)
+    fail, k = [0] * m, 0
+    for i in range(1, m):
+        while k > 0 and pattern[i] != pattern[k]:
+            k = fail[k - 1]
+        if pattern[i] == pattern[k]:
+            k += 1
+        fail[i] = k
+    hits, k = [], 0
+    for i in range(n):
+        while k > 0 and (k == m or text[i] != pattern[k]):
+            k = fail[k - 1]
+        if text[i] == pattern[k]:
+            k += 1
+        if k == m:
+            hits.append(i - m + 1)
+    return hits if hits else [-1]
+--- js
+function solve(text, pattern) {
+  const n = text.length, m = pattern.length, fail = new Array(m).fill(0);
+  for (let i = 1, k = 0; i < m; i++) {
+    while (k > 0 && pattern[i] !== pattern[k]) k = fail[k - 1];
+    if (pattern[i] === pattern[k]) k++;
+    fail[i] = k;
+  }
+  const hits = [];
+  for (let i = 0, k = 0; i < n; i++) {
+    while (k > 0 && (k === m || text[i] !== pattern[k])) k = fail[k - 1];
+    if (text[i] === pattern[k]) k++;
+    if (k === m) hits.push(i - m + 1);
+  }
+  return hits.length ? hits : [-1];
+}
+--- java
+    static int[] solve(String text, String pattern) {
+        int n = text.length(), m = pattern.length();
+        int[] fail = new int[m];
+        for (int i = 1, k = 0; i < m; i++) {
+            while (k > 0 && pattern.charAt(i) != pattern.charAt(k)) k = fail[k - 1];
+            if (pattern.charAt(i) == pattern.charAt(k)) k++;
+            fail[i] = k;
+        }
+        List<Integer> hits = new ArrayList<>();
+        for (int i = 0, k = 0; i < n; i++) {
+            while (k > 0 && (k == m || text.charAt(i) != pattern.charAt(k))) k = fail[k - 1];
+            if (text.charAt(i) == pattern.charAt(k)) k++;
+            if (k == m) hits.add(i - m + 1);
+        }
+        if (hits.isEmpty()) hits.add(-1);
+        return hits.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== z-function
+--- py
+def solve(s):
+    n = len(s)
+    z = [0] * n
+    z[0] = n
+    l = r = 0
+    for i in range(1, n):
+        if i < r:
+            z[i] = min(r - i, z[i - l])
+        while i + z[i] < n and s[z[i]] == s[i + z[i]]:
+            z[i] += 1
+        if i + z[i] > r:
+            l, r = i, i + z[i]
+    return z
+--- js
+function solve(s) {
+  const n = s.length, z = new Array(n).fill(0);
+  z[0] = n;
+  for (let i = 1, l = 0, r = 0; i < n; i++) {
+    if (i < r) z[i] = Math.min(r - i, z[i - l]);
+    while (i + z[i] < n && s[z[i]] === s[i + z[i]]) z[i]++;
+    if (i + z[i] > r) { l = i; r = i + z[i]; }
+  }
+  return z;
+}
+--- java
+    static int[] solve(String s) {
+        int n = s.length();
+        int[] z = new int[n];
+        z[0] = n;
+        for (int i = 1, l = 0, r = 0; i < n; i++) {
+            if (i < r) z[i] = Math.min(r - i, z[i - l]);
+            while (i + z[i] < n && s.charAt(z[i]) == s.charAt(i + z[i])) z[i]++;
+            if (i + z[i] > r) { l = i; r = i + z[i]; }
+        }
+        return z;
+    }
+=== sort-characters-by-frequency
+--- py
+def solve(s):
+    count = {}
+    for c in s:
+        count[c] = count.get(c, 0) + 1
+    return "".join(c * k for c, k in sorted(count.items(), key=lambda e: (-e[1], e[0])))
+--- js
+function solve(s) {
+  const count = new Map();
+  for (const c of s) count.set(c, (count.get(c) || 0) + 1);
+  return [...count.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([c, k]) => c.repeat(k)).join("");
+}
+--- java
+    static String solve(String s) {
+        Map<Character, Integer> count = new HashMap<>();
+        for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);
+        List<Map.Entry<Character, Integer>> order = new ArrayList<>(count.entrySet());
+        order.sort((x, y) -> !x.getValue().equals(y.getValue()) ? y.getValue() - x.getValue() : Character.compare(x.getKey(), y.getKey()));
+        StringBuilder out = new StringBuilder();
+        for (Map.Entry<Character, Integer> e : order) out.append(String.valueOf(e.getKey()).repeat(e.getValue()));
+        return out.toString();
+    }
+=== repeated-string-match
+--- py
+def solve(a, b):
+    text, times = a, 1
+    while len(text) < len(b):
+        text += a
+        times += 1
+    if b in text:
+        return times
+    return times + 1 if b in text + a else -1
+--- js
+function solve(a, b) {
+  let text = a, times = 1;
+  while (text.length < b.length) { text += a; times++; }
+  if (text.includes(b)) return times;
+  return (text + a).includes(b) ? times + 1 : -1;
+}
+--- java
+    static int solve(String a, String b) {
+        StringBuilder text = new StringBuilder(a);
+        int times = 1;
+        while (text.length() < b.length()) { text.append(a); times++; }
+        if (text.indexOf(b) >= 0) return times;
+        text.append(a);
+        return text.indexOf(b) >= 0 ? times + 1 : -1;
+    }
+=== zigzag-conversion
+--- py
+def solve(s, numRows):
+    if numRows == 1:
+        return s
+    rows, row, step = [""] * numRows, 0, 1
+    for c in s:
+        rows[row] += c
+        if row == 0:
+            step = 1
+        elif row == numRows - 1:
+            step = -1
+        row += step
+    return "".join(rows)
+--- js
+function solve(s, numRows) {
+  if (numRows === 1) return s;
+  const rows = new Array(numRows).fill("");
+  let row = 0, step = 1;
+  for (const c of s) {
+    rows[row] += c;
+    if (row === 0) step = 1;
+    else if (row === numRows - 1) step = -1;
+    row += step;
+  }
+  return rows.join("");
+}
+--- java
+    static String solve(String s, int numRows) {
+        if (numRows == 1) return s;
+        StringBuilder[] rows = new StringBuilder[numRows];
+        for (int i = 0; i < numRows; i++) rows[i] = new StringBuilder();
+        int row = 0, step = 1;
+        for (char c : s.toCharArray()) {
+            rows[row].append(c);
+            if (row == 0) step = 1;
+            else if (row == numRows - 1) step = -1;
+            row += step;
+        }
+        StringBuilder out = new StringBuilder();
+        for (StringBuilder r : rows) out.append(r);
+        return out.toString();
+    }
+=== minimum-characters-to-make-palindrome
+--- py
+def solve(s):
+    t = s + "#" + s[::-1]
+    fail, k = [0] * len(t), 0
+    for i in range(1, len(t)):
+        while k > 0 and t[i] != t[k]:
+            k = fail[k - 1]
+        if t[i] == t[k]:
+            k += 1
+        fail[i] = k
+    return len(s) - fail[-1]
+--- js
+function solve(s) {
+  const t = s + "#" + s.split("").reverse().join("");
+  const fail = new Array(t.length).fill(0);
+  for (let i = 1, k = 0; i < t.length; i++) {
+    while (k > 0 && t[i] !== t[k]) k = fail[k - 1];
+    if (t[i] === t[k]) k++;
+    fail[i] = k;
+  }
+  return s.length - fail[t.length - 1];
+}
+--- java
+    static int solve(String s) {
+        String t = s + "#" + new StringBuilder(s).reverse();
+        int[] fail = new int[t.length()];
+        for (int i = 1, k = 0; i < t.length(); i++) {
+            while (k > 0 && t.charAt(i) != t.charAt(k)) k = fail[k - 1];
+            if (t.charAt(i) == t.charAt(k)) k++;
+            fail[i] = k;
+        }
+        return s.length() - fail[t.length() - 1];
+    }
+=== longest-happy-prefix
+--- py
+def solve(s):
+    pi = [0] * len(s)
+    for i in range(1, len(s)):
+        k = pi[i - 1]
+        while k > 0 and s[i] != s[k]:
+            k = pi[k - 1]
+        if s[i] == s[k]:
+            k += 1
+        pi[i] = k
+    return s[:pi[-1]]
+--- js
+function solve(s) {
+  const pi = new Array(s.length).fill(0);
+  for (let i = 1; i < s.length; i++) {
+    let k = pi[i - 1];
+    while (k > 0 && s[i] !== s[k]) k = pi[k - 1];
+    if (s[i] === s[k]) k++;
+    pi[i] = k;
+  }
+  return s.slice(0, pi[s.length - 1]);
+}
+--- java
+    static String solve(String s) {
+        int[] pi = new int[s.length()];
+        for (int i = 1; i < s.length(); i++) {
+            int k = pi[i - 1];
+            while (k > 0 && s.charAt(i) != s.charAt(k)) k = pi[k - 1];
+            if (s.charAt(i) == s.charAt(k)) k++;
+            pi[i] = k;
+        }
+        return s.substring(0, pi[s.length() - 1]);
+    }
+=== find-the-index-of-the-first-occurrence-in-a-string
+--- py
+def solve(haystack, needle):
+    n, m = len(haystack), len(needle)
+    lps, length, i = [0] * m, 0, 1
+    while i < m:
+        if needle[i] == needle[length]:
+            length += 1
+            lps[i] = length
+            i += 1
+        elif length > 0:
+            length = lps[length - 1]
+        else:
+            lps[i] = 0
+            i += 1
+    i = j = 0
+    while i < n:
+        if haystack[i] == needle[j]:
+            i += 1
+            j += 1
+            if j == m:
+                return i - m
+        elif j > 0:
+            j = lps[j - 1]
+        else:
+            i += 1
+    return -1
+--- js
+function solve(haystack, needle) {
+  const n = haystack.length, m = needle.length, lps = new Array(m).fill(0);
+  for (let i = 1, len = 0; i < m;) {
+    if (needle[i] === needle[len]) lps[i++] = ++len;
+    else if (len > 0) len = lps[len - 1];
+    else lps[i++] = 0;
+  }
+  for (let i = 0, j = 0; i < n;) {
+    if (haystack[i] === needle[j]) {
+      i++; j++;
+      if (j === m) return i - m;
+    } else if (j > 0) j = lps[j - 1];
+    else i++;
+  }
+  return -1;
+}
+--- java
+    static int solve(String haystack, String needle) {
+        int n = haystack.length(), m = needle.length();
+        int[] lps = new int[m];
+        for (int i = 1, len = 0; i < m;) {
+            if (needle.charAt(i) == needle.charAt(len)) lps[i++] = ++len;
+            else if (len > 0) len = lps[len - 1];
+            else lps[i++] = 0;
+        }
+        for (int i = 0, j = 0; i < n;) {
+            if (haystack.charAt(i) == needle.charAt(j)) {
+                i++; j++;
+                if (j == m) return i - m;
+            } else if (j > 0) j = lps[j - 1];
+            else i++;
+        }
+        return -1;
+    }
+=== reverse-words-in-a-string
+--- py
+def solve(s):
+    return " ".join(s.split()[::-1])
+--- js
+function solve(s) {
+  return s.split(/\s+/).filter((w) => w.length).reverse().join(" ");
+}
+--- java
+    static String solve(String s) {
+        List<String> words = new ArrayList<>();
+        for (String w : s.trim().split("\\s+")) if (!w.isEmpty()) words.add(w);
+        Collections.reverse(words);
+        return String.join(" ", words);
+    }
+=== compare-version-numbers
+--- py
+def solve(version1, version2):
+    a = [int(x) for x in version1.split(".")]
+    b = [int(x) for x in version2.split(".")]
+    for i in range(max(len(a), len(b))):
+        x = a[i] if i < len(a) else 0
+        y = b[i] if i < len(b) else 0
+        if x != y:
+            return 1 if x > y else -1
+    return 0
+--- js
+function solve(version1, version2) {
+  const a = version1.split(".").map(Number), b = version2.split(".").map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
+    if (x !== y) return x > y ? 1 : -1;
+  }
+  return 0;
+}
+--- java
+    static int solve(String version1, String version2) {
+        String[] a = version1.split("\\."), b = version2.split("\\.");
+        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+            long x = i < a.length ? Long.parseLong(a[i]) : 0, y = i < b.length ? Long.parseLong(b[i]) : 0;
+            if (x != y) return x > y ? 1 : -1;
+        }
+        return 0;
+    }
+=== number-of-substrings-containing-all-three-characters
+--- py
+def solve(s):
+    last, answer = [-1, -1, -1], 0
+    for i, c in enumerate(s):
+        last[ord(c) - 97] = i
+        answer += min(last) + 1
+    return answer
+--- js
+function solve(s) {
+  const last = [-1, -1, -1];
+  let answer = 0;
+  for (let i = 0; i < s.length; i++) {
+    last[s.charCodeAt(i) - 97] = i;
+    answer += Math.min(...last) + 1;
+  }
+  return answer;
+}
+--- java
+    static int solve(String s) {
+        int[] last = {-1, -1, -1};
+        int answer = 0;
+        for (int i = 0; i < s.length(); i++) {
+            last[s.charAt(i) - 'a'] = i;
+            answer += Math.min(last[0], Math.min(last[1], last[2])) + 1;
+        }
+        return answer;
+    }
+=== count-digits
+--- py
+def solve(n):
+    digits = 0
+    while n > 0:
+        digits += 1
+        n //= 10
+    return digits
+--- js
+function solve(n) {
+  let digits = 0;
+  for (; n > 0; n = Math.floor(n / 10)) digits++;
+  return digits;
+}
+--- java
+    static int solve(int n) {
+        int digits = 0;
+        for (; n > 0; n /= 10) digits++;
+        return digits;
+    }
+=== gcd-of-two-numbers
+--- py
+def solve(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+--- js
+function solve(a, b) {
+  while (b !== 0) { const r = a % b; a = b; b = r; }
+  return a;
+}
+--- java
+    static int solve(int a, int b) {
+        while (b != 0) { int r = a % b; a = b; b = r; }
+        return a;
+    }
+=== armstrong-number
+--- py
+def solve(n):
+    digits = len(str(n)) if n > 0 else 0
+    return sum(int(c) ** digits for c in str(n)) == n if n > 0 else n == 0
+--- js
+function solve(n) {
+  let digits = 0;
+  for (let t = n; t > 0; t = Math.floor(t / 10)) digits++;
+  let total = 0;
+  for (let t = n; t > 0; t = Math.floor(t / 10)) total += (t % 10) ** digits;
+  return total === n;
+}
+--- java
+    static boolean solve(int n) {
+        int digits = 0;
+        for (int t = n; t > 0; t /= 10) digits++;
+        long total = 0;
+        for (int t = n; t > 0; t /= 10) {
+            long p = 1;
+            for (int i = 0; i < digits; i++) p *= t % 10;
+            total += p;
+        }
+        return total == n;
+    }
+=== divisors-of-a-number
+--- py
+def solve(n):
+    small, large, d = [], [], 1
+    while d * d <= n:
+        if n % d == 0:
+            small.append(d)
+            if d != n // d:
+                large.append(n // d)
+        d += 1
+    return small + large[::-1]
+--- js
+function solve(n) {
+  const small = [], large = [];
+  for (let d = 1; d * d <= n; d++) {
+    if (n % d !== 0) continue;
+    small.push(d);
+    if (d !== n / d) large.push(n / d);
+  }
+  return small.concat(large.reverse());
+}
+--- java
+    static int[] solve(int n) {
+        List<Integer> small = new ArrayList<>(), large = new ArrayList<>();
+        for (long d = 1; d * d <= n; d++) {
+            if (n % d != 0) continue;
+            small.add((int) d);
+            if (d != n / d) large.add((int) (n / d));
+        }
+        Collections.reverse(large);
+        small.addAll(large);
+        return small.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== check-prime-number
+--- py
+def solve(n):
+    if n < 2:
+        return False
+    if n < 4:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+--- js
+function solve(n) {
+  if (n < 2) return false;
+  if (n < 4) return true;
+  if (n % 2 === 0 || n % 3 === 0) return false;
+  for (let i = 5; i * i <= n; i += 6) if (n % i === 0 || n % (i + 2) === 0) return false;
+  return true;
+}
+--- java
+    static boolean solve(int n) {
+        if (n < 2) return false;
+        if (n < 4) return true;
+        if (n % 2 == 0 || n % 3 == 0) return false;
+        for (long i = 5; i * i <= n; i += 6) if (n % i == 0 || n % (i + 2) == 0) return false;
+        return true;
+    }
+=== largest-odd-number-in-a-string
+--- py
+def solve(num):
+    for i in range(len(num) - 1, -1, -1):
+        if int(num[i]) % 2 == 1:
+            return num[:i + 1]
+    return ""
+--- js
+function solve(num) {
+  for (let i = num.length - 1; i >= 0; i--) if (Number(num[i]) % 2 === 1) return num.slice(0, i + 1);
+  return "";
+}
+--- java
+    static String solve(String num) {
+        for (int i = num.length() - 1; i >= 0; i--) if ((num.charAt(i) - '0') % 2 == 1) return num.substring(0, i + 1);
+        return "";
+    }
+=== fibonacci-number
+--- py
+def solve(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+--- js
+function solve(n) {
+  let a = 0, b = 1;
+  for (let i = 0; i < n; i++) { const next = a + b; a = b; b = next; }
+  return a;
+}
+--- java
+    static int solve(int n) {
+        int a = 0, b = 1;
+        for (int i = 0; i < n; i++) { int next = a + b; a = b; b = next; }
+        return a;
+    }
+=== prime-factors
+--- py
+def solve(n):
+    out, p = [], 2
+    while p * p <= n:
+        if n % p == 0:
+            out.append(p)
+            while n % p == 0:
+                n //= p
+        p += 1
+    if n > 1:
+        out.append(n)
+    return out
+--- js
+function solve(n) {
+  const out = [];
+  for (let p = 2; p * p <= n; p++) {
+    if (n % p) continue;
+    out.push(p);
+    while (n % p === 0) n /= p;
+  }
+  if (n > 1) out.push(n);
+  return out;
+}
+--- java
+    static int[] solve(int n) {
+        List<Integer> out = new ArrayList<>();
+        for (long p = 2; p * p <= n; p++) {
+            if (n % p != 0) continue;
+            out.add((int) p);
+            while (n % p == 0) n /= p;
+        }
+        if (n > 1) out.add(n);
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== find-the-repeating-and-missing-number
+--- py
+def solve(nums):
+    n = len(nums)
+    total, squares = sum(nums), sum(x * x for x in nums)
+    diff = total - n * (n + 1) // 2
+    sum_of = (squares - n * (n + 1) * (2 * n + 1) // 6) // diff
+    repeating = (diff + sum_of) // 2
+    return [repeating, repeating - diff]
+--- js
+function solve(nums) {
+  const n = BigInt(nums.length);
+  let total = 0n, squares = 0n;
+  for (const x of nums) { total += BigInt(x); squares += BigInt(x) * BigInt(x); }
+  const diff = total - (n * (n + 1n)) / 2n;
+  const sumOf = (squares - (n * (n + 1n) * (2n * n + 1n)) / 6n) / diff;
+  const repeating = (diff + sumOf) / 2n;
+  return [Number(repeating), Number(repeating - diff)];
+}
+--- java
+    static int[] solve(int[] nums) {
+        long n = nums.length, sum = 0, squares = 0;
+        for (int x : nums) { sum += x; squares += 1L * x * x; }
+        long diff = sum - n * (n + 1) / 2;
+        long sumOf = (squares - n * (n + 1) * (2 * n + 1) / 6) / diff;
+        long repeating = (diff + sumOf) / 2;
+        return new int[]{(int) repeating, (int) (repeating - diff)};
+    }
+=== string-to-integer-atoi
+--- py
+def solve(s):
+    i, n = 0, len(s)
+    while i < n and s[i] == " ":
+        i += 1
+    sign = 1
+    if i < n and s[i] in "+-":
+        sign = -1 if s[i] == "-" else 1
+        i += 1
+    value = 0
+    while i < n and s[i].isdigit():
+        value = value * 10 + int(s[i])
+        i += 1
+        if value > 2**31:
+            break
+    value *= sign
+    return max(-2**31, min(2**31 - 1, value))
+--- js
+function solve(s) {
+  let i = 0;
+  const n = s.length;
+  while (i < n && s[i] === " ") i++;
+  let sign = 1;
+  if (i < n && (s[i] === "+" || s[i] === "-")) sign = s[i++] === "-" ? -1 : 1;
+  let value = 0;
+  while (i < n && s[i] >= "0" && s[i] <= "9") {
+    value = value * 10 + (s.charCodeAt(i++) - 48);
+    if (value > 2 ** 31) break;
+  }
+  value *= sign;
+  return Math.max(-(2 ** 31), Math.min(2 ** 31 - 1, value));
+}
+--- java
+    static int solve(String s) {
+        int i = 0, n = s.length();
+        while (i < n && s.charAt(i) == ' ') i++;
+        int sign = 1;
+        if (i < n && (s.charAt(i) == '+' || s.charAt(i) == '-')) sign = s.charAt(i++) == '-' ? -1 : 1;
+        long value = 0;
+        while (i < n && Character.isDigit(s.charAt(i))) {
+            value = value * 10 + (s.charAt(i++) - '0');
+            if (value > (long) Integer.MAX_VALUE + 1) break;
+        }
+        value *= sign;
+        if (value > Integer.MAX_VALUE) return Integer.MAX_VALUE;
+        if (value < Integer.MIN_VALUE) return Integer.MIN_VALUE;
+        return (int) value;
+    }
+=== integer-to-roman
+--- py
+def solve(num):
+    value = (1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1)
+    symbol = ("M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I")
+    out = []
+    for v, sym in zip(value, symbol):
+        while num >= v:
+            out.append(sym)
+            num -= v
+    return "".join(out)
+--- js
+function solve(num) {
+  const value = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+  const symbol = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
+  let out = "";
+  for (let i = 0; i < value.length; i++) while (num >= value[i]) { out += symbol[i]; num -= value[i]; }
+  return out;
+}
+--- java
+    static String solve(int num) {
+        int[] value = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+        String[] symbol = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < value.length; i++) while (num >= value[i]) { out.append(symbol[i]); num -= value[i]; }
+        return out.toString();
+    }
+=== count-good-numbers
+--- py
+def solve(n):
+    MOD = 1_000_000_007
+    return pow(5, (n + 1) // 2, MOD) * pow(4, n // 2, MOD) % MOD
+--- js
+function solve(n) {
+  const MOD = 1000000007n;
+  const power = (base, e) => {
+    let result = 1n;
+    base %= MOD;
+    for (; e > 0n; e >>= 1n, base = (base * base) % MOD) if (e & 1n) result = (result * base) % MOD;
+    return result;
+  };
+  return Number((power(5n, BigInt(Math.floor((n + 1) / 2))) * power(4n, BigInt(Math.floor(n / 2)))) % MOD);
+}
+--- java
+    static int solve(int n) {
+        final long MOD = 1_000_000_007L;
+        java.util.function.BiFunction<Long, Long, Long> power = (b, e) -> {
+            long base = b, result = 1;
+            for (; e > 0; e >>= 1, base = base * base % MOD) if ((e & 1) == 1) result = result * base % MOD;
+            return result;
+        };
+        return (int) (power.apply(5L, (n + 1L) / 2) * power.apply(4L, n / 2L) % MOD);
+    }
+=== count-primes-in-ranges
+--- py
+def solve(queries):
+    top = max([1] + [q[1] for q in queries])
+    composite = [False] * (top + 1)
+    up_to = [0] * (top + 1)
+    for v in range(2, top + 1):
+        up_to[v] = up_to[v - 1]
+        if composite[v]:
+            continue
+        up_to[v] += 1
+        for m in range(v * v, top + 1, v):
+            composite[m] = True
+    return [up_to[q[1]] - (up_to[q[0] - 1] if q[0] > 0 else 0) for q in queries]
+--- js
+function solve(queries) {
+  let top = 1;
+  for (const q of queries) top = Math.max(top, q[1]);
+  const composite = new Array(top + 1).fill(false), upTo = new Array(top + 1).fill(0);
+  for (let v = 2; v <= top; v++) {
+    upTo[v] = upTo[v - 1];
+    if (composite[v]) continue;
+    upTo[v]++;
+    for (let m = v * v; m <= top; m += v) composite[m] = true;
+  }
+  return queries.map((q) => upTo[q[1]] - (q[0] > 0 ? upTo[q[0] - 1] : 0));
+}
+--- java
+    static int[] solve(int[][] queries) {
+        int top = 1;
+        for (int[] q : queries) top = Math.max(top, q[1]);
+        boolean[] composite = new boolean[top + 1];
+        int[] upTo = new int[top + 1];
+        for (int v = 2; v <= top; v++) {
+            upTo[v] = upTo[v - 1];
+            if (composite[v]) continue;
+            upTo[v]++;
+            for (long m = (long) v * v; m <= top; m += v) composite[(int) m] = true;
+        }
+        int[] out = new int[queries.length];
+        for (int i = 0; i < queries.length; i++) out[i] = upTo[queries[i][1]] - (queries[i][0] > 0 ? upTo[queries[i][0] - 1] : 0);
+        return out;
+    }
+=== gray-code
+--- py
+def solve(n):
+    code = [0]
+    for bit in range(n):
+        for j in range(len(code) - 1, -1, -1):
+            code.append(code[j] | (1 << bit))
+    return code
+--- js
+function solve(n) {
+  const code = [0];
+  for (let bit = 0; bit < n; bit++)
+    for (let j = code.length - 1; j >= 0; j--) code.push(code[j] | (1 << bit));
+  return code;
+}
+--- java
+    static int[] solve(int n) {
+        int[] code = new int[1 << n];
+        int size = 1;
+        for (int bit = 0; bit < n; bit++)
+            for (int j = size - 1; j >= 0; j--) code[size++] = code[j] | (1 << bit);
+        return code;
+    }
+=== permutation-sequence
+--- py
+def solve(n, k):
+    digits, fact = list(range(1, n + 1)), 1
+    for i in range(1, n):
+        fact *= i
+    k -= 1
+    out = []
+    while digits:
+        idx = k // fact
+        out.append(str(digits.pop(idx)))
+        if not digits:
+            break
+        k %= fact
+        fact //= len(digits)
+    return "".join(out)
+--- js
+function solve(n, k) {
+  const digits = Array.from({ length: n }, (_, i) => i + 1);
+  let fact = 1;
+  for (let i = 1; i < n; i++) fact *= i;
+  k--;
+  let out = "";
+  while (digits.length) {
+    const idx = Math.floor(k / fact);
+    out += digits.splice(idx, 1)[0];
+    if (!digits.length) break;
+    k %= fact;
+    fact /= digits.length;
+  }
+  return out;
+}
+--- java
+    static String solve(int n, int k) {
+        List<Integer> digits = new ArrayList<>();
+        int fact = 1;
+        for (int i = 1; i < n; i++) fact *= i;
+        for (int i = 1; i <= n; i++) digits.add(i);
+        k--;
+        StringBuilder out = new StringBuilder();
+        while (!digits.isEmpty()) {
+            int idx = k / fact;
+            out.append(digits.remove(idx));
+            if (digits.isEmpty()) break;
+            k %= fact;
+            fact /= digits.size();
+        }
+        return out.toString();
+    }

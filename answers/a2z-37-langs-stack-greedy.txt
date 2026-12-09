@@ -1,0 +1,1041 @@
+=== remove-outermost-parentheses
+--- py
+def solve(s):
+    out, depth = [], 0
+    for c in s:
+        if c == "(":
+            if depth > 0:
+                out.append(c)
+            depth += 1
+        else:
+            depth -= 1
+            if depth > 0:
+                out.append(c)
+    return "".join(out)
+--- js
+function solve(s) {
+  let out = "", depth = 0;
+  for (const c of s) {
+    if (c === "(") { if (depth++ > 0) out += c; }
+    else if (--depth > 0) out += c;
+  }
+  return out;
+}
+--- java
+    static String solve(String s) {
+        StringBuilder out = new StringBuilder();
+        int depth = 0;
+        for (char c : s.toCharArray()) {
+            if (c == '(') { if (depth++ > 0) out.append(c); }
+            else if (--depth > 0) out.append(c);
+        }
+        return out.toString();
+    }
+=== maximum-nesting-depth-of-the-parentheses
+--- py
+def solve(s):
+    depth = best = 0
+    for c in s:
+        if c == "(":
+            depth += 1
+            best = max(best, depth)
+        elif c == ")":
+            depth -= 1
+    return best
+--- js
+function solve(s) {
+  let depth = 0, best = 0;
+  for (const c of s) {
+    if (c === "(") best = Math.max(best, ++depth);
+    else if (c === ")") depth--;
+  }
+  return best;
+}
+--- java
+    static int solve(String s) {
+        int depth = 0, best = 0;
+        for (char c : s.toCharArray()) {
+            if (c == '(') best = Math.max(best, ++depth);
+            else if (c == ')') depth--;
+        }
+        return best;
+    }
+=== next-smaller-element
+--- py
+def solve(nums):
+    ans, st = [-1] * len(nums), []
+    for i, x in enumerate(nums):
+        while st and nums[st[-1]] > x:
+            ans[st.pop()] = x
+        st.append(i)
+    return ans
+--- js
+function solve(nums) {
+  const ans = new Array(nums.length).fill(-1), st = [];
+  for (let i = 0; i < nums.length; i++) {
+    while (st.length && nums[st[st.length - 1]] > nums[i]) ans[st.pop()] = nums[i];
+    st.push(i);
+  }
+  return ans;
+}
+--- java
+    static int[] solve(int[] nums) {
+        int[] ans = new int[nums.length];
+        Arrays.fill(ans, -1);
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = 0; i < nums.length; i++) {
+            while (!st.isEmpty() && nums[st.peek()] > nums[i]) ans[st.pop()] = nums[i];
+            st.push(i);
+        }
+        return ans;
+    }
+=== stock-span-problem
+--- py
+def solve(prices):
+    span, st = [0] * len(prices), []
+    for i, p in enumerate(prices):
+        while st and prices[st[-1]] <= p:
+            st.pop()
+        span[i] = i + 1 if not st else i - st[-1]
+        st.append(i)
+    return span
+--- js
+function solve(prices) {
+  const span = new Array(prices.length).fill(0), st = [];
+  for (let i = 0; i < prices.length; i++) {
+    while (st.length && prices[st[st.length - 1]] <= prices[i]) st.pop();
+    span[i] = st.length ? i - st[st.length - 1] : i + 1;
+    st.push(i);
+  }
+  return span;
+}
+--- java
+    static int[] solve(int[] prices) {
+        int[] span = new int[prices.length];
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = 0; i < prices.length; i++) {
+            while (!st.isEmpty() && prices[st.peek()] <= prices[i]) st.pop();
+            span[i] = st.isEmpty() ? i + 1 : i - st.peek();
+            st.push(i);
+        }
+        return span;
+    }
+=== next-greater-element
+--- py
+def solve(nums):
+    ans, st = [-1] * len(nums), []
+    for i in range(len(nums) - 1, -1, -1):
+        while st and st[-1] <= nums[i]:
+            st.pop()
+        if st:
+            ans[i] = st[-1]
+        st.append(nums[i])
+    return ans
+--- js
+function solve(nums) {
+  const ans = new Array(nums.length).fill(-1), st = [];
+  for (let i = nums.length - 1; i >= 0; i--) {
+    while (st.length && st[st.length - 1] <= nums[i]) st.pop();
+    if (st.length) ans[i] = st[st.length - 1];
+    st.push(nums[i]);
+  }
+  return ans;
+}
+--- java
+    static int[] solve(int[] nums) {
+        int[] ans = new int[nums.length];
+        Arrays.fill(ans, -1);
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = nums.length - 1; i >= 0; i--) {
+            while (!st.isEmpty() && st.peek() <= nums[i]) st.pop();
+            if (!st.isEmpty()) ans[i] = st.peek();
+            st.push(nums[i]);
+        }
+        return ans;
+    }
+=== sort-a-stack
+--- py
+def solve(stack):
+    st = stack[:]
+
+    def insert_sorted(x):
+        if not st or st[-1] <= x:
+            st.append(x)
+            return
+        top = st.pop()
+        insert_sorted(x)
+        st.append(top)
+
+    def sort_stack():
+        if not st:
+            return
+        top = st.pop()
+        sort_stack()
+        insert_sorted(top)
+    sort_stack()
+    return st
+--- js
+function solve(stack) {
+  const st = stack.slice();
+  function insertSorted(x) {
+    if (!st.length || st[st.length - 1] <= x) { st.push(x); return; }
+    const top = st.pop();
+    insertSorted(x);
+    st.push(top);
+  }
+  function sortStack() {
+    if (!st.length) return;
+    const top = st.pop();
+    sortStack();
+    insertSorted(top);
+  }
+  sortStack();
+  return st;
+}
+--- java
+    static int[] solve(int[] stack) {
+        ArrayList<Integer> st = new ArrayList<>();
+        for (int x : stack) st.add(x);
+        class Sorter {
+            void insertSorted(int x) {
+                if (st.isEmpty() || st.get(st.size() - 1) <= x) { st.add(x); return; }
+                int top = st.remove(st.size() - 1);
+                insertSorted(x);
+                st.add(top);
+            }
+            void sortStack() {
+                if (st.isEmpty()) return;
+                int top = st.remove(st.size() - 1);
+                sortStack();
+                insertSorted(top);
+            }
+        }
+        new Sorter().sortStack();
+        return st.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== remove-k-digits
+--- py
+def solve(num, k):
+    stack = []
+    for c in num:
+        while k > 0 and stack and stack[-1] > c:
+            stack.pop()
+            k -= 1
+        stack.append(c)
+    while k > 0 and stack:
+        stack.pop()
+        k -= 1
+    result = "".join(stack).lstrip("0")
+    return result if result else "0"
+--- js
+function solve(num, k) {
+  const stack = [];
+  for (const c of num) {
+    while (k > 0 && stack.length && stack[stack.length - 1] > c) { stack.pop(); k--; }
+    stack.push(c);
+  }
+  while (k > 0 && stack.length) { stack.pop(); k--; }
+  const result = stack.join("").replace(/^0+/, "");
+  return result === "" ? "0" : result;
+}
+--- java
+    static String solve(String num, int k) {
+        StringBuilder stack = new StringBuilder();
+        for (char c : num.toCharArray()) {
+            while (k > 0 && stack.length() > 0 && stack.charAt(stack.length() - 1) > c) { stack.deleteCharAt(stack.length() - 1); k--; }
+            stack.append(c);
+        }
+        while (k > 0 && stack.length() > 0) { stack.deleteCharAt(stack.length() - 1); k--; }
+        int start = 0;
+        while (start < stack.length() && stack.charAt(start) == '0') start++;
+        String result = stack.substring(start);
+        return result.isEmpty() ? "0" : result;
+    }
+=== asteroid-collision
+--- py
+def solve(asteroids):
+    stack = []
+    for a in asteroids:
+        alive = True
+        while alive and a < 0 and stack and stack[-1] > 0:
+            if stack[-1] < -a:
+                stack.pop()
+            else:
+                if stack[-1] == -a:
+                    stack.pop()
+                alive = False
+        if alive:
+            stack.append(a)
+    return stack
+--- js
+function solve(asteroids) {
+  const stack = [];
+  for (const a of asteroids) {
+    let alive = true;
+    while (alive && a < 0 && stack.length && stack[stack.length - 1] > 0) {
+      if (stack[stack.length - 1] < -a) stack.pop();
+      else { if (stack[stack.length - 1] === -a) stack.pop(); alive = false; }
+    }
+    if (alive) stack.push(a);
+  }
+  return stack;
+}
+--- java
+    static int[] solve(int[] asteroids) {
+        ArrayList<Integer> stack = new ArrayList<>();
+        for (int a : asteroids) {
+            boolean alive = true;
+            while (alive && a < 0 && !stack.isEmpty() && stack.get(stack.size() - 1) > 0) {
+                int top = stack.get(stack.size() - 1);
+                if (top < -a) stack.remove(stack.size() - 1);
+                else { if (top == -a) stack.remove(stack.size() - 1); alive = false; }
+            }
+            if (alive) stack.add(a);
+        }
+        return stack.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== sum-of-subarray-ranges
+--- py
+def solve(nums):
+    n = len(nums)
+
+    def sum_of_maximums(v):
+        left, right, stack = [0] * n, [0] * n, []
+        for i in range(n):
+            while stack and v[stack[-1]] <= v[i]:
+                stack.pop()
+            left[i] = stack[-1] if stack else -1
+            stack.append(i)
+        stack = []
+        for i in range(n - 1, -1, -1):
+            while stack and v[stack[-1]] < v[i]:
+                stack.pop()
+            right[i] = stack[-1] if stack else n
+            stack.append(i)
+        return sum(v[i] * (i - left[i]) * (right[i] - i) for i in range(n))
+    return sum_of_maximums(nums) + sum_of_maximums([-x for x in nums])
+--- js
+function solve(nums) {
+  const n = nums.length;
+  const sumOfMaximums = (v) => {
+    const left = new Array(n), right = new Array(n);
+    let stack = [];
+    for (let i = 0; i < n; i++) {
+      while (stack.length && v[stack[stack.length - 1]] <= v[i]) stack.pop();
+      left[i] = stack.length ? stack[stack.length - 1] : -1;
+      stack.push(i);
+    }
+    stack = [];
+    for (let i = n - 1; i >= 0; i--) {
+      while (stack.length && v[stack[stack.length - 1]] < v[i]) stack.pop();
+      right[i] = stack.length ? stack[stack.length - 1] : n;
+      stack.push(i);
+    }
+    let total = 0;
+    for (let i = 0; i < n; i++) total += v[i] * (i - left[i]) * (right[i] - i);
+    return total;
+  };
+  return sumOfMaximums(nums) + sumOfMaximums(nums.map((x) => -x));
+}
+--- java
+    static int solve(int[] nums) {
+        int n = nums.length;
+        java.util.function.Function<int[], Long> sumOfMaximums = v -> {
+            int[] left = new int[n], right = new int[n];
+            Deque<Integer> stack = new ArrayDeque<>();
+            for (int i = 0; i < n; i++) {
+                while (!stack.isEmpty() && v[stack.peek()] <= v[i]) stack.pop();
+                left[i] = stack.isEmpty() ? -1 : stack.peek();
+                stack.push(i);
+            }
+            stack.clear();
+            for (int i = n - 1; i >= 0; i--) {
+                while (!stack.isEmpty() && v[stack.peek()] < v[i]) stack.pop();
+                right[i] = stack.isEmpty() ? n : stack.peek();
+                stack.push(i);
+            }
+            long total = 0;
+            for (int i = 0; i < n; i++) total += (long) v[i] * (i - left[i]) * (right[i] - i);
+            return total;
+        };
+        int[] negated = new int[n];
+        for (int i = 0; i < n; i++) negated[i] = -nums[i];
+        return (int) (sumOfMaximums.apply(nums) + sumOfMaximums.apply(negated));
+    }
+=== prefix-to-infix
+--- py
+def solve(s):
+    st = []
+    for c in reversed(s):
+        if c.isalpha():
+            st.append(c)
+        else:
+            left = st.pop()
+            right = st.pop()
+            st.append("(" + left + c + right + ")")
+    return st[-1]
+--- js
+function solve(s) {
+  const st = [];
+  for (let i = s.length - 1; i >= 0; i--) {
+    const c = s[i];
+    if (/[a-zA-Z]/.test(c)) st.push(c);
+    else { const left = st.pop(), right = st.pop(); st.push("(" + left + c + right + ")"); }
+  }
+  return st[st.length - 1];
+}
+--- java
+    static String solve(String s) {
+        Deque<String> st = new ArrayDeque<>();
+        for (int i = s.length() - 1; i >= 0; i--) {
+            char c = s.charAt(i);
+            if (Character.isLetter(c)) st.push(String.valueOf(c));
+            else { String left = st.pop(), right = st.pop(); st.push("(" + left + c + right + ")"); }
+        }
+        return st.peek();
+    }
+=== infix-to-prefix
+--- py
+def solve(s):
+    def prec(c):
+        return 3 if c == "^" else 2 if c in "*/" else 1
+    out, ops = [], []
+    for c in reversed(s):
+        if c.isalpha():
+            out.append(c)
+        elif c == ")":
+            ops.append(c)
+        elif c == "(":
+            while ops[-1] != ")":
+                out.append(ops.pop())
+            ops.pop()
+        else:
+            while ops and ops[-1] != ")" and (prec(ops[-1]) > prec(c) or (prec(ops[-1]) == prec(c) and c == "^")):
+                out.append(ops.pop())
+            ops.append(c)
+    while ops:
+        out.append(ops.pop())
+    return "".join(reversed(out))
+--- js
+function solve(s) {
+  const prec = (c) => (c === "^" ? 3 : c === "*" || c === "/" ? 2 : 1);
+  const out = [], ops = [];
+  for (let i = s.length - 1; i >= 0; i--) {
+    const c = s[i];
+    if (/[a-zA-Z]/.test(c)) out.push(c);
+    else if (c === ")") ops.push(c);
+    else if (c === "(") {
+      while (ops[ops.length - 1] !== ")") out.push(ops.pop());
+      ops.pop();
+    } else {
+      while (ops.length && ops[ops.length - 1] !== ")" && (prec(ops[ops.length - 1]) > prec(c) || (prec(ops[ops.length - 1]) === prec(c) && c === "^"))) out.push(ops.pop());
+      ops.push(c);
+    }
+  }
+  while (ops.length) out.push(ops.pop());
+  return out.reverse().join("");
+}
+--- java
+    static String solve(String s) {
+        java.util.function.IntUnaryOperator prec = c -> c == '^' ? 3 : (c == '*' || c == '/') ? 2 : 1;
+        StringBuilder out = new StringBuilder();
+        Deque<Character> ops = new ArrayDeque<>();
+        for (int i = s.length() - 1; i >= 0; i--) {
+            char c = s.charAt(i);
+            if (Character.isLetter(c)) out.append(c);
+            else if (c == ')') ops.push(c);
+            else if (c == '(') {
+                while (ops.peek() != ')') out.append(ops.pop());
+                ops.pop();
+            } else {
+                while (!ops.isEmpty() && ops.peek() != ')' && (prec.applyAsInt(ops.peek()) > prec.applyAsInt(c) || (prec.applyAsInt(ops.peek()) == prec.applyAsInt(c) && c == '^'))) out.append(ops.pop());
+                ops.push(c);
+            }
+        }
+        while (!ops.isEmpty()) out.append(ops.pop());
+        return out.reverse().toString();
+    }
+=== minimum-bracket-reversals
+--- py
+def solve(s):
+    if len(s) % 2:
+        return -1
+    open_, close = 0, 0
+    for c in s:
+        if c == "{":
+            open_ += 1
+        elif open_ > 0:
+            open_ -= 1
+        else:
+            close += 1
+    return (open_ + 1) // 2 + (close + 1) // 2
+--- js
+function solve(s) {
+  if (s.length % 2) return -1;
+  let open = 0, close = 0;
+  for (const c of s) {
+    if (c === "{") open++;
+    else if (open > 0) open--;
+    else close++;
+  }
+  return Math.floor((open + 1) / 2) + Math.floor((close + 1) / 2);
+}
+--- java
+    static int solve(String s) {
+        if (s.length() % 2 == 1) return -1;
+        int open = 0, close = 0;
+        for (char c : s.toCharArray()) {
+            if (c == '{') open++;
+            else if (open > 0) open--;
+            else close++;
+        }
+        return (open + 1) / 2 + (close + 1) / 2;
+    }
+=== reverse-a-stack
+--- py
+def solve(stack):
+    st = stack[:]
+
+    def insert_at_bottom(value):
+        if not st:
+            st.append(value)
+            return
+        top = st.pop()
+        insert_at_bottom(value)
+        st.append(top)
+
+    def flip():
+        if not st:
+            return
+        top = st.pop()
+        flip()
+        insert_at_bottom(top)
+    flip()
+    return st
+--- js
+function solve(stack) {
+  const st = stack.slice();
+  function insertAtBottom(value) {
+    if (!st.length) { st.push(value); return; }
+    const top = st.pop();
+    insertAtBottom(value);
+    st.push(top);
+  }
+  function flip() {
+    if (!st.length) return;
+    const top = st.pop();
+    flip();
+    insertAtBottom(top);
+  }
+  flip();
+  return st;
+}
+--- java
+    static int[] solve(int[] stack) {
+        ArrayList<Integer> st = new ArrayList<>();
+        for (int x : stack) st.add(x);
+        class Flipper {
+            void insertAtBottom(int value) {
+                if (st.isEmpty()) { st.add(value); return; }
+                int top = st.remove(st.size() - 1);
+                insertAtBottom(value);
+                st.add(top);
+            }
+            void flip() {
+                if (st.isEmpty()) return;
+                int top = st.remove(st.size() - 1);
+                flip();
+                insertAtBottom(top);
+            }
+        }
+        new Flipper().flip();
+        return st.stream().mapToInt(Integer::intValue).toArray();
+    }
+=== decode-string
+--- py
+def solve(s):
+    prefixes, repeats, current, k = [], [], "", 0
+    for c in s:
+        if c.isdigit():
+            k = k * 10 + int(c)
+        elif c == "[":
+            repeats.append(k)
+            prefixes.append(current)
+            current, k = "", 0
+        elif c == "]":
+            current = prefixes.pop() + current * repeats.pop()
+        else:
+            current += c
+    return current
+--- js
+function solve(s) {
+  const prefixes = [], repeats = [];
+  let current = "", k = 0;
+  for (const c of s) {
+    if (c >= "0" && c <= "9") k = k * 10 + Number(c);
+    else if (c === "[") { repeats.push(k); prefixes.push(current); current = ""; k = 0; }
+    else if (c === "]") current = prefixes.pop() + current.repeat(repeats.pop());
+    else current += c;
+  }
+  return current;
+}
+--- java
+    static String solve(String s) {
+        Deque<String> prefixes = new ArrayDeque<>();
+        Deque<Integer> repeats = new ArrayDeque<>();
+        StringBuilder current = new StringBuilder();
+        int k = 0;
+        for (char c : s.toCharArray()) {
+            if (Character.isDigit(c)) k = k * 10 + (c - '0');
+            else if (c == '[') { repeats.push(k); prefixes.push(current.toString()); current = new StringBuilder(); k = 0; }
+            else if (c == ']') {
+                String repeated = current.toString().repeat(repeats.pop());
+                current = new StringBuilder(prefixes.pop() + repeated);
+            } else current.append(c);
+        }
+        return current.toString();
+    }
+=== basic-calculator-ii
+--- py
+def solve(s):
+    result = last = number = 0
+    op = "+"
+    for i in range(len(s) + 1):
+        c = s[i] if i < len(s) else "+"
+        if c.isdigit():
+            number = number * 10 + int(c)
+            continue
+        if op == "+":
+            result += last
+            last = number
+        elif op == "-":
+            result += last
+            last = -number
+        elif op == "*":
+            last *= number
+        else:
+            q = abs(last) // number
+            last = -q if last < 0 else q
+        op = c
+        number = 0
+    return result + last
+--- js
+function solve(s) {
+  let result = 0, last = 0, number = 0, op = "+";
+  for (let i = 0; i <= s.length; i++) {
+    const c = i < s.length ? s[i] : "+";
+    if (c >= "0" && c <= "9") { number = number * 10 + Number(c); continue; }
+    if (op === "+") { result += last; last = number; }
+    else if (op === "-") { result += last; last = -number; }
+    else if (op === "*") last *= number;
+    else last = Math.trunc(last / number);
+    op = c;
+    number = 0;
+  }
+  return result + last;
+}
+--- java
+    static int solve(String s) {
+        long result = 0, last = 0, number = 0;
+        char op = '+';
+        for (int i = 0; i <= s.length(); i++) {
+            char c = i < s.length() ? s.charAt(i) : '+';
+            if (Character.isDigit(c)) { number = number * 10 + (c - '0'); continue; }
+            if (op == '+') { result += last; last = number; }
+            else if (op == '-') { result += last; last = -number; }
+            else if (op == '*') last *= number;
+            else last /= number;
+            op = c;
+            number = 0;
+        }
+        return (int) (result + last);
+    }
+=== maximum-of-minimums-for-every-window-size
+--- py
+def solve(nums):
+    n = len(nums)
+    left, right, st = [-1] * n, [n] * n, []
+    for i in range(n):
+        while st and nums[st[-1]] >= nums[i]:
+            right[st.pop()] = i
+        left[i] = st[-1] if st else -1
+        st.append(i)
+    ans = [0] * (n + 2)
+    for i in range(n):
+        length = right[i] - left[i] - 1
+        ans[length] = max(ans[length], nums[i])
+    for length in range(n - 1, 0, -1):
+        ans[length] = max(ans[length], ans[length + 1])
+    return ans[1:n + 1]
+--- js
+function solve(nums) {
+  const n = nums.length, left = new Array(n).fill(-1), right = new Array(n).fill(n), st = [];
+  for (let i = 0; i < n; i++) {
+    while (st.length && nums[st[st.length - 1]] >= nums[i]) right[st.pop()] = i;
+    left[i] = st.length ? st[st.length - 1] : -1;
+    st.push(i);
+  }
+  const ans = new Array(n + 2).fill(0);
+  for (let i = 0; i < n; i++) {
+    const len = right[i] - left[i] - 1;
+    ans[len] = Math.max(ans[len], nums[i]);
+  }
+  for (let len = n - 1; len >= 1; len--) ans[len] = Math.max(ans[len], ans[len + 1]);
+  return ans.slice(1, n + 1);
+}
+--- java
+    static int[] solve(int[] nums) {
+        int n = nums.length;
+        int[] left = new int[n], right = new int[n], ans = new int[n + 2];
+        Arrays.fill(left, -1);
+        Arrays.fill(right, n);
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            while (!st.isEmpty() && nums[st.peek()] >= nums[i]) right[st.pop()] = i;
+            left[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(i);
+        }
+        for (int i = 0; i < n; i++) {
+            int len = right[i] - left[i] - 1;
+            ans[len] = Math.max(ans[len], nums[i]);
+        }
+        for (int len = n - 1; len >= 1; len--) ans[len] = Math.max(ans[len], ans[len + 1]);
+        return Arrays.copyOfRange(ans, 1, n + 1);
+    }
+=== minimum-number-of-coins
+--- py
+def solve(amount):
+    count = 0
+    for c in (1000, 500, 100, 50, 20, 10, 5, 2, 1):
+        count += amount // c
+        amount %= c
+    return count
+--- js
+function solve(amount) {
+  let count = 0;
+  for (const c of [1000, 500, 100, 50, 20, 10, 5, 2, 1]) { count += Math.floor(amount / c); amount %= c; }
+  return count;
+}
+--- java
+    static int solve(int amount) {
+        int count = 0;
+        for (int c : new int[]{1000, 500, 100, 50, 20, 10, 5, 2, 1}) { count += amount / c; amount %= c; }
+        return count;
+    }
+=== shortest-job-first
+--- py
+def solve(jobs):
+    elapsed = waiting = 0
+    for job in sorted(jobs):
+        waiting += elapsed
+        elapsed += job
+    return waiting // len(jobs)
+--- js
+function solve(jobs) {
+  let elapsed = 0, waiting = 0;
+  for (const job of jobs.slice().sort((a, b) => a - b)) { waiting += elapsed; elapsed += job; }
+  return Math.floor(waiting / jobs.length);
+}
+--- java
+    static int solve(int[] jobs) {
+        int[] sorted = jobs.clone();
+        Arrays.sort(sorted);
+        long elapsed = 0, waiting = 0;
+        for (int job : sorted) { waiting += elapsed; elapsed += job; }
+        return (int) (waiting / sorted.length);
+    }
+=== maximum-units-on-a-truck
+--- py
+def solve(boxTypes, truckSize):
+    units = 0
+    for count, per_box in sorted(boxTypes, key=lambda b: -b[1]):
+        take = min(truckSize, count)
+        units += take * per_box
+        truckSize -= take
+        if truckSize == 0:
+            break
+    return units
+--- js
+function solve(boxTypes, truckSize) {
+  let units = 0;
+  for (const [count, perBox] of boxTypes.slice().sort((a, b) => b[1] - a[1])) {
+    const take = Math.min(truckSize, count);
+    units += take * perBox;
+    truckSize -= take;
+    if (truckSize === 0) break;
+  }
+  return units;
+}
+--- java
+    static int solve(int[][] boxTypes, int truckSize) {
+        int[][] boxes = boxTypes.clone();
+        Arrays.sort(boxes, (a, b) -> b[1] - a[1]);
+        int units = 0;
+        for (int[] box : boxes) {
+            int take = Math.min(truckSize, box[0]);
+            units += take * box[1];
+            truckSize -= take;
+            if (truckSize == 0) break;
+        }
+        return units;
+    }
+=== n-meetings-in-one-room
+--- py
+def solve(start, end):
+    count, last_end = 0, -1
+    for e, s in sorted(zip(end, start)):
+        if s > last_end:
+            count += 1
+            last_end = e
+    return count
+--- js
+function solve(start, end) {
+  const meetings = start.map((s, i) => [end[i], s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let count = 0, lastEnd = -1;
+  for (const [e, s] of meetings) if (s > lastEnd) { count++; lastEnd = e; }
+  return count;
+}
+--- java
+    static int solve(int[] start, int[] end) {
+        int n = start.length;
+        int[][] meetings = new int[n][];
+        for (int i = 0; i < n; i++) meetings[i] = new int[]{end[i], start[i]};
+        Arrays.sort(meetings, (a, b) -> a[0] != b[0] ? a[0] - b[0] : a[1] - b[1]);
+        int count = 0, lastEnd = -1;
+        for (int[] m : meetings) if (m[1] > lastEnd) { count++; lastEnd = m[0]; }
+        return count;
+    }
+=== minimum-platforms
+--- py
+def solve(arr, dep):
+    arr, dep = sorted(arr), sorted(dep)
+    n, i, j, on_platform, best = len(arr), 0, 0, 0, 0
+    while i < n:
+        if arr[i] <= dep[j]:
+            on_platform += 1
+            best = max(best, on_platform)
+            i += 1
+        else:
+            on_platform -= 1
+            j += 1
+    return best
+--- js
+function solve(arr, dep) {
+  const a = arr.slice().sort((x, y) => x - y), d = dep.slice().sort((x, y) => x - y);
+  let i = 0, j = 0, onPlatform = 0, best = 0;
+  while (i < a.length) {
+    if (a[i] <= d[j]) { best = Math.max(best, ++onPlatform); i++; }
+    else { onPlatform--; j++; }
+  }
+  return best;
+}
+--- java
+    static int solve(int[] arr, int[] dep) {
+        int[] a = arr.clone(), d = dep.clone();
+        Arrays.sort(a);
+        Arrays.sort(d);
+        int i = 0, j = 0, onPlatform = 0, best = 0;
+        while (i < a.length) {
+            if (a[i] <= d[j]) { best = Math.max(best, ++onPlatform); i++; }
+            else { onPlatform--; j++; }
+        }
+        return best;
+    }
+=== job-sequencing-problem
+--- py
+def solve(deadline, profit):
+    n = len(deadline)
+    order = sorted(range(n), key=lambda i: -profit[i])
+    parent = list(range(n + 1))
+
+    def find(t):
+        while parent[t] != t:
+            parent[t] = parent[parent[t]]
+            t = parent[t]
+        return t
+    jobs = total = 0
+    for i in order:
+        slot = find(min(deadline[i], n))
+        if slot > 0:
+            parent[slot] = slot - 1
+            jobs += 1
+            total += profit[i]
+    return [jobs, total]
+--- js
+function solve(deadline, profit) {
+  const n = deadline.length;
+  const order = deadline.map((_, i) => i).sort((a, b) => profit[b] - profit[a]);
+  const parent = Array.from({ length: n + 1 }, (_, i) => i);
+  const find = (t) => { while (parent[t] !== t) { parent[t] = parent[parent[t]]; t = parent[t]; } return t; };
+  let jobs = 0, total = 0;
+  for (const i of order) {
+    const slot = find(Math.min(deadline[i], n));
+    if (slot > 0) { parent[slot] = slot - 1; jobs++; total += profit[i]; }
+  }
+  return [jobs, total];
+}
+--- java
+    static int[] solve(int[] deadline, int[] profit) {
+        int n = deadline.length;
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, (a, b) -> profit[b] - profit[a]);
+        int[] parent = new int[n + 1];
+        for (int i = 0; i <= n; i++) parent[i] = i;
+        int jobs = 0, total = 0;
+        for (int i : order) {
+            int t = Math.min(deadline[i], n);
+            while (parent[t] != t) { parent[t] = parent[parent[t]]; t = parent[t]; }
+            if (t > 0) { parent[t] = t - 1; jobs++; total += profit[i]; }
+        }
+        return new int[]{jobs, total};
+    }
+=== fractional-knapsack
+--- py
+def solve(values, weights, capacity):
+    order = sorted(range(len(values)), key=lambda i: -values[i] / weights[i])
+    # exact comparison by cross multiplication
+    from functools import cmp_to_key
+    order = sorted(range(len(values)), key=cmp_to_key(lambda a, b: -1 if values[a] * weights[b] > values[b] * weights[a] else (1 if values[a] * weights[b] < values[b] * weights[a] else 0)))
+    whole = fractional = 0
+    left = capacity
+    for i in order:
+        if left == 0:
+            break
+        take = min(weights[i], left)
+        if take == weights[i]:
+            whole += values[i]
+        else:
+            fractional = values[i] * take * 100 // weights[i]
+        left -= take
+    return whole * 100 + fractional
+--- js
+function solve(values, weights, capacity) {
+  const order = values.map((_, i) => i).sort((a, b) => {
+    const l = values[a] * weights[b], r = values[b] * weights[a];
+    return l > r ? -1 : l < r ? 1 : 0;
+  });
+  let whole = 0, fractional = 0, left = capacity;
+  for (const i of order) {
+    if (left === 0) break;
+    const take = Math.min(weights[i], left);
+    if (take === weights[i]) whole += values[i];
+    else fractional = Math.floor((values[i] * take * 100) / weights[i]);
+    left -= take;
+  }
+  return whole * 100 + fractional;
+}
+--- java
+    static int solve(int[] values, int[] weights, int capacity) {
+        int n = values.length;
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, (a, b) -> Long.compare((long) values[b] * weights[a], (long) values[a] * weights[b]));
+        long whole = 0, fractional = 0;
+        int left = capacity;
+        for (int id : order) {
+            if (left == 0) break;
+            int take = Math.min(weights[id], left);
+            if (take == weights[id]) whole += values[id];
+            else fractional = (long) values[id] * take * 100 / weights[id];
+            left -= take;
+        }
+        return (int) (whole * 100 + fractional);
+    }
+=== page-faults-in-lru
+--- py
+def solve(pages, capacity):
+    from collections import OrderedDict
+    recent, faults = OrderedDict(), 0
+    for page in pages:
+        if page in recent:
+            recent.move_to_end(page)
+        else:
+            faults += 1
+            if len(recent) == capacity:
+                recent.popitem(last=False)
+            recent[page] = True
+    return faults
+--- js
+function solve(pages, capacity) {
+  const recent = new Map();
+  let faults = 0;
+  for (const page of pages) {
+    if (recent.has(page)) recent.delete(page);
+    else {
+      faults++;
+      if (recent.size === capacity) recent.delete(recent.keys().next().value);
+    }
+    recent.set(page, true);
+  }
+  return faults;
+}
+--- java
+    static int solve(int[] pages, int capacity) {
+        LinkedHashSet<Integer> recent = new LinkedHashSet<>();
+        int faults = 0;
+        for (int page : pages) {
+            if (recent.contains(page)) recent.remove(page);
+            else {
+                faults++;
+                if (recent.size() == capacity) recent.remove(recent.iterator().next());
+            }
+            recent.add(page);
+        }
+        return faults;
+    }
+=== queue-reconstruction-by-height
+--- py
+def solve(people):
+    queue = []
+    for p in sorted(people, key=lambda p: (-p[0], p[1])):
+        queue.insert(p[1], p)
+    return queue
+--- js
+function solve(people) {
+  const queue = [];
+  for (const p of people.slice().sort((a, b) => b[0] - a[0] || a[1] - b[1])) queue.splice(p[1], 0, p);
+  return queue;
+}
+--- java
+    static int[][] solve(int[][] people) {
+        int[][] sorted = people.clone();
+        Arrays.sort(sorted, (a, b) -> a[0] != b[0] ? b[0] - a[0] : a[1] - b[1]);
+        List<int[]> queue = new ArrayList<>();
+        for (int[] p : sorted) queue.add(p[1], p);
+        return queue.toArray(new int[0][]);
+    }
+=== boats-to-save-people
+--- py
+def solve(people, limit):
+    a = sorted(people)
+    lo, hi, boats = 0, len(a) - 1, 0
+    while lo <= hi:
+        if a[lo] + a[hi] <= limit:
+            lo += 1
+        hi -= 1
+        boats += 1
+    return boats
+--- js
+function solve(people, limit) {
+  const a = people.slice().sort((x, y) => x - y);
+  let lo = 0, hi = a.length - 1, boats = 0;
+  while (lo <= hi) {
+    if (a[lo] + a[hi] <= limit) lo++;
+    hi--;
+    boats++;
+  }
+  return boats;
+}
+--- java
+    static int solve(int[] people, int limit) {
+        int[] a = people.clone();
+        Arrays.sort(a);
+        int lo = 0, hi = a.length - 1, boats = 0;
+        while (lo <= hi) {
+            if (a[lo] + a[hi] <= limit) lo++;
+            hi--;
+            boats++;
+        }
+        return boats;
+    }
