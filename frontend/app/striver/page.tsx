@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import CountUp from "@/components/CountUp";
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useState } from "react";
 import { Page, ProblemSummary, tagLabel } from "@/lib/api";
@@ -39,7 +40,7 @@ function Ring({ lvl, done, total }: { lvl: { l: "EASY" | "MEDIUM" | "HARD"; n: n
           {arcs.filter((a) => a.fill > 0).map((a) => <circle key={`f${a.l}`} cx="75" cy="75" r={R} stroke={RING_COLOR[a.l]} strokeDasharray={`${a.fill} ${C - a.fill}`} strokeDashoffset={-a.at} className="sh-ring-fill" />)}
         </g>
       </svg>
-      <div className="sh-ring-mid"><b>{done}</b><small>/ {total}</small><em>{pct}% done</em></div>
+      <div className="sh-ring-mid"><b><CountUp value={done} /></b><small>/ {total}</small><em>{pct}% done</em></div>
     </div>
   );
 }

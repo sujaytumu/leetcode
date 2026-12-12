@@ -1,5 +1,6 @@
 "use client";
 import { MetaOption, Progress } from "@/lib/api";
+import CountUp from "./CountUp";
 
 export const DIFF_COLOR: Record<string, string> = { EASY: "var(--easy)", MEDIUM: "var(--med)", HARD: "var(--hard)" };
 
@@ -44,7 +45,7 @@ export default function SolvedCard({ progress, attempting, difficulties }:
           {segs}
         </svg>
         <div className="ring-mid">
-          <div className="ring-num"><b>{progress.solved}</b><span className="mute">/{progress.total}</span></div>
+          <div className="ring-num"><b><CountUp value={progress.solved} /></b><span className="mute">/{progress.total}</span></div>
           <div className="ring-solved">✓ Solved</div>
         </div>
         <div className="ring-attempt mute">{attempting} Attempting</div>

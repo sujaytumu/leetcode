@@ -7,6 +7,7 @@ import "./verdicts.css";
 import "./buttons.css";
 import "./readability.css";
 import "./motion.css";
+import "./dynamic.css";
 import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -23,6 +24,7 @@ import RefreshButton from "@/components/RefreshButton";
 import PullToRefresh from "@/components/PullToRefresh";
 import UpdateWatcher from "@/components/UpdateWatcher";
 import Splash from "@/components/Splash";
+import Dynamic from "@/components/Dynamic";
 import MobileTabBar from "@/components/MobileTabBar";
 
 export const metadata: Metadata = {
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Splash />
+        <Dynamic />
         <a href="#main" className="skip-link">Skip to content</a>
         <header className="nav">
           <Link href="/" className="brand" aria-label="LeetCode Practice home"><Logo size={30} /><span className="brand-text"> LeetCode Practice</span></Link>
