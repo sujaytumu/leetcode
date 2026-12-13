@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import TopicCelebration from "@/components/TopicCelebration";
 import CountUp from "@/components/CountUp";
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useState } from "react";
@@ -169,6 +170,7 @@ export default function StriverPage() {
 
   return (
     <div className="sh" data-sheet={sheet.short}>
+      <TopicCelebration scope={sheet.tag} topics={chapters.map((c) => ({ key: c, label: `Step ${chapterNo(c)}: ${tagLabel(c)}`, solved: groupTotals.get(c)!.solved, total: groupTotals.get(c)!.total }))} />
       <header className="sh-head">
         <h1>Striver Sheets</h1>
         <p className="mute">Striver&apos;s A2Z and SDE sheets, plus Magic 50, topic by topic. Tick a problem when you are done, open the question to solve it in C++, and the answer shows the optimal C++ solution.</p>

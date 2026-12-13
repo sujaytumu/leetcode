@@ -1,5 +1,6 @@
 "use client";
 import ThemeToggle from "@/components/ThemeToggle";
+import { toast } from "@/lib/toast";
 import AccountMenu from "@/components/AccountMenu";
 import dynamic from "next/dynamic";
 import { initialLang, runBlocker } from "@/lib/runguard";
@@ -432,12 +433,12 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
   }
 
   async function shareLink() {
-    try { await navigator.clipboard.writeText(window.location.href); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 1500); }
+    try { await navigator.clipboard.writeText(window.location.href); toast("Link copied"); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 1500); }
     catch { /* clipboard blocked: nothing useful to do */ }
   }
 
   async function copyCode() {
-    try { await navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 1500); }
+    try { await navigator.clipboard.writeText(code); toast("Code copied"); setCopied(true); setTimeout(() => setCopied(false), 1500); }
     catch { setError("Could not copy: clipboard access was blocked by the browser."); }
   }
 
@@ -488,7 +489,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
   }
 
   async function copyAnswer(text: string) {
-    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); }
+    try { await navigator.clipboard.writeText(text); toast("Copied"); setCopied(true); setTimeout(() => setCopied(false), 1500); }
     catch { setError("Could not copy: clipboard access was blocked by the browser."); }
   }
 

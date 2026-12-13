@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { toast } from "@/lib/toast";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ProfileHeader from "@/components/ProfileHeader";
@@ -30,7 +31,7 @@ export default function ProfileCard({ social }: { social?: { followers: number; 
     if (!info.username) { router.push("/settings/profile"); return; }
     try {
       await navigator.clipboard.writeText(`${window.location.origin}/${encodeURIComponent(info.username)}`);
-      setCopied(true); setTimeout(() => setCopied(false), 1800);
+      toast("Profile link copied"); setCopied(true); setTimeout(() => setCopied(false), 1800);
     } catch { /* clipboard blocked */ }
   };
   const blank = !info.displayName && !info.username && !info.headline;

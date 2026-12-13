@@ -25,6 +25,7 @@ import PullToRefresh from "@/components/PullToRefresh";
 import UpdateWatcher from "@/components/UpdateWatcher";
 import Splash from "@/components/Splash";
 import Dynamic from "@/components/Dynamic";
+import Toaster from "@/components/Toaster";
 import MobileTabBar from "@/components/MobileTabBar";
 
 export const metadata: Metadata = {
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Splash />
         <Dynamic />
+        <Toaster />
         <a href="#main" className="skip-link">Skip to content</a>
         <header className="nav">
           <Link href="/" className="brand" aria-label="LeetCode Practice home"><Logo size={30} /><span className="brand-text"> LeetCode Practice</span></Link>
