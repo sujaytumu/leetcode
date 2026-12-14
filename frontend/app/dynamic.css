@@ -28,6 +28,14 @@ button:not(:disabled):active, .chips button:active, .lctabs button:active, a.str
 @keyframes dynflame { 0%, 100% { transform:scale(1) rotate(0); } 30% { transform:scale(1.1) rotate(-4deg); } 60% { transform:scale(.96) rotate(3deg); } }
 .streakchip svg { transform-origin:50% 90%; animation:dynflame 2.4s ease-in-out infinite; }
 
+/* A lit flame means you already solved something today; grey means the streak still needs today's problem. */
+.streakchip.cold svg { animation:none; color:var(--mute); opacity:.85; }
+.streakchip.cold span { color:var(--mute); }
+.streakchip.lit svg { color:var(--accent, #ffb21f); fill:color-mix(in srgb, var(--accent, #ffb21f) 28%, transparent); filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent, #ffb21f) 70%, transparent)); }
+.streakchip.lit span { color:var(--accent, #ffb21f); }
+@keyframes dynignite { 0% { transform:scale(.55); filter:brightness(2.2) drop-shadow(0 0 12px var(--accent, #ffb21f)); } 55% { transform:scale(1.4) rotate(-7deg); } 100% { transform:scale(1); } }
+.streakchip.ignite svg { animation:dynignite .75s cubic-bezier(.2, 1.4, .4, 1) 1, dynflame 2.4s ease-in-out .75s infinite; }
+
 /* Back to top. */
 .dyn-top { position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:60; width:42px; height:42px; padding:0; border-radius:50%;
   display:flex; align-items:center; justify-content:center; font-size:20px; line-height:1; cursor:pointer;
@@ -51,6 +59,6 @@ button:not(:disabled):active, .chips button:active, .lctabs button:active, a.str
 @media (prefers-reduced-motion:reduce) {
   .toast { animation:none; }
   .rv, .rv.rv-in { opacity:1; transform:none; transition:none; }
-  main.dyn-enter, .streakchip svg { animation:none !important; }
+  main.dyn-enter, .streakchip svg, .streakchip.ignite svg { animation:none !important; }
   .dyn-progress i, .dyn-top { transition:none; }
 }

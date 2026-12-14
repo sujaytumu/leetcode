@@ -289,7 +289,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
         { method: "POST", body: JSON.stringify({ language: lang, code: source, ...(custom ? { customInput } : {}) }) }, 120000);
       setResult(r);
       if (custom && problem && r.verdict !== "COMPILE_ERROR") void loadExpected(problem, customInput, seq);
-      if (kind === "submit" && r.verdict === "ACCEPTED") setBurst((b) => b + 1);
+      if (kind === "submit" && r.verdict === "ACCEPTED") { setBurst((b) => b + 1); window.dispatchEvent(new Event("lc-solved")); }
       const firstFail = r.cases.findIndex((c) => !c.passed);
       setCaseTab(firstFail >= 0 ? firstFail : 0);
       if (kind === "submit") {
