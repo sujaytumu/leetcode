@@ -8,11 +8,14 @@ import { Page, ProblemSummary, tagLabel } from "@/lib/api";
 import { prefetchProblem, swr } from "@/lib/local";
 import FreeSpace from "@/components/FreeSpace";
 import { SHEETS, Sheet, compareTopics, sheetFromParam, topicOf } from "@/lib/sheets";
+import { fmtLeft, minutesLeft, passesStatus, type StatusFilter } from "@/lib/sheetStats";
 import "../striver.css";
 
 const SHEET_KEY = "lc-striver-sheet";
 const TICK_KEY = "lc-striver-done";
 const UNTICK_KEY = "lc-striver-undone";
+const REVISE_KEY = "lc-striver-revise";
+const OPEN_KEY = "lc-striver-open";
 const ICON = {
   SOLVED: <span className="st-done" title="Solved" aria-label="Solved">✔</span>,
   ATTEMPTED: <span className="st-att" title="Attempted" aria-label="Attempted" />,
@@ -47,7 +50,7 @@ function Ring({ lvl, done, total }: { lvl: { l: "EASY" | "MEDIUM" | "HARD"; n: n
 }
 
 /** One row of the sheet. Memoised so ticking a problem re-renders that row only, not the whole sheet. */
-const SheetRow = memo(function SheetRow({ p, d, done, mine, onToggle }: { p: ProblemSummary; d: string; done: boolean; mine: boolean; onToggle: (p: ProblemSummary) => void }) {
+const SheetRow = memo(function SheetRow({ p, d, done, mine, star, onToggle, onStar }: { p: ProblemSummary; d: string; done: boolean; mine: boolean; star: boolean; onToggle: (p: ProblemSummary) => void; onStar: (p: ProblemSummary) => void }) {
   const router = useRouter();
   const warm = (slug: string) => { prefetchProblem(slug); router.prefetch(`/problems/${slug}?lang=cpp`); };
   return (
@@ -56,7 +59,10 @@ const SheetRow = memo(function SheetRow({ p, d, done, mine, onToggle }: { p: Pro
                             <input type="checkbox" checked={done} onChange={() => onToggle(p)} aria-label={`Mark ${p.title} as done`} />
                             <i aria-hidden="true" />
                           </label>
-                          <Link prefetch={false} className="sh-title" href={`/problems/${p.slug}?lang=cpp`} onPointerEnter={() => warm(p.slug)} onTouchStart={() => warm(p.slug)}>{p.number ?? p.id}. {p.title}</Link>
+                          <span className="sh-titlewrap">
+                            <Link prefetch={false} className="sh-title" href={`/problems/${p.slug}?lang=cpp`} onPointerEnter={() => warm(p.slug)} onTouchStart={() => warm(p.slug)}>{p.number ?? p.id}. {p.title}</Link>
+                            <button type="button" className={`sh-star${star ? " on" : ""}`} aria-pressed={star} onClick={() => onStar(p)} title={star ? "Remove from revision list" : "Mark for revision"} aria-label={star ? `Remove ${p.title} from revision list` : `Mark ${p.title} for revision`}>{star ? "★" : "☆"}</button>
+                          </span>
                           <span className={`sh-diff ${p.difficulty}`}>{cap(p.difficulty)}</span>
                           <Link prefetch={false} href={`/problems/${p.slug}?lang=cpp`} className="sh-btn sh-solve" aria-label={`Solve ${p.title}`}>Solve</Link>
                           <Link prefetch={false} href={`/problems/${p.slug}?tab=solutions&lang=cpp`} className="sh-btn sh-sol" title="C++ solution" aria-label={`C++ solution for ${p.title}`}>
@@ -83,6 +89,9 @@ export default function StriverPage() {
   const [pop, setPop] = useState(false); // the "Topics" popup
   const [ticked, setTicked] = useState<Set<string>>(new Set()); // problems you ticked by hand, kept on this device
   const [unticked, setUnticked] = useState<Set<string>>(new Set()); // solved problems you chose to untick, kept on this device
+  const [revise, setRevise] = useState<Set<string>>(new Set()); // problems you starred to come back to, kept on this device
+  const [status, setStatus] = useState<StatusFilter>("");
+  const router = useRouter();
 
   // Which sheet: ?sheet=a2z|sde from a link, else the one you used last time.
   useEffect(() => {
@@ -95,6 +104,16 @@ export default function StriverPage() {
   useEffect(() => {
     try { const raw = localStorage.getItem(TICK_KEY); if (raw) setTicked(new Set(JSON.parse(raw) as string[])); } catch { /* storage blocked */ }
     try { const raw = localStorage.getItem(UNTICK_KEY); if (raw) setUnticked(new Set(JSON.parse(raw) as string[])); } catch { /* storage blocked */ }
+    try { const raw = localStorage.getItem(REVISE_KEY); if (raw) setRevise(new Set(JSON.parse(raw) as string[])); } catch { /* storage blocked */ }
+    try { const raw = localStorage.getItem(OPEN_KEY); if (raw) setOpen(new Set(JSON.parse(raw) as string[])); } catch { /* storage blocked */ }
+  }, []);
+  const toggleStar = useCallback((p: ProblemSummary) => {
+    setRevise((prev) => {
+      const n = new Set(prev);
+      if (n.has(p.slug)) n.delete(p.slug); else n.add(p.slug);
+      try { localStorage.setItem(REVISE_KEY, JSON.stringify([...n])); } catch { /* storage blocked */ }
+      return n;
+    });
   }, []);
   /** Your own choice wins; with none, a problem you have solved starts ticked. */
   const isDone = (p: ProblemSummary) => ticked.has(p.slug) || (p.status === "SOLVED" && !unticked.has(p.slug));
@@ -130,7 +149,7 @@ export default function StriverPage() {
   }, [ready, sheet, reload]);
 
   const choose = (s: Sheet) => {
-    setSheet(s); setDifficulty(""); setHideSolved(false); setQ("");
+    setSheet(s); setDifficulty(""); setHideSolved(false); setQ(""); setStatus("");
     try { localStorage.setItem(SHEET_KEY, s.short); } catch { /* storage blocked */ }
     window.history.replaceState(null, "", `/striver?sheet=${s.short.toLowerCase()}`);
   };
@@ -148,7 +167,7 @@ export default function StriverPage() {
   const solved = all.filter(isDone).length;
   const next = all.find((p) => !isDone(p));
   const text = q.trim().toLowerCase();
-  const shown = all.filter((p) => (!difficulty || p.difficulty === difficulty) && (!hideSolved || !isDone(p)) && (!text || p.title.toLowerCase().includes(text)));
+  const shown = all.filter((p) => (!difficulty || p.difficulty === difficulty) && (!hideSolved || !isDone(p)) && passesStatus(status, isDone(p), revise.has(p.slug)) && (!text || p.title.toLowerCase().includes(text)));
   const groupTotals = new Map<string, { solved: number; total: number }>();
   for (const p of all) {
     const t = topicOf(p), g = groupTotals.get(t) ?? { solved: 0, total: 0 };
@@ -159,12 +178,20 @@ export default function StriverPage() {
     const ps = all.filter((x) => x.difficulty === l);
     return { l, n: ps.length, dn: ps.filter(isDone).length };
   });
+  const left = { EASY: lvl[0].n - lvl[0].dn, MEDIUM: lvl[1].n - lvl[1].dn, HARD: lvl[2].n - lvl[2].dn };
+  const leftCount = left.EASY + left.MEDIUM + left.HARD;
+  const eta = fmtLeft(minutesLeft(left));
+  const randomTodo = () => {
+    const todo = all.filter((p) => !isDone(p));
+    if (todo.length) router.push(`/problems/${todo[Math.floor(Math.random() * todo.length)].slug}?lang=cpp`);
+  };
   const chapters = [...groupTotals.keys()].sort(compareTopics);
   const chapterNo = (topic: string) => String(chapters.indexOf(topic) + 1);
-  const toggleTopic = (topic: string) => setOpen((prev) => { const n = new Set(prev); if (n.has(topic)) n.delete(topic); else n.add(topic); return n; });
-  const isOpen = (topic: string) => open.has(topic) || text !== "" || difficulty !== "";
+  const saveOpen = (n: Set<string>) => { try { localStorage.setItem(OPEN_KEY, JSON.stringify([...n])); } catch { /* storage blocked */ } return n; };
+  const toggleTopic = (topic: string) => setOpen((prev) => { const n = new Set(prev); if (n.has(topic)) n.delete(topic); else n.add(topic); return saveOpen(n); });
+  const isOpen = (topic: string) => open.has(topic) || text !== "" || difficulty !== "" || status !== "";
   const jumpTo = (topic: string) => {
-    setOpen((prev) => new Set(prev).add(topic));
+    setOpen((prev) => saveOpen(new Set(prev).add(topic)));
     requestAnimationFrame(() => document.getElementById(`ch-${topic}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
   const groups = new Map<string, ProblemSummary[]>();
@@ -194,9 +221,10 @@ export default function StriverPage() {
           <div>
             <h2>{sheet.full}</h2>
             <p className="mute">{sheet.blurb}</p>
+            {all.length > 0 && leftCount > 0 && <p className="sh-eta">{leftCount} left · {eta} of practice{revise.size > 0 ? ` · ${[...revise].filter((x) => all.some((p) => p.slug === x)).length} marked for revision` : ""}</p>}
           </div>
           {all.length > 0 && (next
-            ? <Link className="sh-go" href={`/problems/${next.slug}`}>{solved === 0 ? "Start" : "Continue"} →</Link>
+            ? <div className="sh-goes"><Link className="sh-go" href={`/problems/${next.slug}`}>{solved === 0 ? "Start" : "Continue"} →</Link><button type="button" className="sh-rand" onClick={randomTodo} title="Open a random problem you have not done yet">🎲 Random</button></div>
             : <span className="sh-done">All solved 🎉</span>)}
         </div>
         {all.length > 0 && (
@@ -220,12 +248,15 @@ export default function StriverPage() {
             <option value="">All difficulties</option>
             <option value="EASY">Easy</option><option value="MEDIUM">Medium</option><option value="HARD">Hard</option>
           </select>
+          <select value={status} onChange={(e) => setStatus(e.target.value as StatusFilter)} aria-label="Status">
+            <option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option><option value="revise">★ Revision ({revise.size})</option>
+          </select>
           <label className="sh-hide"><input type="checkbox" checked={hideSolved} onChange={(e) => setHideSolved(e.target.checked)} /> Hide done</label>
           <button type="button" className="sh-topicsbtn" onClick={() => setPop(true)} aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
             Topics
           </button>
-          <button type="button" className="sh-expand" onClick={() => setOpen((prev) => (prev.size >= chapters.length ? new Set() : new Set(chapters)))}>{open.size >= chapters.length ? "Collapse all" : "Expand all"}</button>
+          <button type="button" className="sh-expand" onClick={() => setOpen((prev) => saveOpen(prev.size >= chapters.length ? new Set() : new Set(chapters)))}>{open.size >= chapters.length ? "Collapse all" : "Expand all"}</button>
         </div>
       )}
 
@@ -247,6 +278,10 @@ export default function StriverPage() {
           <details className="sh-group" id={`ch-${topic}`} key={topic} open={isOpen(topic)} style={{ "--p": `${g.total ? (g.solved / g.total) * 100 : 0}%` } as React.CSSProperties}>
             <summary onClick={(e) => { e.preventDefault(); toggleTopic(topic); }}>
               <span className="sh-gname">Step {chapterNo(topic)}: {tagLabel(topic)}</span>
+              {(() => {
+                const nextIn = all.find((p) => topicOf(p) === topic && !isDone(p));
+                return nextIn ? <Link prefetch={false} className="sh-next" href={`/problems/${nextIn.slug}?lang=cpp`} onClick={(e) => e.stopPropagation()} title={`Next: ${nextIn.title}`}>Next →</Link> : <span className="sh-next done">✓ Complete</span>;
+              })()}
               <span className="sh-gcount">{g.solved}/{g.total}</span>
             </summary>
             <ul className="sh-list">
@@ -260,7 +295,7 @@ export default function StriverPage() {
                     <div className={`sh-level ${d}`}><b>{cap(d)}</b><span>{done}/{part.length}</span></div>
                     <ul className="sh-sublist">
                       {part.map((p) => (
-                        <SheetRow key={p.id} p={p} d={d} done={isDone(p)} mine={ticked.has(p.slug)} onToggle={toggleTick} />
+                        <SheetRow key={p.id} p={p} d={d} done={isDone(p)} mine={ticked.has(p.slug)} star={revise.has(p.slug)} onToggle={toggleTick} onStar={toggleStar} />
                       ))}
                     </ul>
                   </li>
