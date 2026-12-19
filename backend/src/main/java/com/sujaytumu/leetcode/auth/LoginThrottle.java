@@ -12,6 +12,7 @@ public class LoginThrottle {
 
     private static final long WINDOW_MILLIS = 15 * 60_000L;
     private static final int MAX_KEYS = 20_000;
+    private static final int IP_FACTOR = 10;
 
     private record Failures(int count, long windowStart) {}
 
@@ -22,11 +23,20 @@ public class LoginThrottle {
         this.maxFailures = Math.max(1, properties.auth().maxFailedLogins());
     }
 
+    /**
+     * Behind Vercel and Render every visitor reaches this server from the same few proxy addresses, so an "ip:" key
+     * stands for many people. It gets a much higher limit than a single account's key; otherwise a handful of typos
+     * from anyone would lock everybody out.
+     */
+    private int limitFor(String key) {
+        return key.startsWith("ip:") ? maxFailures * IP_FACTOR : maxFailures;
+    }
+
     public void check(String... keys) {
         long now = System.currentTimeMillis();
         for (String key : keys) {
             Failures f = failures.get(key);
-            if (f != null && now - f.windowStart() <= WINDOW_MILLIS && f.count() >= maxFailures) {
+            if (f != null && now - f.windowStart() <= WINDOW_MILLIS && f.count() >= limitFor(key)) {
                 throw new TooManyRequestsException("Too many failed attempts. Try again in a few minutes.");
             }
         }

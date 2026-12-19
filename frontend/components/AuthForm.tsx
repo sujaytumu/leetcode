@@ -120,7 +120,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
             <span className="passwrap">
               <input name="password" id="password" type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} onBlur={() => setTouched((t) => ({ ...t, pw: true }))}
                 onKeyUp={(e) => setCaps(e.getModifierState?.("CapsLock") ?? false)} enterKeyHint="go"
-                autoComplete={register ? "new-password" : "current-password"} maxLength={72} required
+                autoComplete={register ? "new-password" : "current-password"} autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={72} required
                 aria-invalid={!!pwError} aria-describedby={pwError ? "pw-err" : undefined} />
               <button type="button" className="passtoggle" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}>
                 {show ? "Hide" : "Show"}

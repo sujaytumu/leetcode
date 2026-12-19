@@ -62,4 +62,17 @@ class PasswordAndTokenTest {
         throttle.succeed("user:bob");
         throttle.check("user:bob");
     }
+
+    @Test
+    void sharedProxyAddressIsNotLockedByAFewTypos() {
+        LoginThrottle throttle = new LoginThrottle(props("", 30));
+        for (int i = 0; i < 29; i++) {
+            throttle.fail("ip:10.0.0.1");
+        }
+        throttle.check("ip:10.0.0.1"); // 29 failures from one shared address: still open
+        throttle.fail("ip:10.0.0.1");
+        org.junit.jupiter.api.Assertions.assertThrows(
+                com.sujaytumu.leetcode.common.ApiExceptions.TooManyRequestsException.class,
+                () -> throttle.check("ip:10.0.0.1"));
+    }
 }
