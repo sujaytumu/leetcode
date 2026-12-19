@@ -9,6 +9,7 @@ export const isClientId = (v: string | null | undefined): v is string => !!v && 
 export function failureMessage(status: number, detail: string, path: string): string {
   const transient = status === 502 || status === 503 || status === 504;
   if (!detail) detail = transient ? "The server is starting up." : status === 400 ? "The server rejected the request." : `Request failed (HTTP ${status}).`;
-  if (status === 400) return `${detail.replace(/\.$/, "")} (HTTP 400 on ${path.split("?")[0]})`;
+  // Sign-in, sign-up and reset messages are written for the person on the page; no endpoint suffix there.
+  if (status === 400 && !path.startsWith("/api/auth/")) return `${detail.replace(/\.$/, "")} (HTTP 400 on ${path.split("?")[0]})`;
   return detail;
 }

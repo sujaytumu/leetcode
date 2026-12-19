@@ -28,3 +28,9 @@ test("compiler errors map to editor lines and hidden-code errors are dropped", (
     [{ line: 1, column: 1, message: "';' expected" }]);
   assert.deepEqual(parseCompileErrors(raw, "python", "", "x"), []);
 });
+
+import { failureMessage } from "../lib/apierr.ts";
+test("auth errors show the server's message alone, other 400s name the endpoint", () => {
+  assert.equal(failureMessage(400, "Password must be 8-72 characters.", "/api/auth/reset"), "Password must be 8-72 characters.");
+  assert.equal(failureMessage(400, "Bad.", "/api/problems/x/run"), "Bad (HTTP 400 on /api/problems/x/run)");
+});

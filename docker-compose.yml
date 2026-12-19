@@ -9,6 +9,9 @@ services:
     build: ./backend
     ports:
       - "8080:8080"
+    volumes:
+      # Keeps accounts and progress (and the login signing key) across restarts and rebuilds.
+      - leetcode-data:/app/data
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default}
       DB_URL: ${DB_URL:-}
@@ -35,3 +38,6 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+volumes:
+  leetcode-data:

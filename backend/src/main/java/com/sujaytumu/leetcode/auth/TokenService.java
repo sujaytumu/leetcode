@@ -39,10 +39,16 @@ public class TokenService {
                 this.key = stable;
                 log.warn("AUTH_SECRET is not set: signing logins with a key derived from the database settings so they survive restarts. Set AUTH_SECRET (32+ random chars) for a dedicated key.");
             } else {
-                byte[] random = new byte[32];
-                new SecureRandom().nextBytes(random);
-                this.key = random;
-                log.warn("AUTH_SECRET is not set (or shorter than 32 chars): login tokens will be invalid after a restart.");
+                byte[] saved = localKeyFile();
+                if (saved != null) {
+                    this.key = saved;
+                    log.info("AUTH_SECRET is not set: using a signing key stored next to the local database so logins survive restarts.");
+                } else {
+                    byte[] random = new byte[32];
+                    new SecureRandom().nextBytes(random);
+                    this.key = random;
+                    log.warn("AUTH_SECRET is not set (or shorter than 32 chars): login tokens will be invalid after a restart.");
+                }
             }
         }
         this.ttlSeconds = Math.max(1, properties.auth().tokenDays()) * 86_400L;
@@ -61,6 +67,30 @@ public class TokenService {
         try {
             return MessageDigest.getInstance("SHA-256").digest(material.getBytes(StandardCharsets.UTF_8));
         } catch (java.security.NoSuchAlgorithmException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Local runs have no DB_PASSWORD to derive a key from, and a random key per start logs everybody out on every
+     * restart. So generate one once and keep it in the data folder (next to the file database). Null if that fails.
+     */
+    private static byte[] localKeyFile() {
+        try {
+            String dir = System.getenv("LEETCODE_DATA_DIR");
+            java.nio.file.Path file = java.nio.file.Path.of(dir == null || dir.isBlank() ? "./data" : dir, "auth.key");
+            if (java.nio.file.Files.isRegularFile(file)) {
+                byte[] existing = java.nio.file.Files.readAllBytes(file);
+                if (existing.length >= 32) {
+                    return existing;
+                }
+            }
+            byte[] fresh = new byte[32];
+            new SecureRandom().nextBytes(fresh);
+            java.nio.file.Files.createDirectories(file.toAbsolutePath().getParent());
+            java.nio.file.Files.write(file, fresh);
+            return fresh;
+        } catch (java.io.IOException | RuntimeException e) {
             return null;
         }
     }

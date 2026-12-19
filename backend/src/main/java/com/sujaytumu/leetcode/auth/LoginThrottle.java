@@ -29,7 +29,7 @@ public class LoginThrottle {
      * from anyone would lock everybody out.
      */
     private int limitFor(String key) {
-        return key.startsWith("ip:") ? maxFailures * IP_FACTOR : maxFailures;
+        return key.startsWith("ip:") || key.startsWith("reset-ip:") || key.startsWith("reset-try:") ? maxFailures * IP_FACTOR : maxFailures;
     }
 
     public void check(String... keys) {

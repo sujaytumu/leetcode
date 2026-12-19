@@ -5,7 +5,9 @@ spring:
     # Lets you keep local settings (e.g. Neon credentials) in backend/.env, which is git-ignored.
     import: optional:file:.env[.properties]
   datasource:
-    url: jdbc:h2:mem:leetcode;DB_CLOSE_DELAY=-1
+    # A file database, so accounts and progress survive a restart (an in-memory one is wiped every time the server
+    # stops, which looked like "login fails and I must register again"). Tests override this with an in-memory one.
+    url: jdbc:h2:file:${LEETCODE_DATA_DIR:./data}/leetcode;DB_CLOSE_DELAY=-1
     username: sa
     password: ""
   jpa:
