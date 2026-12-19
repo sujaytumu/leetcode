@@ -119,8 +119,10 @@ export default function StriverPage() {
     (async () => {
       let total = 1;
       await swr<Page<ProblemSummary>>(url(0), (d) => { total = d.totalPages; if (alive) setPages((p) => ({ ...p, 0: d.items })); }, () => {});
-      await Promise.all(Array.from({ length: Math.max(0, total - 1) }, (_, i) =>
-        swr<Page<ProblemSummary>>(url(i + 1), (d) => { if (alive) setPages((p) => ({ ...p, [i + 1]: d.items })); }, () => {})));
+      // One after another (not all at once): a free-tier host answers a burst of parallel requests with HTTP 429.
+      for (let i = 1; i < total && alive; i++) {
+        await swr<Page<ProblemSummary>>(url(i), (d) => { if (alive) setPages((p) => ({ ...p, [i]: d.items })); }, () => {});
+      }
     })()
       .catch((e: Error) => { if (alive) setError(e.message || "Could not load the sheet"); })
       .finally(() => { if (alive) setLoading(false); });

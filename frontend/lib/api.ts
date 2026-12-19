@@ -97,6 +97,8 @@ export interface Answer { editorial: string | null; solutions: Record<string, st
 export interface ExecutionStatus { enabled: boolean; reachable: boolean; provider: string; message: string }
 
 export class ApiError extends Error {
+  /** Milliseconds the server asked us to wait (Retry-After) before trying again, when it said so. */
+  retryAfterMs?: number;
   constructor(message: string, public status: number, public transient: boolean) { super(message); }
 }
 
@@ -111,7 +113,16 @@ export function clientId(): string {
 export async function api<T>(path: string, init: RequestInit = {}, timeoutMs = 30000): Promise<T> {
   const tracked = !init.method || init.method === "GET";
   if (tracked) loading.start();
-  try { return await request<T>(path, init, timeoutMs); } finally { if (tracked) loading.end(); }
+  try {
+    // A reading that gets "too many requests" (a busy or free-tier host) is tried again a few times, a little later,
+    // instead of failing the whole page. Only GETs: repeating a POST could do the thing twice.
+    for (let attempt = 0; ; attempt++) {
+      try { return await request<T>(path, init, timeoutMs); } catch (e) {
+        if (!(tracked && e instanceof ApiError && e.status === 429 && attempt < 3)) throw e;
+        await new Promise((r) => setTimeout(r, Math.min(e.retryAfterMs ?? 1500 * (attempt + 1), 10000)));
+      }
+    }
+  } finally { if (tracked) loading.end(); }
 }
 
 async function request<T>(path: string, init: RequestInit, timeoutMs: number): Promise<T> {
@@ -139,8 +150,11 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
     if (res.status === 401 && authToken() && await tokenRejected()) expireSession();
     let msg = "";
     try { const j = await res.json(); msg = j.detail || j.message || j.title || ""; } catch {}
-    const transient = res.status === 502 || res.status === 503 || res.status === 504;
-    throw new ApiError(failureMessage(res.status, msg, path), res.status, transient);
+    const transient = res.status === 429 || res.status === 502 || res.status === 503 || res.status === 504;
+    const err = new ApiError(failureMessage(res.status, msg, path), res.status, transient);
+    const wait = Number(res.headers.get("retry-after"));
+    if (res.status === 429 && wait > 0) err.retryAfterMs = wait * 1000;
+    throw err;
   }
   return res.status === 204 ? (undefined as T) : res.json();
 }
