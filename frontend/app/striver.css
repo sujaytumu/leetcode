@@ -182,6 +182,13 @@
 
 /* ---- chapters: numbered topic headers sit clearly above the quiet Easy / Medium / Hard sub-labels ---- */
 .sh-jump { display:flex; gap:6px; overflow-x:auto; padding:2px 0 12px; margin:0 -2px; scrollbar-width:none; }
+/* soft fade on whichever edge still has chips hidden, so it is clear the row scrolls */
+@property --sh-fl { syntax:"<length>"; inherits:false; initial-value:0px; }
+@property --sh-fr { syntax:"<length>"; inherits:false; initial-value:36px; }
+.sh-jump { -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 var(--sh-fl), #000 calc(100% - var(--sh-fr)), transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 var(--sh-fl), #000 calc(100% - var(--sh-fr)), transparent 100%); }
+@keyframes sh-jump-fade { 0% { --sh-fl:0px; --sh-fr:36px; } 6% { --sh-fl:36px; } 94% { --sh-fr:36px; } 100% { --sh-fl:36px; --sh-fr:0px; } }
+@supports (animation-timeline: scroll()) { .sh-jump { animation:sh-jump-fade linear both; animation-timeline:scroll(self inline); } }
+@media (prefers-reduced-motion: reduce) { .sh-jump { animation:none; } }
 .sh-jump::-webkit-scrollbar { display:none; }
 .sh-jump button { flex:none; display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 12px 0 8px; border-radius:999px; font-size:13px; font-weight:600; color:var(--text);
   background:var(--cell); border:1px solid var(--line); cursor:pointer; }
