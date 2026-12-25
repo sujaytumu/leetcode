@@ -251,7 +251,7 @@ export default function StriverPage() {
           <select value={status} onChange={(e) => setStatus(e.target.value as StatusFilter)} aria-label="Status">
             <option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option><option value="revise">★ Revision ({revise.size})</option>
           </select>
-          <label className="sh-hide"><input type="checkbox" checked={hideSolved} onChange={(e) => setHideSolved(e.target.checked)} /> Hide done</label>
+          <label className="sh-hide"><input type="checkbox" checked={hideSolved} onChange={(e) => setHideSolved(e.target.checked)} /><i aria-hidden="true" /> Hide done</label>
           <button type="button" className="sh-topicsbtn" onClick={() => setPop(true)} aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
             Topics
