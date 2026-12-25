@@ -487,6 +487,13 @@ export const LC_METHODS: Record<string, string> = {
   "quick-sort": "quickSort",
   "previous-smaller-element": "prevSmaller",
   "print-subarray-with-maximum-sum": "maxSumSubarray",
+  "sum-of-first-n-numbers": "sumFirstN",
+  "factorial-numbers-not-greater-than-n": "factorialNumbers",
+  "reverse-an-array": "reverseArray",
+  "lcm-of-two-numbers": "lcm",
+  "perfect-number": "checkPerfectNumber",
+  "second-smallest-element": "secondSmallest",
+  "sieve-of-eratosthenes": "sieve",
 };
 
 /** Problems that LeetCode solves in place (`void`): the judge prints the first argument afterwards. */

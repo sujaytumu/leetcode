@@ -1,0 +1,239 @@
+=== sum-of-first-n-numbers
+--- cpp
+int solve(int n) {
+    return n * (n + 1) / 2;                                // pairing the ends gives n/2 pairs that each add up to n + 1
+}
+--- py
+def solve(n):
+    return n * (n + 1) // 2
+--- js
+function solve(n) {
+  return n * (n + 1) / 2;
+}
+--- java
+    static int solve(int n) {
+        return n * (n + 1) / 2;
+    }
+=== factorial-numbers-not-greater-than-n
+--- cpp
+vector<int> solve(int n) {
+    vector<int> out;
+    long long fact = 1;
+    for (long long i = 1; fact <= n; i++) {                // fact holds i!
+        out.push_back((int)fact);
+        fact *= i + 1;
+    }
+    return out;
+}
+--- py
+def solve(n):
+    out, fact, i = [], 1, 1
+    while fact <= n:
+        out.append(fact)
+        i += 1
+        fact *= i
+    return out
+--- js
+function solve(n) {
+  const out = [];
+  let fact = 1, i = 1;
+  while (fact <= n) {
+    out.push(fact);
+    i++;
+    fact *= i;
+  }
+  return out;
+}
+--- java
+    static int[] solve(int n) {
+        List<Integer> out = new ArrayList<>();
+        long fact = 1;
+        for (long i = 1; fact <= n; i++) {
+            out.add((int) fact);
+            fact *= i + 1;
+        }
+        int[] res = new int[out.size()];
+        for (int i = 0; i < res.length; i++) res[i] = out.get(i);
+        return res;
+    }
+=== reverse-an-array
+--- cpp
+vector<int> solve(vector<int> nums) {
+    int i = 0, j = (int)nums.size() - 1;
+    while (i < j) swap(nums[i++], nums[j--]);              // swap the ends and move both pointers inward
+    return nums;
+}
+--- py
+def solve(nums):
+    i, j = 0, len(nums) - 1
+    while i < j:
+        nums[i], nums[j] = nums[j], nums[i]
+        i += 1
+        j -= 1
+    return nums
+--- js
+function solve(nums) {
+  let i = 0, j = nums.length - 1;
+  while (i < j) { [nums[i], nums[j]] = [nums[j], nums[i]]; i++; j--; }
+  return nums;
+}
+--- java
+    static int[] solve(int[] nums) {
+        int i = 0, j = nums.length - 1;
+        while (i < j) { int t = nums[i]; nums[i++] = nums[j]; nums[j--] = t; }
+        return nums;
+    }
+=== lcm-of-two-numbers
+--- cpp
+int solve(int a, int b) {
+    int g = __gcd(a, b);
+    return (int)((long long)a / g * b);                    // divide first so the product never overflows
+}
+--- py
+def solve(a, b):
+    from math import gcd
+    return a // gcd(a, b) * b
+--- js
+function solve(a, b) {
+  const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+  return a / gcd(a, b) * b;
+}
+--- java
+    static int solve(int a, int b) {
+        int x = a, y = b;
+        while (y != 0) { int t = x % y; x = y; y = t; }
+        return (int) ((long) a / x * b);
+    }
+=== perfect-number
+--- cpp
+bool solve(int n) {
+    if (n < 2) return false;
+    long long sum = 1;                                     // 1 divides every n > 1
+    for (long long d = 2; d * d <= n; d++) {
+        if (n % d == 0) {
+            sum += d;
+            if (d != n / d) sum += n / d;                  // add the paired divisor too
+        }
+    }
+    return sum == n;
+}
+--- py
+def solve(n):
+    if n < 2:
+        return False
+    total, d = 1, 2
+    while d * d <= n:
+        if n % d == 0:
+            total += d
+            if d != n // d:
+                total += n // d
+        d += 1
+    return total == n
+--- js
+function solve(n) {
+  if (n < 2) return false;
+  let sum = 1;
+  for (let d = 2; d * d <= n; d++) {
+    if (n % d === 0) {
+      sum += d;
+      if (d !== n / d) sum += n / d;
+    }
+  }
+  return sum === n;
+}
+--- java
+    static boolean solve(int n) {
+        if (n < 2) return false;
+        long sum = 1;
+        for (long d = 2; d * d <= n; d++) {
+            if (n % d == 0) {
+                sum += d;
+                if (d != n / d) sum += n / d;
+            }
+        }
+        return sum == n;
+    }
+=== second-smallest-element
+--- cpp
+int solve(vector<int> nums) {
+    int first = INT_MAX, second = INT_MAX;
+    for (int x : nums) {
+        if (x < first) { second = first; first = x; }
+        else if (x > first && x < second) second = x;      // strictly bigger than the minimum: duplicates are skipped
+    }
+    return second == INT_MAX ? -1 : second;
+}
+--- py
+def solve(nums):
+    first = second = None
+    for x in nums:
+        if first is None or x < first:
+            first, second = x, first
+        elif x > first and (second is None or x < second):
+            second = x
+    return -1 if second is None else second
+--- js
+function solve(nums) {
+  let first = Infinity, second = Infinity;
+  for (const x of nums) {
+    if (x < first) { second = first; first = x; }
+    else if (x > first && x < second) second = x;
+  }
+  return second === Infinity ? -1 : second;
+}
+--- java
+    static int solve(int[] nums) {
+        int first = Integer.MAX_VALUE, second = Integer.MAX_VALUE;
+        for (int x : nums) {
+            if (x < first) { second = first; first = x; }
+            else if (x > first && x < second) second = x;
+        }
+        return second == Integer.MAX_VALUE ? -1 : second;
+    }
+=== sieve-of-eratosthenes
+--- cpp
+vector<int> solve(int n) {
+    vector<bool> composite(n + 1, false);
+    vector<int> primes;
+    for (long long i = 2; i <= n; i++) {
+        if (composite[i]) continue;
+        primes.push_back((int)i);
+        for (long long j = i * i; j <= n; j += i) composite[j] = true;   // multiples below i*i were already crossed out
+    }
+    return primes;
+}
+--- py
+def solve(n):
+    composite = [False] * (n + 1)
+    primes = []
+    for i in range(2, n + 1):
+        if composite[i]:
+            continue
+        primes.append(i)
+        for j in range(i * i, n + 1, i):
+            composite[j] = True
+    return primes
+--- js
+function solve(n) {
+  const composite = new Array(n + 1).fill(false);
+  const primes = [];
+  for (let i = 2; i <= n; i++) {
+    if (composite[i]) continue;
+    primes.push(i);
+    for (let j = i * i; j <= n; j += i) composite[j] = true;
+  }
+  return primes;
+}
+--- java
+    static int[] solve(int n) {
+        boolean[] composite = new boolean[n + 1];
+        List<Integer> primes = new ArrayList<>();
+        for (long i = 2; i <= n; i++) {
+            if (composite[(int) i]) continue;
+            primes.add((int) i);
+            for (long j = i * i; j <= n; j += i) composite[(int) j] = true;
+        }
+        int[] res = new int[primes.size()];
+        for (int i = 0; i < res.length; i++) res[i] = primes.get(i);
+        return res;
+    }

@@ -4600,5 +4600,68 @@
    "python": "def solve(nums):\n    cur, best = 0, None\n    start = best_start = best_end = 0\n    for i, x in enumerate(nums):\n        if cur < 0:\n            cur, start = 0, i\n        cur += x\n        if best is None or cur > best:\n            best, best_start, best_end = cur, start, i\n    return nums[best_start:best_end + 1]\n",
    "javascript": "function solve(nums) {\n  let cur = 0, best = null, start = 0, bestStart = 0, bestEnd = 0;\n  for (let i = 0; i < nums.length; i++) {\n    if (cur < 0) { cur = 0; start = i; }\n    cur += nums[i];\n    if (best === null || cur > best) { best = cur; bestStart = start; bestEnd = i; }\n  }\n  return nums.slice(bestStart, bestEnd + 1);\n}\n"
   }
+ },
+ "sum-of-first-n-numbers": {
+  "editorial": "## Approach\n\nGauss's formula: the sum is n * (n + 1) / 2, so no loop is needed. A recursive version computes n + sum(n - 1) in O(n).\n\n**Complexity:** O(1) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(1) time, O(1) space\n\nclass Solution {\npublic:\n    int sumFirstN(int n) {\n        return n * (n + 1) / 2;                                // pairing the ends gives n/2 pairs that each add up to n + 1\n    }\n};\n",
+   "java": "    static int solve(int n) {\n        return n * (n + 1) / 2;\n    }\n",
+   "python": "def solve(n):\n    return n * (n + 1) // 2\n",
+   "javascript": "function solve(n) {\n  return n * (n + 1) / 2;\n}\n"
+  }
+ },
+ "factorial-numbers-not-greater-than-n": {
+  "editorial": "## Approach\n\nKeep fact = i! and multiply by the next integer each step, collecting fact while it is <= n. Factorials grow so fast that only a handful fit in 10^9, so the loop is tiny; use 64-bit for the product.\n\n**Complexity:** O(k) where k is the number of factorials found time, O(k) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(k) where k is the number of factorials found time, O(k) space\n\nclass Solution {\npublic:\n    vector<int> factorialNumbers(int n) {\n        vector<int> out;\n        long long fact = 1;\n        for (long long i = 1; fact <= n; i++) {                // fact holds i!\n            out.push_back((int)fact);\n            fact *= i + 1;\n        }\n        return out;\n    }\n};\n",
+   "java": "    static int[] solve(int n) {\n        List<Integer> out = new ArrayList<>();\n        long fact = 1;\n        for (long i = 1; fact <= n; i++) {\n            out.add((int) fact);\n            fact *= i + 1;\n        }\n        int[] res = new int[out.size()];\n        for (int i = 0; i < res.length; i++) res[i] = out.get(i);\n        return res;\n    }\n",
+   "python": "def solve(n):\n    out, fact, i = [], 1, 1\n    while fact <= n:\n        out.append(fact)\n        i += 1\n        fact *= i\n    return out\n",
+   "javascript": "function solve(n) {\n  const out = [];\n  let fact = 1, i = 1;\n  while (fact <= n) {\n    out.push(fact);\n    i++;\n    fact *= i;\n  }\n  return out;\n}\n"
+  }
+ },
+ "reverse-an-array": {
+  "editorial": "## Approach\n\nTwo pointers i and j swap nums[i] and nums[j] and move inward until they cross, so each element moves once and no extra array is needed.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\n\nclass Solution {\npublic:\n    vector<int> reverseArray(vector<int>& nums) {\n        int i = 0, j = (int)nums.size() - 1;\n        while (i < j) swap(nums[i++], nums[j--]);              // swap the ends and move both pointers inward\n        return nums;\n    }\n};\n",
+   "java": "    static int[] solve(int[] nums) {\n        int i = 0, j = nums.length - 1;\n        while (i < j) { int t = nums[i]; nums[i++] = nums[j]; nums[j--] = t; }\n        return nums;\n    }\n",
+   "python": "def solve(nums):\n    i, j = 0, len(nums) - 1\n    while i < j:\n        nums[i], nums[j] = nums[j], nums[i]\n        i += 1\n        j -= 1\n    return nums\n",
+   "javascript": "function solve(nums) {\n  let i = 0, j = nums.length - 1;\n  while (i < j) { [nums[i], nums[j]] = [nums[j], nums[i]]; i++; j--; }\n  return nums;\n}\n"
+  }
+ },
+ "lcm-of-two-numbers": {
+  "editorial": "## Approach\n\nlcm(a, b) = a / gcd(a, b) * b, with the GCD found by Euclid's algorithm (repeat a, b = b, a % b). Dividing first keeps the intermediate value small.\n\n**Complexity:** O(log(min(a, b))) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(log(min(a, b))) time, O(1) space\n\nclass Solution {\npublic:\n    int lcm(int a, int b) {\n        int g = __gcd(a, b);\n        return (int)((long long)a / g * b);                    // divide first so the product never overflows\n    }\n};\n",
+   "java": "    static int solve(int a, int b) {\n        int x = a, y = b;\n        while (y != 0) { int t = x % y; x = y; y = t; }\n        return (int) ((long) a / x * b);\n    }\n",
+   "python": "def solve(a, b):\n    from math import gcd\n    return a // gcd(a, b) * b\n",
+   "javascript": "function solve(a, b) {\n  const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));\n  return a / gcd(a, b) * b;\n}\n"
+  }
+ },
+ "perfect-number": {
+  "editorial": "## Approach\n\nStart the sum at 1 and test d from 2 while d * d <= n; for each divisor add d and its partner n / d (once if they are equal). The number is perfect when the sum equals n.\n\n**Complexity:** O(sqrt(n)) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(sqrt(n)) time, O(1) space\n\nclass Solution {\npublic:\n    bool checkPerfectNumber(int n) {\n        if (n < 2) return false;\n        long long sum = 1;                                     // 1 divides every n > 1\n        for (long long d = 2; d * d <= n; d++) {\n            if (n % d == 0) {\n                sum += d;\n                if (d != n / d) sum += n / d;                  // add the paired divisor too\n            }\n        }\n        return sum == n;\n    }\n};\n",
+   "java": "    static boolean solve(int n) {\n        if (n < 2) return false;\n        long sum = 1;\n        for (long d = 2; d * d <= n; d++) {\n            if (n % d == 0) {\n                sum += d;\n                if (d != n / d) sum += n / d;\n            }\n        }\n        return sum == n;\n    }\n",
+   "python": "def solve(n):\n    if n < 2:\n        return False\n    total, d = 1, 2\n    while d * d <= n:\n        if n % d == 0:\n            total += d\n            if d != n // d:\n                total += n // d\n        d += 1\n    return total == n\n",
+   "javascript": "function solve(n) {\n  if (n < 2) return false;\n  let sum = 1;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) {\n      sum += d;\n      if (d !== n / d) sum += n / d;\n    }\n  }\n  return sum === n;\n}\n"
+  }
+ },
+ "second-smallest-element": {
+  "editorial": "## Approach\n\nKeep first and second. A new minimum pushes the old first into second; otherwise a value strictly between first and second replaces second. Duplicates of the minimum are ignored, and an untouched second means the answer is -1.\n\n**Complexity:** O(n) time, O(1) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n) time, O(1) space\n\nclass Solution {\npublic:\n    int secondSmallest(vector<int>& nums) {\n        int first = INT_MAX, second = INT_MAX;\n        for (int x : nums) {\n            if (x < first) { second = first; first = x; }\n            else if (x > first && x < second) second = x;      // strictly bigger than the minimum: duplicates are skipped\n        }\n        return second == INT_MAX ? -1 : second;\n    }\n};\n",
+   "java": "    static int solve(int[] nums) {\n        int first = Integer.MAX_VALUE, second = Integer.MAX_VALUE;\n        for (int x : nums) {\n            if (x < first) { second = first; first = x; }\n            else if (x > first && x < second) second = x;\n        }\n        return second == Integer.MAX_VALUE ? -1 : second;\n    }\n",
+   "python": "def solve(nums):\n    first = second = None\n    for x in nums:\n        if first is None or x < first:\n            first, second = x, first\n        elif x > first and (second is None or x < second):\n            second = x\n    return -1 if second is None else second\n",
+   "javascript": "function solve(nums) {\n  let first = Infinity, second = Infinity;\n  for (const x of nums) {\n    if (x < first) { second = first; first = x; }\n    else if (x > first && x < second) second = x;\n  }\n  return second === Infinity ? -1 : second;\n}\n"
+  }
+ },
+ "sieve-of-eratosthenes": {
+  "editorial": "## Approach\n\nWalk i from 2 to n. If i is not crossed out it is prime, so record it and mark i*i, i*i + i, ... as composite. Each composite is crossed out by its smallest prime factor, giving O(n log log n).\n\n**Complexity:** O(n log log n) time, O(n) space.",
+  "solutions": {
+   "cpp": "// Optimised: O(n log log n) time, O(n) space\n\nclass Solution {\npublic:\n    vector<int> sieve(int n) {\n        vector<bool> composite(n + 1, false);\n        vector<int> primes;\n        for (long long i = 2; i <= n; i++) {\n            if (composite[i]) continue;\n            primes.push_back((int)i);\n            for (long long j = i * i; j <= n; j += i) composite[j] = true;   // multiples below i*i were already crossed out\n        }\n        return primes;\n    }\n};\n",
+   "java": "    static int[] solve(int n) {\n        boolean[] composite = new boolean[n + 1];\n        List<Integer> primes = new ArrayList<>();\n        for (long i = 2; i <= n; i++) {\n            if (composite[(int) i]) continue;\n            primes.add((int) i);\n            for (long j = i * i; j <= n; j += i) composite[(int) j] = true;\n        }\n        int[] res = new int[primes.size()];\n        for (int i = 0; i < res.length; i++) res[i] = primes.get(i);\n        return res;\n    }\n",
+   "python": "def solve(n):\n    composite = [False] * (n + 1)\n    primes = []\n    for i in range(2, n + 1):\n        if composite[i]:\n            continue\n        primes.append(i)\n        for j in range(i * i, n + 1, i):\n            composite[j] = True\n    return primes\n",
+   "javascript": "function solve(n) {\n  const composite = new Array(n + 1).fill(false);\n  const primes = [];\n  for (let i = 2; i <= n; i++) {\n    if (composite[i]) continue;\n    primes.push(i);\n    for (let j = i * i; j <= n; j += i) composite[j] = true;\n  }\n  return primes;\n}\n"
+  }
  }
 }

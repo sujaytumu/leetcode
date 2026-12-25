@@ -4593,5 +4593,75 @@
     "approach": "Kadane with indices: keep the running sum and its start; when the sum turns negative restart at the current index; whenever the sum beats the best strictly, record (start, end). Strict comparison keeps the earliest-starting, then shortest, subarray.",
     "time": "O(n)",
     "space": "O(1)"
+  },
+  "sum-of-first-n-numbers": {
+    "hints": [
+      "Add the numbers one by one, or find a shortcut.",
+      "Pair the first and last numbers: each pair adds up to n + 1.",
+      "There are n / 2 such pairs."
+    ],
+    "approach": "Gauss's formula: the sum is n * (n + 1) / 2, so no loop is needed. A recursive version computes n + sum(n - 1) in O(n).",
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "factorial-numbers-not-greater-than-n": {
+    "hints": [
+      "Build each factorial from the previous one.",
+      "i! = (i - 1)! * i, so keep a running product.",
+      "Stop at the first factorial that is greater than n."
+    ],
+    "approach": "Keep fact = i! and multiply by the next integer each step, collecting fact while it is <= n. Factorials grow so fast that only a handful fit in 10^9, so the loop is tiny; use 64-bit for the product.",
+    "time": "O(k) where k is the number of factorials found",
+    "space": "O(k)"
+  },
+  "reverse-an-array": {
+    "hints": [
+      "The first element swaps with the last, the second with the second last, and so on.",
+      "Use two pointers, one at each end.",
+      "Stop when they meet in the middle."
+    ],
+    "approach": "Two pointers i and j swap nums[i] and nums[j] and move inward until they cross, so each element moves once and no extra array is needed.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "lcm-of-two-numbers": {
+    "hints": [
+      "The LCM and the GCD are linked: a * b = gcd * lcm.",
+      "Compute the GCD with Euclid's algorithm.",
+      "Divide before multiplying to avoid overflow."
+    ],
+    "approach": "lcm(a, b) = a / gcd(a, b) * b, with the GCD found by Euclid's algorithm (repeat a, b = b, a % b). Dividing first keeps the intermediate value small.",
+    "time": "O(log(min(a, b)))",
+    "space": "O(1)"
+  },
+  "perfect-number": {
+    "hints": [
+      "List the divisors of n; they come in pairs (d, n / d).",
+      "Only check d up to sqrt(n).",
+      "1 is always a divisor, and n itself is not counted."
+    ],
+    "approach": "Start the sum at 1 and test d from 2 while d * d <= n; for each divisor add d and its partner n / d (once if they are equal). The number is perfect when the sum equals n.",
+    "time": "O(sqrt(n))",
+    "space": "O(1)"
+  },
+  "second-smallest-element": {
+    "hints": [
+      "Track the smallest and the second smallest while scanning once.",
+      "A value equal to the smallest must not become the second smallest.",
+      "If nothing qualifies, answer -1."
+    ],
+    "approach": "Keep first and second. A new minimum pushes the old first into second; otherwise a value strictly between first and second replaces second. Duplicates of the minimum are ignored, and an untouched second means the answer is -1.",
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "sieve-of-eratosthenes": {
+    "hints": [
+      "Testing every number for primality is too slow for n = 10^5.",
+      "Cross out the multiples of every prime you find.",
+      "Start crossing from p * p, because smaller multiples were already removed."
+    ],
+    "approach": "Walk i from 2 to n. If i is not crossed out it is prime, so record it and mark i*i, i*i + i, ... as composite. Each composite is crossed out by its smallest prime factor, giving O(n log log n).",
+    "time": "O(n log log n)",
+    "space": "O(n)"
   }
 }
