@@ -101,3 +101,9 @@ h3.verdict.COMPILE_ERROR::before { content:"{ }"; background:var(--v-ce); font-s
 .casechips .mk { font-weight: 700; }
 .casechips .mk.ok { color: var(--easy, #2cbb5d); }
 .casechips .mk.bad { color: #ef4743; }
+
+/* the stopwatch and the "Running… 12s" / "Judging… 12s" labels tick every second: equal-width digits and a fixed
+   minimum width keep the toolbar from shuffling sideways while they count */
+.lctop button, .lctop .topicon { font-variant-numeric:tabular-nums; }
+.runbar button { min-width:104px; justify-content:center; text-align:center; }
+.lctop-r > button:not(.topicon) { min-width:74px; }
