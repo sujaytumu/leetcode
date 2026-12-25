@@ -13,5 +13,6 @@ test("a 400 names the endpoint, other failures stay as they were", () => {
   assert.equal(failureMessage(400, "", "/api/plans"), "The server rejected the request (HTTP 400 on /api/plans)");
   assert.equal(failureMessage(503, "", "/api/x"), "The server is starting up.");
   assert.equal(failureMessage(404, "Problem not found: x", "/api/problems/x"), "Problem not found: x");
-  assert.equal(failureMessage(500, "", "/api/x"), "Request failed (HTTP 500).");
+  assert.equal(failureMessage(500, "", "/api/x"), "Something went wrong on the server (HTTP 500). Try again in a moment.");
+  assert.equal(failureMessage(418, "", "/api/x"), "Request failed (HTTP 418).");
 });

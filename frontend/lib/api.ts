@@ -139,8 +139,8 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
     const aborted = (e as Error).name === "AbortError";
     throw new ApiError(
       aborted
-        ? "The server is slow to respond."
-        : "Can't reach the server.",
+        ? "The server is slow to respond. Give it a moment and try again."
+        : "Can't reach the server. It may be restarting, so check your connection and try again in a minute.",
       0, true);
   } finally {
     clearTimeout(timer);
