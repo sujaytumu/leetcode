@@ -222,6 +222,7 @@ export default function StriverPage() {
             <h2>{sheet.full}</h2>
             <p className="mute">{sheet.blurb}</p>
             {all.length > 0 && leftCount > 0 && <p className="sh-eta">{leftCount} left · {eta} of practice{revise.size > 0 ? ` · ${[...revise].filter((x) => all.some((p) => p.slug === x)).length} marked for revision` : ""}</p>}
+            {all.length > 0 && next && <p className="sh-upnext"><span className="mute">{solved === 0 ? "First up" : "Up next"}</span> <Link href={`/problems/${next.slug}`}>{next.title}</Link> <span className={`sh-diff ${next.difficulty}`}>{next.difficulty.charAt(0) + next.difficulty.slice(1).toLowerCase()}</span></p>}
           </div>
           {all.length > 0 && (next
             ? <div className="sh-goes"><Link className="sh-go" href={`/problems/${next.slug}`}>{solved === 0 ? "Start" : "Continue"} →</Link><button type="button" className="sh-rand" onClick={randomTodo} title="Open a random problem you have not done yet">🎲 Random</button></div>

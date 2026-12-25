@@ -391,3 +391,9 @@
 .sh-next:hover { background:var(--acc); color:#14110a; }
 .sh-next.done { color:var(--easy); border-color:color-mix(in srgb, var(--easy) 45%, transparent); font-weight:600; }
 @media (max-width:640px) { .sh-goes { align-self:stretch; } .sh-goes .sh-go { flex:1; } .sh-next { padding:2px 8px; } }
+
+/* the hero card names the problem the Start / Continue button opens */
+.sh-upnext { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin:8px 0 0; font-size:13px; }
+.sh-upnext a { color:var(--text); font-weight:600; text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--acc) 55%, transparent); }
+.sh-upnext a:hover { color:var(--acc); }
+.sh-upnext .sh-diff { padding:1px 8px; font-size:11.5px; }
